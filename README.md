@@ -8,7 +8,9 @@
 
 ## Citation
 
-Liu, Y., & Wang, C. (2026). ggNetView: An R package for reproducible biological network analysis and visualization. *Methods in Ecology and Evolution*, 17, 3405–3417. [https://doi.org/10.1111/2041-210x.70446](https://doi.org/10.1111/2041-210x.70446)
+> Liu, Y., & Wang, C. (2026). **ggNetView: An R package for reproducible biological network analysis and visualization.** *Methods in Ecology and Evolution*, **17**, 3405–3417.
+>
+> <https://doi.org/10.1111/2041-210x.70446>
 
 Run `citation("ggNetView")` in R for the reference and BibTeX entry.
 

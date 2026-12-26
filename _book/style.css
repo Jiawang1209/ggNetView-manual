@@ -13,6 +13,20 @@ pre code {
   white-space: inherit;
 }
 
+#citation blockquote {
+  margin-left: 0;
+  padding: 0.85em 1em;
+  border-left: 0.25rem solid #237696;
+  background-color: rgba(35, 118, 150, 0.07);
+  overflow-wrap: anywhere;
+}
+#citation blockquote p {
+  margin: 0;
+}
+#citation blockquote p + p {
+  margin-top: 0.45em;
+}
+
 /* Number source lines in both bs4_book and GitBook. Keep copied R code clean. */
 pre.sourceCode > code.sourceCode {
   counter-reset: code-line;

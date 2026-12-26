@@ -212,7 +212,11 @@ The development version may differ from v0.3.0. Check the installed version befo
 
 If you use ggNetView in your research, please cite the following article.
 
-Liu, Y., \& Wang, C. (2026). ggNetView: An R package for reproducible biological network analysis and visualization. \emph{Methods in Ecology and Evolution}, 17, 3405--3417. \url{https://doi.org/10.1111/2041-210x.70446}
+\begin{quote}
+Liu, Y., \& Wang, C. (2026). \textbf{ggNetView: An R package for reproducible biological network analysis and visualization.} \emph{Methods in Ecology and Evolution}, \textbf{17}, 3405--3417.
+
+\url{https://doi.org/10.1111/2041-210x.70446}
+\end{quote}
 
 Run \texttt{citation("ggNetView")} in R for the reference and its BibTeX entry.
 
@@ -9962,7 +9966,7 @@ The data from \texttt{Liu,\ X.,\ Wang,\ M.,\ Liu,\ B.\ et\ al.\ Keystone\ taxa\ 
 \CommentTok{\# ggsave("Figure3a{-}b/Figure3a.pdf", p1, height = 12, width = 12)}
 \CommentTok{\# ggsave("Figure3a{-}b/Figure3a{-}pack.pdf", p1\_pack, height = 12, width = 12)}
 
-\CommentTok{\# Figure 2. Draw module outlines and labels.}
+\CommentTok{\# Figure 2. Draw KDE module outlines with labels in two columns.}
 \NormalTok{p2 }\OtherTok{\textless{}{-}} \FunctionTok{ggNetView}\NormalTok{(}
   \AttributeTok{graph\_obj        =}\NormalTok{ obj,             }\CommentTok{\# input network graph object}
   \AttributeTok{layout           =} \StringTok{"gephi"}\NormalTok{,         }\CommentTok{\# layout algorithm: concentric rings}
@@ -9980,6 +9984,8 @@ The data from \texttt{Liu,\ X.,\ Wang,\ M.,\ Liu,\ B.\ et\ al.\ Keystone\ taxa\ 
   \AttributeTok{edge\_alpha       =} \FloatTok{0.2}\NormalTok{,             }\CommentTok{\# transparency of edges}
   \AttributeTok{edge\_color       =} \StringTok{"\#d9d9d9"}\NormalTok{,       }\CommentTok{\# default edge colour: light grey}
   \AttributeTok{module\_outline =} \ConstantTok{TRUE}\NormalTok{,             }\CommentTok{\# draw module boundaries}
+  \AttributeTok{module\_outline\_method =} \StringTok{"kde"}\NormalTok{,}
+  \AttributeTok{module\_outline\_bandwidth =} \FloatTok{2.0}\NormalTok{,    }\CommentTok{\# same KDE smoothing as Figure 3}
   \AttributeTok{module\_outline\_alpha =} \FloatTok{0.3}\NormalTok{,             }\CommentTok{\# per{-}module boundary fill transparency}
   \AttributeTok{module\_outline\_width =} \DecValTok{1}\NormalTok{,               }\CommentTok{\# per{-}module boundary line width}
   \AttributeTok{network\_outline  =}\NormalTok{ T,               }\CommentTok{\# add an outer circle around the whole network}

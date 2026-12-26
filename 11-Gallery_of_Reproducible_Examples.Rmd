@@ -85,7 +85,7 @@ p1_pack + ggtitle("Pack with adjacent modules")
 # ggsave("Figure3a-b/Figure3a.pdf", p1, height = 12, width = 12)
 # ggsave("Figure3a-b/Figure3a-pack.pdf", p1_pack, height = 12, width = 12)
 
-# Figure 2. Draw module outlines and labels.
+# Figure 2. Draw KDE module outlines with labels in two columns.
 p2 <- ggNetView(
   graph_obj        = obj,             # input network graph object
   layout           = "gephi",         # layout algorithm: concentric rings
@@ -103,6 +103,8 @@ p2 <- ggNetView(
   edge_alpha       = 0.2,             # transparency of edges
   edge_color       = "#d9d9d9",       # default edge colour: light grey
   module_outline = TRUE,             # draw module boundaries
+  module_outline_method = "kde",
+  module_outline_bandwidth = 2.0,    # same KDE smoothing as Figure 3
   module_outline_alpha = 0.3,             # per-module boundary fill transparency
   module_outline_width = 1,               # per-module boundary line width
   network_outline  = T,               # add an outer circle around the whole network

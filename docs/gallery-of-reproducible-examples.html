@@ -153,7 +153,7 @@
 <code class="sourceCode R"><span><span class="co"># ggsave("Figure3a-b/Figure3a.pdf", p1, height = 12, width = 12)</span></span>
 <span><span class="co"># ggsave("Figure3a-b/Figure3a-pack.pdf", p1_pack, height = 12, width = 12)</span></span>
 <span></span>
-<span><span class="co"># Figure 2. Draw module outlines and labels.</span></span>
+<span><span class="co"># Figure 2. Draw KDE module outlines with labels in two columns.</span></span>
 <span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
 <span>  graph_obj        <span class="op">=</span> <span class="va">obj</span>,             <span class="co"># input network graph object</span></span>
 <span>  layout           <span class="op">=</span> <span class="st">"gephi"</span>,         <span class="co"># layout algorithm: concentric rings</span></span>
@@ -171,6 +171,8 @@
 <span>  edge_alpha       <span class="op">=</span> <span class="fl">0.2</span>,             <span class="co"># transparency of edges</span></span>
 <span>  edge_color       <span class="op">=</span> <span class="st">"#d9d9d9"</span>,       <span class="co"># default edge colour: light grey</span></span>
 <span>  module_outline <span class="op">=</span> <span class="cn">TRUE</span>,             <span class="co"># draw module boundaries</span></span>
+<span>  module_outline_method <span class="op">=</span> <span class="st">"kde"</span>,</span>
+<span>  module_outline_bandwidth <span class="op">=</span> <span class="fl">2.0</span>,    <span class="co"># same KDE smoothing as Figure 3</span></span>
 <span>  module_outline_alpha <span class="op">=</span> <span class="fl">0.3</span>,             <span class="co"># per-module boundary fill transparency</span></span>
 <span>  module_outline_width <span class="op">=</span> <span class="fl">1</span>,               <span class="co"># per-module boundary line width</span></span>
 <span>  network_outline  <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># add an outer circle around the whole network</span></span>
