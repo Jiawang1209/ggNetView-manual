@@ -39,64 +39,75 @@ obj <- build_graph_from_mat(
 )
 
 
-# ====== Figure 1: network plot colored by Modularity (module assignment) ======
-p1 <- ggNetView(
-  graph_obj     = obj,           # input network graph object
-  layout        = "gephi",       # layout algorithm: Gephi-style (ForceAtlas2-like)
-  layout.module = "adjacent",    # module layout: place adjacent modules close together
-  group.by      = "Modularity",  # grouping variable: color nodes by module ID
-  center        = F,             # do not center the network
-  jitter        = TRUE,          # add small random offsets to node positions to avoid overlap
-  jitter_sd     = 0.15,          # standard deviation of the jitter
-  shrink        = 0.9,           # shrink factor: tighten nodes within each module
-  linealpha     = 0.2,           # transparency of edges
-  linecolor     = "#d9d9d9"      # default edge color: light grey
-) + 
-  # Manually assign fill colors for the 16 modules
-  scale_fill_manual(values = c("#00A9FF", "#0BB702", "#C77CFF", "#00C19A", "#ED68ED", 
-                               "#8494FF", "#00B8E7", "#FF61CC", "#F8766D", "#E68613",
-                               "#ABA300", "#7CAE00", "#CD9600", "#00BE67", "#00BFC4",
-                               "#FF68A1")) + 
-  theme(legend.position = "none")    # remove legend
-
-# Save Figure 1 as a PDF (commented out; uncomment to enable saving)
-# ggsave(filename = "Figure3a-b/Figure3a.pdf",
-#        plot     = p1,
-#        height   = 12,
-#        width    = 12)
-
-p1   # display Figure 1
-
-
-# ====== Figure 2: add  outlier ======
-
-module_colors <- c("#00A9FF", "#0BB702", "#C77CFF", "#00C19A", "#ED68ED", 
+# Figure 1. Compare two layouts of the same microbial network.
+module_colors <- c("#00A9FF", "#0BB702", "#C77CFF", "#00C19A", "#ED68ED",
                    "#8494FF", "#00B8E7", "#FF61CC", "#F8766D", "#E68613",
                    "#ABA300", "#7CAE00", "#CD9600", "#00BE67", "#00BFC4",
                    "#FF68A1")
 
+p1 <- ggNetView(
+  graph_obj = obj,
+  layout = "gephi",
+  layout_module = "adjacent",
+  group_by = "Modularity",
+  node_fill = "Modularity",
+  node_fill_values = module_colors,
+  center = FALSE,
+  node_jitter = TRUE,
+  node_jitter_sd = 0.15,
+  shrink = 0.9,
+  edge_alpha = 0.2,
+  edge_color = "#d9d9d9",
+  seed = 1115
+) + theme(legend.position = "none")
+
+p1 + ggtitle("Gephi with adjacent modules")
+
+# Keep the same modules, colors and edges and change only the layout.
+p1_pack <- ggNetView(
+  graph_obj = obj,
+  layout = "pack",
+  layout_module = "adjacent",
+  group_by = "Modularity",
+  node_fill = "Modularity",
+  node_fill_values = module_colors,
+  center = FALSE,
+  node_jitter = TRUE,
+  node_jitter_sd = 0.15,
+  shrink = 0.9,
+  edge_alpha = 0.2,
+  edge_color = "#d9d9d9",
+  seed = 1115
+) + theme(legend.position = "none")
+
+p1_pack + ggtitle("Pack with adjacent modules")
+
+# ggsave("Figure3a-b/Figure3a.pdf", p1, height = 12, width = 12)
+# ggsave("Figure3a-b/Figure3a-pack.pdf", p1_pack, height = 12, width = 12)
+
+# Figure 2. Draw module outlines and labels.
 p2 <- ggNetView(
   graph_obj        = obj,             # input network graph object
-  layout           = "gephi",         # layout algorithm: Gephi-style (ForceAtlas2-like)
-  layout.module    = "adjacent",      # module layout: place adjacent modules close together
-  group.by         = "Modularity",    # grouping variable: color nodes by module ID
+  layout           = "gephi",         # layout algorithm: concentric rings
+  layout_module    = "adjacent",      # module layout: keep nodes from each module together
+  group_by         = "Modularity",    # grouping variable: color nodes by module ID
   center           = F,               # do not force a node at the layout centre
-  pointalpha       = 0.5,             # node transparency (0 = invisible, 1 = opaque)
-  label            = T,               # draw module text labels
-  label_layout     = "two_column",    # label_layout defaults to "two_column": labels are placed in two fixed
-  label_wrap_width = 18,              # wrap long module / pathway names at ~18 chars per line
-  label_outer_pad  = 0.25,            # distance from the network edge to each label column
-  jitter           = TRUE,            # add small random offsets to node positions
-  jitter_sd        = 0.15,            # standard deviation of the jitter
+  node_alpha       = 0.5,             # node transparency (0 = invisible, 1 = opaque)
+  module_label     = T,               # draw module text labels
+  module_label_layout = "two_column",    # module_label_layout defaults to "two_column": labels are placed in two fixed
+  module_label_wrap = 18,              # wrap long module / pathway names at ~18 chars per line
+  module_label_pad = 0.25,            # distance from the network edge to each label column
+  node_jitter      = TRUE,            # add small random offsets to node positions
+  node_jitter_sd   = 0.15,            # standard deviation of the jitter
   shrink           = 0.9,             # shrink factor: tighten nodes within each module
-  linealpha        = 0.2,             # transparency of edges
-  linecolor        = "#d9d9d9",       # default edge colour: light grey
-  add_outer        = T,               # add per-module outer boundary (KDE/HDR contour)
-  outeralpha       = 0.3,             # per-module boundary fill transparency
-  outerwidth       = 1,               # per-module boundary line width
-  add_group_outer  = T,               # add an outer circle around the whole network
-  fill             = module_colors,   # <-- node fill colours; module outers use the same palette
-  color            = module_colors    # <-- module boundary line colours (matches the fills)
+  edge_alpha       = 0.2,             # transparency of edges
+  edge_color       = "#d9d9d9",       # default edge colour: light grey
+  module_outline = TRUE,             # draw module boundaries
+  module_outline_alpha = 0.3,             # per-module boundary fill transparency
+  module_outline_width = 1,               # per-module boundary line width
+  network_outline  = T,               # add an outer circle around the whole network
+  node_fill_values = module_colors,   # <-- node fill colours; module outers use the same palette
+  node_color_values = module_colors    # <-- module boundary line colours (matches the fills)
 ) +
   theme(legend.position = "none")     # hide all legends
 
@@ -110,38 +121,32 @@ p2 <- ggNetView(
 p2   # display Figure 2
 
 
-# ====== Figure 3: add  outlier ======
-
-module_colors <- c("#00A9FF", "#0BB702", "#C77CFF", "#00C19A", "#ED68ED", 
-                   "#8494FF", "#00B8E7", "#FF61CC", "#F8766D", "#E68613",
-                   "#ABA300", "#7CAE00", "#CD9600", "#00BE67", "#00BFC4",
-                   "#FF68A1")
-
+# Figure 3. Place labels along the module boundaries.
 p3 <- ggNetView(
   graph_obj        = obj,             # input network graph object
-  layout           = "gephi",         # layout algorithm: Gephi-style (ForceAtlas2-like)
-  layout.module    = "adjacent",      # module layout: place adjacent modules close together
-  group.by         = "Modularity",    # grouping variable: color nodes by module ID
+  layout           = "gephi",         # layout algorithm: concentric rings
+  layout_module    = "adjacent",      # module layout: keep nodes from each module together
+  group_by         = "Modularity",    # grouping variable: color nodes by module ID
   center           = F,               # do not force a node at the layout centre
-  pointalpha       = 0.5,             # node transparency (0 = invisible, 1 = opaque)
-  label            = T,               # draw module text labels
-  label_layout     = "two_column_follow", # "two_column_follow": ring layout that follows each module's real
-  label_wrap_width = 18,              # wrap long module / pathway names at ~18 chars per line
-  label_outer_pad  = 0.25,            # outer ellipse padding: how far labels sit beyond the network
-  jitter           = TRUE,            # add small random offsets to node positions
-  jitter_sd        = 0.15,            # standard deviation of the jitter
+  node_alpha       = 0.5,             # node transparency (0 = invisible, 1 = opaque)
+  module_label     = T,               # draw module text labels
+  module_label_layout = "two_column_follow", # "two_column_follow": ring layout that follows each module's real
+  module_label_wrap = 18,              # wrap long module / pathway names at ~18 chars per line
+  module_label_pad = 0.25,            # outer ellipse padding: how far labels sit beyond the network
+  node_jitter      = TRUE,            # add small random offsets to node positions
+  node_jitter_sd   = 0.15,            # standard deviation of the jitter
   shrink           = 0.9,             # shrink factor: tighten nodes within each module
-  linealpha        = 0.2,             # transparency of edges
-  linecolor        = "#d9d9d9",       # default edge colour: light grey
-  add_outer        = T,               # add per-module outer boundary (KDE/HDR contour)
-  bandwidth_scale  = 2.0,             # KDE bandwidth multiplier; >1 -> smoother / rounder boundary
-  outeralpha       = 0.3,             # per-module boundary fill transparency
-  outerwidth       = 1,               # per-module boundary line width
-  add_group_outer  = T,               # add an outer circle around the whole network
-  fill             = module_colors,   # <-- node fill colours; module outers use the same palette
-  color            = module_colors,   # <-- module boundary line colours (matches the fills)
-  remove           = T,               # drop the "Others" module from rendering (keep layout intact)
-  mapping_line     = T                # colour edges by their sign / weight category
+  edge_alpha       = 0.2,             # transparency of edges
+  module_outline = TRUE,             # draw module boundaries
+  module_outline_method = "kde",
+  module_outline_bandwidth = 2.0,             # KDE bandwidth multiplier; >1 -> smoother / rounder boundary
+  module_outline_alpha = 0.3,             # per-module boundary fill transparency
+  module_outline_width = 1,               # per-module boundary line width
+  network_outline  = T,               # add an outer circle around the whole network
+  node_fill_values = module_colors,   # <-- node fill colours; module outers use the same palette
+  node_color_values = module_colors,   # <-- module boundary line colours (matches the fills)
+  hide_others      = T,               # drop the "Others" module from rendering (keep layout intact)
+  edge_color       = "corr_direction"                # colour edges by their sign / weight category
                                       # (e.g. positive vs negative correlations get different colours)
 ) +
   theme(legend.position = "none")     # hide all legends
@@ -156,30 +161,30 @@ p3 <- ggNetView(
 p3   # display Figure 3
 
 
-# ====== Figure 4: add  outlier ======
+# Figure 4. Arrange module labels in a circle.
 
 p4 <- ggNetView(
   graph_obj        = obj,             # input network graph object
-  layout           = "gephi",         # layout algorithm: Gephi-style (ForceAtlas2-like)
-  layout.module    = "adjacent",      # module layout: place adjacent modules close together
-  group.by         = "Modularity",    # grouping variable: color nodes by module ID
+  layout           = "gephi",         # layout algorithm: concentric rings
+  layout_module    = "adjacent",      # module layout: keep nodes from each module together
+  group_by         = "Modularity",    # grouping variable: color nodes by module ID
   center           = F,               # do not force a node at the layout centre
-  pointalpha       = 0.5,             # node transparency (0 = invisible, 1 = opaque)
-  label            = T,               # draw module text labels
-  label_layout     = "label_circle",  # "label_circle" ring layout that follows each module's real angular
-  label_wrap_width = 18,              # wrap long module / pathway names at ~18 chars per line
-  label_outer_pad  = 0.25,            # outer ellipse padding: how far labels sit beyond the network
-  jitter           = TRUE,            # add small random offsets to node positions
-  jitter_sd        = 0.15,            # standard deviation of the jitter
+  node_alpha       = 0.5,             # node transparency (0 = invisible, 1 = opaque)
+  module_label     = T,               # draw module text labels
+  module_label_layout = "label_circle",  # "label_circle" ring layout that follows each module's real angular
+  module_label_wrap = 18,              # wrap long module / pathway names at ~18 chars per line
+  module_label_pad = 0.25,            # outer ellipse padding: how far labels sit beyond the network
+  node_jitter      = TRUE,            # add small random offsets to node positions
+  node_jitter_sd   = 0.15,            # standard deviation of the jitter
   shrink           = 0.9,             # shrink factor: tighten nodes within each module
-  linealpha        = 0.2,             # transparency of edges
-  linecolor        = "#d9d9d9",       # default edge colour: light grey
-  add_outer        = T,               # add per-module outer boundary (KDE/HDR contour)
-  outeralpha       = 0.3,             # per-module boundary fill transparency
-  outerwidth       = 1,               # per-module boundary line width
-  add_group_outer  = T,               # add an outer circle around the whole network
-  fill             = module_colors,   # <-- node fill colours; module outers use the same palette
-  color            = module_colors    # <-- module boundary line colours (matches the fills)
+  edge_alpha       = 0.2,             # transparency of edges
+  edge_color       = "#d9d9d9",       # default edge colour: light grey
+  module_outline = TRUE,             # draw module boundaries
+  module_outline_alpha = 0.3,             # per-module boundary fill transparency
+  module_outline_width = 1,               # per-module boundary line width
+  network_outline  = T,               # add an outer circle around the whole network
+  node_fill_values = module_colors,   # <-- node fill colours; module outers use the same palette
+  node_color_values = module_colors    # <-- module boundary line colours (matches the fills)
 ) +
   theme(legend.position = "none")     # hide all legends
 
@@ -192,34 +197,31 @@ p4 <- ggNetView(
 
 p4   # display Figure 4
 
-# ====== Figure 5: network plot colored by Phylum, with positive/negative edges mapped ======
+# Figure 5. Color nodes by phylum and edges by correlation sign.
+phylum_colors <- rep(c(
+  "#8dd3c7", "#ffffb3", "#bebada", "#fb8072", "#80b1d3",
+  "#fdb462", "#b3de69", "#fccde5", "#cab2d6", "#bc80bd",
+  "#ccebc5", "#ffed6f", "#a6cee3", "#b2df8a", "#fb9a99",
+  "#bdbdbd", "#a6cee3", "#1f78b4", "#b2df8a", "#33a02c",
+  "#fb9a99", "#e31a1c", "#fdbf6f", "#ff7f00", "#cab2d6",
+  "#6a3d9a", "#ffff99", "#b15928"
+), times = 3)
+
 p5 <- ggNetView(
-  graph_obj     = obj,           # input the same network graph object
-  layout        = "gephi",       # layout algorithm: Gephi-style
-  layout.module = "adjacent",    # adjacent module layout
-  fill.by       = "Phylum",      # grouping variable: color nodes by Phylum
-  center        = F,             # do not center the network
-  jitter        = TRUE,          # add jitter to node positions
-  jitter_sd     = 0.15,          # jitter standard deviation
-  mapping_line  = TRUE,          # map edge color by correlation sign (positive / negative)
-  shrink        = 0.9,           # shrink factor for modules
-  linealpha     = 0.2,           # edge transparency
-  linecolor     = "#d9d9d9"      # default edge color (overridden when mapping_line = TRUE)
-) + 
-  # Manually assign fill colors for Phylum: a soft palette repeated 3 times to cover many phyla
-  scale_fill_manual(values = rep(c("#8dd3c7", 
-                                   "#ffffb3", "#bebada", "#fb8072", "#80b1d3", 
-                                   "#fdb462", "#b3de69", "#fccde5", "#cab2d6", 
-                                   "#bc80bd", "#ccebc5", "#ffed6f", "#a6cee3", 
-                                   "#b2df8a", "#fb9a99", "#bdbdbd", "#a6cee3", 
-                                   "#1f78b4", "#b2df8a", "#33a02c", "#fb9a99", 
-                                   "#e31a1c", "#fdbf6f", "#ff7f00", "#cab2d6", 
-                                   "#6a3d9a", "#ffff99", "#b15928"), times = 3)) + 
-  # Edge colors: red for positive correlations, blue for negative correlations
-  scale_color_manual(values = c("Positive" = "#d6604d",
-                                "Negative" = "#92c5de")) + 
-  scale_size(range = c(1, 5)) +      # map node size to the range [1, 5]
-  theme(legend.position = "none")    # remove legend
+  graph_obj = obj,
+  layout = "gephi",
+  layout_module = "adjacent",
+  node_fill = "Phylum",
+  node_fill_values = phylum_colors,
+  node_size_range = c(1, 5),
+  center = FALSE,
+  node_jitter = TRUE,
+  node_jitter_sd = 0.15,
+  edge_color = "corr_direction",
+  edge_color_values = c(Positive = "#d6604d", Negative = "#92c5de"),
+  shrink = 0.9,
+  edge_alpha = 0.2
+) + theme(legend.position = "none")
 
 # Save Figure 5 as a PDF (commented out; uncomment to enable saving)
 # ggsave(filename = "Figure5.pdf",
@@ -235,23 +237,38 @@ p5   # display Figure 5
 
 ## WGCNA network
 
-```{r fig.align='center', fig.width=10, fig.height=10, message=FALSE, warning=FALSE}
-load(file = "./Input/WGCNA.tom-block.1.RData")
+The saved TOM is a `dist` object without feature labels. In this example, the first WGCNA block contains all 4,787 features. Use the block order recorded in `net$blockGenes` to label its rows and columns.
+
+```{r wgcna-layout, fig.align='center', fig.width=10, fig.height=10, message=FALSE, warning=FALSE}
+# Recover the feature order of the first WGCNA block.
+load("./Input/WGCNA.tom-block.1.RData")
+plot.mat <- readRDS("./Input/plot.mat.Rds")
+net <- readRDS("./Input/net.Rds")
+block_ids <- names(net$colors)[net$blockGenes[[1]]]
 TOM_mat <- as.matrix(TOM)
 
-plot.mat = readRDS(file = "./Input/plot.mat.Rds")
+# as.matrix.dist() creates numeric labels when the saved block has none.
+# Use the block order only for an unlabeled dist object.
+if (inherits(TOM, "dist") && is.null(attr(TOM, "Labels"))) {
+  stopifnot(
+    length(block_ids) == nrow(TOM_mat),
+    identical(names(net$colors), colnames(plot.mat)),
+    !anyNA(block_ids), !anyDuplicated(block_ids)
+  )
+  dimnames(TOM_mat) <- list(block_ids, block_ids)
+}
 
-trans_TOM <- trans_TOM_in_WGCNA(TOM_mat, plot.mat, top_k = 1)
-
-net <- readRDS(file = "./Input/net.Rds")
+# Select the matching columns before keeping each feature's strongest link.
+block_mat <- plot.mat[, block_ids, drop = FALSE]
+trans_TOM <- trans_TOM_in_WGCNA(TOM_mat, block_mat, top_k = 1)
 
 module <- data.frame(
-  ID = names(net$colors),
-  Module = as.character(net$colors)
+  ID = block_ids,
+  Module = as.character(net$colors[block_ids])
 )
 
 id <- data.frame(
-  ID = names(sort(net$colors))
+  ID = names(sort(net$colors[block_ids]))
 )
 
 obj <- build_graph_from_wgcna(
@@ -265,15 +282,15 @@ obj
 
 p <- ggNetView(
   graph_obj = obj,
-  layout = "WGCNA",  # 使用 WGCNA 布局
-  layout.module = "order",  # 或其他选项
-  group.by = "Modularity",
-  fill.by = "Modularity",
+  layout = "WGCNA",
+  layout_module = "order",
+  group_by = "Modularity",
+  node_fill = "Modularity",
   center = F,
   shrink = 0.95,
-  jitter = F,
-  jitter_sd = 1.5,
-  pointsize = c(2,2),
+  node_jitter = F,
+  node_jitter_sd = 1.5,
+  node_size_range = c(2,2),
   seed = 1
 )
 

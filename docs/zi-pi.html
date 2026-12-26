@@ -7,7 +7,7 @@
 <title>Chapter 8 Zi-Pi | ggNetView manual documentation</title>
 <meta name="author" content="Yue Liu">
 <meta name="description" content="Load R Package library(tidyverse)  # data manipulation / piping utilities library(ggNetView)  # graph builders + info-extraction helpers Example data # Access built-in example datasets in...">
-<meta name="generator" content="bookdown 0.45 with bs4_book()">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
 <meta property="og:title" content="Chapter 8 Zi-Pi | ggNetView manual documentation">
 <meta property="og:type" content="book">
 <meta property="og:description" content="Load R Package library(tidyverse)  # data manipulation / piping utilities library(ggNetView)  # graph builders + info-extraction helpers Example data # Access built-in example datasets in...">
@@ -69,13 +69,13 @@
 <blockquote>
 <p>Load R Package</p>
 </blockquote>
-<div class="sourceCode" id="cb529"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb519"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span>   <span class="co"># data manipulation / piping utilities</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span>   <span class="co"># graph builders + info-extraction helpers</span></span></code></pre></div>
 <blockquote>
 <p>Example data</p>
 </blockquote>
-<div class="sourceCode" id="cb530"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb520"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Access built-in example datasets in ggNetView</span></span>
 <span></span>
 <span><span class="co"># ---- Dataset 1: Relative abundance table of rarefied ASVs/OTUs ----</span></span>
@@ -83,7 +83,7 @@
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_rare_relative"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">otu_rare_relative</span><span class="op">)</span>  <span class="co"># Check matrix dimensions: n_features x n_samples </span></span></code></pre></div>
 <pre><code>## [1] 2859   18</code></pre>
-<div class="sourceCode" id="cb532"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb522"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">otu_rare_relative</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span> <span class="co"># Preview first 5 rows x 5 cols to confirm data layout</span></span></code></pre></div>
 <pre><code>##              KO1        KO2        KO3        KO4        KO5
 ## ASV_1 0.03306667 0.05453333 0.02013333 0.03613333 0.02686667
@@ -91,14 +91,14 @@
 ## ASV_3 0.01733333 0.01296667 0.02290000 0.02336667 0.03106667
 ## ASV_4 0.04266667 0.01093333 0.01416667 0.01933333 0.03346667
 ## ASV_6 0.02646667 0.01856667 0.02110000 0.02353333 0.03806667</code></pre>
-<div class="sourceCode" id="cb534"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb524"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Dataset 2: Taxonomic annotation table for ASVs/OTUs ----</span></span>
 <span><span class="co"># Rows = ASVs/OTUs (row names should match the abundance table above)</span></span>
 <span><span class="co"># Columns = taxonomic ranks (Kingdom ~ Species, etc.)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"tax_tab"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">tax_tab</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 2859    8</code></pre>
-<div class="sourceCode" id="cb536"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb526"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tax_tab</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>## # A tibble: 5 × 5
 ##   OTUID  Kingdom  Phylum          Class          Order            
@@ -111,7 +111,7 @@
 <blockquote>
 <p>Build graph object</p>
 </blockquote>
-<div class="sourceCode" id="cb538"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb528"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Build a co-occurrence network from an abundance matrix ----</span></span>
 <span><span class="co"># Internal pipeline: transform -&gt; correlation -&gt; p-value adjustment -&gt;</span></span>
 <span><span class="co"># edge filtering -&gt; community detection -&gt; attach taxonomy.</span></span>
@@ -128,45 +128,45 @@
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">graph_obj</span>   <span class="co"># tbl_graph with Modularity / Degree / Strength + taxonomy columns</span></span></code></pre></div>
-<pre><code>## # A tbl_graph: 213 nodes and 844 edges
+<pre><code>## # A tbl_graph: 236 nodes and 924 edges
 ## #
-## # An undirected simple graph with 29 components
+## # An undirected simple graph with 33 components
 ## #
-## # Node Data: 213 × 14 (active)
+## # Node Data: 236 × 14 (active)
 ##    name    modularity modularity2 modularity3 Modularity Degree Strength Kingdom
 ##    &lt;chr&gt;   &lt;fct&gt;      &lt;ord&gt;       &lt;chr&gt;       &lt;ord&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;  
-##  1 ASV_649 5          5           5           5              27     26.5 Bacter…
-##  2 ASV_705 5          5           5           5              27     26.5 Bacter…
-##  3 ASV_12… 5          5           5           5              27     26.5 Bacter…
-##  4 ASV_13… 5          5           5           5              27     26.5 Bacter…
-##  5 ASV_14… 5          5           5           5              27     26.5 Bacter…
-##  6 ASV_14… 5          5           5           5              27     26.5 Bacter…
-##  7 ASV_24… 5          5           5           5              27     26.5 Bacter…
-##  8 ASV_25… 5          5           5           5              27     26.4 Bacter…
-##  9 ASV_28… 5          5           5           5              27     26.5 Bacter…
-## 10 ASV_28… 5          5           5           5              27     26.5 Bacter…
-## # ℹ 203 more rows
+##  1 ASV_12… 6          6           6           6              29     28.3 Bacter…
+##  2 ASV_14… 6          6           6           6              28     27.4 Bacter…
+##  3 ASV_649 6          6           6           6              27     26.5 Bacter…
+##  4 ASV_705 6          6           6           6              27     26.5 Bacter…
+##  5 ASV_913 6          6           6           6              27     26.2 Bacter…
+##  6 ASV_13… 6          6           6           6              27     26.5 Bacter…
+##  7 ASV_14… 6          6           6           6              27     26.5 Bacter…
+##  8 ASV_17… 6          6           6           6              27     26.3 Bacter…
+##  9 ASV_24… 6          6           6           6              27     26.5 Bacter…
+## 10 ASV_25… 6          6           6           6              27     26.4 Bacter…
+## # ℹ 226 more rows
 ## # ℹ 6 more variables: Phylum &lt;chr&gt;, Class &lt;chr&gt;, Order &lt;chr&gt;, Family &lt;chr&gt;,
 ## #   Genus &lt;chr&gt;, Species &lt;chr&gt;
 ## #
-## # Edge Data: 844 × 5
+## # Edge Data: 924 × 5
 ##    from    to weight correlation corr_direction
 ##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;         
-## 1   194   195  0.959       0.959 Positive      
-## 2   185   208  0.954       0.954 Positive      
-## 3   185   213  0.957       0.957 Positive      
-## # ℹ 841 more rows</code></pre>
+## 1   182   183  0.959       0.959 Positive      
+## 2   182   184  0.941       0.941 Positive      
+## 3   182   185  0.940       0.940 Positive      
+## # ℹ 921 more rows</code></pre>
 <blockquote>
 <p>Extract the two inputs Zi-Pi needs from graph object</p>
 </blockquote>
-<div class="sourceCode" id="cb540"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb530"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">nodes_bulk</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_graph_nodes.html">get_graph_nodes</a></span><span class="op">(</span><span class="va">graph_obj</span><span class="op">)</span>      <span class="co"># node table (module + degree cols)</span></span>
 <span><span class="va">adj_mat</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_graph_adjacency.html">get_graph_adjacency</a></span><span class="op">(</span><span class="va">graph_obj</span><span class="op">)</span>  <span class="co"># adjacency / correlation matrix</span></span></code></pre></div>
 <div id="zi-pi-analysis-and-plot" class="section level2" number="8.1">
 <h2>
 <span class="header-section-number">8.1</span> Zi-Pi analysis and plot<a class="anchor" aria-label="anchor" href="#zi-pi-analysis-and-plot"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb541"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb531"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">role_palette</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
 <span>  <span class="st">"Peripherals"</span>  <span class="op">=</span> <span class="st">"#377eb8"</span>,</span>
 <span>  <span class="st">"Connectors"</span>   <span class="op">=</span> <span class="st">"#4daf4a"</span>,</span>
@@ -197,45 +197,45 @@
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">zp</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "list"</code></pre>
-<div class="sourceCode" id="cb543"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb533"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">zp</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "data" "plot"</code></pre>
 <blockquote>
 <p>Output</p>
 </blockquote>
-<div class="sourceCode" id="cb545"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb535"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">zp</span><span class="op">$</span><span class="va">plot</span>                              <span class="co"># the Zi-Pi quadrant plot</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-104-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb546"><pre class="downlit sourceCode r">
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-103-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb536"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">zp</span><span class="op">$</span><span class="va">data</span><span class="op">)</span>                        <span class="co"># node table + Zi / Pi / type</span></span></code></pre></div>
 <pre><code>##       name modularity modularity2 modularity3 Modularity Degree Strength
-## 1  ASV_649          5           5           5          5     27 26.51226
-## 2  ASV_705          5           5           5          5     27 26.46287
-## 3 ASV_1234          5           5           5          5     27 26.45519
-## 4 ASV_1373          5           5           5          5     27 26.51017
-## 5 ASV_1479          5           5           5          5     27 26.49888
-## 6 ASV_1481          5           5           5          5     27 26.51017
+## 1 ASV_1234          6           6           6          6     29 28.32944
+## 2 ASV_1479          6           6           6          6     28 27.43456
+## 3  ASV_649          6           6           6          6     27 26.51226
+## 4  ASV_705          6           6           6          6     27 26.46287
+## 5  ASV_913          6           6           6          6     27 26.15790
+## 6 ASV_1373          6           6           6          6     27 26.51017
 ##    Kingdom           Phylum               Class               Order
-## 1 Bacteria   Proteobacteria Alphaproteobacteria         Rhizobiales
-## 2 Bacteria   Actinobacteria      Actinobacteria     Actinomycetales
-## 3 Bacteria Gemmatimonadetes    Gemmatimonadetes    Gemmatimonadales
-## 4 Bacteria   Actinobacteria      Actinobacteria Solirubrobacterales
-## 5 Bacteria  Verrucomicrobia      Spartobacteria          Unassigned
-## 6 Bacteria   Proteobacteria Gammaproteobacteria          Unassigned
+## 1 Bacteria Gemmatimonadetes    Gemmatimonadetes    Gemmatimonadales
+## 2 Bacteria  Verrucomicrobia      Spartobacteria          Unassigned
+## 3 Bacteria   Proteobacteria Alphaproteobacteria         Rhizobiales
+## 4 Bacteria   Actinobacteria      Actinobacteria     Actinomycetales
+## 5 Bacteria    Acidobacteria  Acidobacteria_Gp16          Unassigned
+## 6 Bacteria   Actinobacteria      Actinobacteria Solirubrobacterales
 ##                 Family                                Genus
-## 1           Unassigned                           Unassigned
-## 2    Cellulomonadaceae                         Cellulomonas
-## 3    Gemmatimonadaceae                         Gemmatimonas
-## 4 Solirubrobacteraceae                      Solirubrobacter
-## 5           Unassigned Spartobacteria_genera_incertae_sedis
-## 6           Unassigned                           Unassigned
+## 1    Gemmatimonadaceae                         Gemmatimonas
+## 2           Unassigned Spartobacteria_genera_incertae_sedis
+## 3           Unassigned                           Unassigned
+## 4    Cellulomonadaceae                         Cellulomonas
+## 5           Unassigned                                 Gp16
+## 6 Solirubrobacteraceae                      Solirubrobacter
 ##                   Species within_module_connectivities
-## 1              Unassigned                    0.7566222
-## 2   Cellulomonas_aerilata                    0.7566222
-## 3 Gemmatimonas_aurantiaca                    0.7566222
-## 4              Unassigned                    0.7566222
-## 5              Unassigned                    0.7566222
-## 6              Unassigned                    0.7566222
+## 1 Gemmatimonas_aurantiaca                    0.9359538
+## 2              Unassigned                    0.8121913
+## 3              Unassigned                    0.6884288
+## 4   Cellulomonas_aerilata                    0.6884288
+## 5              Unassigned                    0.6884288
+## 6              Unassigned                    0.6884288
 ##   among_module_connectivities        type
 ## 1                           0 Peripherals
 ## 2                           0 Peripherals
@@ -243,15 +243,15 @@
 ## 4                           0 Peripherals
 ## 5                           0 Peripherals
 ## 6                           0 Peripherals</code></pre>
-<div class="sourceCode" id="cb548"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb538"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">zp</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">type</span>, useNA <span class="op">=</span> <span class="st">"ifany"</span><span class="op">)</span> </span></code></pre></div>
 <pre><code>## 
 ##  Peripherals   Connectors  Module hubs Network hubs 
-##          213            0            0            0</code></pre>
+##          236            0            0            0</code></pre>
 <blockquote>
 <p>Minimal call: only the required arguments</p>
 </blockquote>
-<div class="sourceCode" id="cb550"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb540"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">#  Minimal call: only the required arguments</span></span>
 <span></span>
 <span><span class="va">zp_min</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggnetview_zipi.html">ggnetview_zipi</a></span><span class="op">(</span></span>
@@ -284,16 +284,16 @@
 <span>  <span class="va">nodes_bulk</span>, <span class="va">adj_mat</span>, <span class="st">"Modularity"</span>, <span class="st">"Degree"</span>,</span>
 <span>  bg_alpha <span class="op">=</span> <span class="fl">0</span>                       <span class="co"># disable quadrant shading entirely</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb551"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb541"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">final_plot</span> <span class="op">&lt;-</span> <span class="va">zp</span><span class="op">$</span><span class="va">plot</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Zi-Pi topological roles"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">final_plot</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-106-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb552"><pre class="downlit sourceCode r">
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-105-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb542"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ggsave("zipi_demo.pdf", final_plot, width = 6, height = 6)  # square fits aspect.ratio = 1</span></span></code></pre></div>
-<div class="sourceCode" id="cb553"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb543"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Pull out the most structurally important nodes (Network hubs):</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span></span>
 <span>  <span class="va">zp</span><span class="op">$</span><span class="va">data</span>,</span>
@@ -331,7 +331,7 @@
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-06-03.</p>
+    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-12-26.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

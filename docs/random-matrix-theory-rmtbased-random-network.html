@@ -7,7 +7,7 @@
 <title>Chapter 3 Random Matrix Theory (RMT)–based random network | ggNetView manual documentation</title>
 <meta name="author" content="Yue Liu">
 <meta name="description" content="When a numerical matrix is used as input, it is necessary to filter and screen the resulting correlation matrix. Empirical thresholds are commonly adopted, usually between 0.6 to 0.85; however,...">
-<meta name="generator" content="bookdown 0.45 with bs4_book()">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
 <meta property="og:title" content="Chapter 3 Random Matrix Theory (RMT)–based random network | ggNetView manual documentation">
 <meta property="og:type" content="book">
 <meta property="og:description" content="When a numerical matrix is used as input, it is necessary to filter and screen the resulting correlation matrix. Empirical thresholds are commonly adopted, usually between 0.6 to 0.85; however,...">
@@ -79,7 +79,7 @@
 <blockquote>
 <p>Load R Package</p>
 </blockquote>
-<div class="sourceCode" id="cb84"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb83"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span>   <span class="co"># data manipulation / piping utilities</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span>   <span class="co"># graph builders + info-extraction helpers</span></span></code></pre></div>
 <hr>
@@ -91,14 +91,14 @@
 <blockquote>
 <p>Example data</p>
 </blockquote>
-<div class="sourceCode" id="cb85"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb84"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Access built-in example datasets in ggNetView</span></span>
 <span></span>
 <span><span class="co"># Relative abundance table of rarefied ASVs or OTUs</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_rare_relative"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">otu_rare_relative</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 2859   18</code></pre>
-<div class="sourceCode" id="cb87"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb86"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">otu_rare_relative</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>##              KO1        KO2        KO3        KO4        KO5
 ## ASV_1 0.03306667 0.05453333 0.02013333 0.03613333 0.02686667
@@ -106,12 +106,12 @@
 ## ASV_3 0.01733333 0.01296667 0.02290000 0.02336667 0.03106667
 ## ASV_4 0.04266667 0.01093333 0.01416667 0.01933333 0.03346667
 ## ASV_6 0.02646667 0.01856667 0.02110000 0.02353333 0.03806667</code></pre>
-<div class="sourceCode" id="cb89"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb88"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Taxonomic annotation table of ASVs or OTUs</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"tax_tab"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">tax_tab</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 2859    8</code></pre>
-<div class="sourceCode" id="cb91"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb90"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tax_tab</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>## # A tibble: 5 × 5
 ##   OTUID  Kingdom  Phylum          Class          Order            
@@ -126,7 +126,7 @@
 <h2>
 <span class="header-section-number">3.3</span> Compute RMT threshold<a class="anchor" aria-label="anchor" href="#compute-rmt-threshold"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb93"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb92"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- RMT threshold scan #1: WGCNA correlation backend ----</span></span>
 <span><span class="co"># `ggNetView_RMT()` scans a series of candidate |r| thresholds, builds the</span></span>
 <span><span class="co"># thresholded correlation matrix at each, computes its eigenvalue spacing</span></span>
@@ -255,11 +255,11 @@
 <pre><code>##   [Scan]  51/51 | threshold = 1</code></pre>
 <pre><code>##          Effective dimension: 2</code></pre>
 <pre><code>##          Too small. Stop scanning.</code></pre>
-<div class="sourceCode" id="cb199"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb198"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># The chosen threshold to feed downstream into build_graph_from_mat(r.threshold = ...)</span></span>
 <span><span class="va">out</span><span class="op">$</span><span class="va">chosen_threshold</span></span></code></pre></div>
 <pre><code>## [1] 0.82</code></pre>
-<div class="sourceCode" id="cb201"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb200"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- RMT threshold scan #2: plain `cor()` backend for comparison ----</span></span>
 <span><span class="co"># Same parameters as `out` above, but with `method = "cor"` (base stats::cor /</span></span>
 <span><span class="co"># psych::corr.test) instead of WGCNA. Useful as a sanity check — the chosen</span></span>
@@ -386,7 +386,7 @@
 <pre><code>##   [Scan]  51/51 | threshold = 1</code></pre>
 <pre><code>##          Effective dimension: 10</code></pre>
 <pre><code>##          Too small. Stop scanning.</code></pre>
-<div class="sourceCode" id="cb307"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb306"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Compare with out$chosen_threshold — they should be in the same neighborhood.</span></span>
 <span><span class="va">out2</span><span class="op">$</span><span class="va">chosen_threshold</span></span></code></pre></div>
 <pre><code>## [1] 0.82</code></pre>
@@ -398,7 +398,7 @@
 <blockquote>
 <p>Build graph object</p>
 </blockquote>
-<div class="sourceCode" id="cb309"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb308"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Construct the tidygraph network using the RMT-selected r threshold ----</span></span>
 <span><span class="co"># Replaces the usual subjective r-cutoff (e.g. 0.6–0.85) with the data-driven</span></span>
 <span><span class="co"># value `out$chosen_threshold` returned above.</span></span>
@@ -479,7 +479,7 @@
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-06-03.</p>
+    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-12-26.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

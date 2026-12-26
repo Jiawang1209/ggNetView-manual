@@ -9,16 +9,21 @@ bibliography: [book.bib, packages.bib]
 biblio-style: apalike
 link-citations: yes
 github-repo: Jiawang1209/ggNetView-manual
-description: "This book serves as a systematic user guide for the R package ggNetView.
-It is built with bookdown and published in gitbook format, aiming to provide a clear, reproducible, and extensible practical guide for network analysis and visualization."
+description: "A practical guide to building, analyzing and visualizing biological networks with ggNetView v0.3.0."
 ---
 
 # ggNetView manual documentation
 
+```{r code-line-numbers, include=FALSE}
+# Web editions use CSS so downlit can still link functions to their help pages.
+if (knitr::pandoc_to(c("latex", "epub", "epub2", "epub3"))) {
+  knitr::opts_chunk$set(class.source = "numberLines")
+}
+```
 
+The examples use **ggNetView v0.3.0**. See [Gephi and pack layouts](#pack-layout) to compare two ways of drawing the same network.
 
-
-## Introdution
+## Introduction
 
 **Network analysis** has been widely applied in the **life sciences, microbiology, ecology, and agronomy** to quantify interactions among **genes, proteins, metabolites, microorganisms, and environmental factors**. These interactions collectively shape the functioning of biological and ecological systems. Despite its broad adoption, existing tools often face limitations in flexibility, customization, reproducibility, and the generation of publication-ready figures.
 
@@ -30,24 +35,26 @@ Although initially designed for applications in **soil science and microbial eco
 
 ## Installation
 
-> Step1: install CRAN dependencies
+Use R 4.2 or later. The examples use the tidyverse and require `mascarade` 0.3.2 or later.
+
+**Step 1. Install dependencies**
 
 ```{r eval=FALSE}
 cran_pkgs <- c(
   "boot", "dplyr", "FNN", "future", "future.apply",
   "ggforce", "ggnewscale", "ggplot2", "ggraph", "ggrepel",
-  "Hmisc", "huge", "igraph", "magrittr", "MASS",
+  "Hmisc", "huge", "igraph", "lifecycle", "magrittr", "mascarade", "MASS",
   "Matrix", "patchwork", "progressr", "psych", "purrr",
   "qgraph", "Rcpp", "RcppArmadillo", "readr", "rlang",
   "scales", "scatterpie", "stringr", "tibble", "tidygraph",
-  "tidyr", "vegan", "VGAM", "WGCNA"
+  "tidyr", "tidyverse", "vegan", "WGCNA"
 )
 
 new_pkgs <- cran_pkgs[!cran_pkgs %in% installed.packages()[, "Package"]]
 if (length(new_pkgs)) install.packages(new_pkgs)
 ```
 
-> Step2: (optional) install suggested packages
+**Step 2. Install optional packages**
 
 These packages are not required for the core functionality, but enable additional features (e.g. dynamic tree cut, node influence, vignettes, tests):
 
@@ -57,23 +64,24 @@ install.packages(c("dynamicTreeCut", "influential",
                    "RobustRankAggreg", "testthat"))
 ```
 
-> Step3: install ggNetView from GitHub
+**Step 3. Install ggNetView from GitHub**
+
+The development version may differ from v0.3.0. Check the installed version before comparing plots.
 
 ```{r eval=FALSE}
 # install.packages("devtools")
 devtools::install_github("Jiawang1209/ggNetView")
+packageVersion("ggNetView")
 ```
 
 
 ## Citation
 
-> If you use ggNetView in your research, please cite:
+If you use ggNetView in your research, please cite the following article.
 
-``` {r eval=FALSE}
-Yue Liu, Chao Wang (2025). ggNetView: An R package for complex biological and ecological network analysis and visualization. R package version 0.1.0. 
-https://github.com/Jiawang1209/ggNetView
-```
+Liu, Y., & Wang, C. (2026). ggNetView: An R package for reproducible biological network analysis and visualization. *Methods in Ecology and Evolution*, 17, 3405–3417. <https://doi.org/10.1111/2041-210x.70446>
 
+Run `citation("ggNetView")` in R for the reference and its BibTeX entry.
 
 ## Source Code
 

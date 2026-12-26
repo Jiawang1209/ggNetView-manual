@@ -1,5 +1,15 @@
 \usepackage{booktabs}
 \usepackage{amsthm}
+% Keep the layout comparison and its R code together at the page width.
+\usepackage[margin=0.9in]{geometry}
+\raggedbottom
+\fvset{fontsize=\footnotesize,numbersep=9pt}
+% Exclude the line numbers from copied text in XeLaTeX PDFs.
+\renewcommand{\theFancyVerbLine}{%
+  \ifXeTeX\special{pdf:code /Span << /ActualText () >> BDC}\fi
+  \textcolor[HTML]{5C6977}{\ttfamily\scriptsize\arabic{FancyVerbLine}}%
+  \ifXeTeX\special{pdf:code EMC}\fi}
+\setkeys{Gin}{width=\linewidth,keepaspectratio}
 \makeatletter
 \def\thm@space@setup{%
   \thm@preskip=8pt plus 2pt minus 4pt

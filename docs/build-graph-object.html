@@ -7,7 +7,7 @@
 <title>Chapter 2 Build graph object | ggNetView manual documentation</title>
 <meta name="author" content="Yue Liu">
 <meta name="description" content="Basic workflow of ggNetView： Build a graph object Understand and manipulate the graph object Visualize the network using layout algorithms Retrieve topology of network Load R Package...">
-<meta name="generator" content="bookdown 0.45 with bs4_book()">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
 <meta property="og:title" content="Chapter 2 Build graph object | ggNetView manual documentation">
 <meta property="og:type" content="book">
 <meta property="og:description" content="Basic workflow of ggNetView： Build a graph object Understand and manipulate the graph object Visualize the network using layout algorithms Retrieve topology of network Load R Package...">
@@ -81,7 +81,7 @@
 <blockquote>
 <p>Load R Package</p>
 </blockquote>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span>   <span class="co"># data manipulation / piping utilities</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span>   <span class="co"># graph builders + info-extraction helpers</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://r.igraph.org/">igraph</a></span><span class="op">)</span>      <span class="co"># igraph object</span></span></code></pre></div>
@@ -93,14 +93,14 @@
 <blockquote>
 <p>Example data</p>
 </blockquote>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Built-in example datasets shipped with ggNetView ----</span></span>
 <span></span>
 <span><span class="co"># Raw ASV/OTU abundance table (rows = ASVs/OTUs, cols = samples; integer counts).</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_tab"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">otu_tab</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 2859   18</code></pre>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">otu_tab</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>##        KO1  KO2  KO3  KO4  KO5
 ## ASV_1 1113 1968  816 1372 1062
@@ -108,12 +108,12 @@
 ## ASV_3  568  460  899  902 1226
 ## ASV_4 1433  400  535  759 1287
 ## ASV_6  882  673  819  888 1475</code></pre>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Same table after rarefaction (sequencing depth normalised across samples).</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_rare"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">otu_rare</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 2859   18</code></pre>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">otu_rare</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>##        KO1  KO2  KO3  KO4  KO5
 ## ASV_1  992 1636  604 1084  806
@@ -121,12 +121,12 @@
 ## ASV_3  520  389  687  701  932
 ## ASV_4 1280  328  425  580 1004
 ## ASV_6  794  557  633  706 1142</code></pre>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Rarefied table converted to relative abundance — most common input for correlation networks.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_rare_relative"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">otu_rare_relative</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 2859   18</code></pre>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">otu_rare_relative</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>##              KO1        KO2        KO3        KO4        KO5
 ## ASV_1 0.03306667 0.05453333 0.02013333 0.03613333 0.02686667
@@ -134,13 +134,13 @@
 ## ASV_3 0.01733333 0.01296667 0.02290000 0.02336667 0.03106667
 ## ASV_4 0.04266667 0.01093333 0.01416667 0.01933333 0.03346667
 ## ASV_6 0.02646667 0.01856667 0.02110000 0.02353333 0.03806667</code></pre>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Taxonomic annotation for the ASVs/OTUs above.</span></span>
 <span><span class="co"># First column must be the ASV/OTU ID (matches rownames of the abundance tables).</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"tax_tab"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">tax_tab</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 2859    8</code></pre>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tax_tab</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>## # A tibble: 5 × 5
 ##   OTUID  Kingdom  Phylum          Class          Order            
@@ -153,7 +153,7 @@
 <blockquote>
 <p>Build graph object</p>
 </blockquote>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Build a co-occurrence network directly from an abundance matrix ----</span></span>
 <span><span class="co"># Internal pipeline: transform -&gt; correlation -&gt; p-value adjustment -&gt;</span></span>
 <span><span class="co"># edge filtering -&gt; community detection -&gt; attach taxonomy.</span></span>
@@ -174,34 +174,34 @@
 <span><span class="co"># Inspect node/edge counts and the columns now attached to nodes:</span></span>
 <span><span class="co"># modularity, modularity2, modularity3, Modularity, Degree, Strength + taxonomy.</span></span>
 <span><span class="va">graph_obj</span></span></code></pre></div>
-<pre><code>## # A tbl_graph: 213 nodes and 844 edges
+<pre><code>## # A tbl_graph: 236 nodes and 924 edges
 ## #
-## # An undirected simple graph with 29 components
+## # An undirected simple graph with 33 components
 ## #
-## # Node Data: 213 × 14 (active)
+## # Node Data: 236 × 14 (active)
 ##    name    modularity modularity2 modularity3 Modularity Degree Strength Kingdom
 ##    &lt;chr&gt;   &lt;fct&gt;      &lt;ord&gt;       &lt;chr&gt;       &lt;ord&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;  
-##  1 ASV_649 5          5           5           5              27     26.5 Bacter…
-##  2 ASV_705 5          5           5           5              27     26.5 Bacter…
-##  3 ASV_12… 5          5           5           5              27     26.5 Bacter…
-##  4 ASV_13… 5          5           5           5              27     26.5 Bacter…
-##  5 ASV_14… 5          5           5           5              27     26.5 Bacter…
-##  6 ASV_14… 5          5           5           5              27     26.5 Bacter…
-##  7 ASV_24… 5          5           5           5              27     26.5 Bacter…
-##  8 ASV_25… 5          5           5           5              27     26.4 Bacter…
-##  9 ASV_28… 5          5           5           5              27     26.5 Bacter…
-## 10 ASV_28… 5          5           5           5              27     26.5 Bacter…
-## # ℹ 203 more rows
+##  1 ASV_12… 6          6           6           6              29     28.3 Bacter…
+##  2 ASV_14… 6          6           6           6              28     27.4 Bacter…
+##  3 ASV_649 6          6           6           6              27     26.5 Bacter…
+##  4 ASV_705 6          6           6           6              27     26.5 Bacter…
+##  5 ASV_913 6          6           6           6              27     26.2 Bacter…
+##  6 ASV_13… 6          6           6           6              27     26.5 Bacter…
+##  7 ASV_14… 6          6           6           6              27     26.5 Bacter…
+##  8 ASV_17… 6          6           6           6              27     26.3 Bacter…
+##  9 ASV_24… 6          6           6           6              27     26.5 Bacter…
+## 10 ASV_25… 6          6           6           6              27     26.4 Bacter…
+## # ℹ 226 more rows
 ## # ℹ 6 more variables: Phylum &lt;chr&gt;, Class &lt;chr&gt;, Order &lt;chr&gt;, Family &lt;chr&gt;,
 ## #   Genus &lt;chr&gt;, Species &lt;chr&gt;
 ## #
-## # Edge Data: 844 × 5
+## # Edge Data: 924 × 5
 ##    from    to weight correlation corr_direction
 ##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;         
-## 1   194   195  0.959       0.959 Positive      
-## 2   185   208  0.954       0.954 Positive      
-## 3   185   213  0.957       0.957 Positive      
-## # ℹ 841 more rows</code></pre>
+## 1   182   183  0.959       0.959 Positive      
+## 2   182   184  0.941       0.941 Positive      
+## 3   182   185  0.940       0.940 Positive      
+## # ℹ 921 more rows</code></pre>
 <hr>
 </div>
 <div id="build-graph-from-data-frame" class="section level2" number="2.2">
@@ -211,7 +211,7 @@
 <blockquote>
 <p>Example data</p>
 </blockquote>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Edge-list style example data (protein-protein interactions).</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"ppi_example"</span><span class="op">)</span></span>
 <span></span>
@@ -225,7 +225,7 @@
 ## 4   A4 D37  7.412060
 ## 5   A5 D36 18.778894
 ## 6   A6 D35 16.592965</code></pre>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># `node_annotation`: per-node metadata; first column = node ID.</span></span>
 <span><span class="va">node_annotation</span> <span class="op">=</span> <span class="va">ppi_example</span><span class="op">$</span><span class="va">annotation</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">node_annotation</span><span class="op">)</span></span></code></pre></div>
@@ -239,7 +239,7 @@
 <blockquote>
 <p>Build graph object</p>
 </blockquote>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Build a tbl_graph directly from an edge-list data.frame ----</span></span>
 <span><span class="co"># No correlation step — edges are taken as-is from `df`.</span></span>
 <span><span class="co"># Community detection still runs on the resulting graph.</span></span>
@@ -273,14 +273,14 @@
 ## # ℹ 90 more rows
 ## # ℹ 1 more variable: Strength &lt;dbl&gt;
 ## #
-## # Edge Data: 50 × 4
-##    from    to weight correlation
-##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt;
-## 1     9    10   45.2        45.2
-## 2    15    16   50.6        50.6
-## 3     5     6   37.8        37.8
+## # Edge Data: 50 × 5
+##    from    to weight correlation corr_direction
+##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;         
+## 1     9    10   45.2        45.2 Positive      
+## 2    15    16   50.6        50.6 Positive      
+## 3     5     6   37.8        37.8 Positive      
 ## # ℹ 47 more rows</code></pre>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Same builder, but WITHOUT a node-annotation table ----</span></span>
 <span><span class="co"># Useful when only an edge list is available and no extra metadata to attach.</span></span>
 <span><span class="va">graph_obj_from_df2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_df.html">build_graph_from_df</a></span><span class="op">(</span></span>
@@ -312,12 +312,12 @@
 ## 10 D40   13         13          13          13              1      1     45.2
 ## # ℹ 90 more rows
 ## #
-## # Edge Data: 50 × 4
-##    from    to weight correlation
-##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt;
-## 1     9    10   45.2        45.2
-## 2    15    16   50.6        50.6
-## 3     5     6   37.8        37.8
+## # Edge Data: 50 × 5
+##    from    to weight correlation corr_direction
+##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;         
+## 1     9    10   45.2        45.2 Positive      
+## 2    15    16   50.6        50.6 Positive      
+## 3     5     6   37.8        37.8 Positive      
 ## # ℹ 47 more rows</code></pre>
 <hr>
 </div>
@@ -328,7 +328,7 @@
 <blockquote>
 <p>Example data</p>
 </blockquote>
-<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Same shape as ppi_example, but `annotation` already contains a `Modularity`</span></span>
 <span><span class="co"># column (module assignments computed elsewhere — we will NOT recompute them).</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"ppi_module"</span><span class="op">)</span></span>
@@ -342,7 +342,7 @@
 ## 4   A4 D37  7.412060
 ## 5   A5 D36 18.778894
 ## 6   A6 D35 16.592965</code></pre>
-<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">node_annotation</span> <span class="op">=</span> <span class="va">ppi_module</span><span class="op">$</span><span class="va">annotation</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">node_annotation</span><span class="op">)</span>   <span class="co"># NOTE: must contain a `Modularity` column</span></span></code></pre></div>
 <pre><code>##   node Modularity
@@ -355,7 +355,7 @@
 <blockquote>
 <p>Build graph object</p>
 </blockquote>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- `_module` variant: keep pre-computed module assignments ----</span></span>
 <span><span class="co"># Use this when you already have modules (e.g. from a previous WGCNA run,</span></span>
 <span><span class="co"># expert curation, biological prior). Internal community detection is skipped.</span></span>
@@ -387,12 +387,12 @@
 ## 10 D10   D          D           D                1      1     63.2
 ## # ℹ 90 more rows
 ## #
-## # Edge Data: 50 × 4
-##    from    to weight correlation
-##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt;
-## 1    40    91   45.2        45.2
-## 2    39    92   50.6        50.6
-## 3    38    93   37.8        37.8
+## # Edge Data: 50 × 5
+##    from    to weight correlation corr_direction
+##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;         
+## 1    40    91   45.2        45.2 Positive      
+## 2    39    92   50.6        50.6 Positive      
+## 3    38    93   37.8        37.8 Positive      
 ## # ℹ 47 more rows</code></pre>
 <hr>
 </div>
@@ -403,13 +403,13 @@
 <blockquote>
 <p>Example data</p>
 </blockquote>
-<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Square adjacency matrix (already-filtered weights for every node pair).</span></span>
 <span><span class="co"># Useful when the network was built externally (NetCoMi, FlashWeave, ...).</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"adjacency_matrix_example"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">adjacency_matrix_example</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 2859 2859</code></pre>
-<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">adjacency_matrix_example</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>##       ASV_1     ASV_2 ASV_3 ASV_4     ASV_6
 ## ASV_1     0 0.0000000     0     0 0.0000000
@@ -417,12 +417,12 @@
 ## ASV_3     0 0.0000000     0     0 0.0000000
 ## ASV_4     0 0.0000000     0     0 0.0000000
 ## ASV_6     0 0.8947427     0     0 0.0000000</code></pre>
-<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Reuse the same taxonomy table as node annotation.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"tax_tab"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">tax_tab</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 2859    8</code></pre>
-<div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tax_tab</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>## # A tibble: 5 × 5
 ##   OTUID  Kingdom  Phylum          Class          Order            
@@ -435,7 +435,7 @@
 <blockquote>
 <p>Build graph object</p>
 </blockquote>
-<div class="sourceCode" id="cb46"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Build a tbl_graph from a pre-computed adjacency matrix ----</span></span>
 <span><span class="co"># Community detection runs internally because we have weights but no modules yet.</span></span>
 <span><span class="va">graph_obj_adj</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_adj_mat.html">build_graph_from_adj_mat</a></span><span class="op">(</span></span>
@@ -481,13 +481,13 @@
 <h2>
 <span class="header-section-number">2.5</span> Build graph from adjacency matrix with module information<a class="anchor" aria-label="anchor" href="#build-graph-from-adjacency-matrix-with-module-information"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add a pre-existing module assignment to the annotation table.</span></span>
 <span><span class="co"># (Demo only) treat the `Kingdom` column as the module label;</span></span>
 <span><span class="co"># in real use, supply your actual module assignments.</span></span>
 <span><span class="va">tax_tab_module</span> <span class="op">&lt;-</span> <span class="va">tax_tab</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Modularity <span class="op">=</span> <span class="va">Kingdom</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb49"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- `_module` variant for adjacency input ----</span></span>
 <span><span class="co"># REQUIRES `node_annotation` to contain a `Modularity` column.</span></span>
 <span><span class="co"># Internal community detection is skipped; supplied modules are used directly.</span></span>
@@ -498,7 +498,7 @@
 <span>  seed             <span class="op">=</span> <span class="fl">1115</span>                      <span class="co"># fix RNG for reproducibility</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## The max module in network is 3 we use the 3  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">graph_obj_adj_module</span></span></code></pre></div>
 <pre><code>## # A tbl_graph: 2049 nodes and 9602 edges
 ## #
@@ -537,7 +537,7 @@
 <blockquote>
 <p>Example data</p>
 </blockquote>
-<div class="sourceCode" id="cb53"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb52"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Two abundance matrices on the SAME samples but DIFFERENT feature sets,</span></span>
 <span><span class="co"># typically used for cross-kingdom networks (e.g. bacteria &lt;-&gt; fungi).</span></span>
 <span></span>
@@ -545,7 +545,7 @@
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"BASV_tab"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">BASV_tab</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 50 10</code></pre>
-<div class="sourceCode" id="cb55"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb54"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">BASV_tab</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>##         Sample1   Sample2   Sample3   Sample4   Sample5
 ## BASV1  7.769249 14.676091  6.822246 11.806957 12.086254
@@ -553,12 +553,12 @@
 ## BASV3 11.746937 10.023547 10.025906 11.967562  8.748440
 ## BASV4  8.210859  4.408296 10.070862  8.954202 14.639298
 ## BASV5  9.833271  9.776280 10.465463  8.380012  8.905738</code></pre>
-<div class="sourceCode" id="cb57"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb56"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Fungal ASV table.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"FASV_tab"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">FASV_tab</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 50 10</code></pre>
-<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb58"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">FASV_tab</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>##         Sample1   Sample2   Sample3   Sample4   Sample5
 ## FASV1  8.195641  7.715472 13.247401 10.419618 11.961410
@@ -566,12 +566,12 @@
 ## FASV3 10.109549 11.891917  9.607849  8.256637  9.989264
 ## FASV4  9.817056  8.038730  5.519155  7.601228 12.688531
 ## FASV5 13.370263  9.795554 13.639041 11.071635  8.176218</code></pre>
-<div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb60"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Combined node-annotation table covering BOTH feature sets above.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"double_mat_node_df"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">double_mat_node_df</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 100   2</code></pre>
-<div class="sourceCode" id="cb63"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">double_mat_node_df</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##    name      type
 ## 1 BASV1 Bacterial
@@ -583,7 +583,7 @@
 <blockquote>
 <p>Build graph object</p>
 </blockquote>
-<div class="sourceCode" id="cb65"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb64"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Cross-domain (bipartite-style) network ----</span></span>
 <span><span class="co"># Correlations are computed BETWEEN features in mat1 and features in mat2</span></span>
 <span><span class="co"># (no within-mat1 / within-mat2 edges), then thresholded, modularised,</span></span>
@@ -597,13 +597,13 @@
 <span>  seed            <span class="op">=</span> <span class="fl">1115</span>                 <span class="co"># fix RNG for reproducibility</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## The max module in network is 4 we use the 4  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb67"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">graph_obj_double_mat</span></span></code></pre></div>
 <pre><code>## # A tbl_graph: 100 nodes and 2500 edges
 ## #
 ## # A bipartite simple graph with 1 component
 ## #
-## # Node Data: 100 × 9 (active)
+## # Node Data: 100 × 10 (active)
 ##    name   type      modularity modularity2 modularity3 Modularity Degree Segree
 ##    &lt;chr&gt;  &lt;chr&gt;     &lt;fct&gt;      &lt;fct&gt;       &lt;chr&gt;       &lt;fct&gt;       &lt;dbl&gt;  &lt;dbl&gt;
 ##  1 BASV3  Bacterial 1          1           1           1              50     50
@@ -617,21 +617,21 @@
 ##  9 BASV27 Bacterial 1          1           1           1              50     50
 ## 10 BASV31 Bacterial 1          1           1           1              50     50
 ## # ℹ 90 more rows
-## # ℹ 1 more variable: Strength &lt;dbl&gt;
+## # ℹ 2 more variables: Strength &lt;dbl&gt;, matrix_source &lt;chr&gt;
 ## #
-## # Edge Data: 2,500 × 5
-##    from    to weight correlation corr_direction
-##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;         
-## 1    15    57  0.338      -0.338 Negative      
-## 2    57    90  0.648       0.648 Positive      
-## 3    16    57  0.162       0.162 Positive      
+## # Edge Data: 2,500 × 7
+##    from    to weight correlation corr_direction p_value p_adjusted
+##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;            &lt;dbl&gt;      &lt;dbl&gt;
+## 1    15    57  0.338      -0.338 Negative        0.340           1
+## 2    57    90  0.648       0.648 Positive        0.0428          1
+## 3    16    57  0.162       0.162 Positive        0.655           1
 ## # ℹ 2,497 more rows</code></pre>
 </div>
 <div id="build-graph-from-igraph-object" class="section level2" number="2.7">
 <h2>
 <span class="header-section-number">2.7</span> Build graph from igraph object<a class="anchor" aria-label="anchor" href="#build-graph-from-igraph-object"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Load the PPI example dataset (edge list + node annotation).</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"ppi_example"</span><span class="op">)</span></span>
 <span></span>
@@ -644,9 +644,9 @@
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">igraph_object</span></span></code></pre></div>
-<pre><code>## IGRAPH 3426fa7 UNW- 100 200 -- 
+<pre><code>## IGRAPH e8e4e49 UNW- 100 200 -- 
 ## + attr: name (v/c), group (v/c), weight (e/n)
-## + edges from 3426fa7 (vertex names):
+## + edges from e8e4e49 (vertex names):
 ##  [1] A1 --D40 A2 --D39 A3 --D38 A4 --D37 A5 --D36 A6 --D35 A7 --D34 A8 --D33
 ##  [9] A9 --D32 A10--D31 B1 --D30 B2 --D29 B3 --D28 B4 --D27 B5 --D26 B6 --D25
 ## [17] B7 --D24 B8 --D23 B9 --D22 B10--D21 B11--D20 B12--D19 B13--D18 B14--D17
@@ -656,7 +656,7 @@
 ## [49] C19--C22 C20--C21 C20--C21 C19--C22 C18--C23 C17--C24 C16--C25 C15--C26
 ## [57] C14--C27 C13--C28 C12--C29 C11--C30 C10--D1  C9 --D2  C8 --D3  C7 --D4 
 ## + ... omitted several edges</code></pre>
-<div class="sourceCode" id="cb71"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Convert an existing igraph object into a ggNetView-compatible tbl_graph ----</span></span>
 <span><span class="co"># Adds Modularity / Degree / Strength columns and harmonises the schema so it</span></span>
 <span><span class="co"># plugs straight into ggNetView().</span></span>
@@ -686,51 +686,52 @@
 ## 10 D40   D     13         13          13          13              1     45.2
 ## # ℹ 90 more rows
 ## #
-## # Edge Data: 50 × 3
-##    from    to weight
-##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;
-## 1     9    10   45.2
-## 2    15    16   50.6
-## 3     5     6   37.8
+## # Edge Data: 50 × 5
+##    from    to weight correlation corr_direction
+##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;         
+## 1     9    10   45.2        45.2 Positive      
+## 2    15    16   50.6        50.6 Positive      
+## 3     5     6   37.8        37.8 Positive      
 ## # ℹ 47 more rows</code></pre>
 </div>
 <div id="build-graph-from-wgcna" class="section level2" number="2.8">
 <h2>
 <span class="header-section-number">2.8</span> Build graph from WGCNA<a class="anchor" aria-label="anchor" href="#build-graph-from-wgcna"><i class="fas fa-link"></i></a>
 </h2>
-<pre><code># ---- Importing an existing WGCNA pipeline output ----
-# (Not evaluated here — requires external files saved by WGCNA::blockwiseModules.)
-
-# 1. Load the topological overlap matrix (TOM) saved by WGCNA.
-load(file = "WGCNA.tom-block.1.RData")
+<pre><code># Recover the feature order of the first WGCNA block.
+load("./Input/WGCNA.tom-block.1.RData")
+plot.mat &lt;- readRDS("./Input/plot.mat.Rds")
+net &lt;- readRDS("./Input/net.Rds")
+block_ids &lt;- names(net$colors)[net$blockGenes[[1]]]
 TOM_mat &lt;- as.matrix(TOM)
 
-# 2. Load the abundance matrix used to build that TOM
-#    (kept for downstream re-thresholding / sanity checks).
-plot.mat = readRDS(file = "plot.mat.Rds")
+# as.matrix.dist() creates numeric labels when the saved block has none.
+# Use the block order only for an unlabeled dist object.
+if (inherits(TOM, "dist") &amp;&amp; is.null(attr(TOM, "Labels"))) {
+  stopifnot(
+    length(block_ids) == nrow(TOM_mat),
+    identical(names(net$colors), colnames(plot.mat)),
+    !anyNA(block_ids), !anyDuplicated(block_ids)
+  )
+  dimnames(TOM_mat) &lt;- list(block_ids, block_ids)
+}
 
-# 3. Sparsify the TOM: keep only the top_k strongest TOM connections per node.
-trans_TOM &lt;- trans_TOM_in_WGCNA(
-  TOM_mat,     # square TOM matrix from WGCNA
-  plot.mat,    # original abundance matrix the TOM came from
-  top_k = 1    # keep top_k strongest neighbours per node
-)
+# Select the matching columns before keeping each feature's strongest link.
+block_mat &lt;- plot.mat[, block_ids, drop = FALSE]
+trans_TOM &lt;- trans_TOM_in_WGCNA(TOM_mat, block_mat, top_k = 1)
 
-# 4. Load the WGCNA net object (contains module colour assignments).
-net &lt;- readRDS(file = "net.Rds")
-
-# 5. Build the module table — one row per feature; columns: ID + Module.
+# Build a table of module assignments for this block.
 module &lt;- data.frame(
-  ID     = names(net$colors),          # feature IDs
-  Module = as.character(net$colors)    # WGCNA module colour as module label
+  ID     = block_ids,
+  Module = as.character(net$colors[block_ids])
 )
 
-# 6. Optional ordering of node IDs (used as node_annotation here).
+# Order node IDs by module for annotation.
 id &lt;- data.frame(
-  ID = names(sort(net$colors))         # node IDs in module order
+  ID = names(sort(net$colors[block_ids]))
 )
 
-# 7. Assemble the tbl_graph.
+# Assemble the tbl_graph.
 #    Uses the sparsified TOM as edge weights and the WGCNA module colours as
 #    the Modularity assignment (no community detection is recomputed).
 obj &lt;- build_graph_from_wgcna(
@@ -745,7 +746,7 @@ obj</code></pre>
 <h2>
 <span class="header-section-number">2.9</span> Build graph from multi-graph<a class="anchor" aria-label="anchor" href="#build-graph-from-multi-graph"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb74"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Consensus-network workflow ----</span></span>
 <span><span class="co"># (1) Build several per-method networks from the SAME matrix.</span></span>
 <span><span class="co"># (2) Convert each tbl_graph back to an adjacency matrix.</span></span>
@@ -769,8 +770,8 @@ obj</code></pre>
 <span>  module.method <span class="op">=</span> <span class="st">"Fast_greedy"</span>,    <span class="co"># community detection algorithm</span></span>
 <span>  seed          <span class="op">=</span> <span class="fl">1</span>                 <span class="co"># fix RNG for reproducibility</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<pre><code>## The max module in network is 5 we use the 5  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb76"><pre class="downlit sourceCode r">
+<pre><code>## The max module in network is 4 we use the 4  modules for next analysis</code></pre>
+<div class="sourceCode" id="cb75"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># WGCNA-style correlation (WGCNA::corAndPvalue + the package's thresholding).</span></span>
 <span><span class="va">g_wgcna</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_mat.html">build_graph_from_mat</a></span><span class="op">(</span></span>
 <span>  <span class="va">mat</span>,                              <span class="co"># input matrix (variables x samples)</span></span>
@@ -782,8 +783,8 @@ obj</code></pre>
 <span>  module.method <span class="op">=</span> <span class="st">"Fast_greedy"</span>,    <span class="co"># community detection algorithm</span></span>
 <span>  seed          <span class="op">=</span> <span class="fl">1</span>                 <span class="co"># fix RNG for reproducibility</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<pre><code>## The max module in network is 6 we use the 6  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb78"><pre class="downlit sourceCode r">
+<pre><code>## The max module in network is 4 we use the 4  modules for next analysis</code></pre>
+<div class="sourceCode" id="cb77"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Hmisc::rcorr — another correlation engine; slightly different NA/tie behaviour.</span></span>
 <span><span class="va">g_hmisc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_mat.html">build_graph_from_mat</a></span><span class="op">(</span></span>
 <span>  <span class="va">mat</span>,                              <span class="co"># input matrix (variables x samples)</span></span>
@@ -795,7 +796,7 @@ obj</code></pre>
 <span>  seed          <span class="op">=</span> <span class="fl">1</span>                 <span class="co"># fix RNG for reproducibility</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## The max module in network is 4 we use the 4  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb80"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb79"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- (2) tbl_graph -&gt; adjacency matrix ----</span></span>
 <span><span class="co"># `get_graph_adjacency()` recovers the weighted adjacency matrix from a tbl_graph,</span></span>
 <span><span class="co"># which is the format expected by build_graph_from_consensus().</span></span>
@@ -819,31 +820,32 @@ obj</code></pre>
 <span>  seed                  <span class="op">=</span> <span class="fl">1</span>                <span class="co"># fix RNG for reproducibility</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## The max module in network is 3 we use the 3  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb82"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb81"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">g_borda</span></span></code></pre></div>
-<pre><code>## # A tbl_graph: 8 nodes and 8 edges
+<pre><code>## # A tbl_graph: 9 nodes and 7 edges
 ## #
 ## # An undirected simple graph with 3 components
 ## #
-## # Node Data: 8 × 7 (active)
+## # Node Data: 9 × 7 (active)
 ##   name   modularity modularity2 modularity3 Modularity Degree Strength
 ##   &lt;chr&gt;  &lt;fct&gt;      &lt;ord&gt;       &lt;chr&gt;       &lt;ord&gt;       &lt;dbl&gt;    &lt;dbl&gt;
-## 1 ASV_6  1          1           1           1               3     2.33
-## 2 ASV_10 1          1           1           1               3     2.33
-## 3 ASV_2  1          1           1           1               3     2.33
-## 4 ASV_17 1          1           1           1               3     2.33
-## 5 ASV_36 2          2           2           2               1     1   
-## 6 ASV_38 2          2           2           2               1     1   
-## 7 ASV_33 3          3           3           3               1     1   
-## 8 ASV_37 3          3           3           3               1     1   
+## 1 ASV_2  1          1           1           1               3    1.89 
+## 2 ASV_6  1          1           1           1               2    1.53 
+## 3 ASV_17 1          1           1           1               2    1.5  
+## 4 ASV_10 1          1           1           1               1    0.859
+## 5 ASV_33 2          2           2           2               2    1.72 
+## 6 ASV_32 2          2           2           2               1    0.812
+## 7 ASV_37 2          2           2           2               1    0.906
+## 8 ASV_36 3          3           3           3               1    0.953
+## 9 ASV_38 3          3           3           3               1    0.953
 ## #
-## # Edge Data: 8 × 5
+## # Edge Data: 7 × 5
 ##    from    to weight correlation corr_direction
 ##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;         
-## 1     1     2  0.667       0.667 Positive      
-## 2     1     3  0.667       0.667 Positive      
-## 3     1     4  1           1     Positive      
-## # ℹ 5 more rows</code></pre>
+## 1     1     2  0.531       0.531 Positive      
+## 2     2     3  1           1     Positive      
+## 3     1     4  0.859       0.859 Positive      
+## # ℹ 4 more rows</code></pre>
 <hr>
 </div>
 </div>
@@ -880,7 +882,7 @@ obj</code></pre>
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-06-03.</p>
+    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-12-26.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

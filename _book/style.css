@@ -12,3 +12,33 @@ pre {
 pre code {
   white-space: inherit;
 }
+
+/* Number source lines in both bs4_book and GitBook. Keep copied R code clean. */
+pre.sourceCode > code.sourceCode {
+  counter-reset: code-line;
+  display: block;
+  background: linear-gradient(#d5dce2, #d5dce2) 2.65em 0 / 1px 100% no-repeat;
+}
+pre.sourceCode > code.sourceCode > span {
+  counter-increment: code-line;
+  display: inline-block;
+  position: relative;
+  vertical-align: top;
+  line-height: inherit;
+  min-height: 1.25em;
+  padding-left: 3.5em;
+  text-indent: 0;
+}
+pre.sourceCode > code.sourceCode > span::before {
+  content: counter(code-line);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2em;
+  color: #5c6977;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  -webkit-user-select: none;
+  user-select: none;
+  pointer-events: none;
+}

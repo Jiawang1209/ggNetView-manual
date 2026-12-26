@@ -190,7 +190,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="7.1" data-path="full-graph-layout.html"><a href="full-graph-layout.html#full-network"><i class="fa fa-check"></i><b>7.1</b> Full network</a>
 <ul>
-<li class="chapter" data-level="7.1.1" data-path="full-graph-layout.html"><a href="full-graph-layout.html#gephi-layout"><i class="fa fa-check"></i><b>7.1.1</b> Gephi layout</a></li>
+<li class="chapter" data-level="7.1.1" data-path="full-graph-layout.html"><a href="full-graph-layout.html#gephi-layout"><i class="fa fa-check"></i><b>7.1.1</b> Gephi and pack layouts</a></li>
 <li class="chapter" data-level="7.1.2" data-path="full-graph-layout.html"><a href="full-graph-layout.html#fruchtermanreingold-force-directed-layout"><i class="fa fa-check"></i><b>7.1.2</b> Fruchterman–Reingold force-directed layout</a></li>
 <li class="chapter" data-level="7.1.3" data-path="full-graph-layout.html"><a href="full-graph-layout.html#diamond-layout"><i class="fa fa-check"></i><b>7.1.3</b> Diamond layout</a></li>
 <li class="chapter" data-level="7.1.4" data-path="full-graph-layout.html"><a href="full-graph-layout.html#kk-layout"><i class="fa fa-check"></i><b>7.1.4</b> KK layout</a></li>
@@ -286,59 +286,78 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h1><span class="header-section-number">Chapter 7</span> Full graph layout<a href="full-graph-layout.html#full-graph-layout" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <div id="full-network" class="section level2 hasAnchor" number="7.1">
 <h2><span class="header-section-number">7.1</span> Full network<a href="full-graph-layout.html#full-network" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<div id="gephi-layout" class="section level3 hasAnchor" number="7.1.1">
-<h3><span class="header-section-number">7.1.1</span> Gephi layout<a href="full-graph-layout.html#gephi-layout" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<blockquote>
-<p>layout.module = “random”</p>
-</blockquote>
-<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="full-graph-layout.html#cb12-1" tabindex="-1"></a><span class="co"># Gephi-style ForceAtlas2-like layout: good general-purpose layout for</span></span>
-<span id="cb12-2"><a href="full-graph-layout.html#cb12-2" tabindex="-1"></a><span class="co"># scale-free / community-rich biological networks.</span></span>
-<span id="cb12-3"><a href="full-graph-layout.html#cb12-3" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggNetView</span>(</span>
-<span id="cb12-4"><a href="full-graph-layout.html#cb12-4" tabindex="-1"></a>  <span class="at">graph_obj     =</span> graph_obj,    <span class="co"># the tbl_graph to draw</span></span>
-<span id="cb12-5"><a href="full-graph-layout.html#cb12-5" tabindex="-1"></a>  <span class="at">layout        =</span> <span class="st">&quot;gephi&quot;</span>,      <span class="co"># global node-positioning algorithm</span></span>
-<span id="cb12-6"><a href="full-graph-layout.html#cb12-6" tabindex="-1"></a>  <span class="at">center        =</span> F,            <span class="co"># don&#39;t pull all modules toward the plot center</span></span>
-<span id="cb12-7"><a href="full-graph-layout.html#cb12-7" tabindex="-1"></a>  <span class="at">shrink        =</span> <span class="fl">0.8</span>,          <span class="co"># scale each module inward (smaller = tighter modules)</span></span>
-<span id="cb12-8"><a href="full-graph-layout.html#cb12-8" tabindex="-1"></a>  <span class="at">layout.module =</span> <span class="st">&quot;random&quot;</span>,     <span class="co"># how modules are placed relative to each other: &quot;random&quot; / &quot;adjacent&quot; / &quot;order&quot;</span></span>
-<span id="cb12-9"><a href="full-graph-layout.html#cb12-9" tabindex="-1"></a>  <span class="at">group.by      =</span> <span class="st">&quot;Modularity&quot;</span>, <span class="co"># grouping variable used for per-module layout</span></span>
-<span id="cb12-10"><a href="full-graph-layout.html#cb12-10" tabindex="-1"></a>  <span class="at">fill.by       =</span> <span class="st">&quot;Modularity&quot;</span>  <span class="co"># node fill colour mapped to module ID</span></span>
-<span id="cb12-11"><a href="full-graph-layout.html#cb12-11" tabindex="-1"></a>)</span>
-<span id="cb12-12"><a href="full-graph-layout.html#cb12-12" tabindex="-1"></a></span>
-<span id="cb12-13"><a href="full-graph-layout.html#cb12-13" tabindex="-1"></a>p</span></code></pre></div>
-<p><img src="ggNetView-manual_files/figure-html/unnamed-chunk-4-1.png" alt="" width="768" style="display: block; margin: auto;" /></p>
-<blockquote>
-<p>layout.module = “adjacent”</p>
-</blockquote>
-<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="full-graph-layout.html#cb13-1" tabindex="-1"></a><span class="co"># Gephi-style ForceAtlas2-like layout: good general-purpose layout for</span></span>
-<span id="cb13-2"><a href="full-graph-layout.html#cb13-2" tabindex="-1"></a><span class="co"># scale-free / community-rich biological networks.</span></span>
-<span id="cb13-3"><a href="full-graph-layout.html#cb13-3" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggNetView</span>(</span>
-<span id="cb13-4"><a href="full-graph-layout.html#cb13-4" tabindex="-1"></a>  <span class="at">graph_obj     =</span> graph_obj,    <span class="co"># the tbl_graph to draw</span></span>
-<span id="cb13-5"><a href="full-graph-layout.html#cb13-5" tabindex="-1"></a>  <span class="at">layout        =</span> <span class="st">&quot;gephi&quot;</span>,      <span class="co"># global node-positioning algorithm</span></span>
-<span id="cb13-6"><a href="full-graph-layout.html#cb13-6" tabindex="-1"></a>  <span class="at">center        =</span> F,            <span class="co"># don&#39;t pull all modules toward the plot center</span></span>
-<span id="cb13-7"><a href="full-graph-layout.html#cb13-7" tabindex="-1"></a>  <span class="at">shrink        =</span> <span class="fl">0.8</span>,          <span class="co"># scale each module inward (smaller = tighter modules)</span></span>
-<span id="cb13-8"><a href="full-graph-layout.html#cb13-8" tabindex="-1"></a>  <span class="at">layout.module =</span> <span class="st">&quot;adjacent&quot;</span>,     <span class="co"># how modules are placed relative to each other: &quot;random&quot; / &quot;adjacent&quot; / &quot;order&quot;</span></span>
-<span id="cb13-9"><a href="full-graph-layout.html#cb13-9" tabindex="-1"></a>  <span class="at">group.by      =</span> <span class="st">&quot;Modularity&quot;</span>, <span class="co"># grouping variable used for per-module layout</span></span>
-<span id="cb13-10"><a href="full-graph-layout.html#cb13-10" tabindex="-1"></a>  <span class="at">fill.by       =</span> <span class="st">&quot;Modularity&quot;</span>  <span class="co"># node fill colour mapped to module ID</span></span>
-<span id="cb13-11"><a href="full-graph-layout.html#cb13-11" tabindex="-1"></a>)</span>
-<span id="cb13-12"><a href="full-graph-layout.html#cb13-12" tabindex="-1"></a></span>
-<span id="cb13-13"><a href="full-graph-layout.html#cb13-13" tabindex="-1"></a>p</span></code></pre></div>
-<p><img src="ggNetView-manual_files/figure-html/unnamed-chunk-5-1.png" alt="" width="768" style="display: block; margin: auto;" /></p>
-<blockquote>
-<p>layout.module = “order”</p>
-</blockquote>
-<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="full-graph-layout.html#cb14-1" tabindex="-1"></a><span class="co"># Gephi-style ForceAtlas2-like layout: good general-purpose layout for</span></span>
-<span id="cb14-2"><a href="full-graph-layout.html#cb14-2" tabindex="-1"></a><span class="co"># scale-free / community-rich biological networks.</span></span>
-<span id="cb14-3"><a href="full-graph-layout.html#cb14-3" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggNetView</span>(</span>
-<span id="cb14-4"><a href="full-graph-layout.html#cb14-4" tabindex="-1"></a>  <span class="at">graph_obj     =</span> graph_obj,    <span class="co"># the tbl_graph to draw</span></span>
-<span id="cb14-5"><a href="full-graph-layout.html#cb14-5" tabindex="-1"></a>  <span class="at">layout        =</span> <span class="st">&quot;gephi&quot;</span>,      <span class="co"># global node-positioning algorithm</span></span>
-<span id="cb14-6"><a href="full-graph-layout.html#cb14-6" tabindex="-1"></a>  <span class="at">center        =</span> F,            <span class="co"># don&#39;t pull all modules toward the plot center</span></span>
-<span id="cb14-7"><a href="full-graph-layout.html#cb14-7" tabindex="-1"></a>  <span class="at">shrink        =</span> <span class="dv">1</span>,          <span class="co"># scale each module inward (smaller = tighter modules)</span></span>
-<span id="cb14-8"><a href="full-graph-layout.html#cb14-8" tabindex="-1"></a>  <span class="at">layout.module =</span> <span class="st">&quot;order&quot;</span>,     <span class="co"># how modules are placed relative to each other: &quot;random&quot; / &quot;adjacent&quot; / &quot;order&quot;</span></span>
-<span id="cb14-9"><a href="full-graph-layout.html#cb14-9" tabindex="-1"></a>  <span class="at">group.by      =</span> <span class="st">&quot;Modularity&quot;</span>, <span class="co"># grouping variable used for per-module layout</span></span>
-<span id="cb14-10"><a href="full-graph-layout.html#cb14-10" tabindex="-1"></a>  <span class="at">fill.by       =</span> <span class="st">&quot;Modularity&quot;</span>  <span class="co"># node fill colour mapped to module ID</span></span>
-<span id="cb14-11"><a href="full-graph-layout.html#cb14-11" tabindex="-1"></a>)</span>
-<span id="cb14-12"><a href="full-graph-layout.html#cb14-12" tabindex="-1"></a></span>
-<span id="cb14-13"><a href="full-graph-layout.html#cb14-13" tabindex="-1"></a>p</span></code></pre></div>
-<p><img src="ggNetView-manual_files/figure-html/unnamed-chunk-6-1.png" alt="" width="768" style="display: block; margin: auto;" /></p>
+<div class="section level3 hasAnchor" id="gephi-layout" number="7.1.1">
+<h3><span class="header-section-number">7.1.1</span> Gephi and pack layouts<a aria-label="Anchor link to header" class="anchor-section" href="full-graph-layout.html#gephi-layout"></a></h3>
+<p>With <code>layout = "gephi"</code>, ggNetView places nodes on concentric rings.
+The <code>layout_module</code> argument controls how nodes from each module occupy those positions.</p>
+<div class="section level4 hasAnchor" id="gephi-with-random-placement" number="7.1.1.1">
+<h4><span class="header-section-number">7.1.1.1</span> Gephi with random placement<a aria-label="Anchor link to header" class="anchor-section" href="full-graph-layout.html#gephi-with-random-placement"></a></h4>
+<div class="sourceCode" id="layout-cb409"><pre class="sourceCode r"><code class="sourceCode r"><span id="layout-cb409-1"><a href="full-graph-layout.html#layout-cb409-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggNetView</span>(</span>
+<span id="layout-cb409-2"><a href="full-graph-layout.html#layout-cb409-2" tabindex="-1"></a>  <span class="at">graph_obj =</span> graph_obj,</span>
+<span id="layout-cb409-3"><a href="full-graph-layout.html#layout-cb409-3" tabindex="-1"></a>  <span class="at">layout =</span> <span class="st">"gephi"</span>,</span>
+<span id="layout-cb409-4"><a href="full-graph-layout.html#layout-cb409-4" tabindex="-1"></a>  <span class="at">layout_module =</span> <span class="st">"random"</span>,</span>
+<span id="layout-cb409-5"><a href="full-graph-layout.html#layout-cb409-5" tabindex="-1"></a>  <span class="at">center =</span> <span class="cn">FALSE</span>,</span>
+<span id="layout-cb409-6"><a href="full-graph-layout.html#layout-cb409-6" tabindex="-1"></a>  <span class="at">shrink =</span> <span class="fl">0.8</span>,</span>
+<span id="layout-cb409-7"><a href="full-graph-layout.html#layout-cb409-7" tabindex="-1"></a>  <span class="at">group_by =</span> <span class="st">"Modularity"</span>,</span>
+<span id="layout-cb409-8"><a href="full-graph-layout.html#layout-cb409-8" tabindex="-1"></a>  <span class="at">node_fill =</span> <span class="st">"Modularity"</span></span>
+<span id="layout-cb409-9"><a href="full-graph-layout.html#layout-cb409-9" tabindex="-1"></a>)</span>
+<span id="layout-cb409-10"><a href="full-graph-layout.html#layout-cb409-10" tabindex="-1"></a></span>
+<span id="layout-cb409-11"><a href="full-graph-layout.html#layout-cb409-11" tabindex="-1"></a>p</span></code></pre></div>
+<p><img alt="" src="ggNetView-manual_files/figure-html/unnamed-chunk-48-1.png" style="display: block; margin: auto;" width="768"/></p>
+</div>
+<div class="section level4 hasAnchor" id="pack-layout" number="7.1.1.2">
+<h4><span class="header-section-number">7.1.1.2</span> Gephi and pack with adjacent modules<a aria-label="Anchor link to header" class="anchor-section" href="full-graph-layout.html#pack-layout"></a></h4>
+<p>Use <code>layout_module = "adjacent"</code> to place nodes from the same module near one another.
+Compare the concentric rings on the left with the compact disk on the right.
+The <code>pack</code> layout uses the centers of tightly packed circles as node positions.
+Both plots use the same graph, module colors, node sizes and seed.</p>
+<div class="sourceCode" id="layout-cb410"><pre class="sourceCode r"><code class="sourceCode r"><span id="layout-cb410-1"><a href="full-graph-layout.html#layout-cb410-1" tabindex="-1"></a>p_gephi <span class="ot">&lt;-</span> <span class="fu">ggNetView</span>(</span>
+<span id="layout-cb410-2"><a href="full-graph-layout.html#layout-cb410-2" tabindex="-1"></a>  <span class="at">graph_obj =</span> graph_obj,</span>
+<span id="layout-cb410-3"><a href="full-graph-layout.html#layout-cb410-3" tabindex="-1"></a>  <span class="at">layout =</span> <span class="st">"gephi"</span>,</span>
+<span id="layout-cb410-4"><a href="full-graph-layout.html#layout-cb410-4" tabindex="-1"></a>  <span class="at">layout_module =</span> <span class="st">"adjacent"</span>,</span>
+<span id="layout-cb410-5"><a href="full-graph-layout.html#layout-cb410-5" tabindex="-1"></a>  <span class="at">group_by =</span> <span class="st">"Modularity"</span>,</span>
+<span id="layout-cb410-6"><a href="full-graph-layout.html#layout-cb410-6" tabindex="-1"></a>  <span class="at">node_fill =</span> <span class="st">"Modularity"</span>,</span>
+<span id="layout-cb410-7"><a href="full-graph-layout.html#layout-cb410-7" tabindex="-1"></a>  <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>),</span>
+<span id="layout-cb410-8"><a href="full-graph-layout.html#layout-cb410-8" tabindex="-1"></a>  <span class="at">center =</span> <span class="cn">FALSE</span>,</span>
+<span id="layout-cb410-9"><a href="full-graph-layout.html#layout-cb410-9" tabindex="-1"></a>  <span class="at">shrink =</span> <span class="fl">0.8</span>,</span>
+<span id="layout-cb410-10"><a href="full-graph-layout.html#layout-cb410-10" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">1115</span></span>
+<span id="layout-cb410-11"><a href="full-graph-layout.html#layout-cb410-11" tabindex="-1"></a>)</span>
+<span id="layout-cb410-12"><a href="full-graph-layout.html#layout-cb410-12" tabindex="-1"></a></span>
+<span id="layout-cb410-13"><a href="full-graph-layout.html#layout-cb410-13" tabindex="-1"></a>p_pack <span class="ot">&lt;-</span> <span class="fu">ggNetView</span>(</span>
+<span id="layout-cb410-14"><a href="full-graph-layout.html#layout-cb410-14" tabindex="-1"></a>  <span class="at">graph_obj =</span> graph_obj,</span>
+<span id="layout-cb410-15"><a href="full-graph-layout.html#layout-cb410-15" tabindex="-1"></a>  <span class="at">layout =</span> <span class="st">"pack"</span>,</span>
+<span id="layout-cb410-16"><a href="full-graph-layout.html#layout-cb410-16" tabindex="-1"></a>  <span class="at">layout_module =</span> <span class="st">"adjacent"</span>,</span>
+<span id="layout-cb410-17"><a href="full-graph-layout.html#layout-cb410-17" tabindex="-1"></a>  <span class="at">group_by =</span> <span class="st">"Modularity"</span>,</span>
+<span id="layout-cb410-18"><a href="full-graph-layout.html#layout-cb410-18" tabindex="-1"></a>  <span class="at">node_fill =</span> <span class="st">"Modularity"</span>,</span>
+<span id="layout-cb410-19"><a href="full-graph-layout.html#layout-cb410-19" tabindex="-1"></a>  <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>),</span>
+<span id="layout-cb410-20"><a href="full-graph-layout.html#layout-cb410-20" tabindex="-1"></a>  <span class="at">center =</span> <span class="cn">FALSE</span>,</span>
+<span id="layout-cb410-21"><a href="full-graph-layout.html#layout-cb410-21" tabindex="-1"></a>  <span class="at">shrink =</span> <span class="fl">0.8</span>,</span>
+<span id="layout-cb410-22"><a href="full-graph-layout.html#layout-cb410-22" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">1115</span></span>
+<span id="layout-cb410-23"><a href="full-graph-layout.html#layout-cb410-23" tabindex="-1"></a>)</span>
+<span id="layout-cb410-24"><a href="full-graph-layout.html#layout-cb410-24" tabindex="-1"></a></span>
+<span id="layout-cb410-25"><a href="full-graph-layout.html#layout-cb410-25" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(</span>
+<span id="layout-cb410-26"><a href="full-graph-layout.html#layout-cb410-26" tabindex="-1"></a>  p_gephi <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Gephi"</span>),</span>
+<span id="layout-cb410-27"><a href="full-graph-layout.html#layout-cb410-27" tabindex="-1"></a>  p_pack <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Pack"</span>),</span>
+<span id="layout-cb410-28"><a href="full-graph-layout.html#layout-cb410-28" tabindex="-1"></a>  <span class="at">nrow =</span> <span class="dv">1</span>, <span class="at">guides =</span> <span class="st">"collect"</span></span>
+<span id="layout-cb410-29"><a href="full-graph-layout.html#layout-cb410-29" tabindex="-1"></a>)</span></code></pre></div>
+<p><img alt="The same network with gephi on the left and pack on the right. Colors identify modules." src="ggNetView-manual_files/figure-html/unnamed-chunk-49-1.png" style="display: block; margin: auto;" width="100%"/></p>
+<p>Print <code>p_gephi</code> or <code>p_pack</code> to view either network at full size.</p>
+</div>
+<div class="section level4 hasAnchor" id="gephi-with-ordered-placement" number="7.1.1.3">
+<h4><span class="header-section-number">7.1.1.3</span> Gephi with ordered placement<a aria-label="Anchor link to header" class="anchor-section" href="full-graph-layout.html#gephi-with-ordered-placement"></a></h4>
+<div class="sourceCode" id="layout-cb411"><pre class="sourceCode r"><code class="sourceCode r"><span id="layout-cb411-1"><a href="full-graph-layout.html#layout-cb411-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggNetView</span>(</span>
+<span id="layout-cb411-2"><a href="full-graph-layout.html#layout-cb411-2" tabindex="-1"></a>  <span class="at">graph_obj =</span> graph_obj,</span>
+<span id="layout-cb411-3"><a href="full-graph-layout.html#layout-cb411-3" tabindex="-1"></a>  <span class="at">layout =</span> <span class="st">"gephi"</span>,</span>
+<span id="layout-cb411-4"><a href="full-graph-layout.html#layout-cb411-4" tabindex="-1"></a>  <span class="at">layout_module =</span> <span class="st">"order"</span>,</span>
+<span id="layout-cb411-5"><a href="full-graph-layout.html#layout-cb411-5" tabindex="-1"></a>  <span class="at">group_by =</span> <span class="st">"Modularity"</span>,</span>
+<span id="layout-cb411-6"><a href="full-graph-layout.html#layout-cb411-6" tabindex="-1"></a>  <span class="at">node_fill =</span> <span class="st">"Modularity"</span>,</span>
+<span id="layout-cb411-7"><a href="full-graph-layout.html#layout-cb411-7" tabindex="-1"></a>  <span class="at">center =</span> <span class="cn">FALSE</span>,</span>
+<span id="layout-cb411-8"><a href="full-graph-layout.html#layout-cb411-8" tabindex="-1"></a>  <span class="at">shrink =</span> <span class="dv">1</span></span>
+<span id="layout-cb411-9"><a href="full-graph-layout.html#layout-cb411-9" tabindex="-1"></a>)</span>
+<span id="layout-cb411-10"><a href="full-graph-layout.html#layout-cb411-10" tabindex="-1"></a></span>
+<span id="layout-cb411-11"><a href="full-graph-layout.html#layout-cb411-11" tabindex="-1"></a>p</span></code></pre></div>
+<p><img alt="" src="ggNetView-manual_files/figure-html/unnamed-chunk-50-1.png" style="display: block; margin: auto;" width="768"/></p>
+</div>
 </div>
 <div id="fruchtermanreingold-force-directed-layout" class="section level3 hasAnchor" number="7.1.2">
 <h3><span class="header-section-number">7.1.2</span> Fruchterman–Reingold force-directed layout<a href="full-graph-layout.html#fruchtermanreingold-force-directed-layout" class="anchor-section" aria-label="Anchor link to header"></a></h3>

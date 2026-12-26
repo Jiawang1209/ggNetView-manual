@@ -51,60 +51,79 @@ graph_obj
 ## Full graph layout
 
 
-### Gephi layout
+### Gephi and pack layouts {#gephi-layout}
 
-> layout.module = "random"
+With `layout = "gephi"`, ggNetView places nodes on concentric rings.
+The `layout_module` argument controls how nodes from each module occupy those positions.
+
+#### Gephi with random placement
 
 ```{r fig.align='center', fig.width=8, fig.height=8}
-# Gephi-style ForceAtlas2-like layout: good general-purpose layout for
-# scale-free / community-rich biological networks.
 p <- ggNetView(
-  graph_obj     = graph_obj,    # the tbl_graph to draw
-  layout        = "gephi",      # global node-positioning algorithm
-  center        = F,            # don't pull all modules toward the plot center
-  shrink        = 0.8,          # scale each module inward (smaller = tighter modules)
-  layout.module = "random",     # how modules are placed relative to each other: "random" / "adjacent" / "order"
-  group.by      = "Modularity", # grouping variable used for per-module layout
-  fill.by       = "Modularity"  # node fill colour mapped to module ID
+  graph_obj = graph_obj,
+  layout = "gephi",
+  layout_module = "random",
+  center = FALSE,
+  shrink = 0.8,
+  group_by = "Modularity",
+  node_fill = "Modularity"
 )
 
 p
 ```
 
+#### Gephi and pack with adjacent modules {#pack-layout}
 
-> layout.module = "adjacent"
+Use `layout_module = "adjacent"` to place nodes from the same module near one another.
+Compare the concentric rings on the left with the compact disk on the right.
+The `pack` layout uses the centers of tightly packed circles as node positions.
+Both plots use the same graph, module colors, node sizes and seed.
 
-```{r fig.align='center', fig.width=8, fig.height=8}
-# Gephi-style ForceAtlas2-like layout: good general-purpose layout for
-# scale-free / community-rich biological networks.
-p <- ggNetView(
-  graph_obj     = graph_obj,    # the tbl_graph to draw
-  layout        = "gephi",      # global node-positioning algorithm
-  center        = F,            # don't pull all modules toward the plot center
-  shrink        = 0.8,          # scale each module inward (smaller = tighter modules)
-  layout.module = "adjacent",     # how modules are placed relative to each other: "random" / "adjacent" / "order"
-  group.by      = "Modularity", # grouping variable used for per-module layout
-  fill.by       = "Modularity"  # node fill colour mapped to module ID
+```{r fig.align='center', fig.width=14, fig.height=7, out.width='100%', fig.alt="The same network with gephi on the left and pack on the right. Colors identify modules."}
+p_gephi <- ggNetView(
+  graph_obj = graph_obj,
+  layout = "gephi",
+  layout_module = "adjacent",
+  group_by = "Modularity",
+  node_fill = "Modularity",
+  node_size_range = c(1, 5),
+  center = FALSE,
+  shrink = 0.8,
+  seed = 1115
 )
 
-p
+p_pack <- ggNetView(
+  graph_obj = graph_obj,
+  layout = "pack",
+  layout_module = "adjacent",
+  group_by = "Modularity",
+  node_fill = "Modularity",
+  node_size_range = c(1, 5),
+  center = FALSE,
+  shrink = 0.8,
+  seed = 1115
+)
+
+patchwork::wrap_plots(
+  p_gephi + ggtitle("Gephi"),
+  p_pack + ggtitle("Pack"),
+  nrow = 1, guides = "collect"
+)
 ```
 
+Print `p_gephi` or `p_pack` to view either network at full size.
 
-
-> layout.module = "order"
+#### Gephi with ordered placement
 
 ```{r fig.align='center', fig.width=8, fig.height=8}
-# Gephi-style ForceAtlas2-like layout: good general-purpose layout for
-# scale-free / community-rich biological networks.
 p <- ggNetView(
-  graph_obj     = graph_obj,    # the tbl_graph to draw
-  layout        = "gephi",      # global node-positioning algorithm
-  center        = F,            # don't pull all modules toward the plot center
-  shrink        = 1,          # scale each module inward (smaller = tighter modules)
-  layout.module = "order",     # how modules are placed relative to each other: "random" / "adjacent" / "order"
-  group.by      = "Modularity", # grouping variable used for per-module layout
-  fill.by       = "Modularity"  # node fill colour mapped to module ID
+  graph_obj = graph_obj,
+  layout = "gephi",
+  layout_module = "order",
+  group_by = "Modularity",
+  node_fill = "Modularity",
+  center = FALSE,
+  shrink = 1
 )
 
 p
@@ -120,9 +139,9 @@ p <- ggNetView(
   layout        = "fr2",        # Fruchterman-Reingold variant
   center        = F,
   shrink        = 0.8,
-  layout.module = "random",     # modules placed independently from each other
-  group.by      = "Modularity",
-  fill.by       = "Modularity"
+  layout_module = "random",     # modules placed independently from each other
+  group_by      = "Modularity",
+  node_fill     = "Modularity"
 )
 
 p
@@ -139,9 +158,9 @@ p <- ggNetView(
   layout        = "diamond",
   center        = F,
   shrink        = 0.8,
-  layout.module = "adjacent",   # neighbouring modules placed close together to minimise gaps
-  group.by      = "Modularity",
-  fill.by       = "Modularity"
+  layout_module = "adjacent",   # keep nodes from each module together
+  group_by      = "Modularity",
+  node_fill     = "Modularity"
 )
 
 p
@@ -159,16 +178,16 @@ p <- ggNetView(
   layout        = "kk",
   center        = F,
   shrink        = 0.8,
-  layout.module = "adjacent",
-  group.by      = "Modularity",
-  fill.by       = "Modularity"
+  layout_module = "adjacent",
+  group_by      = "Modularity",
+  node_fill     = "Modularity"
 )
 
 p
 ```
 
 
-### Nicley layout
+### Nicely layout
 
 ```{r fig.align='center', fig.width=8, fig.height=8}
 # "nicely": igraph's auto-pick layout — chooses a reasonable algorithm based on
@@ -178,9 +197,9 @@ p <- ggNetView(
   layout        = "nicely",
   center        = F,
   shrink        = 0.8,
-  layout.module = "adjacent",
-  group.by      = "Modularity",
-  fill.by       = "Modularity"
+  layout_module = "adjacent",
+  group_by      = "Modularity",
+  node_fill     = "Modularity"
 )
 
 p
@@ -198,9 +217,9 @@ p <- ggNetView(
   layout        = "petal",
   center        = F,
   shrink        = 0.8,
-  layout.module = "adjacent",
-  group.by      = "Modularity",
-  fill.by       = "Modularity"
+  layout_module = "adjacent",
+  group_by      = "Modularity",
+  node_fill     = "Modularity"
 )
 
 p
@@ -218,9 +237,9 @@ p <- ggNetView(
   layout        = "circle",
   center        = F,
   shrink        = 0.8,
-  layout.module = "adjacent",
-  group.by      = "Modularity",
-  fill.by       = "Modularity"
+  layout_module = "adjacent",
+  group_by      = "Modularity",
+  node_fill     = "Modularity"
 )
 
 p
@@ -239,9 +258,9 @@ p <- ggNetView(
   layout        = "diamond_outline",
   center        = F,
   shrink        = 0.8,
-  layout.module = "adjacent",
-  group.by      = "Modularity",
-  fill.by       = "Modularity"
+  layout_module = "adjacent",
+  group_by      = "Modularity",
+  node_fill     = "Modularity"
 )
 
 p
@@ -257,9 +276,9 @@ p <- ggNetView(
   layout        = "grid",
   center        = F,
   shrink        = 0.8,
-  layout.module = "adjacent",
-  group.by      = "Modularity",
-  fill.by       = "Modularity"
+  layout_module = "adjacent",
+  group_by      = "Modularity",
+  node_fill     = "Modularity"
 )
 
 p
@@ -275,9 +294,9 @@ p <- ggNetView(
   layout        = "heart_centered",
   center        = F,
   shrink        = 0.8,
-  layout.module = "adjacent",
-  group.by      = "Modularity",
-  fill.by       = "Modularity"
+  layout_module = "adjacent",
+  group_by      = "Modularity",
+  node_fill     = "Modularity"
 )
 
 p
@@ -294,9 +313,9 @@ p <- ggNetView(
   layout        = "lgl",
   center        = F,
   shrink        = 0.8,
-  layout.module = "adjacent",
-  group.by      = "Modularity",
-  fill.by       = "Modularity"
+  layout_module = "adjacent",
+  group_by      = "Modularity",
+  node_fill     = "Modularity"
 )
 
 p
@@ -312,9 +331,9 @@ p <- ggNetView(
   layout        = "randomly",
   center        = F,
   shrink        = 0.8,
-  layout.module = "adjacent",
-  group.by      = "Modularity",
-  fill.by       = "Modularity"
+  layout_module = "adjacent",
+  group_by      = "Modularity",
+  node_fill     = "Modularity"
 )
 
 p
@@ -331,9 +350,9 @@ p <- ggNetView(
   layout        = "rectangle",
   center        = F,
   shrink        = 0.8,
-  layout.module = "adjacent",
-  group.by      = "Modularity",
-  fill.by       = "Modularity"
+  layout_module = "adjacent",
+  group_by      = "Modularity",
+  node_fill     = "Modularity"
 )
 
 p
@@ -349,9 +368,9 @@ p <- ggNetView(
   layout        = "square",
   center        = F,
   shrink        = 0.8,
-  layout.module = "adjacent",
-  group.by      = "Modularity",
-  fill.by       = "Modularity"
+  layout_module = "adjacent",
+  group_by      = "Modularity",
+  node_fill     = "Modularity"
 )
 
 p
@@ -369,9 +388,9 @@ p <- ggNetView(
   layout        = "star",
   center        = F,
   shrink        = 0.8,
-  layout.module = "adjacent",
-  group.by      = "Modularity",
-  fill.by       = "Modularity"
+  layout_module = "adjacent",
+  group_by      = "Modularity",
+  node_fill     = "Modularity"
 )
 
 p
@@ -388,9 +407,9 @@ p <- ggNetView(
   layout        = "star_concentric",
   center        = F,
   shrink        = 0.8,
-  layout.module = "adjacent",
-  group.by      = "Modularity",
-  fill.by       = "Modularity"
+  layout_module = "adjacent",
+  group_by      = "Modularity",
+  node_fill     = "Modularity"
 )
 
 p
@@ -408,9 +427,9 @@ p <- ggNetView(
   layout        = "stress",
   center        = F,
   shrink        = 0.8,
-  layout.module = "adjacent",
-  group.by      = "Modularity",
-  fill.by       = "Modularity"
+  layout_module = "adjacent",
+  group_by      = "Modularity",
+  node_fill     = "Modularity"
 )
 
 p
@@ -426,12 +445,12 @@ p_modules_gephi <- ggNetView(
   layout = "circular_modules_gephi_layout",
   center = F,
   shrink = 0.9,
-  pointsize = c(1, 5),
-  layout.module = "order",
-  group.by = "Modularity",
-  fill.by = "Modularity",
+  node_size_range = c(1, 5),
+  layout_module = "order",
+  group_by = "Modularity",
+  node_fill = "Modularity",
   anchor_dist = 60,
-  mapping_line = T,
+  edge_color = "corr_direction",
   r = 1
 )
 
@@ -445,12 +464,12 @@ p_modules_equal_gephi <- ggNetView(
   layout = "circular_modules_equal_gephi_layout",
   center = F,
   shrink = 0.9,
-  pointsize = c(1, 5),
-  layout.module = "order",
-  group.by = "Modularity",
-  fill.by = "Modularity",
+  node_size_range = c(1, 5),
+  layout_module = "order",
+  group_by = "Modularity",
+  node_fill = "Modularity",
   anchor_dist = 60,
-  mapping_line = T,
+  edge_color = "corr_direction",
   r = 1
 )
 
@@ -468,8 +487,8 @@ p_consensus_module <- ggNetView(
   r = 2,
   node_add = 7,
   anchor_dist = 50,
-  pointsize = c(1,3),
-  layout.module = "order"
+  node_size_range = c(1,3),
+  layout_module = "order"
 )
 
 p_consensus_module
@@ -482,11 +501,11 @@ p_consensus_module2 <- ggNetView(
   r = 2,
   node_add = 7,
   anchor_dist = 50,
-  pointsize = c(1,3),
-  add_outer = T,
-  expand_outer = 1.3,
-  label = T,
-  layout.module = "order"
+  node_size_range = c(1,3),
+  module_outline = T,
+  module_outline_expand = 1.3,
+  module_label = T,
+  layout_module = "order"
 )
 
 p_consensus_module2
@@ -503,8 +522,8 @@ p_consensus_module3 <- ggNetView(
   r = 2,
   node_add = 7,
   anchor_dist = 50,
-  pointsize = c(1,3),
-  layout.module = "order"
+  node_size_range = c(1,3),
+  layout_module = "order"
 )
 
 p_consensus_module3
@@ -514,13 +533,13 @@ p_consensus_module3
 p_consensus_module4 <- ggNetView(
   graph_obj = graph_obj,
   layout = "consensus_module_equal_gephi",
-  fill.by = "Phylum",
+  node_fill = "Phylum",
   center = F,
   r = 2,
   node_add = 7,
   anchor_dist = 50,
-  pointsize = c(1,3),
-  layout.module = "order"
+  node_size_range = c(1,3),
+  layout_module = "order"
 )
 
 p_consensus_module4
@@ -530,16 +549,16 @@ p_consensus_module4
 p_consensus_module5 <- ggNetView(
   graph_obj = graph_obj,
   layout = "consensus_module_equal_gephi",
-  fill.by = "Phylum",
+  node_fill = "Phylum",
   center = F,
   r = 2,
   node_add = 7,
   anchor_dist = 50,
-  pointsize = c(1,3),
-  add_outer = T,
-  expand_outer = 1.3,
-  label = T,
-  layout.module = "order"
+  node_size_range = c(1,3),
+  module_outline = T,
+  module_outline_expand = 1.3,
+  module_label = T,
+  layout_module = "order"
 )
 
 p_consensus_module5
@@ -572,7 +591,7 @@ graph_sub$sub_graph_select
 p1 <- ggNetView(
   graph_obj = graph_sub$sub_graph_select,
   layout = "bipartite_layout",
-  layout.module = "order",
+  layout_module = "order",
   center = F,
   scale = T
 )
@@ -587,10 +606,10 @@ p1
 p2 <- ggNetView(
   graph_obj = graph_sub$sub_graph_select,
   layout = "bipartite_gephi_layout",
-  layout.module = "order",
+  layout_module = "order",
   node_add = 12,
   anchor_dist = 8,
-  pointsize = c(1, 5),
+  node_size_range = c(1, 5),
   center = F,
   scale = F
 )
@@ -615,11 +634,10 @@ graph_sub$sub_graph_select
 p3 <- ggNetView(
   graph_obj = graph_sub$sub_graph_select,
   layout = "tripartite_gephi_layout",
-  layout.module = "order",
+  layout_module = "order",
   node_add = 20,
   r = 10,
-  pointsize = c(1, 5),
-  mapping_line = F,
+  node_size_range = c(1, 5),
   anchor_dist = 75,
   center = F,
   scale = F
@@ -635,11 +653,10 @@ p3
 p4 <- ggNetView(
   graph_obj = graph_sub$sub_graph_select,
   layout = "tripartite_equal_gephi_layout",
-  layout.module = "order",
+  layout_module = "order",
   node_add = 20,
   r = 10,
-  pointsize = c(1, 5),
-  mapping_line = F,
+  node_size_range = c(1, 5),
   anchor_dist = 100,
   center = F,
   scale = F
@@ -664,12 +681,11 @@ graph_sub$sub_graph_select
 p5 <- ggNetView(
   graph_obj = graph_sub$sub_graph_select,
   layout = "quadripartite_gephi_layout",
-  layout.module = "order",
+  layout_module = "order",
   node_add = 15,
   anchor_dist = 8,
   r = 1,
-  pointsize = c(1, 5),
-  mapping_line = F,
+  node_size_range = c(1, 5),
   center = F,
   scale = F
 )
@@ -684,12 +700,11 @@ p5
 p6 <- ggNetView(
   graph_obj = graph_sub$sub_graph_select,
   layout = "quadripartite_equal_gephi_layout",
-  layout.module = "order",
+  layout_module = "order",
   node_add = 15,
   anchor_dist = 8,
   r = 1,
-  pointsize = c(1, 5),
-  mapping_line = F,
+  node_size_range = c(1, 5),
   center = F,
   scale = F
 )
@@ -716,12 +731,11 @@ graph_sub$sub_graph_select
 p7 <- ggNetView(
   graph_obj = graph_sub$sub_graph_select,
   layout = "pentapartite_gephi_layout",
-  layout.module = "order",
+  layout_module = "order",
   node_add = 14,
   anchor_dist = 12,
   r = 1,
-  pointsize = c(1, 5),
-  mapping_line = F,
+  node_size_range = c(1, 5),
   center = F,
   scale = F
 )
@@ -736,12 +750,11 @@ p7
 p8 <- ggNetView(
   graph_obj = graph_sub$sub_graph_select,
   layout = "pentapartite_equal_gephi_layout",
-  layout.module = "order",
+  layout_module = "order",
   node_add = 14,
   anchor_dist = 15,
   r = 1,
-  pointsize = c(1, 5),
-  mapping_line = F,
+  node_size_range = c(1, 5),
   center = F,
   scale = F
 )
@@ -767,12 +780,11 @@ graph_sub$sub_graph_select
 p9 <- ggNetView(
   graph_obj = graph_sub$sub_graph_select,
   layout = "circular_modules_gephi_layout",
-  layout.module = "order",
+  layout_module = "order",
   node_add = 14,
   anchor_dist = 15,
   r = 1,
-  pointsize = c(1, 5),
-  mapping_line = F,
+  node_size_range = c(1, 5),
   center = F,
   scale = F
 )
@@ -785,12 +797,11 @@ p9
 p10 <- ggNetView(
   graph_obj = graph_sub$sub_graph_select,
   layout = "circular_modules_equal_gephi_layout",
-  layout.module = "order",
+  layout_module = "order",
   node_add = 14,
   anchor_dist = 15,
   r = 1,
-  pointsize = c(1, 5),
-  mapping_line = F,
+  node_size_range = c(1, 5),
   center = F,
   scale = F
 )
@@ -813,12 +824,11 @@ graph_sub$sub_graph_select
 p10 <- ggNetView(
   graph_obj = graph_sub$sub_graph_select,
   layout = "circular_modules_gephi_layout",
-  layout.module = "order",
+  layout_module = "order",
   node_add = 14,
   anchor_dist = 15,
   r = 1,
-  pointsize = c(1, 5),
-  mapping_line = F,
+  node_size_range = c(1, 5),
   center = F,
   scale = F
 )
@@ -832,12 +842,11 @@ p10
 p11 <- ggNetView(
   graph_obj = graph_sub$sub_graph_select,
   layout = "circular_modules_equal_gephi_layout",
-  layout.module = "order",
+  layout_module = "order",
   node_add = 14,
   anchor_dist = 15,
   r = 1,
-  pointsize = c(1, 5),
-  mapping_line = F,
+  node_size_range = c(1, 5),
   center = F,
   scale = F
 )

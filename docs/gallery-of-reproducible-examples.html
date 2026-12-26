@@ -7,7 +7,7 @@
 <title>Chapter 12 Gallery of Reproducible Examples | ggNetView manual documentation</title>
 <meta name="author" content="Yue Liu">
 <meta name="description" content="Load R Package library(tidyverse)  # data manipulation / piping utilities library(ggNetView)  # graph builders + info-extraction helpers  12.1 Microbial Community Network  The data from Liu, X.,...">
-<meta name="generator" content="bookdown 0.45 with bs4_book()">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
 <meta property="og:title" content="Chapter 12 Gallery of Reproducible Examples | ggNetView manual documentation">
 <meta property="og:type" content="book">
 <meta property="og:description" content="Load R Package library(tidyverse)  # data manipulation / piping utilities library(ggNetView)  # graph builders + info-extraction helpers  12.1 Microbial Community Network  The data from Liu, X.,...">
@@ -69,7 +69,7 @@
 <blockquote>
 <p>Load R Package</p>
 </blockquote>
-<div class="sourceCode" id="cb652"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb645"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span>   <span class="co"># data manipulation / piping utilities</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span>   <span class="co"># graph builders + info-extraction helpers</span></span></code></pre></div>
 <div id="microbial-community-network" class="section level2" number="12.1">
@@ -79,7 +79,7 @@
 <blockquote>
 <p>The data from <code>Liu, X., Wang, M., Liu, B. et al. Keystone taxa mediate the trade-off between microbial community stability and performance in activated sludges. Nat Water 3, 723–733 (2025).</code> <a href="https://doi.org/10.1038/s44221-025-00451-6">DOI:10.1038/s44221-025-00451-6</a></p>
 </blockquote>
-<div class="sourceCode" id="cb653"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb646"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Load data</span></span>
 <span></span>
 <span><span class="co"># OTU table: read the pre-filtered ASV abundance data (relative abundance range 0.00001-0.01)</span></span>
@@ -105,64 +105,77 @@
 <span><span class="op">)</span></span>
 <span></span>
 <span></span>
-<span><span class="co"># ====== Figure 1: network plot colored by Modularity (module assignment) ======</span></span>
-<span><span class="va">p1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
-<span>  graph_obj     <span class="op">=</span> <span class="va">obj</span>,           <span class="co"># input network graph object</span></span>
-<span>  layout        <span class="op">=</span> <span class="st">"gephi"</span>,       <span class="co"># layout algorithm: Gephi-style (ForceAtlas2-like)</span></span>
-<span>  layout.module <span class="op">=</span> <span class="st">"adjacent"</span>,    <span class="co"># module layout: place adjacent modules close together</span></span>
-<span>  group.by      <span class="op">=</span> <span class="st">"Modularity"</span>,  <span class="co"># grouping variable: color nodes by module ID</span></span>
-<span>  center        <span class="op">=</span> <span class="cn">F</span>,             <span class="co"># do not center the network</span></span>
-<span>  jitter        <span class="op">=</span> <span class="cn">TRUE</span>,          <span class="co"># add small random offsets to node positions to avoid overlap</span></span>
-<span>  jitter_sd     <span class="op">=</span> <span class="fl">0.15</span>,          <span class="co"># standard deviation of the jitter</span></span>
-<span>  shrink        <span class="op">=</span> <span class="fl">0.9</span>,           <span class="co"># shrink factor: tighten nodes within each module</span></span>
-<span>  linealpha     <span class="op">=</span> <span class="fl">0.2</span>,           <span class="co"># transparency of edges</span></span>
-<span>  linecolor     <span class="op">=</span> <span class="st">"#d9d9d9"</span>      <span class="co"># default edge color: light grey</span></span>
-<span><span class="op">)</span> <span class="op">+</span> </span>
-<span>  <span class="co"># Manually assign fill colors for the 16 modules</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_fill_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#00A9FF"</span>, <span class="st">"#0BB702"</span>, <span class="st">"#C77CFF"</span>, <span class="st">"#00C19A"</span>, <span class="st">"#ED68ED"</span>, </span>
-<span>                               <span class="st">"#8494FF"</span>, <span class="st">"#00B8E7"</span>, <span class="st">"#FF61CC"</span>, <span class="st">"#F8766D"</span>, <span class="st">"#E68613"</span>,</span>
-<span>                               <span class="st">"#ABA300"</span>, <span class="st">"#7CAE00"</span>, <span class="st">"#CD9600"</span>, <span class="st">"#00BE67"</span>, <span class="st">"#00BFC4"</span>,</span>
-<span>                               <span class="st">"#FF68A1"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span>    <span class="co"># remove legend</span></span>
-<span></span>
-<span><span class="co"># Save Figure 1 as a PDF (commented out; uncomment to enable saving)</span></span>
-<span><span class="co"># ggsave(filename = "Figure3a-b/Figure3a.pdf",</span></span>
-<span><span class="co">#        plot     = p1,</span></span>
-<span><span class="co">#        height   = 12,</span></span>
-<span><span class="co">#        width    = 12)</span></span>
-<span></span>
-<span><span class="va">p1</span>   <span class="co"># display Figure 1</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-135-1.png" alt="" width="960" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb654"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># ====== Figure 2: add  outlier ======</span></span>
-<span></span>
-<span><span class="va">module_colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#00A9FF"</span>, <span class="st">"#0BB702"</span>, <span class="st">"#C77CFF"</span>, <span class="st">"#00C19A"</span>, <span class="st">"#ED68ED"</span>, </span>
+<span><span class="co"># Figure 1. Compare two layouts of the same microbial network.</span></span>
+<span><span class="va">module_colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#00A9FF"</span>, <span class="st">"#0BB702"</span>, <span class="st">"#C77CFF"</span>, <span class="st">"#00C19A"</span>, <span class="st">"#ED68ED"</span>,</span>
 <span>                   <span class="st">"#8494FF"</span>, <span class="st">"#00B8E7"</span>, <span class="st">"#FF61CC"</span>, <span class="st">"#F8766D"</span>, <span class="st">"#E68613"</span>,</span>
 <span>                   <span class="st">"#ABA300"</span>, <span class="st">"#7CAE00"</span>, <span class="st">"#CD9600"</span>, <span class="st">"#00BE67"</span>, <span class="st">"#00BFC4"</span>,</span>
 <span>                   <span class="st">"#FF68A1"</span><span class="op">)</span></span>
 <span></span>
+<span><span class="va">p1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
+<span>  graph_obj <span class="op">=</span> <span class="va">obj</span>,</span>
+<span>  layout <span class="op">=</span> <span class="st">"gephi"</span>,</span>
+<span>  layout_module <span class="op">=</span> <span class="st">"adjacent"</span>,</span>
+<span>  group_by <span class="op">=</span> <span class="st">"Modularity"</span>,</span>
+<span>  node_fill <span class="op">=</span> <span class="st">"Modularity"</span>,</span>
+<span>  node_fill_values <span class="op">=</span> <span class="va">module_colors</span>,</span>
+<span>  center <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  node_jitter <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  node_jitter_sd <span class="op">=</span> <span class="fl">0.15</span>,</span>
+<span>  shrink <span class="op">=</span> <span class="fl">0.9</span>,</span>
+<span>  edge_alpha <span class="op">=</span> <span class="fl">0.2</span>,</span>
+<span>  edge_color <span class="op">=</span> <span class="st">"#d9d9d9"</span>,</span>
+<span>  seed <span class="op">=</span> <span class="fl">1115</span></span>
+<span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">p1</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">ggtitle</a></span><span class="op">(</span><span class="st">"Gephi with adjacent modules"</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-134-1.png" alt="" width="960" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb647"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Keep the same modules, colors and edges and change only the layout.</span></span>
+<span><span class="va">p1_pack</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
+<span>  graph_obj <span class="op">=</span> <span class="va">obj</span>,</span>
+<span>  layout <span class="op">=</span> <span class="st">"pack"</span>,</span>
+<span>  layout_module <span class="op">=</span> <span class="st">"adjacent"</span>,</span>
+<span>  group_by <span class="op">=</span> <span class="st">"Modularity"</span>,</span>
+<span>  node_fill <span class="op">=</span> <span class="st">"Modularity"</span>,</span>
+<span>  node_fill_values <span class="op">=</span> <span class="va">module_colors</span>,</span>
+<span>  center <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  node_jitter <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  node_jitter_sd <span class="op">=</span> <span class="fl">0.15</span>,</span>
+<span>  shrink <span class="op">=</span> <span class="fl">0.9</span>,</span>
+<span>  edge_alpha <span class="op">=</span> <span class="fl">0.2</span>,</span>
+<span>  edge_color <span class="op">=</span> <span class="st">"#d9d9d9"</span>,</span>
+<span>  seed <span class="op">=</span> <span class="fl">1115</span></span>
+<span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">p1_pack</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">ggtitle</a></span><span class="op">(</span><span class="st">"Pack with adjacent modules"</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-134-2.png" alt="" width="960" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb648"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># ggsave("Figure3a-b/Figure3a.pdf", p1, height = 12, width = 12)</span></span>
+<span><span class="co"># ggsave("Figure3a-b/Figure3a-pack.pdf", p1_pack, height = 12, width = 12)</span></span>
+<span></span>
+<span><span class="co"># Figure 2. Draw module outlines and labels.</span></span>
 <span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
 <span>  graph_obj        <span class="op">=</span> <span class="va">obj</span>,             <span class="co"># input network graph object</span></span>
-<span>  layout           <span class="op">=</span> <span class="st">"gephi"</span>,         <span class="co"># layout algorithm: Gephi-style (ForceAtlas2-like)</span></span>
-<span>  layout.module    <span class="op">=</span> <span class="st">"adjacent"</span>,      <span class="co"># module layout: place adjacent modules close together</span></span>
-<span>  group.by         <span class="op">=</span> <span class="st">"Modularity"</span>,    <span class="co"># grouping variable: color nodes by module ID</span></span>
+<span>  layout           <span class="op">=</span> <span class="st">"gephi"</span>,         <span class="co"># layout algorithm: concentric rings</span></span>
+<span>  layout_module    <span class="op">=</span> <span class="st">"adjacent"</span>,      <span class="co"># module layout: keep nodes from each module together</span></span>
+<span>  group_by         <span class="op">=</span> <span class="st">"Modularity"</span>,    <span class="co"># grouping variable: color nodes by module ID</span></span>
 <span>  center           <span class="op">=</span> <span class="cn">F</span>,               <span class="co"># do not force a node at the layout centre</span></span>
-<span>  pointalpha       <span class="op">=</span> <span class="fl">0.5</span>,             <span class="co"># node transparency (0 = invisible, 1 = opaque)</span></span>
-<span>  label            <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># draw module text labels</span></span>
-<span>  label_layout     <span class="op">=</span> <span class="st">"two_column"</span>,    <span class="co"># label_layout defaults to "two_column": labels are placed in two fixed</span></span>
-<span>  label_wrap_width <span class="op">=</span> <span class="fl">18</span>,              <span class="co"># wrap long module / pathway names at ~18 chars per line</span></span>
-<span>  label_outer_pad  <span class="op">=</span> <span class="fl">0.25</span>,            <span class="co"># distance from the network edge to each label column</span></span>
-<span>  jitter           <span class="op">=</span> <span class="cn">TRUE</span>,            <span class="co"># add small random offsets to node positions</span></span>
-<span>  jitter_sd        <span class="op">=</span> <span class="fl">0.15</span>,            <span class="co"># standard deviation of the jitter</span></span>
+<span>  node_alpha       <span class="op">=</span> <span class="fl">0.5</span>,             <span class="co"># node transparency (0 = invisible, 1 = opaque)</span></span>
+<span>  module_label     <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># draw module text labels</span></span>
+<span>  module_label_layout <span class="op">=</span> <span class="st">"two_column"</span>,    <span class="co"># module_label_layout defaults to "two_column": labels are placed in two fixed</span></span>
+<span>  module_label_wrap <span class="op">=</span> <span class="fl">18</span>,              <span class="co"># wrap long module / pathway names at ~18 chars per line</span></span>
+<span>  module_label_pad <span class="op">=</span> <span class="fl">0.25</span>,            <span class="co"># distance from the network edge to each label column</span></span>
+<span>  node_jitter      <span class="op">=</span> <span class="cn">TRUE</span>,            <span class="co"># add small random offsets to node positions</span></span>
+<span>  node_jitter_sd   <span class="op">=</span> <span class="fl">0.15</span>,            <span class="co"># standard deviation of the jitter</span></span>
 <span>  shrink           <span class="op">=</span> <span class="fl">0.9</span>,             <span class="co"># shrink factor: tighten nodes within each module</span></span>
-<span>  linealpha        <span class="op">=</span> <span class="fl">0.2</span>,             <span class="co"># transparency of edges</span></span>
-<span>  linecolor        <span class="op">=</span> <span class="st">"#d9d9d9"</span>,       <span class="co"># default edge colour: light grey</span></span>
-<span>  add_outer        <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># add per-module outer boundary (KDE/HDR contour)</span></span>
-<span>  outeralpha       <span class="op">=</span> <span class="fl">0.3</span>,             <span class="co"># per-module boundary fill transparency</span></span>
-<span>  outerwidth       <span class="op">=</span> <span class="fl">1</span>,               <span class="co"># per-module boundary line width</span></span>
-<span>  add_group_outer  <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># add an outer circle around the whole network</span></span>
-<span>  fill             <span class="op">=</span> <span class="va">module_colors</span>,   <span class="co"># &lt;-- node fill colours; module outers use the same palette</span></span>
-<span>  color            <span class="op">=</span> <span class="va">module_colors</span>    <span class="co"># &lt;-- module boundary line colours (matches the fills)</span></span>
+<span>  edge_alpha       <span class="op">=</span> <span class="fl">0.2</span>,             <span class="co"># transparency of edges</span></span>
+<span>  edge_color       <span class="op">=</span> <span class="st">"#d9d9d9"</span>,       <span class="co"># default edge colour: light grey</span></span>
+<span>  module_outline <span class="op">=</span> <span class="cn">TRUE</span>,             <span class="co"># draw module boundaries</span></span>
+<span>  module_outline_alpha <span class="op">=</span> <span class="fl">0.3</span>,             <span class="co"># per-module boundary fill transparency</span></span>
+<span>  module_outline_width <span class="op">=</span> <span class="fl">1</span>,               <span class="co"># per-module boundary line width</span></span>
+<span>  network_outline  <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># add an outer circle around the whole network</span></span>
+<span>  node_fill_values <span class="op">=</span> <span class="va">module_colors</span>,   <span class="co"># &lt;-- node fill colours; module outers use the same palette</span></span>
+<span>  node_color_values <span class="op">=</span> <span class="va">module_colors</span>    <span class="co"># &lt;-- module boundary line colours (matches the fills)</span></span>
 <span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span>     <span class="co"># hide all legends</span></span>
 <span></span>
@@ -174,40 +187,34 @@
 <span><span class="co">#        width    = 12)</span></span>
 <span></span>
 <span><span class="va">p2</span>   <span class="co"># display Figure 2</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-135-2.png" alt="" width="960" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb655"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># ====== Figure 3: add  outlier ======</span></span>
-<span></span>
-<span><span class="va">module_colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#00A9FF"</span>, <span class="st">"#0BB702"</span>, <span class="st">"#C77CFF"</span>, <span class="st">"#00C19A"</span>, <span class="st">"#ED68ED"</span>, </span>
-<span>                   <span class="st">"#8494FF"</span>, <span class="st">"#00B8E7"</span>, <span class="st">"#FF61CC"</span>, <span class="st">"#F8766D"</span>, <span class="st">"#E68613"</span>,</span>
-<span>                   <span class="st">"#ABA300"</span>, <span class="st">"#7CAE00"</span>, <span class="st">"#CD9600"</span>, <span class="st">"#00BE67"</span>, <span class="st">"#00BFC4"</span>,</span>
-<span>                   <span class="st">"#FF68A1"</span><span class="op">)</span></span>
-<span></span>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-134-3.png" alt="" width="960" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb649"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Figure 3. Place labels along the module boundaries.</span></span>
 <span><span class="va">p3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
 <span>  graph_obj        <span class="op">=</span> <span class="va">obj</span>,             <span class="co"># input network graph object</span></span>
-<span>  layout           <span class="op">=</span> <span class="st">"gephi"</span>,         <span class="co"># layout algorithm: Gephi-style (ForceAtlas2-like)</span></span>
-<span>  layout.module    <span class="op">=</span> <span class="st">"adjacent"</span>,      <span class="co"># module layout: place adjacent modules close together</span></span>
-<span>  group.by         <span class="op">=</span> <span class="st">"Modularity"</span>,    <span class="co"># grouping variable: color nodes by module ID</span></span>
+<span>  layout           <span class="op">=</span> <span class="st">"gephi"</span>,         <span class="co"># layout algorithm: concentric rings</span></span>
+<span>  layout_module    <span class="op">=</span> <span class="st">"adjacent"</span>,      <span class="co"># module layout: keep nodes from each module together</span></span>
+<span>  group_by         <span class="op">=</span> <span class="st">"Modularity"</span>,    <span class="co"># grouping variable: color nodes by module ID</span></span>
 <span>  center           <span class="op">=</span> <span class="cn">F</span>,               <span class="co"># do not force a node at the layout centre</span></span>
-<span>  pointalpha       <span class="op">=</span> <span class="fl">0.5</span>,             <span class="co"># node transparency (0 = invisible, 1 = opaque)</span></span>
-<span>  label            <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># draw module text labels</span></span>
-<span>  label_layout     <span class="op">=</span> <span class="st">"two_column_follow"</span>, <span class="co"># "two_column_follow": ring layout that follows each module's real</span></span>
-<span>  label_wrap_width <span class="op">=</span> <span class="fl">18</span>,              <span class="co"># wrap long module / pathway names at ~18 chars per line</span></span>
-<span>  label_outer_pad  <span class="op">=</span> <span class="fl">0.25</span>,            <span class="co"># outer ellipse padding: how far labels sit beyond the network</span></span>
-<span>  jitter           <span class="op">=</span> <span class="cn">TRUE</span>,            <span class="co"># add small random offsets to node positions</span></span>
-<span>  jitter_sd        <span class="op">=</span> <span class="fl">0.15</span>,            <span class="co"># standard deviation of the jitter</span></span>
+<span>  node_alpha       <span class="op">=</span> <span class="fl">0.5</span>,             <span class="co"># node transparency (0 = invisible, 1 = opaque)</span></span>
+<span>  module_label     <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># draw module text labels</span></span>
+<span>  module_label_layout <span class="op">=</span> <span class="st">"two_column_follow"</span>, <span class="co"># "two_column_follow": ring layout that follows each module's real</span></span>
+<span>  module_label_wrap <span class="op">=</span> <span class="fl">18</span>,              <span class="co"># wrap long module / pathway names at ~18 chars per line</span></span>
+<span>  module_label_pad <span class="op">=</span> <span class="fl">0.25</span>,            <span class="co"># outer ellipse padding: how far labels sit beyond the network</span></span>
+<span>  node_jitter      <span class="op">=</span> <span class="cn">TRUE</span>,            <span class="co"># add small random offsets to node positions</span></span>
+<span>  node_jitter_sd   <span class="op">=</span> <span class="fl">0.15</span>,            <span class="co"># standard deviation of the jitter</span></span>
 <span>  shrink           <span class="op">=</span> <span class="fl">0.9</span>,             <span class="co"># shrink factor: tighten nodes within each module</span></span>
-<span>  linealpha        <span class="op">=</span> <span class="fl">0.2</span>,             <span class="co"># transparency of edges</span></span>
-<span>  linecolor        <span class="op">=</span> <span class="st">"#d9d9d9"</span>,       <span class="co"># default edge colour: light grey</span></span>
-<span>  add_outer        <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># add per-module outer boundary (KDE/HDR contour)</span></span>
-<span>  bandwidth_scale  <span class="op">=</span> <span class="fl">2.0</span>,             <span class="co"># KDE bandwidth multiplier; &gt;1 -&gt; smoother / rounder boundary</span></span>
-<span>  outeralpha       <span class="op">=</span> <span class="fl">0.3</span>,             <span class="co"># per-module boundary fill transparency</span></span>
-<span>  outerwidth       <span class="op">=</span> <span class="fl">1</span>,               <span class="co"># per-module boundary line width</span></span>
-<span>  add_group_outer  <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># add an outer circle around the whole network</span></span>
-<span>  fill             <span class="op">=</span> <span class="va">module_colors</span>,   <span class="co"># &lt;-- node fill colours; module outers use the same palette</span></span>
-<span>  color            <span class="op">=</span> <span class="va">module_colors</span>,   <span class="co"># &lt;-- module boundary line colours (matches the fills)</span></span>
-<span>  remove           <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># drop the "Others" module from rendering (keep layout intact)</span></span>
-<span>  mapping_line     <span class="op">=</span> <span class="cn">T</span>                <span class="co"># colour edges by their sign / weight category</span></span>
+<span>  edge_alpha       <span class="op">=</span> <span class="fl">0.2</span>,             <span class="co"># transparency of edges</span></span>
+<span>  module_outline <span class="op">=</span> <span class="cn">TRUE</span>,             <span class="co"># draw module boundaries</span></span>
+<span>  module_outline_method <span class="op">=</span> <span class="st">"kde"</span>,</span>
+<span>  module_outline_bandwidth <span class="op">=</span> <span class="fl">2.0</span>,             <span class="co"># KDE bandwidth multiplier; &gt;1 -&gt; smoother / rounder boundary</span></span>
+<span>  module_outline_alpha <span class="op">=</span> <span class="fl">0.3</span>,             <span class="co"># per-module boundary fill transparency</span></span>
+<span>  module_outline_width <span class="op">=</span> <span class="fl">1</span>,               <span class="co"># per-module boundary line width</span></span>
+<span>  network_outline  <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># add an outer circle around the whole network</span></span>
+<span>  node_fill_values <span class="op">=</span> <span class="va">module_colors</span>,   <span class="co"># &lt;-- node fill colours; module outers use the same palette</span></span>
+<span>  node_color_values <span class="op">=</span> <span class="va">module_colors</span>,   <span class="co"># &lt;-- module boundary line colours (matches the fills)</span></span>
+<span>  hide_others      <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># drop the "Others" module from rendering (keep layout intact)</span></span>
+<span>  edge_color       <span class="op">=</span> <span class="st">"corr_direction"</span>                <span class="co"># colour edges by their sign / weight category</span></span>
 <span>                                      <span class="co"># (e.g. positive vs negative correlations get different colours)</span></span>
 <span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span>     <span class="co"># hide all legends</span></span>
@@ -220,32 +227,32 @@
 <span><span class="co">#        width    = 12)</span></span>
 <span></span>
 <span><span class="va">p3</span>   <span class="co"># display Figure 3</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-135-3.png" alt="" width="960" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb656"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># ====== Figure 4: add  outlier ======</span></span>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-134-4.png" alt="" width="960" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb650"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Figure 4. Arrange module labels in a circle.</span></span>
 <span></span>
 <span><span class="va">p4</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
 <span>  graph_obj        <span class="op">=</span> <span class="va">obj</span>,             <span class="co"># input network graph object</span></span>
-<span>  layout           <span class="op">=</span> <span class="st">"gephi"</span>,         <span class="co"># layout algorithm: Gephi-style (ForceAtlas2-like)</span></span>
-<span>  layout.module    <span class="op">=</span> <span class="st">"adjacent"</span>,      <span class="co"># module layout: place adjacent modules close together</span></span>
-<span>  group.by         <span class="op">=</span> <span class="st">"Modularity"</span>,    <span class="co"># grouping variable: color nodes by module ID</span></span>
+<span>  layout           <span class="op">=</span> <span class="st">"gephi"</span>,         <span class="co"># layout algorithm: concentric rings</span></span>
+<span>  layout_module    <span class="op">=</span> <span class="st">"adjacent"</span>,      <span class="co"># module layout: keep nodes from each module together</span></span>
+<span>  group_by         <span class="op">=</span> <span class="st">"Modularity"</span>,    <span class="co"># grouping variable: color nodes by module ID</span></span>
 <span>  center           <span class="op">=</span> <span class="cn">F</span>,               <span class="co"># do not force a node at the layout centre</span></span>
-<span>  pointalpha       <span class="op">=</span> <span class="fl">0.5</span>,             <span class="co"># node transparency (0 = invisible, 1 = opaque)</span></span>
-<span>  label            <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># draw module text labels</span></span>
-<span>  label_layout     <span class="op">=</span> <span class="st">"label_circle"</span>,  <span class="co"># "label_circle" ring layout that follows each module's real angular</span></span>
-<span>  label_wrap_width <span class="op">=</span> <span class="fl">18</span>,              <span class="co"># wrap long module / pathway names at ~18 chars per line</span></span>
-<span>  label_outer_pad  <span class="op">=</span> <span class="fl">0.25</span>,            <span class="co"># outer ellipse padding: how far labels sit beyond the network</span></span>
-<span>  jitter           <span class="op">=</span> <span class="cn">TRUE</span>,            <span class="co"># add small random offsets to node positions</span></span>
-<span>  jitter_sd        <span class="op">=</span> <span class="fl">0.15</span>,            <span class="co"># standard deviation of the jitter</span></span>
+<span>  node_alpha       <span class="op">=</span> <span class="fl">0.5</span>,             <span class="co"># node transparency (0 = invisible, 1 = opaque)</span></span>
+<span>  module_label     <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># draw module text labels</span></span>
+<span>  module_label_layout <span class="op">=</span> <span class="st">"label_circle"</span>,  <span class="co"># "label_circle" ring layout that follows each module's real angular</span></span>
+<span>  module_label_wrap <span class="op">=</span> <span class="fl">18</span>,              <span class="co"># wrap long module / pathway names at ~18 chars per line</span></span>
+<span>  module_label_pad <span class="op">=</span> <span class="fl">0.25</span>,            <span class="co"># outer ellipse padding: how far labels sit beyond the network</span></span>
+<span>  node_jitter      <span class="op">=</span> <span class="cn">TRUE</span>,            <span class="co"># add small random offsets to node positions</span></span>
+<span>  node_jitter_sd   <span class="op">=</span> <span class="fl">0.15</span>,            <span class="co"># standard deviation of the jitter</span></span>
 <span>  shrink           <span class="op">=</span> <span class="fl">0.9</span>,             <span class="co"># shrink factor: tighten nodes within each module</span></span>
-<span>  linealpha        <span class="op">=</span> <span class="fl">0.2</span>,             <span class="co"># transparency of edges</span></span>
-<span>  linecolor        <span class="op">=</span> <span class="st">"#d9d9d9"</span>,       <span class="co"># default edge colour: light grey</span></span>
-<span>  add_outer        <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># add per-module outer boundary (KDE/HDR contour)</span></span>
-<span>  outeralpha       <span class="op">=</span> <span class="fl">0.3</span>,             <span class="co"># per-module boundary fill transparency</span></span>
-<span>  outerwidth       <span class="op">=</span> <span class="fl">1</span>,               <span class="co"># per-module boundary line width</span></span>
-<span>  add_group_outer  <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># add an outer circle around the whole network</span></span>
-<span>  fill             <span class="op">=</span> <span class="va">module_colors</span>,   <span class="co"># &lt;-- node fill colours; module outers use the same palette</span></span>
-<span>  color            <span class="op">=</span> <span class="va">module_colors</span>    <span class="co"># &lt;-- module boundary line colours (matches the fills)</span></span>
+<span>  edge_alpha       <span class="op">=</span> <span class="fl">0.2</span>,             <span class="co"># transparency of edges</span></span>
+<span>  edge_color       <span class="op">=</span> <span class="st">"#d9d9d9"</span>,       <span class="co"># default edge colour: light grey</span></span>
+<span>  module_outline <span class="op">=</span> <span class="cn">TRUE</span>,             <span class="co"># draw module boundaries</span></span>
+<span>  module_outline_alpha <span class="op">=</span> <span class="fl">0.3</span>,             <span class="co"># per-module boundary fill transparency</span></span>
+<span>  module_outline_width <span class="op">=</span> <span class="fl">1</span>,               <span class="co"># per-module boundary line width</span></span>
+<span>  network_outline  <span class="op">=</span> <span class="cn">T</span>,               <span class="co"># add an outer circle around the whole network</span></span>
+<span>  node_fill_values <span class="op">=</span> <span class="va">module_colors</span>,   <span class="co"># &lt;-- node fill colours; module outers use the same palette</span></span>
+<span>  node_color_values <span class="op">=</span> <span class="va">module_colors</span>    <span class="co"># &lt;-- module boundary line colours (matches the fills)</span></span>
 <span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span>     <span class="co"># hide all legends</span></span>
 <span></span>
@@ -257,36 +264,33 @@
 <span><span class="co">#        width    = 12)</span></span>
 <span></span>
 <span><span class="va">p4</span>   <span class="co"># display Figure 4</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-135-4.png" alt="" width="960" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb657"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># ====== Figure 5: network plot colored by Phylum, with positive/negative edges mapped ======</span></span>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-134-5.png" alt="" width="960" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb651"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Figure 5. Color nodes by phylum and edges by correlation sign.</span></span>
+<span><span class="va">phylum_colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>  <span class="st">"#8dd3c7"</span>, <span class="st">"#ffffb3"</span>, <span class="st">"#bebada"</span>, <span class="st">"#fb8072"</span>, <span class="st">"#80b1d3"</span>,</span>
+<span>  <span class="st">"#fdb462"</span>, <span class="st">"#b3de69"</span>, <span class="st">"#fccde5"</span>, <span class="st">"#cab2d6"</span>, <span class="st">"#bc80bd"</span>,</span>
+<span>  <span class="st">"#ccebc5"</span>, <span class="st">"#ffed6f"</span>, <span class="st">"#a6cee3"</span>, <span class="st">"#b2df8a"</span>, <span class="st">"#fb9a99"</span>,</span>
+<span>  <span class="st">"#bdbdbd"</span>, <span class="st">"#a6cee3"</span>, <span class="st">"#1f78b4"</span>, <span class="st">"#b2df8a"</span>, <span class="st">"#33a02c"</span>,</span>
+<span>  <span class="st">"#fb9a99"</span>, <span class="st">"#e31a1c"</span>, <span class="st">"#fdbf6f"</span>, <span class="st">"#ff7f00"</span>, <span class="st">"#cab2d6"</span>,</span>
+<span>  <span class="st">"#6a3d9a"</span>, <span class="st">"#ffff99"</span>, <span class="st">"#b15928"</span></span>
+<span><span class="op">)</span>, times <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span></span>
 <span><span class="va">p5</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
-<span>  graph_obj     <span class="op">=</span> <span class="va">obj</span>,           <span class="co"># input the same network graph object</span></span>
-<span>  layout        <span class="op">=</span> <span class="st">"gephi"</span>,       <span class="co"># layout algorithm: Gephi-style</span></span>
-<span>  layout.module <span class="op">=</span> <span class="st">"adjacent"</span>,    <span class="co"># adjacent module layout</span></span>
-<span>  fill.by       <span class="op">=</span> <span class="st">"Phylum"</span>,      <span class="co"># grouping variable: color nodes by Phylum</span></span>
-<span>  center        <span class="op">=</span> <span class="cn">F</span>,             <span class="co"># do not center the network</span></span>
-<span>  jitter        <span class="op">=</span> <span class="cn">TRUE</span>,          <span class="co"># add jitter to node positions</span></span>
-<span>  jitter_sd     <span class="op">=</span> <span class="fl">0.15</span>,          <span class="co"># jitter standard deviation</span></span>
-<span>  mapping_line  <span class="op">=</span> <span class="cn">TRUE</span>,          <span class="co"># map edge color by correlation sign (positive / negative)</span></span>
-<span>  shrink        <span class="op">=</span> <span class="fl">0.9</span>,           <span class="co"># shrink factor for modules</span></span>
-<span>  linealpha     <span class="op">=</span> <span class="fl">0.2</span>,           <span class="co"># edge transparency</span></span>
-<span>  linecolor     <span class="op">=</span> <span class="st">"#d9d9d9"</span>      <span class="co"># default edge color (overridden when mapping_line = TRUE)</span></span>
-<span><span class="op">)</span> <span class="op">+</span> </span>
-<span>  <span class="co"># Manually assign fill colors for Phylum: a soft palette repeated 3 times to cover many phyla</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_fill_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#8dd3c7"</span>, </span>
-<span>                                   <span class="st">"#ffffb3"</span>, <span class="st">"#bebada"</span>, <span class="st">"#fb8072"</span>, <span class="st">"#80b1d3"</span>, </span>
-<span>                                   <span class="st">"#fdb462"</span>, <span class="st">"#b3de69"</span>, <span class="st">"#fccde5"</span>, <span class="st">"#cab2d6"</span>, </span>
-<span>                                   <span class="st">"#bc80bd"</span>, <span class="st">"#ccebc5"</span>, <span class="st">"#ffed6f"</span>, <span class="st">"#a6cee3"</span>, </span>
-<span>                                   <span class="st">"#b2df8a"</span>, <span class="st">"#fb9a99"</span>, <span class="st">"#bdbdbd"</span>, <span class="st">"#a6cee3"</span>, </span>
-<span>                                   <span class="st">"#1f78b4"</span>, <span class="st">"#b2df8a"</span>, <span class="st">"#33a02c"</span>, <span class="st">"#fb9a99"</span>, </span>
-<span>                                   <span class="st">"#e31a1c"</span>, <span class="st">"#fdbf6f"</span>, <span class="st">"#ff7f00"</span>, <span class="st">"#cab2d6"</span>, </span>
-<span>                                   <span class="st">"#6a3d9a"</span>, <span class="st">"#ffff99"</span>, <span class="st">"#b15928"</span><span class="op">)</span>, times <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
-<span>  <span class="co"># Edge colors: red for positive correlations, blue for negative correlations</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_color_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Positive"</span> <span class="op">=</span> <span class="st">"#d6604d"</span>,</span>
-<span>                                <span class="st">"Negative"</span> <span class="op">=</span> <span class="st">"#92c5de"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_size.html">scale_size</a></span><span class="op">(</span>range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span>      <span class="co"># map node size to the range [1, 5]</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span>    <span class="co"># remove legend</span></span>
+<span>  graph_obj <span class="op">=</span> <span class="va">obj</span>,</span>
+<span>  layout <span class="op">=</span> <span class="st">"gephi"</span>,</span>
+<span>  layout_module <span class="op">=</span> <span class="st">"adjacent"</span>,</span>
+<span>  node_fill <span class="op">=</span> <span class="st">"Phylum"</span>,</span>
+<span>  node_fill_values <span class="op">=</span> <span class="va">phylum_colors</span>,</span>
+<span>  node_size_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span>,</span>
+<span>  center <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  node_jitter <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  node_jitter_sd <span class="op">=</span> <span class="fl">0.15</span>,</span>
+<span>  edge_color <span class="op">=</span> <span class="st">"corr_direction"</span>,</span>
+<span>  edge_color_values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Positive <span class="op">=</span> <span class="st">"#d6604d"</span>, Negative <span class="op">=</span> <span class="st">"#92c5de"</span><span class="op">)</span>,</span>
+<span>  shrink <span class="op">=</span> <span class="fl">0.9</span>,</span>
+<span>  edge_alpha <span class="op">=</span> <span class="fl">0.2</span></span>
+<span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Save Figure 5 as a PDF (commented out; uncomment to enable saving)</span></span>
 <span><span class="co"># ggsave(filename = "Figure5.pdf",</span></span>
@@ -295,29 +299,43 @@
 <span><span class="co">#        width    = 12)</span></span>
 <span></span>
 <span><span class="va">p5</span>   <span class="co"># display Figure 5</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-135-5.png" alt="" width="960" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-134-6.png" alt="" width="960" style="display: block; margin: auto;"></div>
 </div>
 <div id="wgcna-network" class="section level2" number="12.2">
 <h2>
 <span class="header-section-number">12.2</span> WGCNA network<a class="anchor" aria-label="anchor" href="#wgcna-network"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb658"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/load.html">load</a></span><span class="op">(</span>file <span class="op">=</span> <span class="st">"./Input/WGCNA.tom-block.1.RData"</span><span class="op">)</span></span>
+<p>The saved TOM is a <code>dist</code> object without feature labels. In this example, the first WGCNA block contains all 4,787 features. Use the block order recorded in <code>net$blockGenes</code> to label its rows and columns.</p>
+<div class="sourceCode" id="cb652"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Recover the feature order of the first WGCNA block.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/load.html">load</a></span><span class="op">(</span><span class="st">"./Input/WGCNA.tom-block.1.RData"</span><span class="op">)</span></span>
+<span><span class="va">plot.mat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">readRDS</a></span><span class="op">(</span><span class="st">"./Input/plot.mat.Rds"</span><span class="op">)</span></span>
+<span><span class="va">net</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">readRDS</a></span><span class="op">(</span><span class="st">"./Input/net.Rds"</span><span class="op">)</span></span>
+<span><span class="va">block_ids</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">net</span><span class="op">$</span><span class="va">colors</span><span class="op">)</span><span class="op">[</span><span class="va">net</span><span class="op">$</span><span class="va">blockGenes</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="va">TOM_mat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">TOM</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">plot.mat</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">readRDS</a></span><span class="op">(</span>file <span class="op">=</span> <span class="st">"./Input/plot.mat.Rds"</span><span class="op">)</span></span>
+<span><span class="co"># as.matrix.dist() creates numeric labels when the saved block has none.</span></span>
+<span><span class="co"># Use the block order only for an unlabeled dist object.</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/class.html">inherits</a></span><span class="op">(</span><span class="va">TOM</span>, <span class="st">"dist"</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/NULL.html">is.null</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="va">TOM</span>, <span class="st">"Labels"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">block_ids</span><span class="op">)</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">TOM_mat</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/identical.html">identical</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">net</span><span class="op">$</span><span class="va">colors</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">plot.mat</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">anyNA</a></span><span class="op">(</span><span class="va">block_ids</span><span class="op">)</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/duplicated.html">anyDuplicated</a></span><span class="op">(</span><span class="va">block_ids</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/dimnames.html">dimnames</a></span><span class="op">(</span><span class="va">TOM_mat</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">block_ids</span>, <span class="va">block_ids</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
 <span></span>
-<span><span class="va">trans_TOM</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/trans_TOM_in_WGCNA.html">trans_TOM_in_WGCNA</a></span><span class="op">(</span><span class="va">TOM_mat</span>, <span class="va">plot.mat</span>, top_k <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">net</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">readRDS</a></span><span class="op">(</span>file <span class="op">=</span> <span class="st">"./Input/net.Rds"</span><span class="op">)</span></span>
+<span><span class="co"># Select the matching columns before keeping each feature's strongest link.</span></span>
+<span><span class="va">block_mat</span> <span class="op">&lt;-</span> <span class="va">plot.mat</span><span class="op">[</span>, <span class="va">block_ids</span>, drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
+<span><span class="va">trans_TOM</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/trans_TOM_in_WGCNA.html">trans_TOM_in_WGCNA</a></span><span class="op">(</span><span class="va">TOM_mat</span>, <span class="va">block_mat</span>, top_k <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">module</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
-<span>  ID <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">net</span><span class="op">$</span><span class="va">colors</span><span class="op">)</span>,</span>
-<span>  Module <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html">as.character</a></span><span class="op">(</span><span class="va">net</span><span class="op">$</span><span class="va">colors</span><span class="op">)</span></span>
+<span>  ID <span class="op">=</span> <span class="va">block_ids</span>,</span>
+<span>  Module <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html">as.character</a></span><span class="op">(</span><span class="va">net</span><span class="op">$</span><span class="va">colors</span><span class="op">[</span><span class="va">block_ids</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">id</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
-<span>  ID <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sort.html">sort</a></span><span class="op">(</span><span class="va">net</span><span class="op">$</span><span class="va">colors</span><span class="op">)</span><span class="op">)</span></span>
+<span>  ID <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sort.html">sort</a></span><span class="op">(</span><span class="va">net</span><span class="op">$</span><span class="va">colors</span><span class="op">[</span><span class="va">block_ids</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">obj</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_wgcna.html">build_graph_from_wgcna</a></span><span class="op">(</span></span>
@@ -353,23 +371,23 @@
 ## 2  1075  1272  0.246
 ## 3    93  1066  0.132
 ## # ℹ 4,780 more rows</code></pre>
-<div class="sourceCode" id="cb660"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb654"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
 <span>  graph_obj <span class="op">=</span> <span class="va">obj</span>,</span>
-<span>  layout <span class="op">=</span> <span class="st">"WGCNA"</span>,  <span class="co"># 使用 WGCNA 布局</span></span>
-<span>  layout.module <span class="op">=</span> <span class="st">"order"</span>,  <span class="co"># 或其他选项</span></span>
-<span>  group.by <span class="op">=</span> <span class="st">"Modularity"</span>,</span>
-<span>  fill.by <span class="op">=</span> <span class="st">"Modularity"</span>,</span>
+<span>  layout <span class="op">=</span> <span class="st">"WGCNA"</span>,</span>
+<span>  layout_module <span class="op">=</span> <span class="st">"order"</span>,</span>
+<span>  group_by <span class="op">=</span> <span class="st">"Modularity"</span>,</span>
+<span>  node_fill <span class="op">=</span> <span class="st">"Modularity"</span>,</span>
 <span>  center <span class="op">=</span> <span class="cn">F</span>,</span>
 <span>  shrink <span class="op">=</span> <span class="fl">0.95</span>,</span>
-<span>  jitter <span class="op">=</span> <span class="cn">F</span>,</span>
-<span>  jitter_sd <span class="op">=</span> <span class="fl">1.5</span>,</span>
-<span>  pointsize <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>,<span class="fl">2</span><span class="op">)</span>,</span>
+<span>  node_jitter <span class="op">=</span> <span class="cn">F</span>,</span>
+<span>  node_jitter_sd <span class="op">=</span> <span class="fl">1.5</span>,</span>
+<span>  node_size_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>,<span class="fl">2</span><span class="op">)</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">1</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">p</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-136-1.png" alt="" width="960" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/wgcna-layout-1.png" alt="" width="960" style="display: block; margin: auto;"></div>
 
 </div>
 </div>
@@ -399,7 +417,7 @@
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-06-03.</p>
+    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-12-26.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

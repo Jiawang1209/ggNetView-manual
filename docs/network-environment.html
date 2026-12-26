@@ -7,7 +7,7 @@
 <title>Chapter 10 Network &amp; Environment | ggNetView manual documentation</title>
 <meta name="author" content="Yue Liu">
 <meta name="description" content="Load R Package library(tidyverse)  # data manipulation / piping utilities library(ggNetView)  # graph builders + info-extraction helpers Example data # Built-in example datasets shipped with...">
-<meta name="generator" content="bookdown 0.45 with bs4_book()">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
 <meta property="og:title" content="Chapter 10 Network &amp; Environment | ggNetView manual documentation">
 <meta property="og:type" content="book">
 <meta property="og:description" content="Load R Package library(tidyverse)  # data manipulation / piping utilities library(ggNetView)  # graph builders + info-extraction helpers Example data # Built-in example datasets shipped with...">
@@ -69,13 +69,13 @@
 <blockquote>
 <p>Load R Package</p>
 </blockquote>
-<div class="sourceCode" id="cb603"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb596"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span>   <span class="co"># data manipulation / piping utilities</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span>   <span class="co"># graph builders + info-extraction helpers</span></span></code></pre></div>
 <blockquote>
 <p>Example data</p>
 </blockquote>
-<div class="sourceCode" id="cb604"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb597"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Built-in example datasets shipped with ggNetView:</span></span>
 <span><span class="co">#   `Envdf_4st` - environmental table (samples x env variables)</span></span>
 <span><span class="co">#   `Spedf`     - species/feature table (samples x species)</span></span>
@@ -86,7 +86,7 @@
 <h2>
 <span class="header-section-number">10.1</span> Network Environment (one core with 4 Envrionment matrix)<a class="anchor" aria-label="anchor" href="#network-environment-one-core-with-4-envrionment-matrix"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb605"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb598"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Plot: 1 central species block + 4 environmental heatmap quadrants ----</span></span>
 <span><span class="co"># `relation_method = "correlation"` means spec-env links are based on</span></span>
 <span><span class="co"># correlations (psych::corr.test) rather than community distance / mantel.</span></span>
@@ -118,19 +118,19 @@
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## The max module in network is 2 we use the 2  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb607"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb600"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">out1</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "list"</code></pre>
-<div class="sourceCode" id="cb609"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb602"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">out1</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 3</code></pre>
-<div class="sourceCode" id="cb611"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb604"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out1</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>   <span class="co"># gglink_heatmaps() returns a list of ggplot variants; [[1]] = the default view</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-125-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb612"><pre class="downlit sourceCode r">
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-124-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb605"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out1</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span>   <span class="co"># the 2nd ggplot variant (different style — legend / annotation layer)</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-125-2.png" alt="" width="768" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb613"><pre class="downlit sourceCode r">
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-124-2.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb606"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">out1</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##         ID Type  Correlation     Pvalue p_signif spec_block env_block
 ## 1 Callvulg  N_1  0.194775914 0.36174639              Spec01     Env01
@@ -151,7 +151,7 @@
 <h2>
 <span class="header-section-number">10.2</span> Network Environment (one core with 3 Environment matrix)<a class="anchor" aria-label="anchor" href="#network-environment-one-core-with-3-environment-matrix"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb615"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb608"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Plot: 1 central species block + 3 environmental heatmap quadrants ----</span></span>
 <span><span class="co"># Like the 4-quadrant version, but with Env02 dropped and custom styling:</span></span>
 <span><span class="co">#   - drop_nonsig = TRUE     : hide non-significant spec-env links</span></span>
@@ -189,13 +189,13 @@
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## The max module in network is 2 we use the 2  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb617"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb610"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>   <span class="co"># default view (1st ggplot variant from the returned list)</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-126-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb618"><pre class="downlit sourceCode r">
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-125-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb611"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>   <span class="co"># NOTE: duplicate of the line above — same plot; can be removed</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-126-2.png" alt="" width="768" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb619"><pre class="downlit sourceCode r">
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-125-2.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb612"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">out2</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>   <span class="co"># the 3rd ggplot variant (different style/annotation)</span></span></code></pre></div>
 <pre><code>##         ID Type  Correlation     Pvalue p_signif spec_block env_block
 ## 1 Callvulg  N_1  0.194775914 0.36174639              Spec01     Env01
@@ -216,7 +216,7 @@
 <h2>
 <span class="header-section-number">10.3</span> Network Environment (one core with 4 Envrionment matrix)<a class="anchor" aria-label="anchor" href="#network-environment-one-core-with-4-envrionment-matrix-1"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb621"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb614"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Plot: 1 central species block + 4 environmental heatmap quadrants ----</span></span>
 <span><span class="co"># `gglink_heatmaps()` puts a central species network in the middle, surrounds</span></span>
 <span><span class="co"># it with one env-env heatmap per "quadrant", and draws spec-env correlation</span></span>
@@ -265,15 +265,15 @@
 <span>  CorePointFill      <span class="op">=</span> <span class="st">"#e7298a"</span>         <span class="co"># fill colour of the central species nodes</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## The max module in network is 3 we use the 3  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb623"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb616"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p0</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>   <span class="co"># gglink_heatmaps() returns a list of ggplot variants; [[1]] = the default view</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-127-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-126-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
 </div>
 <div id="network-environment-two-core" class="section level2" number="10.4">
 <h2>
 <span class="header-section-number">10.4</span> Network Environment (two core)<a class="anchor" aria-label="anchor" href="#network-environment-two-core"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb624"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb617"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Plot: 2 central species blocks, each with its own layout shape ----</span></span>
 <span><span class="co"># `spec_select` now has 2 entries -&gt; 2 central networks placed on the anchor frame.</span></span>
 <span><span class="co"># `spec_layout` gives one shape per block: first block circular outline, second square.</span></span>
@@ -323,15 +323,15 @@
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## The max module in network is 3 we use the 3  modules for next analysis
 ## The max module in network is 3 we use the 3  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb626"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb619"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span>   <span class="co"># take the 2nd element from the return list (different ggplot variant)</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-128-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-127-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
 </div>
 <div id="network-environment-three-core" class="section level2" number="10.5">
 <h2>
 <span class="header-section-number">10.5</span> Network Environment (three core)<a class="anchor" aria-label="anchor" href="#network-environment-three-core"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb627"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb620"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Plot 2: THREE central species blocks + restricted spec-env comparisons ----</span></span>
 <span><span class="co"># - 3 spec blocks, each with a different layout shape.</span></span>
 <span><span class="co"># - `comparisons_groups` restricts which (env_block, spec_block) pairs get linked</span></span>
@@ -391,15 +391,15 @@
 <pre><code>## The max module in network is 3 we use the 3  modules for next analysis
 ## The max module in network is 3 we use the 3  modules for next analysis</code></pre>
 <pre><code>## The max module in network is 2 we use the 2  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb630"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb623"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-129-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-128-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
 </div>
 <div id="mantel-test-and-drop_nonsig-t" class="section level2" number="10.6">
 <h2>
 <span class="header-section-number">10.6</span> Mantel test and drop_nonsig = T<a class="anchor" aria-label="anchor" href="#mantel-test-and-drop_nonsig-t"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb631"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb624"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/gglink_heatmaps.html">gglink_heatmaps</a></span><span class="op">(</span></span>
 <span>  <span class="co"># ---- Data input ----</span></span>
 <span>  env  <span class="op">=</span> <span class="va">Envdf_4st</span>,                          <span class="co"># environmental data frame: one column per env variable</span></span>
@@ -517,24 +517,24 @@
 <span>                    <span class="st">"#b2182b"</span>, <span class="st">"#b2182b"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## `spec_collapse = TRUE` collapses each spec block into one point; in the current mode (relation_method = 'mantel', mantel_kind = 'col_vs_col') link sources are per spec column, so all column-level links from a block will originate from the same collapsed point. Consider `relation_method = 'mantel'` + `mantel_kind = 'block_vs_col'` for a one-line-per-block visualisation.</code></pre>
-<div class="sourceCode" id="cb633"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb626"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p2</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span>   <span class="co"># curved-line connection version</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-130-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb634"><pre class="downlit sourceCode r">
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-129-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb627"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">p2</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##         ID Type Correlation Pvalue spec_block env_block p_signif method
-## 1 Callvulg  N_1  0.01289455  0.382     Spec01     Env01          mantel
-## 2 Empenigr  N_1  0.01959886  0.350     Spec01     Env01          mantel
-## 3 Rhodtome  N_1 -0.15248826  0.893     Spec01     Env01          mantel
-## 4 Vaccmyrt  N_1 -0.02514002  0.528     Spec01     Env01          mantel
-## 5 Vaccviti  N_1  0.07366673  0.230     Spec01     Env01          mantel
-## 6 Pinusylv  N_1  0.12714109  0.161     Spec01     Env01          mantel</code></pre>
+## 1 Callvulg  N_1  0.01289455  0.951     Spec01     Env01          mantel
+## 2 Empenigr  N_1  0.01959886  0.817     Spec01     Env01          mantel
+## 3 Rhodtome  N_1 -0.15248826  0.223     Spec01     Env01          mantel
+## 4 Vaccmyrt  N_1 -0.02514002  0.854     Spec01     Env01          mantel
+## 5 Vaccviti  N_1  0.07366673  0.449     Spec01     Env01          mantel
+## 6 Pinusylv  N_1  0.12714109  0.336     Spec01     Env01          mantel</code></pre>
 </div>
 <div id="network-environment-multi-core" class="section level2" number="10.7">
 <h2>
 <span class="header-section-number">10.7</span> Network Environment (multi-core)<a class="anchor" aria-label="anchor" href="#network-environment-multi-core"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb636"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb629"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/gglink_heatmaps.html">gglink_heatmaps</a></span><span class="op">(</span></span>
 <span>  <span class="co"># ---- Data input ----</span></span>
 <span>  env                <span class="op">=</span> <span class="va">Envdf_4st</span>,            <span class="co"># environmental data frame: one column per env variable</span></span>
@@ -638,15 +638,15 @@
 <pre><code>## The max module in network is 2 we use the 2  modules for next analysis
 ## The max module in network is 2 we use the 2  modules for next analysis</code></pre>
 <pre><code>## The max module in network is 3 we use the 3  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb642"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb635"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>   <span class="co"># take the 1st element: the straight-line version of the plot</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-131-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-130-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
 </div>
 <div id="network-environment-combine-core-to-one-point" class="section level2" number="10.8">
 <h2>
 <span class="header-section-number">10.8</span> Network Environment (combine-core to one point)<a class="anchor" aria-label="anchor" href="#network-environment-combine-core-to-one-point"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb643"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb636"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/gglink_heatmaps.html">gglink_heatmaps</a></span><span class="op">(</span></span>
 <span>  <span class="co"># ---- Data input ----</span></span>
 <span>  env                <span class="op">=</span> <span class="va">Envdf_4st</span>,            <span class="co"># environmental data frame: one column per env variable</span></span>
@@ -760,15 +760,15 @@
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## `spec_collapse = TRUE` collapses each spec block into one point; in the current mode (relation_method = 'mantel', mantel_kind = 'col_vs_col') link sources are per spec column, so all column-level links from a block will originate from the same collapsed point. Consider `relation_method = 'mantel'` + `mantel_kind = 'block_vs_col'` for a one-line-per-block visualisation.</code></pre>
 <pre><code>## `distance = -3` is negative; the env heatmaps will be pulled inward and may overlap the central point group. If a heatmap anchor becomes &lt;= 0 you will get a warning and the corresponding heatmap may flip to the opposite side -- use a less negative value if that happens.</code></pre>
-<div class="sourceCode" id="cb646"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb639"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-132-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-131-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
 </div>
 <div id="change-group-angle" class="section level2" number="10.9">
 <h2>
 <span class="header-section-number">10.9</span> Change group angle<a class="anchor" aria-label="anchor" href="#change-group-angle"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb647"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb640"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/gglink_heatmaps.html">gglink_heatmaps</a></span><span class="op">(</span></span>
 <span>  <span class="co"># ---- Data input ----</span></span>
 <span>  env                <span class="op">=</span> <span class="va">Envdf_4st</span>,            <span class="co"># environmental data frame: one column per env variable</span></span>
@@ -887,9 +887,9 @@
 ## least one heatmap anchor became &lt;= 0. The corresponding heatmap will flip to
 ## the opposite side or collapse onto the origin. Try a larger (less negative)
 ## `distance`.</code></pre>
-<div class="sourceCode" id="cb651"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb644"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p3</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-133-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-132-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
 
 </div>
 </div>
@@ -926,7 +926,7 @@
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-06-03.</p>
+    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-12-26.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

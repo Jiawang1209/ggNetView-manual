@@ -7,7 +7,7 @@
 <title>Chapter 9 Multi-Network and comparison | ggNetView manual documentation</title>
 <meta name="author" content="Yue Liu">
 <meta name="description" content="Load R Package library(tidyverse)  # data manipulation / piping utilities library(ggNetView)  # graph builders + info-extraction helpers Example data # Access built-in example datasets in...">
-<meta name="generator" content="bookdown 0.45 with bs4_book()">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
 <meta property="og:title" content="Chapter 9 Multi-Network and comparison | ggNetView manual documentation">
 <meta property="og:type" content="book">
 <meta property="og:description" content="Load R Package library(tidyverse)  # data manipulation / piping utilities library(ggNetView)  # graph builders + info-extraction helpers Example data # Access built-in example datasets in...">
@@ -69,13 +69,13 @@
 <blockquote>
 <p>Load R Package</p>
 </blockquote>
-<div class="sourceCode" id="cb555"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb545"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span>   <span class="co"># data manipulation / piping utilities</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span>   <span class="co"># graph builders + info-extraction helpers</span></span></code></pre></div>
 <blockquote>
 <p>Example data</p>
 </blockquote>
-<div class="sourceCode" id="cb556"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb546"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Access built-in example datasets in ggNetView</span></span>
 <span></span>
 <span><span class="co"># ---- Dataset 1: Relative abundance table of rarefied ASVs/OTUs ----</span></span>
@@ -83,7 +83,7 @@
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_rare_relative"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">otu_rare_relative</span><span class="op">)</span>  <span class="co"># Check matrix dimensions: n_features x n_samples </span></span></code></pre></div>
 <pre><code>## [1] 2859   18</code></pre>
-<div class="sourceCode" id="cb558"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb548"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">otu_rare_relative</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span> <span class="co"># Preview first 5 rows x 5 cols to confirm data layout</span></span></code></pre></div>
 <pre><code>##              KO1        KO2        KO3        KO4        KO5
 ## ASV_1 0.03306667 0.05453333 0.02013333 0.03613333 0.02686667
@@ -91,14 +91,14 @@
 ## ASV_3 0.01733333 0.01296667 0.02290000 0.02336667 0.03106667
 ## ASV_4 0.04266667 0.01093333 0.01416667 0.01933333 0.03346667
 ## ASV_6 0.02646667 0.01856667 0.02110000 0.02353333 0.03806667</code></pre>
-<div class="sourceCode" id="cb560"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb550"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Dataset 2: Taxonomic annotation table for ASVs/OTUs ----</span></span>
 <span><span class="co"># Rows = ASVs/OTUs (row names should match the abundance table above)</span></span>
 <span><span class="co"># Columns = taxonomic ranks (Kingdom ~ Species, etc.)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"tax_tab"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">tax_tab</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 2859    8</code></pre>
-<div class="sourceCode" id="cb562"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb552"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tax_tab</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>## # A tibble: 5 × 5
 ##   OTUID  Kingdom  Phylum          Class          Order            
@@ -108,7 +108,7 @@
 ## 3 ASV_31 Bacteria Actinobacteria  Actinobacteria Actinomycetales  
 ## 4 ASV_27 Archaea  Thaumarchaeota  Unassigned     Nitrososphaerales
 ## 5 ASV_9  Bacteria Unassigned      Unassigned     Unassigned</code></pre>
-<div class="sourceCode" id="cb564"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb554"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Dataset 3: Sample metadata ----</span></span>
 <span><span class="co"># Rows = samples (sample IDs should match colnames of `otu_rare_relative`)</span></span>
 <span><span class="co"># Columns = experimental grouping variables (e.g. treatment, time point, site)</span></span>
@@ -137,11 +137,11 @@
 <h2>
 <span class="header-section-number">9.1</span> Comparison of multi-sample networks<a class="anchor" aria-label="anchor" href="#comparison-of-multi-sample-networks"><i class="fas fa-link"></i></a>
 </h2>
-<div id="layout-gephi-scale-false" class="section level3" number="9.1.1">
+<div id="layout-gephi-scale_groups-false" class="section level3" number="9.1.1">
 <h3>
-<span class="header-section-number">9.1.1</span> layout = “gephi”, scale = FALSE<a class="anchor" aria-label="anchor" href="#layout-gephi-scale-false"><i class="fas fa-link"></i></a>
+<span class="header-section-number">9.1.1</span> layout = “gephi”, scale_groups = FALSE<a class="anchor" aria-label="anchor" href="#layout-gephi-scale_groups-false"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb566"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb556"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Multi-network "linked" view (no per-group scale normalisation) ----</span></span>
 <span><span class="co"># `ggNetView_multi_link()` builds ONE network per group (defined by `group_info`),</span></span>
 <span><span class="co"># lays each one out independently, and places all sub-networks on a circular</span></span>
@@ -156,14 +156,14 @@
 <span>  cor.method       <span class="op">=</span> <span class="st">"pearson"</span>,         <span class="co"># Pearson correlation</span></span>
 <span>  proc             <span class="op">=</span> <span class="st">"BH"</span>,              <span class="co"># multiple-testing correction (Benjamini-Hochberg)</span></span>
 <span>  module.method    <span class="op">=</span> <span class="st">"Fast_greedy"</span>,     <span class="co"># community detection per sub-network</span></span>
-<span>  layout.module    <span class="op">=</span> <span class="st">"adjacent"</span>,        <span class="co"># neighbouring modules placed close together</span></span>
+<span>  layout_module    <span class="op">=</span> <span class="st">"adjacent"</span>,        <span class="co"># keep nodes from the same module together</span></span>
 <span>  center           <span class="op">=</span> <span class="cn">T</span>,                 <span class="co"># pull a node toward the centre of each sub-layout</span></span>
 <span>  top_modules      <span class="op">=</span> <span class="fl">15</span>,                <span class="co"># keep top-15 modules per sub-network; rest -&gt; "Others"</span></span>
 <span>  layout           <span class="op">=</span> <span class="st">"gephi"</span>,           <span class="co"># global node-positioning algorithm per sub-network</span></span>
 <span>  shrink           <span class="op">=</span> <span class="fl">0.5</span>,               <span class="co"># shrink each sub-network inward (smaller = more compact)</span></span>
-<span>  scale            <span class="op">=</span> <span class="cn">F</span>,                 <span class="co"># do NOT normalise each group to a common scale -&gt; sub-networks keep their native size differences</span></span>
-<span>  jitter           <span class="op">=</span> <span class="cn">T</span>,                 <span class="co"># jitter node positions slightly to reduce overlap</span></span>
-<span>  jitter_sd        <span class="op">=</span> <span class="fl">0.3</span>,               <span class="co"># SD of the jitter (bigger -&gt; more spread)</span></span>
+<span>  scale_groups     <span class="op">=</span> <span class="cn">F</span>,                 <span class="co"># do NOT normalise each group to a common scale -&gt; sub-networks keep their native size differences</span></span>
+<span>  node_jitter      <span class="op">=</span> <span class="cn">T</span>,                 <span class="co"># jitter node positions slightly to reduce overlap</span></span>
+<span>  node_jitter_sd   <span class="op">=</span> <span class="fl">0.3</span>,               <span class="co"># SD of the jitter (bigger -&gt; more spread)</span></span>
 <span>  anchor_dist      <span class="op">=</span> <span class="fl">30</span>,                 <span class="co"># distance between groups on the outer anchor circle</span></span>
 <span>  seed             <span class="op">=</span> <span class="fl">1115</span>,              <span class="co"># fix RNG for reproducibility</span></span>
 <span>  orientation      <span class="op">=</span> <span class="st">"up"</span>,              <span class="co"># frame orientation; one of "up"/"down"/"left"/"right"</span></span>
@@ -173,38 +173,45 @@
 ## Adding another scale for size, which will replace the existing scale.
 ## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.</code></pre>
-<div class="sourceCode" id="cb568"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb558"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p1</span> <span class="op">&lt;-</span> <span class="va">out1</span><span class="op">[[</span><span class="st">"p"</span><span class="op">]</span><span class="op">]</span>   <span class="co"># the assembled ggplot object</span></span>
 <span><span class="va">p1</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-110-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb569"><pre class="downlit sourceCode r">
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-109-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb559"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out1</span><span class="op">$</span><span class="va">info</span>           <span class="co"># auxiliary table: per-group node/edge counts, module info, etc.</span></span></code></pre></div>
-<pre><code>## # A tibble: 22 × 11
+<pre><code>## # A tibble: 18 × 11
 ##    modA   modB   overlap sizeA sizeB overlap_coef  pvalue   FDR Group    GroupA
 ##    &lt;chr&gt;  &lt;chr&gt;    &lt;int&gt; &lt;int&gt; &lt;int&gt;        &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt; 
-##  1 15     1            2     6    14        0.333 0.0140  0.776 KO_to_OE KO    
-##  2 16     3            2    19     8        0.25  0.0450  1     KO_to_OE KO    
-##  3 52     6            1     4     3        0.333 0.0280  0.895 KO_to_OE KO    
-##  4 4      8            2    16     6        0.333 0.0182  0.776 KO_to_OE KO    
-##  5 3      9            2    22     3        0.667 0.00741 0.633 KO_to_OE KO    
-##  6 7      9            1     4     3        0.333 0.0280  0.895 KO_to_OE KO    
-##  7 3      12           2    22     3        0.667 0.00741 0.633 KO_to_OE KO    
-##  8 1      15           2    32     3        0.667 0.0157  0.776 KO_to_OE KO    
-##  9 Others Others     224   263   342        0.852 0.00109 0.279 KO_to_OE KO    
-## 10 16     1            4    29    28        0.143 0.0415  1     KO_to_WT KO    
-## # ℹ 12 more rows
+##  1 1      3            2    15     7        0.286 0.0307  1     KO_to_OE KO    
+##  2 49     6            1     4     3        0.333 0.0333  1     KO_to_OE KO    
+##  3 2      8            2    20     3        0.667 0.00867 0.984 KO_to_OE KO    
+##  4 7      8            1     4     3        0.333 0.0333  1     KO_to_OE KO    
+##  5 11     9            2    13     5        0.4   0.0115  0.984 KO_to_OE KO    
+##  6 49     11           1     4     4        0.25  0.0443  1     KO_to_OE KO    
+##  7 5      15           2    29     3        0.667 0.0182  1     KO_to_OE KO    
+##  8 Others Others     179   219   276        0.817 0.00896 0.984 KO_to_OE KO    
+##  9 1      55           4    28    27        0.148 0.0452  1     KO_to_WT KO    
+## 10 2      2            4    30    22        0.182 0.0286  1     KO_to_WT KO    
+## 11 97     2            2     8    22        0.25  0.0387  1     KO_to_WT KO    
+## 12 1      1            5    28    24        0.208 0.00568 0.647 KO_to_WT KO    
+## 13 4      4            2    18    11        0.182 0.0488  1     KO_to_WT KO    
+## 14 3      6            2    18     8        0.25  0.0264  1     KO_to_WT KO    
+## 15 8      16           2    11     7        0.286 0.00759 0.647 KO_to_WT KO    
+## 16 Others Others     231   309   378        0.748 0.00660 0.647 KO_to_WT KO    
+## 17 3      55           2     6    12        0.333 0.0233  1     OE_to_WT OE    
+## 18 9      9            1     3     2        0.5   0.0215  1     OE_to_WT OE    
 ## # ℹ 1 more variable: GroupB &lt;chr&gt;</code></pre>
 </div>
-<div id="layout-gephi-scale-true" class="section level3" number="9.1.2">
+<div id="layout-gephi-scale_groups-true" class="section level3" number="9.1.2">
 <h3>
-<span class="header-section-number">9.1.2</span> layout = “gephi”, scale = TRUE<a class="anchor" aria-label="anchor" href="#layout-gephi-scale-true"><i class="fas fa-link"></i></a>
+<span class="header-section-number">9.1.2</span> layout = “gephi”, scale_groups = TRUE<a class="anchor" aria-label="anchor" href="#layout-gephi-scale_groups-true"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb571"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb561"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">####----Plot2----####</span></span>
-<span><span class="co"># ---- Same setup but with `scale = TRUE` -&gt; each group normalised to a common size ----</span></span>
+<span><span class="co"># ---- Same setup but with `scale_groups = TRUE` -&gt; each group normalised to a common size ----</span></span>
 <span><span class="co"># Useful when groups have very different network sizes and you want them</span></span>
-<span><span class="co"># visually comparable side-by-side. With `scale = TRUE` the native size</span></span>
-<span><span class="co"># differences are removed, so jitter_sd is also reduced (0.01) accordingly.</span></span>
+<span><span class="co"># visually comparable side-by-side. With `scale_groups = TRUE` the native size</span></span>
+<span><span class="co"># differences are removed, so node_jitter_sd is also reduced (0.01) accordingly.</span></span>
 <span><span class="va">out2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView_multi_link.html">ggNetView_multi_link</a></span><span class="op">(</span></span>
 <span>  mat              <span class="op">=</span> <span class="va">otu_rare_relative</span>,</span>
 <span>  group_info       <span class="op">=</span> <span class="va">otu_sample</span>,</span>
@@ -215,14 +222,14 @@
 <span>  cor.method       <span class="op">=</span> <span class="st">"pearson"</span>,</span>
 <span>  proc             <span class="op">=</span> <span class="st">"BH"</span>,</span>
 <span>  module.method    <span class="op">=</span> <span class="st">"Fast_greedy"</span>,</span>
-<span>  layout.module    <span class="op">=</span> <span class="st">"adjacent"</span>,</span>
+<span>  layout_module    <span class="op">=</span> <span class="st">"adjacent"</span>,</span>
 <span>  center           <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  top_modules      <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  layout           <span class="op">=</span> <span class="st">"gephi"</span>,</span>
 <span>  shrink           <span class="op">=</span> <span class="fl">0.5</span>,</span>
-<span>  scale            <span class="op">=</span> <span class="cn">T</span>,                 <span class="co"># normalise each group to a comparable coordinate scale</span></span>
-<span>  jitter           <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  jitter_sd        <span class="op">=</span> <span class="fl">0.01</span>,              <span class="co"># smaller jitter — sub-networks are already on a unified scale</span></span>
+<span>  scale_groups     <span class="op">=</span> <span class="cn">T</span>,                 <span class="co"># normalise each group to a comparable coordinate scale</span></span>
+<span>  node_jitter      <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  node_jitter_sd   <span class="op">=</span> <span class="fl">0.01</span>,              <span class="co"># smaller jitter — sub-networks are already on a unified scale</span></span>
 <span>  anchor_dist      <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  seed             <span class="op">=</span> <span class="fl">1115</span>,</span>
 <span>  orientation      <span class="op">=</span> <span class="st">"up"</span>,</span>
@@ -232,19 +239,20 @@
 ## Adding another scale for size, which will replace the existing scale.
 ## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.</code></pre>
-<div class="sourceCode" id="cb573"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb563"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="va">out2</span><span class="op">[[</span><span class="st">"p"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="va">p2</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-111-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
-<blockquote>
-<p>add_group_outer = TRUE</p>
-</blockquote>
-<div class="sourceCode" id="cb574"><pre class="downlit sourceCode r">
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-110-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div id="gephi-with-a-network-outline" class="section level4" number="9.1.2.1">
+<h4>
+<span class="header-section-number">9.1.2.1</span> Gephi with a network outline<a class="anchor" aria-label="anchor" href="#gephi-with-a-network-outline"><i class="fas fa-link"></i></a>
+</h4>
+<div class="sourceCode" id="cb564"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">####----Plot2----####</span></span>
-<span><span class="co"># ---- Same setup but with `scale = TRUE` -&gt; each group normalised to a common size ----</span></span>
+<span><span class="co"># ---- Same setup but with `scale_groups = TRUE` -&gt; each group normalised to a common size ----</span></span>
 <span><span class="co"># Useful when groups have very different network sizes and you want them</span></span>
-<span><span class="co"># visually comparable side-by-side. With `scale = TRUE` the native size</span></span>
-<span><span class="co"># differences are removed, so jitter_sd is also reduced (0.01) accordingly.</span></span>
+<span><span class="co"># visually comparable side-by-side. With `scale_groups = TRUE` the native size</span></span>
+<span><span class="co"># differences are removed, so node_jitter_sd is also reduced (0.01) accordingly.</span></span>
 <span><span class="va">out3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView_multi_link.html">ggNetView_multi_link</a></span><span class="op">(</span></span>
 <span>  mat              <span class="op">=</span> <span class="va">otu_rare_relative</span>,</span>
 <span>  group_info       <span class="op">=</span> <span class="va">otu_sample</span>,</span>
@@ -255,34 +263,62 @@
 <span>  cor.method       <span class="op">=</span> <span class="st">"pearson"</span>,</span>
 <span>  proc             <span class="op">=</span> <span class="st">"BH"</span>,</span>
 <span>  module.method    <span class="op">=</span> <span class="st">"Fast_greedy"</span>,</span>
-<span>  layout.module    <span class="op">=</span> <span class="st">"adjacent"</span>,</span>
+<span>  layout_module    <span class="op">=</span> <span class="st">"adjacent"</span>,</span>
 <span>  center           <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  top_modules      <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  layout           <span class="op">=</span> <span class="st">"gephi"</span>,</span>
 <span>  shrink           <span class="op">=</span> <span class="fl">0.5</span>,</span>
-<span>  scale            <span class="op">=</span> <span class="cn">T</span>,                 <span class="co"># normalise each group to a comparable coordinate scale</span></span>
-<span>  jitter           <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  jitter_sd        <span class="op">=</span> <span class="fl">0.01</span>,              <span class="co"># smaller jitter — sub-networks are already on a unified scale</span></span>
+<span>  scale_groups     <span class="op">=</span> <span class="cn">T</span>,                 <span class="co"># normalise each group to a comparable coordinate scale</span></span>
+<span>  node_jitter      <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  node_jitter_sd   <span class="op">=</span> <span class="fl">0.01</span>,              <span class="co"># smaller jitter — sub-networks are already on a unified scale</span></span>
 <span>  anchor_dist      <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  seed             <span class="op">=</span> <span class="fl">1115</span>,</span>
 <span>  orientation      <span class="op">=</span> <span class="st">"up"</span>,</span>
 <span>  angle            <span class="op">=</span> <span class="fl">0</span>,</span>
-<span>  add_group_outer <span class="op">=</span> <span class="cn">T</span></span>
+<span>  network_outline <span class="op">=</span> <span class="cn">T</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.
 ## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.</code></pre>
-<div class="sourceCode" id="cb576"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb566"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p3</span> <span class="op">&lt;-</span> <span class="va">out3</span><span class="op">[[</span><span class="st">"p"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="va">p3</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-112-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-111-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
 </div>
-<div id="layout-circular_modules_equal_gephi_layout" class="section level3" number="9.1.3">
+</div>
+<div id="multi-pack" class="section level3" number="9.1.3">
 <h3>
-<span class="header-section-number">9.1.3</span> layout = “circular_modules_equal_gephi_layout”<a class="anchor" aria-label="anchor" href="#layout-circular_modules_equal_gephi_layout"><i class="fas fa-link"></i></a>
+<span class="header-section-number">9.1.3</span> Pack with adjacent modules<a class="anchor" aria-label="anchor" href="#multi-pack"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb577"><pre class="downlit sourceCode r">
+<p>Reuse the group networks in <code>out3$graph</code> to compare their layouts without recomputing correlations. The group outlines, spacing and module assignments stay the same.</p>
+<div class="sourceCode" id="cb567"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">out_pack</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView_multi_link.html">ggNetView_multi_link</a></span><span class="op">(</span></span>
+<span>  graph_obj_list <span class="op">=</span> <span class="va">out3</span><span class="op">$</span><span class="va">graph</span>,</span>
+<span>  layout <span class="op">=</span> <span class="st">"pack"</span>,</span>
+<span>  layout_module <span class="op">=</span> <span class="st">"adjacent"</span>,</span>
+<span>  center <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  shrink <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>  scale_groups <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  node_jitter <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  node_jitter_sd <span class="op">=</span> <span class="fl">0.01</span>,</span>
+<span>  anchor_dist <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  network_outline <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  seed <span class="op">=</span> <span class="fl">1115</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Scale for size is already present.
+## Adding another scale for size, which will replace the existing scale.
+## Scale for size is already present.
+## Adding another scale for size, which will replace the existing scale.</code></pre>
+<div class="sourceCode" id="cb569"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">out_pack</span><span class="op">$</span><span class="va">p</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/multi-pack-adjacent-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+</div>
+<div id="layout-circular_modules_equal_gephi_layout" class="section level3" number="9.1.4">
+<h3>
+<span class="header-section-number">9.1.4</span> layout = “circular_modules_equal_gephi_layout”<a class="anchor" aria-label="anchor" href="#layout-circular_modules_equal_gephi_layout"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb570"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Circular-modules layout: nodes within each module on equal arcs ----</span></span>
 <span><span class="co"># Better than "gephi" when you want module structure to dominate the picture.</span></span>
 <span><span class="co"># `link_level = "Node"`: cross-group links are drawn between individual NODES.</span></span>
@@ -297,35 +333,35 @@
 <span>  proc                <span class="op">=</span> <span class="st">"BH"</span>,</span>
 <span>  module.method       <span class="op">=</span> <span class="st">"Fast_greedy"</span>,</span>
 <span>  layout              <span class="op">=</span> <span class="st">"circular_modules_equal_gephi_layout"</span>, <span class="co"># per-sub-network layout</span></span>
-<span>  layout.module       <span class="op">=</span> <span class="st">"order"</span>,        <span class="co"># modules placed in a fixed order (not random/adjacent)</span></span>
+<span>  layout_module       <span class="op">=</span> <span class="st">"order"</span>,        <span class="co"># modules placed in a fixed order (not random/adjacent)</span></span>
 <span>  top_modules         <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  scale_groups        <span class="op">=</span> <span class="cn">T</span>,              <span class="co"># normalise each group to a comparable scale</span></span>
-<span>  add_outer           <span class="op">=</span> <span class="st">"circle"</span>,       <span class="co"># outer frame style; "circle" / "manual" / etc.</span></span>
+<span>  module_outline      <span class="op">=</span> <span class="st">"circle"</span>,       <span class="co"># outer frame style; "circle" / "manual" / etc.</span></span>
 <span>  r                   <span class="op">=</span> <span class="fl">5</span>,              <span class="co"># radius of each per-group sub-network</span></span>
-<span>  jitter              <span class="op">=</span> <span class="cn">F</span>,              <span class="co"># don't jitter nodes</span></span>
+<span>  node_jitter         <span class="op">=</span> <span class="cn">F</span>,              <span class="co"># don't jitter nodes</span></span>
 <span>  anchor_dist         <span class="op">=</span> <span class="fl">1</span>,              <span class="co"># distance between groups on the anchor frame</span></span>
 <span>  layout_anchor_dist  <span class="op">=</span> <span class="fl">150</span>,            <span class="co"># anchor frame size in the per-sub-network layout</span></span>
 <span>  seed                <span class="op">=</span> <span class="fl">1115</span>,</span>
-<span>  dropOthers          <span class="op">=</span> <span class="cn">T</span>,              <span class="co"># drop the "Others" module before plotting</span></span>
+<span>  drop_others         <span class="op">=</span> <span class="cn">T</span>,              <span class="co"># drop the "Others" module before plotting</span></span>
 <span>  link_level          <span class="op">=</span> <span class="st">"Node"</span>          <span class="co"># connect cross-group items at NODE level</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.
 ## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.</code></pre>
-<div class="sourceCode" id="cb579"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb572"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_multi_link</span> <span class="op">&lt;-</span> <span class="va">out_multi_link</span><span class="op">[[</span><span class="st">"p"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="va">p_multi_link</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-113-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-112-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
 </div>
-<div id="layout-circular_modules_equal_gephi_layout-1" class="section level3" number="9.1.4">
+<div id="layout-circular_modules_equal_gephi_layout-1" class="section level3" number="9.1.5">
 <h3>
-<span class="header-section-number">9.1.4</span> layout = “circular_modules_equal_gephi_layout”<a class="anchor" aria-label="anchor" href="#layout-circular_modules_equal_gephi_layout-1"><i class="fas fa-link"></i></a>
+<span class="header-section-number">9.1.5</span> layout = “circular_modules_equal_gephi_layout”<a class="anchor" aria-label="anchor" href="#layout-circular_modules_equal_gephi_layout-1"><i class="fas fa-link"></i></a>
 </h3>
 <blockquote>
 <p>link_level = “Node”</p>
 </blockquote>
-<div class="sourceCode" id="cb580"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb573"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Duplicate of the previous chunk (kept here for reference) ----</span></span>
 <span><span class="va">out_multi_link</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView_multi_link.html">ggNetView_multi_link</a></span><span class="op">(</span></span>
 <span>  mat                 <span class="op">=</span> <span class="va">otu_rare_relative</span>,</span>
@@ -338,35 +374,35 @@
 <span>  proc                <span class="op">=</span> <span class="st">"BH"</span>,</span>
 <span>  module.method       <span class="op">=</span> <span class="st">"Fast_greedy"</span>,</span>
 <span>  layout              <span class="op">=</span> <span class="st">"circular_modules_equal_gephi_layout"</span>,</span>
-<span>  layout.module       <span class="op">=</span> <span class="st">"order"</span>,</span>
+<span>  layout_module       <span class="op">=</span> <span class="st">"order"</span>,</span>
 <span>  top_modules         <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  scale_groups        <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  add_outer           <span class="op">=</span> <span class="st">"circle"</span>,</span>
+<span>  module_outline      <span class="op">=</span> <span class="st">"circle"</span>,</span>
 <span>  r                   <span class="op">=</span> <span class="fl">5</span>,</span>
-<span>  jitter              <span class="op">=</span> <span class="cn">F</span>,</span>
+<span>  node_jitter         <span class="op">=</span> <span class="cn">F</span>,</span>
 <span>  anchor_dist         <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  layout_anchor_dist  <span class="op">=</span> <span class="fl">150</span>,</span>
 <span>  seed                <span class="op">=</span> <span class="fl">1115</span>,</span>
-<span>  dropOthers          <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  drop_others         <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  link_level          <span class="op">=</span> <span class="st">"Node"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.
 ## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.</code></pre>
-<div class="sourceCode" id="cb582"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb575"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_multi_link</span> <span class="op">&lt;-</span> <span class="va">out_multi_link</span><span class="op">[[</span><span class="st">"p"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="va">p_multi_link</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-114-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-113-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
 </div>
-<div id="layout-circular_modules_equal_gephi_layout-2" class="section level3" number="9.1.5">
+<div id="layout-circular_modules_equal_gephi_layout-2" class="section level3" number="9.1.6">
 <h3>
-<span class="header-section-number">9.1.5</span> layout = “circular_modules_equal_gephi_layout”<a class="anchor" aria-label="anchor" href="#layout-circular_modules_equal_gephi_layout-2"><i class="fas fa-link"></i></a>
+<span class="header-section-number">9.1.6</span> layout = “circular_modules_equal_gephi_layout”<a class="anchor" aria-label="anchor" href="#layout-circular_modules_equal_gephi_layout-2"><i class="fas fa-link"></i></a>
 </h3>
 <blockquote>
 <p>link_level = “Module&amp;Node2”</p>
 </blockquote>
-<div class="sourceCode" id="cb583"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb576"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Cross-group links at "Module &amp; Node2" level ----</span></span>
 <span><span class="co"># Instead of drawing one line per shared node, draw bundled links between</span></span>
 <span><span class="co"># modules AND between the corresponding nodes — useful when there are many</span></span>
@@ -382,33 +418,33 @@
 <span>  proc                <span class="op">=</span> <span class="st">"BH"</span>,</span>
 <span>  module.method       <span class="op">=</span> <span class="st">"Fast_greedy"</span>,</span>
 <span>  layout              <span class="op">=</span> <span class="st">"circular_modules_equal_gephi_layout"</span>,</span>
-<span>  layout.module       <span class="op">=</span> <span class="st">"order"</span>,</span>
+<span>  layout_module       <span class="op">=</span> <span class="st">"order"</span>,</span>
 <span>  top_modules         <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  scale_groups        <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  add_outer           <span class="op">=</span> <span class="st">"circle"</span>,</span>
+<span>  module_outline      <span class="op">=</span> <span class="st">"circle"</span>,</span>
 <span>  r                   <span class="op">=</span> <span class="fl">5</span>,</span>
-<span>  jitter              <span class="op">=</span> <span class="cn">F</span>,</span>
+<span>  node_jitter         <span class="op">=</span> <span class="cn">F</span>,</span>
 <span>  anchor_dist         <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  layout_anchor_dist  <span class="op">=</span> <span class="fl">150</span>,</span>
 <span>  seed                <span class="op">=</span> <span class="fl">1115</span>,</span>
-<span>  dropOthers          <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  drop_others         <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  link_level          <span class="op">=</span> <span class="st">"Module&amp;Node2"</span>, <span class="co"># bundled module-level + node-level cross-group links</span></span>
-<span>  add_group_outer     <span class="op">=</span> <span class="cn">T</span>               <span class="co"># draw a translucent boundary around each group</span></span>
+<span>  network_outline     <span class="op">=</span> <span class="cn">T</span>               <span class="co"># draw a translucent boundary around each group</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.
 ## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.</code></pre>
-<div class="sourceCode" id="cb585"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb578"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_multi_link2</span> <span class="op">&lt;-</span> <span class="va">out_multi_link2</span><span class="op">[[</span><span class="st">"p"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="va">p_multi_link2</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-115-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-114-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
 </div>
-<div id="add-group-compare" class="section level3" number="9.1.6">
+<div id="add-group-compare" class="section level3" number="9.1.7">
 <h3>
-<span class="header-section-number">9.1.6</span> add group compare<a class="anchor" aria-label="anchor" href="#add-group-compare"><i class="fas fa-link"></i></a>
+<span class="header-section-number">9.1.7</span> add group compare<a class="anchor" aria-label="anchor" href="#add-group-compare"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb586"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb579"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Add cross-group comparison brackets + heavy styling -----------------</span></span>
 <span><span class="co"># This example shows almost every styling knob the function exposes:</span></span>
 <span><span class="co"># curved cross-group links, group-comparison annotations, per-group ring</span></span>
@@ -424,16 +460,16 @@
 <span>  proc                         <span class="op">=</span> <span class="st">"BH"</span>,</span>
 <span>  module.method                <span class="op">=</span> <span class="st">"Fast_greedy"</span>,</span>
 <span>  layout                       <span class="op">=</span> <span class="st">"circular_modules_equal_gephi_layout"</span>,</span>
-<span>  layout.module                <span class="op">=</span> <span class="st">"order"</span>,</span>
+<span>  layout_module                <span class="op">=</span> <span class="st">"order"</span>,</span>
 <span>  top_modules                  <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  scale_groups                 <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  add_outer                    <span class="op">=</span> <span class="st">"circle"</span>,</span>
+<span>  module_outline               <span class="op">=</span> <span class="st">"circle"</span>,</span>
 <span>  r                            <span class="op">=</span> <span class="fl">5</span>,</span>
-<span>  jitter                       <span class="op">=</span> <span class="cn">F</span>,</span>
+<span>  node_jitter                  <span class="op">=</span> <span class="cn">F</span>,</span>
 <span>  anchor_dist                  <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  layout_anchor_dist           <span class="op">=</span> <span class="fl">150</span>,</span>
 <span>  seed                         <span class="op">=</span> <span class="fl">1115</span>,</span>
-<span>  dropOthers                   <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  drop_others                  <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  link_level                   <span class="op">=</span> <span class="st">"Module&amp;Node2"</span>,</span>
 <span>  link_curve                   <span class="op">=</span> <span class="cn">T</span>,             <span class="co"># draw cross-group links as curves (not straight)</span></span>
 <span>  link_curve_mode              <span class="op">=</span> <span class="st">"cross"</span>,       <span class="co"># curve geometry: "cross" bends links across the centre</span></span>
@@ -445,34 +481,34 @@
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"WT"</span>, <span class="st">"OE"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  order                        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"WT"</span>, <span class="st">"KO"</span>, <span class="st">"OE"</span><span class="op">)</span>,   <span class="co"># MUST contain ALL unique groups in `group_info$Group`</span></span>
-<span>  add_group_outer              <span class="op">=</span> <span class="cn">T</span>,             <span class="co"># draw a coloured ring around each group</span></span>
-<span>  add_group_outer_color        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"steelblue"</span>, <span class="st">"coral"</span>, <span class="st">"forestgreen"</span><span class="op">)</span>,       <span class="co"># ring border colours (one per group)</span></span>
-<span>  add_group_outer_fill         <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#d0d1e6"</span>, <span class="st">"#fee391"</span>, <span class="st">"#e5f5e0"</span><span class="op">)</span>,           <span class="co"># ring fill colours (one per group)</span></span>
-<span>  add_group_outer_fill_alpha   <span class="op">=</span> <span class="fl">0.3</span>,           <span class="co"># ring fill transparency</span></span>
-<span>  add_group_outer_linewidth    <span class="op">=</span> <span class="fl">1</span>,             <span class="co"># ring border line width</span></span>
+<span>  network_outline              <span class="op">=</span> <span class="cn">T</span>,             <span class="co"># draw a coloured ring around each group</span></span>
+<span>  network_outline_color        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"steelblue"</span>, <span class="st">"coral"</span>, <span class="st">"forestgreen"</span><span class="op">)</span>,       <span class="co"># ring border colours (one per group)</span></span>
+<span>  network_outline_fill         <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#d0d1e6"</span>, <span class="st">"#fee391"</span>, <span class="st">"#e5f5e0"</span><span class="op">)</span>,           <span class="co"># ring fill colours (one per group)</span></span>
+<span>  network_outline_fill_alpha   <span class="op">=</span> <span class="fl">0.3</span>,           <span class="co"># ring fill transparency</span></span>
+<span>  network_outline_width        <span class="op">=</span> <span class="fl">1</span>,             <span class="co"># ring border line width</span></span>
 <span>  link_color_module            <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#de2d26"</span>, <span class="st">"#756bb1"</span><span class="op">)</span>,   <span class="co"># palette for MODULE-level cross-group links</span></span>
 <span>  link_color_node              <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#c7e9c0"</span>, <span class="st">"#c6dbef"</span><span class="op">)</span>,   <span class="co"># palette for NODE-level cross-group links</span></span>
-<span>  link_linewidth_module        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1.5</span>, <span class="fl">1.5</span><span class="op">)</span>,   <span class="co"># line widths for module-level links</span></span>
-<span>  link_linealpha_module        <span class="op">=</span> <span class="fl">0.6</span>,           <span class="co"># alpha for module-level links</span></span>
-<span>  link_linealpha_node          <span class="op">=</span> <span class="fl">1</span>,             <span class="co"># alpha for node-level links</span></span>
-<span>  link_linewidth_node          <span class="op">=</span> <span class="fl">0.5</span>,           <span class="co"># line width for node-level links</span></span>
-<span>  add_group_outer_expand       <span class="op">=</span> <span class="fl">2.5</span>            <span class="co"># how much the outer ring is expanded outward beyond node positions</span></span>
+<span>  link_width_module            <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1.5</span>, <span class="fl">1.5</span><span class="op">)</span>,   <span class="co"># line widths for module-level links</span></span>
+<span>  link_alpha_module            <span class="op">=</span> <span class="fl">0.6</span>,           <span class="co"># alpha for module-level links</span></span>
+<span>  link_alpha_node              <span class="op">=</span> <span class="fl">1</span>,             <span class="co"># alpha for node-level links</span></span>
+<span>  link_width_node              <span class="op">=</span> <span class="fl">0.5</span>,           <span class="co"># line width for node-level links</span></span>
+<span>  network_outline_expand       <span class="op">=</span> <span class="fl">2.5</span>            <span class="co"># how much the outer ring is expanded outward beyond node positions</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.
 ## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.</code></pre>
-<div class="sourceCode" id="cb588"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb581"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_multi_link3</span> <span class="op">&lt;-</span> <span class="va">out_multi_link3</span><span class="op">[[</span><span class="st">"p"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="va">p_multi_link3</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-116-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-115-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
 </div>
 </div>
 <div id="multi-network-4-groups" class="section level2" number="9.2">
 <h2>
 <span class="header-section-number">9.2</span> multi network (4 groups)<a class="anchor" aria-label="anchor" href="#multi-network-4-groups"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb589"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb582"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Build a 4-group dataset by duplicating the first 6 samples as a fake "ko" group ----</span></span>
 <span><span class="co"># This is purely for demoing the multi-group layouts below; the new "ko" group</span></span>
 <span><span class="co"># carries the same abundance values as samples 1:6, just with renamed columns.</span></span>
@@ -490,7 +526,7 @@
 <h3>
 <span class="header-section-number">9.2.1</span> group_layout = “row”<a class="anchor" aria-label="anchor" href="#group_layout-row"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb590"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb583"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Place the 4 sub-networks on a single ROW ----</span></span>
 <span><span class="co"># `group_layout = "row"` puts all groups along one horizontal line (nrow = 1).</span></span>
 <span><span class="va">out_group4_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView_multi_link.html">ggNetView_multi_link</a></span><span class="op">(</span></span>
@@ -503,7 +539,7 @@
 <span>  cor.method                   <span class="op">=</span> <span class="st">"pearson"</span>,</span>
 <span>  proc                         <span class="op">=</span> <span class="st">"BH"</span>,</span>
 <span>  module.method                <span class="op">=</span> <span class="st">"Fast_greedy"</span>,</span>
-<span>  layout.module                <span class="op">=</span> <span class="st">"random"</span>,</span>
+<span>  layout_module                <span class="op">=</span> <span class="st">"random"</span>,</span>
 <span>  center                       <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  top_modules                  <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  layout                       <span class="op">=</span> <span class="st">"gephi"</span>,</span>
@@ -511,18 +547,18 @@
 <span>  nrow                         <span class="op">=</span> <span class="fl">1</span>,             <span class="co"># # of rows used when `group_layout = "row"` / grid-like layouts</span></span>
 <span>  shrink                       <span class="op">=</span> <span class="fl">0.9</span>,</span>
 <span>  scale_groups                 <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  add_outer                    <span class="op">=</span> <span class="st">"manual"</span>,      <span class="co"># outer frame drawn manually (uses `r`)</span></span>
+<span>  module_outline               <span class="op">=</span> <span class="st">"manual"</span>,      <span class="co"># outer frame drawn manually (uses `r`)</span></span>
 <span>  r                            <span class="op">=</span> <span class="fl">12.5</span>,          <span class="co"># radius of each per-group sub-network</span></span>
-<span>  jitter                       <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  jitter_sd                    <span class="op">=</span> <span class="fl">0.01</span>,</span>
+<span>  node_jitter                  <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  node_jitter_sd               <span class="op">=</span> <span class="fl">0.01</span>,</span>
 <span>  anchor_dist                  <span class="op">=</span> <span class="fl">1.25</span>,</span>
 <span>  layout_anchor_dist           <span class="op">=</span> <span class="fl">175</span>,</span>
 <span>  seed                         <span class="op">=</span> <span class="fl">1115</span>,</span>
 <span>  orientation                  <span class="op">=</span> <span class="st">"up"</span>,</span>
-<span>  dropOthers                   <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  drop_others                  <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  angle                        <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  node_add                     <span class="op">=</span> <span class="fl">10</span>,            <span class="co"># extra padding (in coord units) added around each sub-network</span></span>
-<span>  pointsize                    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span><span class="op">)</span>,       <span class="co"># node-size range (min, max) mapped from a node-level numeric (e.g. Degree)</span></span>
+<span>  node_size_range              <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span><span class="op">)</span>,       <span class="co"># node-size range (min, max) mapped from a node-level numeric (e.g. Degree)</span></span>
 <span>  link_level                   <span class="op">=</span> <span class="st">"Module&amp;Node2"</span>,</span>
 <span>  comparisons                  <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  comparisons_groups           <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>          <span class="co"># group pairs to bracket; all names MUST be valid groups</span></span>
@@ -531,12 +567,12 @@
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"ko"</span>, <span class="st">"OE"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  order                        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"WT"</span>, <span class="st">"KO"</span>, <span class="st">"ko"</span>, <span class="st">"OE"</span><span class="op">)</span>,  <span class="co"># MUST list ALL 4 unique groups</span></span>
-<span>  add_group_outer              <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  add_group_outer_fill_alpha   <span class="op">=</span> <span class="fl">0.3</span>,</span>
-<span>  add_group_outer_linewidth    <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  link_linealpha_module        <span class="op">=</span> <span class="fl">0.6</span>,</span>
-<span>  link_linewidth_node          <span class="op">=</span> <span class="fl">0.5</span>,</span>
-<span>  add_group_outer_expand       <span class="op">=</span> <span class="fl">2.5</span></span>
+<span>  network_outline              <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  network_outline_fill_alpha   <span class="op">=</span> <span class="fl">0.3</span>,</span>
+<span>  network_outline_width        <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  link_alpha_module            <span class="op">=</span> <span class="fl">0.6</span>,</span>
+<span>  link_width_node              <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>  network_outline_expand       <span class="op">=</span> <span class="fl">2.5</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.
@@ -544,16 +580,16 @@
 ## Adding another scale for size, which will replace the existing scale.
 ## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.</code></pre>
-<div class="sourceCode" id="cb592"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb585"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_group_4_1</span> <span class="op">&lt;-</span> <span class="va">out_group4_1</span><span class="op">[[</span><span class="st">"p"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="va">p_group_4_1</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-118-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-117-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
 </div>
 <div id="group_layout-square" class="section level3" number="9.2.2">
 <h3>
 <span class="header-section-number">9.2.2</span> group_layout = “square”<a class="anchor" aria-label="anchor" href="#group_layout-square"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb593"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb586"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Place the 4 sub-networks on a 2x2 SQUARE grid ----</span></span>
 <span><span class="co"># `group_layout = "square"` arranges groups in a square frame (4 corners for 4 groups).</span></span>
 <span><span class="va">out_group4_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView_multi_link.html">ggNetView_multi_link</a></span><span class="op">(</span></span>
@@ -566,24 +602,24 @@
 <span>  cor.method                   <span class="op">=</span> <span class="st">"pearson"</span>,</span>
 <span>  proc                         <span class="op">=</span> <span class="st">"BH"</span>,</span>
 <span>  module.method                <span class="op">=</span> <span class="st">"Fast_greedy"</span>,</span>
-<span>  layout.module                <span class="op">=</span> <span class="st">"order"</span>,</span>
+<span>  layout_module                <span class="op">=</span> <span class="st">"order"</span>,</span>
 <span>  center                       <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  top_modules                  <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  layout                       <span class="op">=</span> <span class="st">"circular_modules_equal_gephi_layout"</span>,</span>
 <span>  group_layout                 <span class="op">=</span> <span class="st">"square"</span>,      <span class="co"># 2x2 grid for 4 groups</span></span>
 <span>  scale_groups                 <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  add_outer                    <span class="op">=</span> <span class="st">"circle"</span>,</span>
+<span>  module_outline               <span class="op">=</span> <span class="st">"circle"</span>,</span>
 <span>  r                            <span class="op">=</span> <span class="fl">12.5</span>,</span>
-<span>  jitter                       <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  jitter_sd                    <span class="op">=</span> <span class="fl">0.01</span>,</span>
+<span>  node_jitter                  <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  node_jitter_sd               <span class="op">=</span> <span class="fl">0.01</span>,</span>
 <span>  anchor_dist                  <span class="op">=</span> <span class="fl">1.25</span>,</span>
 <span>  layout_anchor_dist           <span class="op">=</span> <span class="fl">175</span>,</span>
 <span>  seed                         <span class="op">=</span> <span class="fl">1115</span>,</span>
 <span>  orientation                  <span class="op">=</span> <span class="st">"up"</span>,</span>
-<span>  dropOthers                   <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  drop_others                  <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  angle                        <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  node_add                     <span class="op">=</span> <span class="fl">10</span>,</span>
-<span>  pointsize                    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span><span class="op">)</span>,</span>
+<span>  node_size_range              <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span><span class="op">)</span>,</span>
 <span>  link_level                   <span class="op">=</span> <span class="st">"Module&amp;Node2"</span>,</span>
 <span>  comparisons                  <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  comparisons_groups           <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
@@ -592,18 +628,18 @@
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"WT"</span>, <span class="st">"OE"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  order                        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"WT"</span>, <span class="st">"KO"</span>, <span class="st">"ko"</span>, <span class="st">"OE"</span><span class="op">)</span>,                <span class="co"># all 4 groups</span></span>
-<span>  add_group_outer              <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  add_group_outer_color        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"steelblue"</span>, <span class="st">"coral"</span>, <span class="st">"forestgreen"</span>, <span class="st">"#756bb1"</span><span class="op">)</span>,  <span class="co"># one border colour per group</span></span>
-<span>  add_group_outer_fill         <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#deebf7"</span>, <span class="st">"#fee391"</span>, <span class="st">"#e5f5e0"</span>, <span class="st">"#efedf5"</span><span class="op">)</span>,      <span class="co"># one fill colour per group</span></span>
-<span>  add_group_outer_fill_alpha   <span class="op">=</span> <span class="fl">0.4</span>,</span>
-<span>  add_group_outer_linewidth    <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  network_outline              <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  network_outline_color        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"steelblue"</span>, <span class="st">"coral"</span>, <span class="st">"forestgreen"</span>, <span class="st">"#756bb1"</span><span class="op">)</span>,  <span class="co"># one border colour per group</span></span>
+<span>  network_outline_fill         <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#deebf7"</span>, <span class="st">"#fee391"</span>, <span class="st">"#e5f5e0"</span>, <span class="st">"#efedf5"</span><span class="op">)</span>,      <span class="co"># one fill colour per group</span></span>
+<span>  network_outline_fill_alpha   <span class="op">=</span> <span class="fl">0.4</span>,</span>
+<span>  network_outline_width        <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  link_color_module            <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#de2d26"</span>, <span class="st">"#756bb1"</span>, <span class="st">"#2c7fb8"</span><span class="op">)</span>,       <span class="co"># one colour per comparison pair (module-level)</span></span>
 <span>  link_color_node              <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#c7e9c0"</span>, <span class="st">"#c6dbef"</span>, <span class="st">"#fde0dd"</span><span class="op">)</span>,       <span class="co"># one colour per comparison pair (node-level)</span></span>
-<span>  link_linewidth_module        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1.5</span>, <span class="fl">1.5</span>, <span class="fl">1.5</span><span class="op">)</span>,</span>
-<span>  link_linealpha_module        <span class="op">=</span> <span class="fl">0.6</span>,</span>
-<span>  link_linealpha_node          <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  link_linewidth_node          <span class="op">=</span> <span class="fl">0.5</span>,</span>
-<span>  add_group_outer_expand       <span class="op">=</span> <span class="fl">2.5</span></span>
+<span>  link_width_module            <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1.5</span>, <span class="fl">1.5</span>, <span class="fl">1.5</span><span class="op">)</span>,</span>
+<span>  link_alpha_module            <span class="op">=</span> <span class="fl">0.6</span>,</span>
+<span>  link_alpha_node              <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  link_width_node              <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>  network_outline_expand       <span class="op">=</span> <span class="fl">2.5</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.
@@ -611,17 +647,17 @@
 ## Adding another scale for size, which will replace the existing scale.
 ## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.</code></pre>
-<div class="sourceCode" id="cb595"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb588"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_group_4_2</span> <span class="op">&lt;-</span> <span class="va">out_group4_2</span><span class="op">[[</span><span class="st">"p"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="va">p_group_4_2</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-119-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-118-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
 </div>
 </div>
 <div id="multi-network-8-groups" class="section level2" number="9.3">
 <h2>
 <span class="header-section-number">9.3</span> multi network (8 groups)<a class="anchor" aria-label="anchor" href="#multi-network-8-groups"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb596"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb589"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Build an 8-group dataset by repeatedly recycling otu_rare_relative columns ----</span></span>
 <span><span class="co"># This is purely for demoing the 8-group layouts below; abundance values are</span></span>
 <span><span class="co"># borrowed from the original matrix and renamed so each fake group has 6 samples.</span></span>
@@ -650,7 +686,7 @@
 <h3>
 <span class="header-section-number">9.3.1</span> group_layout = “triangle_down”<a class="anchor" aria-label="anchor" href="#group_layout-triangle_down"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb597"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb590"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Place the 8 sub-networks on a downward-pointing TRIANGLE frame ----</span></span>
 <span><span class="co"># `group_layout = "triangle_down"` arranges groups along a triangular outline</span></span>
 <span><span class="co"># with the apex pointing down. Useful for emphasising hierarchy or a "funnel"</span></span>
@@ -665,7 +701,7 @@
 <span>  cor.method                   <span class="op">=</span> <span class="st">"pearson"</span>,</span>
 <span>  proc                         <span class="op">=</span> <span class="st">"BH"</span>,</span>
 <span>  module.method                <span class="op">=</span> <span class="st">"Fast_greedy"</span>,</span>
-<span>  layout.module                <span class="op">=</span> <span class="st">"random"</span>,</span>
+<span>  layout_module                <span class="op">=</span> <span class="st">"random"</span>,</span>
 <span>  center                       <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  top_modules                  <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  layout                       <span class="op">=</span> <span class="st">"gephi"</span>,</span>
@@ -673,18 +709,18 @@
 <span>  nrow                         <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  shrink                       <span class="op">=</span> <span class="fl">0.9</span>,</span>
 <span>  scale_groups                 <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  add_outer                    <span class="op">=</span> <span class="st">"manual"</span>,</span>
+<span>  module_outline               <span class="op">=</span> <span class="st">"manual"</span>,</span>
 <span>  r                            <span class="op">=</span> <span class="fl">5</span>,</span>
-<span>  jitter                       <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  jitter_sd                    <span class="op">=</span> <span class="fl">0.01</span>,</span>
+<span>  node_jitter                  <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  node_jitter_sd               <span class="op">=</span> <span class="fl">0.01</span>,</span>
 <span>  anchor_dist                  <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  layout_anchor_dist           <span class="op">=</span> <span class="fl">250</span>,</span>
 <span>  seed                         <span class="op">=</span> <span class="fl">1115</span>,</span>
 <span>  orientation                  <span class="op">=</span> <span class="st">"up"</span>,</span>
-<span>  dropOthers                   <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  drop_others                  <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  angle                        <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  node_add                     <span class="op">=</span> <span class="fl">10</span>,</span>
-<span>  pointsize                    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span><span class="op">)</span>,</span>
+<span>  node_size_range              <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span><span class="op">)</span>,</span>
 <span>  link_level                   <span class="op">=</span> <span class="st">"Module&amp;Node2"</span>,</span>
 <span>  comparisons                  <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  comparisons_groups           <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"WT"</span>, <span class="st">"wt"</span><span class="op">)</span>,</span>
@@ -695,12 +731,12 @@
 <span>                                      <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"oe"</span>, <span class="st">"aaa"</span><span class="op">)</span>,</span>
 <span>                                      <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"aaa"</span>, <span class="st">"bbb"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  order                        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"WT"</span>, <span class="st">"wt"</span>, <span class="st">"KO"</span>, <span class="st">"ko"</span>, <span class="st">"OE"</span>, <span class="st">"oe"</span>, <span class="st">"aaa"</span>, <span class="st">"bbb"</span><span class="op">)</span>, <span class="co"># all 8 groups in display order</span></span>
-<span>  add_group_outer              <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  add_group_outer_fill_alpha   <span class="op">=</span> <span class="fl">0.3</span>,</span>
-<span>  add_group_outer_linewidth    <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  link_linealpha_module        <span class="op">=</span> <span class="fl">0.6</span>,</span>
-<span>  link_linewidth_node          <span class="op">=</span> <span class="fl">0.5</span>,</span>
-<span>  add_group_outer_expand       <span class="op">=</span> <span class="fl">2.5</span></span>
+<span>  network_outline              <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  network_outline_fill_alpha   <span class="op">=</span> <span class="fl">0.3</span>,</span>
+<span>  network_outline_width        <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  link_alpha_module            <span class="op">=</span> <span class="fl">0.6</span>,</span>
+<span>  link_width_node              <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>  network_outline_expand       <span class="op">=</span> <span class="fl">2.5</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.
@@ -716,22 +752,22 @@
 ## Adding another scale for size, which will replace the existing scale.
 ## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.</code></pre>
-<div class="sourceCode" id="cb599"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb592"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_group_4_1</span> <span class="op">&lt;-</span> <span class="va">out_group4_1</span><span class="op">[[</span><span class="st">"p"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="va">p_group_4_1</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-121-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-120-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
 </div>
 <div id="group_layout-snake_vertical" class="section level3" number="9.3.2">
 <h3>
 <span class="header-section-number">9.3.2</span> group_layout = “snake_vertical”<a class="anchor" aria-label="anchor" href="#group_layout-snake_vertical"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb600"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb593"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Place sub-networks in a vertical SNAKE (zig-zag) frame ----</span></span>
 <span><span class="co"># `group_layout = "snake_vertical"` runs groups down-up-down... along a vertical</span></span>
 <span><span class="co"># meander. Useful when you have many groups and want them to fit a tall canvas.</span></span>
 <span><span class="va">out_group4_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView_multi_link.html">ggNetView_multi_link</a></span><span class="op">(</span></span>
-<span>  mat                          <span class="op">=</span> <span class="va">otu_rare_relative3</span>,   <span class="co"># NOTE: this is the 4-group dataset</span></span>
-<span>  group_info                   <span class="op">=</span> <span class="va">otu_sample3</span>,          <span class="co"># NOTE: this is the 4-group metadata</span></span>
+<span>  mat                          <span class="op">=</span> <span class="va">otu_rare_relative3</span>,</span>
+<span>  group_info                   <span class="op">=</span> <span class="va">otu_sample3</span>,</span>
 <span>  transfrom.method             <span class="op">=</span> <span class="st">"none"</span>,</span>
 <span>  r.threshold                  <span class="op">=</span> <span class="fl">0.7</span>,</span>
 <span>  p.threshold                  <span class="op">=</span> <span class="fl">0.05</span>,</span>
@@ -739,7 +775,7 @@
 <span>  cor.method                   <span class="op">=</span> <span class="st">"pearson"</span>,</span>
 <span>  proc                         <span class="op">=</span> <span class="st">"BH"</span>,</span>
 <span>  module.method                <span class="op">=</span> <span class="st">"Fast_greedy"</span>,</span>
-<span>  layout.module                <span class="op">=</span> <span class="st">"random"</span>,</span>
+<span>  layout_module                <span class="op">=</span> <span class="st">"random"</span>,</span>
 <span>  center                       <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  top_modules                  <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  layout                       <span class="op">=</span> <span class="st">"gephi"</span>,</span>
@@ -747,18 +783,18 @@
 <span>  nrow                         <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  shrink                       <span class="op">=</span> <span class="fl">0.9</span>,</span>
 <span>  scale_groups                 <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  add_outer                    <span class="op">=</span> <span class="st">"manual"</span>,</span>
+<span>  module_outline               <span class="op">=</span> <span class="st">"manual"</span>,</span>
 <span>  r                            <span class="op">=</span> <span class="fl">10</span>,</span>
-<span>  jitter                       <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  jitter_sd                    <span class="op">=</span> <span class="fl">0.01</span>,</span>
+<span>  node_jitter                  <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  node_jitter_sd               <span class="op">=</span> <span class="fl">0.01</span>,</span>
 <span>  anchor_dist                  <span class="op">=</span> <span class="fl">1.25</span>,</span>
 <span>  layout_anchor_dist           <span class="op">=</span> <span class="fl">175</span>,</span>
 <span>  seed                         <span class="op">=</span> <span class="fl">1115</span>,</span>
 <span>  orientation                  <span class="op">=</span> <span class="st">"up"</span>,</span>
-<span>  dropOthers                   <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  drop_others                  <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  angle                        <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  node_add                     <span class="op">=</span> <span class="fl">10</span>,</span>
-<span>  pointsize                    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span><span class="op">)</span>,</span>
+<span>  node_size_range              <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span><span class="op">)</span>,</span>
 <span>  link_level                   <span class="op">=</span> <span class="st">"Module&amp;Node2"</span>,</span>
 <span>  comparisons                  <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>  comparisons_groups           <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"WT"</span>, <span class="st">"wt"</span><span class="op">)</span>,</span>
@@ -768,13 +804,13 @@
 <span>                                      <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"OE"</span>, <span class="st">"oe"</span><span class="op">)</span>,</span>
 <span>                                      <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"oe"</span>, <span class="st">"aaa"</span><span class="op">)</span>,</span>
 <span>                                      <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"aaa"</span>, <span class="st">"bbb"</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  order                        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"WT"</span>, <span class="st">"wt"</span>, <span class="st">"KO"</span>, <span class="st">"ko"</span>, <span class="st">"OE"</span>, <span class="st">"oe"</span>, <span class="st">"aaa"</span>, <span class="st">"bbb"</span><span class="op">)</span>, <span class="co"># 8 names, but data only has 4 groups -&gt; will error</span></span>
-<span>  add_group_outer              <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  add_group_outer_fill_alpha   <span class="op">=</span> <span class="fl">0.3</span>,</span>
-<span>  add_group_outer_linewidth    <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  link_linealpha_module        <span class="op">=</span> <span class="fl">0.6</span>,</span>
-<span>  link_linewidth_node          <span class="op">=</span> <span class="fl">0.5</span>,</span>
-<span>  add_group_outer_expand       <span class="op">=</span> <span class="fl">2.5</span></span>
+<span>  order                        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"WT"</span>, <span class="st">"wt"</span>, <span class="st">"KO"</span>, <span class="st">"ko"</span>, <span class="st">"OE"</span>, <span class="st">"oe"</span>, <span class="st">"aaa"</span>, <span class="st">"bbb"</span><span class="op">)</span>, <span class="co"># display order for all eight groups</span></span>
+<span>  network_outline              <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  network_outline_fill_alpha   <span class="op">=</span> <span class="fl">0.3</span>,</span>
+<span>  network_outline_width        <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  link_alpha_module            <span class="op">=</span> <span class="fl">0.6</span>,</span>
+<span>  link_width_node              <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>  network_outline_expand       <span class="op">=</span> <span class="fl">2.5</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.
@@ -790,10 +826,10 @@
 ## Adding another scale for size, which will replace the existing scale.
 ## Scale for size is already present.
 ## Adding another scale for size, which will replace the existing scale.</code></pre>
-<div class="sourceCode" id="cb602"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb595"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_group_4_1</span> <span class="op">&lt;-</span> <span class="va">out_group4_1</span><span class="op">[[</span><span class="st">"p"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="va">p_group_4_1</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-122-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-121-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
 
 </div>
 </div>
@@ -807,12 +843,13 @@
 <li><a class="nav-link" href="#multi-network-and-comparison"><span class="header-section-number">9</span> Multi-Network and comparison</a></li>
 <li>
 <a class="nav-link" href="#comparison-of-multi-sample-networks"><span class="header-section-number">9.1</span> Comparison of multi-sample networks</a><ul class="nav navbar-nav">
-<li><a class="nav-link" href="#layout-gephi-scale-false"><span class="header-section-number">9.1.1</span> layout = “gephi”, scale = FALSE</a></li>
-<li><a class="nav-link" href="#layout-gephi-scale-true"><span class="header-section-number">9.1.2</span> layout = “gephi”, scale = TRUE</a></li>
-<li><a class="nav-link" href="#layout-circular_modules_equal_gephi_layout"><span class="header-section-number">9.1.3</span> layout = “circular_modules_equal_gephi_layout”</a></li>
-<li><a class="nav-link" href="#layout-circular_modules_equal_gephi_layout-1"><span class="header-section-number">9.1.4</span> layout = “circular_modules_equal_gephi_layout”</a></li>
-<li><a class="nav-link" href="#layout-circular_modules_equal_gephi_layout-2"><span class="header-section-number">9.1.5</span> layout = “circular_modules_equal_gephi_layout”</a></li>
-<li><a class="nav-link" href="#add-group-compare"><span class="header-section-number">9.1.6</span> add group compare</a></li>
+<li><a class="nav-link" href="#layout-gephi-scale_groups-false"><span class="header-section-number">9.1.1</span> layout = “gephi”, scale_groups = FALSE</a></li>
+<li><a class="nav-link" href="#layout-gephi-scale_groups-true"><span class="header-section-number">9.1.2</span> layout = “gephi”, scale_groups = TRUE</a></li>
+<li><a class="nav-link" href="#multi-pack"><span class="header-section-number">9.1.3</span> Pack with adjacent modules</a></li>
+<li><a class="nav-link" href="#layout-circular_modules_equal_gephi_layout"><span class="header-section-number">9.1.4</span> layout = “circular_modules_equal_gephi_layout”</a></li>
+<li><a class="nav-link" href="#layout-circular_modules_equal_gephi_layout-1"><span class="header-section-number">9.1.5</span> layout = “circular_modules_equal_gephi_layout”</a></li>
+<li><a class="nav-link" href="#layout-circular_modules_equal_gephi_layout-2"><span class="header-section-number">9.1.6</span> layout = “circular_modules_equal_gephi_layout”</a></li>
+<li><a class="nav-link" href="#add-group-compare"><span class="header-section-number">9.1.7</span> add group compare</a></li>
 </ul>
 </li>
 <li>
@@ -844,7 +881,7 @@
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-06-03.</p>
+    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-12-26.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

@@ -7,7 +7,7 @@
 <title>Chapter 4 Get network information | ggNetView manual documentation</title>
 <meta name="author" content="Yue Liu">
 <meta name="description" content="Once the graph object is constructed, basic network information can be retrieved, and subnetworks can be extracted.  Load R Package library(tidyverse)  # data manipulation / piping utilities...">
-<meta name="generator" content="bookdown 0.45 with bs4_book()">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
 <meta property="og:title" content="Chapter 4 Get network information | ggNetView manual documentation">
 <meta property="og:type" content="book">
 <meta property="og:description" content="Once the graph object is constructed, basic network information can be retrieved, and subnetworks can be extracted.  Load R Package library(tidyverse)  # data manipulation / piping utilities...">
@@ -73,20 +73,20 @@
 <blockquote>
 <p>Load R Package</p>
 </blockquote>
-<div class="sourceCode" id="cb311"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb310"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span>   <span class="co"># data manipulation / piping utilities</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span>   <span class="co"># graph builders + info-extraction helpers</span></span></code></pre></div>
 <blockquote>
 <p>Example data</p>
 </blockquote>
-<div class="sourceCode" id="cb312"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb311"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Built-in example datasets ----</span></span>
 <span></span>
 <span><span class="co"># Relative abundance table of rarefied ASVs/OTUs (rows = ASVs, cols = samples).</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_rare_relative"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">otu_rare_relative</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 2859   18</code></pre>
-<div class="sourceCode" id="cb314"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb313"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">otu_rare_relative</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>##              KO1        KO2        KO3        KO4        KO5
 ## ASV_1 0.03306667 0.05453333 0.02013333 0.03613333 0.02686667
@@ -94,12 +94,12 @@
 ## ASV_3 0.01733333 0.01296667 0.02290000 0.02336667 0.03106667
 ## ASV_4 0.04266667 0.01093333 0.01416667 0.01933333 0.03346667
 ## ASV_6 0.02646667 0.01856667 0.02110000 0.02353333 0.03806667</code></pre>
-<div class="sourceCode" id="cb316"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb315"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Taxonomic annotation; first column must be the ASV/OTU ID.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"tax_tab"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">tax_tab</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 2859    8</code></pre>
-<div class="sourceCode" id="cb318"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb317"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tax_tab</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>## # A tibble: 5 × 5
 ##   OTUID  Kingdom  Phylum          Class          Order            
@@ -112,7 +112,7 @@
 <blockquote>
 <p>Build graph object</p>
 </blockquote>
-<div class="sourceCode" id="cb320"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb319"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Build a co-occurrence network as the input for downstream queries ----</span></span>
 <span><span class="va">graph_obj</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_mat.html">build_graph_from_mat</a></span><span class="op">(</span></span>
 <span>  mat              <span class="op">=</span> <span class="va">otu_rare_relative</span>,  <span class="co"># variables x samples numeric matrix</span></span>
@@ -129,87 +129,87 @@
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">graph_obj</span></span></code></pre></div>
-<pre><code>## # A tbl_graph: 213 nodes and 844 edges
+<pre><code>## # A tbl_graph: 236 nodes and 924 edges
 ## #
-## # An undirected simple graph with 29 components
+## # An undirected simple graph with 33 components
 ## #
-## # Node Data: 213 × 14 (active)
+## # Node Data: 236 × 14 (active)
 ##    name    modularity modularity2 modularity3 Modularity Degree Strength Kingdom
 ##    &lt;chr&gt;   &lt;fct&gt;      &lt;ord&gt;       &lt;chr&gt;       &lt;ord&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;  
-##  1 ASV_649 5          5           5           5              27     26.5 Bacter…
-##  2 ASV_705 5          5           5           5              27     26.5 Bacter…
-##  3 ASV_12… 5          5           5           5              27     26.5 Bacter…
-##  4 ASV_13… 5          5           5           5              27     26.5 Bacter…
-##  5 ASV_14… 5          5           5           5              27     26.5 Bacter…
-##  6 ASV_14… 5          5           5           5              27     26.5 Bacter…
-##  7 ASV_24… 5          5           5           5              27     26.5 Bacter…
-##  8 ASV_25… 5          5           5           5              27     26.4 Bacter…
-##  9 ASV_28… 5          5           5           5              27     26.5 Bacter…
-## 10 ASV_28… 5          5           5           5              27     26.5 Bacter…
-## # ℹ 203 more rows
+##  1 ASV_12… 6          6           6           6              29     28.3 Bacter…
+##  2 ASV_14… 6          6           6           6              28     27.4 Bacter…
+##  3 ASV_649 6          6           6           6              27     26.5 Bacter…
+##  4 ASV_705 6          6           6           6              27     26.5 Bacter…
+##  5 ASV_913 6          6           6           6              27     26.2 Bacter…
+##  6 ASV_13… 6          6           6           6              27     26.5 Bacter…
+##  7 ASV_14… 6          6           6           6              27     26.5 Bacter…
+##  8 ASV_17… 6          6           6           6              27     26.3 Bacter…
+##  9 ASV_24… 6          6           6           6              27     26.5 Bacter…
+## 10 ASV_25… 6          6           6           6              27     26.4 Bacter…
+## # ℹ 226 more rows
 ## # ℹ 6 more variables: Phylum &lt;chr&gt;, Class &lt;chr&gt;, Order &lt;chr&gt;, Family &lt;chr&gt;,
 ## #   Genus &lt;chr&gt;, Species &lt;chr&gt;
 ## #
-## # Edge Data: 844 × 5
+## # Edge Data: 924 × 5
 ##    from    to weight correlation corr_direction
 ##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;         
-## 1   194   195  0.959       0.959 Positive      
-## 2   185   208  0.954       0.954 Positive      
-## 3   185   213  0.957       0.957 Positive      
-## # ℹ 841 more rows</code></pre>
+## 1   182   183  0.959       0.959 Positive      
+## 2   182   184  0.941       0.941 Positive      
+## 3   182   185  0.940       0.940 Positive      
+## # ℹ 921 more rows</code></pre>
 <div id="full-network-information" class="section level2" number="4.1">
 <h2>
 <span class="header-section-number">4.1</span> Full-network information<a class="anchor" aria-label="anchor" href="#full-network-information"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb322"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb321"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Retrieve node-level and edge-level info for the FULL graph ----</span></span>
 <span><span class="co"># Returns a list with `node_info` and `edge_info` tibbles.</span></span>
 <span><span class="va">graph_obj_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_info_from_graph.html">get_info_from_graph</a></span><span class="op">(</span>graph_obj <span class="op">=</span> <span class="va">graph_obj</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">graph_obj_info</span><span class="op">)</span>         <span class="co"># "list"</span></span></code></pre></div>
 <pre><code>## [1] "list"</code></pre>
-<div class="sourceCode" id="cb324"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb323"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">graph_obj_info</span><span class="op">)</span>         <span class="co"># "node_info", "edge_info"</span></span></code></pre></div>
 <pre><code>## [1] "node_info" "edge_info"</code></pre>
-<div class="sourceCode" id="cb326"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb325"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">graph_obj_info</span><span class="op">$</span><span class="va">node_info</span>      <span class="co"># per-node attributes: name, Modularity, Degree, Strength, taxonomy, ...</span></span></code></pre></div>
-<pre><code>## # A tibble: 213 × 11
+<pre><code>## # A tibble: 236 × 11
 ##    name     Modularity Degree Strength Kingdom  Phylum  Class Order Family Genus
 ##    &lt;chr&gt;    &lt;ord&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;  &lt;chr&gt;
-##  1 ASV_649  5              27     26.5 Bacteria Proteo… Alph… Rhiz… Unass… Unas…
-##  2 ASV_705  5              27     26.5 Bacteria Actino… Acti… Acti… Cellu… Cell…
-##  3 ASV_1234 5              27     26.5 Bacteria Gemmat… Gemm… Gemm… Gemma… Gemm…
-##  4 ASV_1373 5              27     26.5 Bacteria Actino… Acti… Soli… Solir… Soli…
-##  5 ASV_1479 5              27     26.5 Bacteria Verruc… Spar… Unas… Unass… Spar…
-##  6 ASV_1481 5              27     26.5 Bacteria Proteo… Gamm… Unas… Unass… Unas…
-##  7 ASV_2453 5              27     26.5 Bacteria Bacter… Sphi… Sphi… Chiti… Unas…
-##  8 ASV_2562 5              27     26.4 Bacteria Bacter… Sphi… Sphi… Chiti… Unas…
-##  9 ASV_2848 5              27     26.5 Bacteria Planct… Plan… Plan… Planc… Unas…
-## 10 ASV_2844 5              27     26.5 Bacteria Proteo… Unas… Unas… Unass… Unas…
-## # ℹ 203 more rows
+##  1 ASV_1234 6              29     28.3 Bacteria Gemmat… Gemm… Gemm… Gemma… Gemm…
+##  2 ASV_1479 6              28     27.4 Bacteria Verruc… Spar… Unas… Unass… Spar…
+##  3 ASV_649  6              27     26.5 Bacteria Proteo… Alph… Rhiz… Unass… Unas…
+##  4 ASV_705  6              27     26.5 Bacteria Actino… Acti… Acti… Cellu… Cell…
+##  5 ASV_913  6              27     26.2 Bacteria Acidob… Acid… Unas… Unass… Gp16 
+##  6 ASV_1373 6              27     26.5 Bacteria Actino… Acti… Soli… Solir… Soli…
+##  7 ASV_1481 6              27     26.5 Bacteria Proteo… Gamm… Unas… Unass… Unas…
+##  8 ASV_1725 6              27     26.3 Bacteria Acidob… Acid… Unas… Unass… Gp11 
+##  9 ASV_2453 6              27     26.5 Bacteria Bacter… Sphi… Sphi… Chiti… Unas…
+## 10 ASV_2562 6              27     26.4 Bacteria Bacter… Sphi… Sphi… Chiti… Unas…
+## # ℹ 226 more rows
 ## # ℹ 1 more variable: Species &lt;chr&gt;</code></pre>
-<div class="sourceCode" id="cb328"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb327"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">graph_obj_info</span><span class="op">$</span><span class="va">edge_info</span>      <span class="co"># per-edge attributes: from, to, weight, ...</span></span></code></pre></div>
-<pre><code>## # A tibble: 844 × 5
-##    from    to       weight correlation corr_direction
-##    &lt;chr&gt;   &lt;chr&gt;     &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;         
-##  1 ASV_6   ASV_39    0.959       0.959 Positive      
-##  2 ASV_20  ASV_1852  0.954       0.954 Positive      
-##  3 ASV_20  ASV_2911  0.957       0.957 Positive      
-##  4 ASV_172 ASV_43    0.969       0.969 Positive      
-##  5 ASV_614 ASV_65    0.943       0.943 Positive      
-##  6 ASV_69  ASV_173   0.995       0.995 Positive      
-##  7 ASV_69  ASV_206   0.994       0.994 Positive      
-##  8 ASV_69  ASV_744   0.976       0.976 Positive      
-##  9 ASV_945 ASV_69    0.985       0.985 Positive      
-## 10 ASV_69  ASV_1418  0.975       0.975 Positive      
-## # ℹ 834 more rows</code></pre>
+<pre><code>## # A tibble: 924 × 5
+##    from     to       weight correlation corr_direction
+##    &lt;chr&gt;    &lt;chr&gt;     &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;         
+##  1 ASV_6    ASV_39    0.959       0.959 Positive      
+##  2 ASV_6    ASV_60    0.941       0.941 Positive      
+##  3 ASV_6    ASV_920   0.940       0.940 Positive      
+##  4 ASV_334  ASV_8     0.939       0.939 Positive      
+##  5 ASV_1852 ASV_20    0.954       0.954 Positive      
+##  6 ASV_20   ASV_2911  0.957       0.957 Positive      
+##  7 ASV_33   ASV_77    0.939       0.939 Positive      
+##  8 ASV_172  ASV_43    0.969       0.969 Positive      
+##  9 ASV_2914 ASV_67    0.938       0.938 Positive      
+## 10 ASV_614  ASV_65    0.943       0.943 Positive      
+## # ℹ 914 more rows</code></pre>
 </div>
 <div id="sub-network-modularity-information" class="section level2" number="4.2">
 <h2>
 <span class="header-section-number">4.2</span> Sub-network (modularity) information<a class="anchor" aria-label="anchor" href="#sub-network-modularity-information"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb330"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb329"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Split the graph by `Modularity` (one subgraph per module) ----</span></span>
 <span><span class="co"># `select_module = NULL` -&gt; no merged subgraph; only per-module split + stats.</span></span>
 <span><span class="va">subgraph_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_subgraph.html">get_subgraph</a></span><span class="op">(</span></span>
@@ -217,52 +217,52 @@
 <span>  select_module <span class="op">=</span> <span class="cn">NULL</span>         <span class="co"># NULL -&gt; don't build a merged subgraph</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>##    Module Number
-## 1       5     31
+## 1       6     32
 ## 2       2     24
-## 3       8     22
-## 4      21     15
-## 5       1     13
-## 6       3     11
-## 7       4     11
-## 8       6     11
-## 9      25      8
-## 10      7      6
-## 11     12      5
-## 12     22      5
-## 13     10      4
+## 3      10     22
+## 4       3     18
+## 5       1     14
+## 6       4     13
+## 7       7     12
+## 8       5     11
+## 9      29      8
+## 10     19      6
+## 11      8      6
+## 12      9      6
+## 13     20      5
 ## 14     11      4
-## 15     15      4
-## 16 Others     39</code></pre>
-<div class="sourceCode" id="cb332"><pre class="downlit sourceCode r">
+## 15     14      4
+## 16 Others     51</code></pre>
+<div class="sourceCode" id="cb331"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">subgraph_info</span><span class="op">)</span>          <span class="co"># "list"</span></span></code></pre></div>
 <pre><code>## [1] "list"</code></pre>
-<div class="sourceCode" id="cb334"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb333"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">subgraph_info</span><span class="op">)</span>          <span class="co"># "sub_graph_all", "stat_module", "sub_graph_select"</span></span></code></pre></div>
 <pre><code>## [1] "sub_graph_all"    "stat_module"      "sub_graph_select"</code></pre>
-<div class="sourceCode" id="cb336"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb335"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Per-module node counts (data.frame with columns: Module, Number).</span></span>
 <span><span class="va">subgraph_info</span><span class="op">$</span><span class="va">stat_module</span></span></code></pre></div>
 <pre><code>##    Module Number
-## 1       5     31
+## 1       6     32
 ## 2       2     24
-## 3       8     22
-## 4      21     15
-## 5       1     13
-## 6       3     11
-## 7       4     11
-## 8       6     11
-## 9      25      8
-## 10      7      6
-## 11     12      5
-## 12     22      5
-## 13     10      4
+## 3      10     22
+## 4       3     18
+## 5       1     14
+## 6       4     13
+## 7       7     12
+## 8       5     11
+## 9      29      8
+## 10     19      6
+## 11      8      6
+## 12      9      6
+## 13     20      5
 ## 14     11      4
-## 15     15      4
-## 16 Others     39</code></pre>
+## 15     14      4
+## 16 Others     51</code></pre>
 <blockquote>
 <p>We select modulerity 5</p>
 </blockquote>
-<div class="sourceCode" id="cb338"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb337"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Build a merged subgraph for a chosen module ----</span></span>
 <span><span class="co"># `select_module = "5"` keeps nodes whose Modularity == "5"</span></span>
 <span><span class="co"># (and the edges between them) in `sub_graph_select`.</span></span>
@@ -271,23 +271,23 @@
 <span>  select_module <span class="op">=</span> <span class="st">"5"</span>          <span class="co"># character vector of module labels to retain</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>##    Module Number
-## 1       5     31
+## 1       6     32
 ## 2       2     24
-## 3       8     22
-## 4      21     15
-## 5       1     13
-## 6       3     11
-## 7       4     11
-## 8       6     11
-## 9      25      8
-## 10      7      6
-## 11     12      5
-## 12     22      5
-## 13     10      4
+## 3      10     22
+## 4       3     18
+## 5       1     14
+## 6       4     13
+## 7       7     12
+## 8       5     11
+## 9      29      8
+## 10     19      6
+## 11      8      6
+## 12      9      6
+## 13     20      5
 ## 14     11      4
-## 15     15      4
-## 16 Others     39</code></pre>
-<div class="sourceCode" id="cb340"><pre class="downlit sourceCode r">
+## 15     14      4
+## 16 Others     51</code></pre>
+<div class="sourceCode" id="cb339"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Inspect the module-5 subgraph using the same info helper ----</span></span>
 <span><span class="va">graph_obj_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_info_from_graph.html">get_info_from_graph</a></span><span class="op">(</span></span>
 <span>  graph_obj <span class="op">=</span> <span class="va">graph_module5</span><span class="op">$</span><span class="va">sub_graph_select</span>   <span class="co"># the merged tbl_graph for module 5</span></span>
@@ -295,48 +295,48 @@
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">graph_obj_info</span><span class="op">)</span>         <span class="co"># "list"</span></span></code></pre></div>
 <pre><code>## [1] "list"</code></pre>
-<div class="sourceCode" id="cb342"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb341"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">graph_obj_info</span><span class="op">)</span>         <span class="co"># "node_info", "edge_info"</span></span></code></pre></div>
 <pre><code>## [1] "node_info" "edge_info"</code></pre>
-<div class="sourceCode" id="cb344"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb343"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">graph_obj_info</span><span class="op">$</span><span class="va">node_info</span>      <span class="co"># nodes belonging to module 5</span></span></code></pre></div>
-<pre><code>## # A tibble: 31 × 11
+<pre><code>## # A tibble: 11 × 11
 ##    name     Modularity Degree Strength Kingdom  Phylum  Class Order Family Genus
 ##    &lt;chr&gt;    &lt;ord&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;  &lt;chr&gt;
-##  1 ASV_649  5              27     26.5 Bacteria Proteo… Alph… Rhiz… Unass… Unas…
-##  2 ASV_705  5              27     26.5 Bacteria Actino… Acti… Acti… Cellu… Cell…
-##  3 ASV_1234 5              27     26.5 Bacteria Gemmat… Gemm… Gemm… Gemma… Gemm…
-##  4 ASV_1373 5              27     26.5 Bacteria Actino… Acti… Soli… Solir… Soli…
-##  5 ASV_1479 5              27     26.5 Bacteria Verruc… Spar… Unas… Unass… Spar…
-##  6 ASV_1481 5              27     26.5 Bacteria Proteo… Gamm… Unas… Unass… Unas…
-##  7 ASV_2453 5              27     26.5 Bacteria Bacter… Sphi… Sphi… Chiti… Unas…
-##  8 ASV_2562 5              27     26.4 Bacteria Bacter… Sphi… Sphi… Chiti… Unas…
-##  9 ASV_2848 5              27     26.5 Bacteria Planct… Plan… Plan… Planc… Unas…
-## 10 ASV_2844 5              27     26.5 Bacteria Proteo… Unas… Unas… Unass… Unas…
-## # ℹ 21 more rows
+##  1 ASV_1939 5              10    9.66  Bacteria Proteo… Alph… Rhiz… Unass… Unas…
+##  2 ASV_945  5               9    8.71  Bacteria Planct… Plan… Plan… Planc… Aqui…
+##  3 ASV_69   5               8    7.85  Bacteria Acidob… Acid… Unas… Unass… Gp7  
+##  4 ASV_173  5               8    7.87  Bacteria Actino… Acti… Acti… Nocar… Noca…
+##  5 ASV_206  5               8    7.83  Bacteria Verruc… Spar… Unas… Unass… Spar…
+##  6 ASV_744  5               8    7.71  Bacteria Acidob… Acid… Unas… Unass… Gp16 
+##  7 ASV_1418 5               8    7.71  Bacteria Proteo… Beta… Unas… Unass… Unas…
+##  8 ASV_2350 5               8    7.67  Bacteria Unassi… Unas… Unas… Unass… Unas…
+##  9 ASV_2248 5               8    7.70  Bacteria Unassi… Unas… Unas… Unass… Unas…
+## 10 ASV_218  5               2    1.89  Bacteria Proteo… Alph… Rhiz… Unass… Unas…
+## 11 ASV_1493 5               1    0.944 Bacteria Proteo… Alph… Unas… Unass… Unas…
 ## # ℹ 1 more variable: Species &lt;chr&gt;</code></pre>
-<div class="sourceCode" id="cb346"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb345"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">graph_obj_info</span><span class="op">$</span><span class="va">edge_info</span>      <span class="co"># edges between module-5 nodes</span></span></code></pre></div>
-<pre><code>## # A tibble: 330 × 5
-##    from     to      weight correlation corr_direction
-##    &lt;chr&gt;    &lt;chr&gt;    &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;         
-##  1 ASV_244  ASV_367  0.949       0.949 Positive      
-##  2 ASV_1119 ASV_244  0.952       0.952 Positive      
-##  3 ASV_1531 ASV_244  0.965       0.965 Positive      
-##  4 ASV_649  ASV_322  0.958       0.958 Positive      
-##  5 ASV_705  ASV_322  0.954       0.954 Positive      
-##  6 ASV_913  ASV_322  0.954       0.954 Positive      
-##  7 ASV_996  ASV_322  0.949       0.949 Positive      
-##  8 ASV_1234 ASV_322  0.962       0.962 Positive      
-##  9 ASV_1373 ASV_322  0.958       0.958 Positive      
-## 10 ASV_1479 ASV_322  0.958       0.958 Positive      
-## # ℹ 320 more rows</code></pre>
+<pre><code>## # A tibble: 39 × 5
+##    from     to       weight correlation corr_direction
+##    &lt;chr&gt;    &lt;chr&gt;     &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;         
+##  1 ASV_69   ASV_173   0.995       0.995 Positive      
+##  2 ASV_69   ASV_206   0.994       0.994 Positive      
+##  3 ASV_69   ASV_744   0.976       0.976 Positive      
+##  4 ASV_945  ASV_69    0.985       0.985 Positive      
+##  5 ASV_69   ASV_1418  0.975       0.975 Positive      
+##  6 ASV_69   ASV_2350  0.967       0.967 Positive      
+##  7 ASV_1939 ASV_69    0.986       0.986 Positive      
+##  8 ASV_69   ASV_2248  0.969       0.969 Positive      
+##  9 ASV_173  ASV_206   0.993       0.993 Positive      
+## 10 ASV_173  ASV_744   0.985       0.985 Positive      
+## # ℹ 29 more rows</code></pre>
 </div>
 <div id="sub-network-sample-information" class="section level2" number="4.3">
 <h2>
 <span class="header-section-number">4.3</span> Sub-network (sample) information<a class="anchor" aria-label="anchor" href="#sub-network-sample-information"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb348"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb347"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Extract sample-level subgraphs ------------------------------------</span></span>
 <span><span class="co"># For each sample (column of `mat`), an OTU is treated as "present" when</span></span>
 <span><span class="co"># its abundance is &gt; `min_abundance` (default 0). The induced subgraph of</span></span>
@@ -350,74 +350,74 @@
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span>   <span class="co"># "sub_graph_all", "stat_sample", "sub_graph_select"</span></span></code></pre></div>
 <pre><code>## [1] "sub_graph_all"    "stat_sample"      "sub_graph_select"</code></pre>
-<div class="sourceCode" id="cb350"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb349"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Inspect the merged 3-sample subgraph ----</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">sub_graph_select</span>   <span class="co"># tbl_graph: nodes = union/intersect of present OTUs across the 3 samples</span></span></code></pre></div>
-<pre><code>## # A tbl_graph: 181 nodes and 602 edges
+<pre><code>## # A tbl_graph: 201 nodes and 660 edges
 ## #
-## # An undirected simple graph with 34 components
+## # An undirected simple graph with 36 components
 ## #
-## # Node Data: 181 × 16 (active)
+## # Node Data: 201 × 16 (active)
 ##    name    modularity modularity2 modularity3 Modularity Degree Strength Kingdom
 ##    &lt;chr&gt;   &lt;fct&gt;      &lt;ord&gt;       &lt;chr&gt;       &lt;ord&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;  
-##  1 ASV_649 5          5           5           5              27     26.5 Bacter…
-##  2 ASV_705 5          5           5           5              27     26.5 Bacter…
-##  3 ASV_12… 5          5           5           5              27     26.5 Bacter…
-##  4 ASV_13… 5          5           5           5              27     26.5 Bacter…
-##  5 ASV_14… 5          5           5           5              27     26.5 Bacter…
-##  6 ASV_14… 5          5           5           5              27     26.5 Bacter…
-##  7 ASV_24… 5          5           5           5              27     26.5 Bacter…
-##  8 ASV_25… 5          5           5           5              27     26.4 Bacter…
-##  9 ASV_28… 5          5           5           5              27     26.5 Bacter…
-## 10 ASV_28… 5          5           5           5              27     26.5 Bacter…
-## # ℹ 171 more rows
+##  1 ASV_12… 6          6           6           6              29     28.3 Bacter…
+##  2 ASV_14… 6          6           6           6              28     27.4 Bacter…
+##  3 ASV_649 6          6           6           6              27     26.5 Bacter…
+##  4 ASV_705 6          6           6           6              27     26.5 Bacter…
+##  5 ASV_913 6          6           6           6              27     26.2 Bacter…
+##  6 ASV_13… 6          6           6           6              27     26.5 Bacter…
+##  7 ASV_14… 6          6           6           6              27     26.5 Bacter…
+##  8 ASV_17… 6          6           6           6              27     26.3 Bacter…
+##  9 ASV_24… 6          6           6           6              27     26.5 Bacter…
+## 10 ASV_25… 6          6           6           6              27     26.4 Bacter…
+## # ℹ 191 more rows
 ## # ℹ 8 more variables: Phylum &lt;chr&gt;, Class &lt;chr&gt;, Order &lt;chr&gt;, Family &lt;chr&gt;,
 ## #   Genus &lt;chr&gt;, Species &lt;chr&gt;, n_present_samples &lt;int&gt;,
 ## #   present_in_samples &lt;chr&gt;
 ## #
-## # Edge Data: 602 × 5
+## # Edge Data: 660 × 5
 ##    from    to weight correlation corr_direction
 ##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;         
-## 1   164   165  0.959       0.959 Positive      
-## 2   158   181  0.957       0.957 Positive      
-## 3   145   147  0.969       0.969 Positive      
-## # ℹ 599 more rows</code></pre>
-<div class="sourceCode" id="cb352"><pre class="downlit sourceCode r">
+## 1   151   152  0.959       0.959 Positive      
+## 2   151   153  0.941       0.941 Positive      
+## 3   151   154  0.940       0.940 Positive      
+## # ℹ 657 more rows</code></pre>
+<div class="sourceCode" id="cb351"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">graph_obj_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_info_from_graph.html">get_info_from_graph</a></span><span class="op">(</span>graph_obj <span class="op">=</span> <span class="va">res</span><span class="op">$</span><span class="va">sub_graph_select</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">graph_obj_info</span><span class="op">$</span><span class="va">node_info</span>   <span class="co"># node attributes + n_present_samples / present_in_samples columns</span></span></code></pre></div>
-<pre><code>## # A tibble: 181 × 13
+<pre><code>## # A tibble: 201 × 13
 ##    name     Modularity Degree Strength Kingdom  Phylum  Class Order Family Genus
 ##    &lt;chr&gt;    &lt;ord&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;  &lt;chr&gt;
-##  1 ASV_649  5              27     26.5 Bacteria Proteo… Alph… Rhiz… Unass… Unas…
-##  2 ASV_705  5              27     26.5 Bacteria Actino… Acti… Acti… Cellu… Cell…
-##  3 ASV_1234 5              27     26.5 Bacteria Gemmat… Gemm… Gemm… Gemma… Gemm…
-##  4 ASV_1373 5              27     26.5 Bacteria Actino… Acti… Soli… Solir… Soli…
-##  5 ASV_1479 5              27     26.5 Bacteria Verruc… Spar… Unas… Unass… Spar…
-##  6 ASV_1481 5              27     26.5 Bacteria Proteo… Gamm… Unas… Unass… Unas…
-##  7 ASV_2453 5              27     26.5 Bacteria Bacter… Sphi… Sphi… Chiti… Unas…
-##  8 ASV_2562 5              27     26.4 Bacteria Bacter… Sphi… Sphi… Chiti… Unas…
-##  9 ASV_2848 5              27     26.5 Bacteria Planct… Plan… Plan… Planc… Unas…
-## 10 ASV_2844 5              27     26.5 Bacteria Proteo… Unas… Unas… Unass… Unas…
-## # ℹ 171 more rows
+##  1 ASV_1234 6              29     28.3 Bacteria Gemmat… Gemm… Gemm… Gemma… Gemm…
+##  2 ASV_1479 6              28     27.4 Bacteria Verruc… Spar… Unas… Unass… Spar…
+##  3 ASV_649  6              27     26.5 Bacteria Proteo… Alph… Rhiz… Unass… Unas…
+##  4 ASV_705  6              27     26.5 Bacteria Actino… Acti… Acti… Cellu… Cell…
+##  5 ASV_913  6              27     26.2 Bacteria Acidob… Acid… Unas… Unass… Gp16 
+##  6 ASV_1373 6              27     26.5 Bacteria Actino… Acti… Soli… Solir… Soli…
+##  7 ASV_1481 6              27     26.5 Bacteria Proteo… Gamm… Unas… Unass… Unas…
+##  8 ASV_1725 6              27     26.3 Bacteria Acidob… Acid… Unas… Unass… Gp11 
+##  9 ASV_2453 6              27     26.5 Bacteria Bacter… Sphi… Sphi… Chiti… Unas…
+## 10 ASV_2562 6              27     26.4 Bacteria Bacter… Sphi… Sphi… Chiti… Unas…
+## # ℹ 191 more rows
 ## # ℹ 3 more variables: Species &lt;chr&gt;, n_present_samples &lt;int&gt;,
 ## #   present_in_samples &lt;chr&gt;</code></pre>
-<div class="sourceCode" id="cb354"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb353"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">graph_obj_info</span><span class="op">$</span><span class="va">edge_info</span>   <span class="co"># induced edges between surviving nodes</span></span></code></pre></div>
-<pre><code>## # A tibble: 602 × 5
+<pre><code>## # A tibble: 660 × 5
 ##    from    to       weight correlation corr_direction
 ##    &lt;chr&gt;   &lt;chr&gt;     &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;         
 ##  1 ASV_6   ASV_39    0.959       0.959 Positive      
-##  2 ASV_20  ASV_2911  0.957       0.957 Positive      
-##  3 ASV_172 ASV_43    0.969       0.969 Positive      
-##  4 ASV_614 ASV_65    0.943       0.943 Positive      
-##  5 ASV_69  ASV_173   0.995       0.995 Positive      
-##  6 ASV_69  ASV_206   0.994       0.994 Positive      
-##  7 ASV_69  ASV_744   0.976       0.976 Positive      
-##  8 ASV_945 ASV_69    0.985       0.985 Positive      
-##  9 ASV_69  ASV_1418  0.975       0.975 Positive      
-## 10 ASV_69  ASV_2350  0.967       0.967 Positive      
-## # ℹ 592 more rows</code></pre>
+##  2 ASV_6   ASV_60    0.941       0.941 Positive      
+##  3 ASV_6   ASV_920   0.940       0.940 Positive      
+##  4 ASV_334 ASV_8     0.939       0.939 Positive      
+##  5 ASV_20  ASV_2911  0.957       0.957 Positive      
+##  6 ASV_33  ASV_77    0.939       0.939 Positive      
+##  7 ASV_172 ASV_43    0.969       0.969 Positive      
+##  8 ASV_614 ASV_65    0.943       0.943 Positive      
+##  9 ASV_69  ASV_173   0.995       0.995 Positive      
+## 10 ASV_69  ASV_206   0.994       0.994 Positive      
+## # ℹ 650 more rows</code></pre>
 
 </div>
 </div>
@@ -448,7 +448,7 @@
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-06-03.</p>
+    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-12-26.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

@@ -312,39 +312,40 @@ graph_obj_from_igraph
 ## Build graph from WGCNA
 
 ```
-# ---- Importing an existing WGCNA pipeline output ----
-# (Not evaluated here — requires external files saved by WGCNA::blockwiseModules.)
-
-# 1. Load the topological overlap matrix (TOM) saved by WGCNA.
-load(file = "WGCNA.tom-block.1.RData")
+# Recover the feature order of the first WGCNA block.
+load("./Input/WGCNA.tom-block.1.RData")
+plot.mat <- readRDS("./Input/plot.mat.Rds")
+net <- readRDS("./Input/net.Rds")
+block_ids <- names(net$colors)[net$blockGenes[[1]]]
 TOM_mat <- as.matrix(TOM)
 
-# 2. Load the abundance matrix used to build that TOM
-#    (kept for downstream re-thresholding / sanity checks).
-plot.mat = readRDS(file = "plot.mat.Rds")
+# as.matrix.dist() creates numeric labels when the saved block has none.
+# Use the block order only for an unlabeled dist object.
+if (inherits(TOM, "dist") && is.null(attr(TOM, "Labels"))) {
+  stopifnot(
+    length(block_ids) == nrow(TOM_mat),
+    identical(names(net$colors), colnames(plot.mat)),
+    !anyNA(block_ids), !anyDuplicated(block_ids)
+  )
+  dimnames(TOM_mat) <- list(block_ids, block_ids)
+}
 
-# 3. Sparsify the TOM: keep only the top_k strongest TOM connections per node.
-trans_TOM <- trans_TOM_in_WGCNA(
-  TOM_mat,     # square TOM matrix from WGCNA
-  plot.mat,    # original abundance matrix the TOM came from
-  top_k = 1    # keep top_k strongest neighbours per node
-)
+# Select the matching columns before keeping each feature's strongest link.
+block_mat <- plot.mat[, block_ids, drop = FALSE]
+trans_TOM <- trans_TOM_in_WGCNA(TOM_mat, block_mat, top_k = 1)
 
-# 4. Load the WGCNA net object (contains module colour assignments).
-net <- readRDS(file = "net.Rds")
-
-# 5. Build the module table — one row per feature; columns: ID + Module.
+# Build a table of module assignments for this block.
 module <- data.frame(
-  ID     = names(net$colors),          # feature IDs
-  Module = as.character(net$colors)    # WGCNA module colour as module label
+  ID     = block_ids,
+  Module = as.character(net$colors[block_ids])
 )
 
-# 6. Optional ordering of node IDs (used as node_annotation here).
+# Order node IDs by module for annotation.
 id <- data.frame(
-  ID = names(sort(net$colors))         # node IDs in module order
+  ID = names(sort(net$colors[block_ids]))
 )
 
-# 7. Assemble the tbl_graph.
+# Assemble the tbl_graph.
 #    Uses the sparsified TOM as edge weights and the WGCNA module colours as
 #    the Modularity assignment (no community detection is recomputed).
 obj <- build_graph_from_wgcna(
