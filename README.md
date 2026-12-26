@@ -237,7 +237,7 @@ p1 <- ggNetView(
 p1
 ```
 
-<img src="man/figures/README-unnamed-chunk-8-1.png" alt="Network with nodes colored by module and gray edges" width="100%" style="display: block; margin: auto;" />
+<img src="man/figures/README-p1-gephi-adjacent-d56fce16.png" alt="Network with nodes colored by module and gray edges" width="100%" style="display: block; margin: auto;" />
 
 Change only `layout` to `"pack"` to arrange the same nodes in a compact disk. The colors still identify the same modules. See the [layout gallery](https://github.com/Jiawang1209/ggNetView/blob/main/vignettes/layout-gallery.Rmd) for more options.
 
@@ -259,7 +259,7 @@ p1_pack <- ggNetView(
 p1_pack
 ```
 
-<img src="man/figures/README-pack-adjacent-1.png" alt="Network packed into a disk with neighboring nodes from the same module shown in the same color" width="100%" style="display: block; margin: auto;" />
+<img src="man/figures/README-p1-pack-adjacent-4358be95.png" alt="Network packed into a disk with neighboring nodes from the same module shown in the same color" width="100%" style="display: block; margin: auto;" />
 
 Save the two plots as separate PDFs in the `Output` directory.
 
@@ -294,7 +294,7 @@ p2 <- ggNetView(
 p2
 ```
 
-<img src="man/figures/README-unnamed-chunk-9-1.png" alt="Labeled modules with spline boundaries and edges colored by correlation sign" width="100%" style="display: block; margin: auto;" />
+<img src="man/figures/README-p2-module-outlines-e39a57a7.png" alt="Labeled modules with spline boundaries and edges colored by correlation sign" width="100%" style="display: block; margin: auto;" />
 
 ``` r
 ggsave(filename = "Output/p2.pdf", plot = p2, height = 15, width = 15)
@@ -351,7 +351,7 @@ p3 <- ggNetView(
 p3
 ```
 
-<img src="man/figures/README-unnamed-chunk-10-1.png" alt="Nodes filled by phylum within labeled modules" width="100%" style="display: block; margin: auto;" />
+<img src="man/figures/README-p3-phylum-fill-af8e9d80.png" alt="Nodes filled by phylum within labeled modules" width="100%" style="display: block; margin: auto;" />
 
 ``` r
 ggsave(filename = "Output/p3.pdf", plot = p3, height = 15, width = 15)
@@ -382,7 +382,7 @@ p4 <- ggNetView(
 p4
 ```
 
-<img src="man/figures/README-unnamed-chunk-11-1.png" alt="Node fills and borders colored by phylum" width="100%" style="display: block; margin: auto;" />
+<img src="man/figures/README-p4-phylum-border-c4f07057.png" alt="Node fills and borders colored by phylum" width="100%" style="display: block; margin: auto;" />
 
 ``` r
 ggsave(filename = "Output/p4.pdf", plot = p4, height = 15, width = 15)
@@ -415,7 +415,7 @@ p5 <- ggNetView(
 p5
 ```
 
-<img src="man/figures/README-unnamed-chunk-12-1.png" alt="Module labels and one highest-degree node label per group" width="100%" style="display: block; margin: auto;" />
+<img src="man/figures/README-p5-high-degree-labels-2fe2abdd.png" alt="Module labels and one highest-degree node label per group" width="100%" style="display: block; margin: auto;" />
 
 ``` r
 ggsave(filename = "Output/p5.pdf", plot = p5, height = 15, width = 15)
