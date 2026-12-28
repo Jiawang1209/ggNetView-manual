@@ -4,21 +4,21 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Chapter 1 ggNetView manual documentation | ggNetView manual documentation</title>
+<title>Chapter 1 Getting started with ggNetView | ggNetView user manual</title>
 <meta name="author" content="Yue Liu">
-<meta name="description" content="A practical guide to building, analyzing and visualizing biological networks with ggNetView v0.3.0.">
+<meta name="description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures.">
 <meta name="generator" content="bookdown 0.47 with bs4_book()">
-<meta property="og:title" content="Chapter 1 ggNetView manual documentation | ggNetView manual documentation">
+<meta property="og:title" content="Chapter 1 Getting started with ggNetView | ggNetView user manual">
 <meta property="og:type" content="book">
-<meta property="og:description" content="A practical guide to building, analyzing and visualizing biological networks with ggNetView v0.3.0.">
+<meta property="og:description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Chapter 1 ggNetView manual documentation | ggNetView manual documentation">
-<meta name="twitter:description" content="A practical guide to building, analyzing and visualizing biological networks with ggNetView v0.3.0.">
+<meta name="twitter:title" content="Chapter 1 Getting started with ggNetView | ggNetView user manual">
+<meta name="twitter:description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures.">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
 <script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
-    
+
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
 <link rel="stylesheet" href="style.css">
@@ -31,7 +31,7 @@
 
     <div class="d-flex align-items-start justify-content-between">
       <h1>
-        <a href="index.html" title="">ggNetView manual documentation</a>
+        <a href="index.html" title="">ggNetView user manual</a>
       </h1>
       <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
     </div>
@@ -43,7 +43,7 @@
 
       <nav aria-label="Table of contents"><h2>Table of contents</h2>
         <ul class="book-toc list-unstyled">
-<li><a class="active" href="index.html"><span class="header-section-number">1</span> ggNetView manual documentation</a></li>
+<li><a class="active" href="index.html"><span class="header-section-number">1</span> Getting started with ggNetView</a></li>
 <li><a class="" href="build-graph-object.html"><span class="header-section-number">2</span> Build graph object</a></li>
 <li><a class="" href="random-matrix-theory-rmtbased-random-network.html"><span class="header-section-number">3</span> Random Matrix Theory (RMT)–based random network</a></li>
 <li><a class="" href="get-network-information.html"><span class="header-section-number">4</span> Get network information</a></li>
@@ -58,58 +58,80 @@
 </ul>
 
         <div class="book-extra">
-          <p><a id="book-repo" href="https://github.com/Jiawang1209/ggNetView">View book source <i class="fab fa-github"></i></a></p>
+          <p><a id="book-repo" href="https://github.com/Jiawang1209/ggNetView-manual">View book source <i class="fab fa-github"></i></a></p>
         </div>
       </nav>
 </div>
-  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><!--bookdown:title:end--><!--bookdown:title:start--><div id="ggnetview-manual-documentation" class="section level1" number="1">
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><!--bookdown:title:end--><!--bookdown:title:start--><div id="getting-started" class="section level1" number="1">
 <h1>
-<span class="header-section-number">1</span> ggNetView manual documentation<a class="anchor" aria-label="anchor" href="#ggnetview-manual-documentation"><i class="fas fa-link"></i></a>
+<span class="header-section-number">1</span> Getting started with ggNetView<a class="anchor" aria-label="anchor" href="#getting-started"><i class="fas fa-link"></i></a>
 </h1>
-<p>The examples use <strong>ggNetView v0.3.0</strong>. See <a href="network-layout.html#pack-layout">Gephi and pack layouts</a> to compare two ways of drawing the same network.</p>
-<div id="introduction" class="section level2" number="1.1">
+<p><strong>ggNetView v0.4.0</strong> brings ForceAtlas2 to R and adds controls for grouping and spacing nodes. Start with a feature table, an edge list or a graph. You can use the same network to compare layouts, measure topology and explore environmental associations.</p>
+<p><a href="ggNetView-manual.pdf">Download PDF</a> · <a href="ggNetView-manual.epub">Download EPUB</a> · <a href="layout-atlas.html">Interactive layout atlas</a> · <a href="https://github.com/Jiawang1209/ggNetView-manual">Example code and data</a></p>
+<div id="layout-preview" class="section level2" number="1.1">
 <h2>
-<span class="header-section-number">1.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction"><i class="fas fa-link"></i></a>
+<span class="header-section-number">1.1</span> One network, two layouts<a class="anchor" aria-label="anchor" href="#layout-preview"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>Network analysis</strong> has been widely applied in the <strong>life sciences, microbiology, ecology, and agronomy</strong> to quantify interactions among <strong>genes, proteins, metabolites, microorganisms, and environmental factors</strong>. These interactions collectively shape the functioning of biological and ecological systems. Despite its broad adoption, existing tools often face limitations in flexibility, customization, reproducibility, and the generation of publication-ready figures.</p>
-<p>To address these challenges, <strong>ggNetView</strong> was developed as an <strong>R package</strong> that integrates <strong>ggplot2, ggraph, and tidygraph</strong> within the <strong>Grammar of Graphics framework</strong>, enabling fully reproducible and highly customizable network visualizations. The package provides deterministic layout algorithms, comprehensive topological analyses, modular coloring schemes, hierarchical annotations, and consistent theming, ensuring standardized and interpretable graphical output.</p>
-<p>Although initially designed for applications in <strong>soil science and microbial ecology</strong>, <strong>ggNetView</strong> is broadly applicable to network analyses in <code>molecular biology</code>, including <strong>WGCNA and protein–protein interaction (PPI) networks</strong>. By lowering technical barriers in network construction and visualization, <strong>ggNetView</strong> enables researchers across disciplines to efficiently produce reproducible, publication-quality network figures.</p>
+<p><img src="man/figures/README-forceatlas2-1.png" style="width:48.0%" alt="ForceAtlas2 with module attraction"><img src="man/figures/README-wgcna-order-1.png" style="width:48.0%" alt="WGCNA with ordered modules"></p>
+<p><strong><a href="network-layout.html#forceatlas2">ForceAtlas2</a></strong> (left) uses edges and a gentle pull toward existing groups. <strong><a href="network-layout.html#ordered-wgcna">Ordered WGCNA</a></strong> (right) gives each module its own disk. Both show the same 1,951 nodes and 8,732 edges. Colors identify modules, and gray-blue lines connect groups.</p>
+<ul>
+<li>
+<strong>New to ggNetView?</strong> <a href="index.html#installation">Install the package</a>, <a href="index.html#first-network">draw your first network</a> or <a href="build-graph-object.html#builder-guide">choose a graph builder</a>.</li>
+<li>
+<strong>Upgrading from 0.3?</strong> Look up the <a href="network-layout.html#layout-controls">nine new arguments</a>, <a href="network-layout.html#module-attraction">compare module attraction</a> or <a href="network-layout.html#layout-index">browse all 65 layouts</a>.</li>
+<li>
+<strong>Reproducing the layout experiments?</strong> Start with <a href="gallery-of-reproducible-examples.html#gallery-layouts">the five steps</a>, <a href="gallery-of-reproducible-examples.html#gallery-full">the full network</a> or <a href="gallery-of-reproducible-examples.html#gallery-size">the size test</a>.</li>
+<li>
+<strong>Preparing a figure?</strong> <a href="network-layout.html#node-spacing">Separate crowded nodes</a>, <a href="network-layout.html#fixed-coordinates">export coordinates</a> or <a href="extract-subgraph.html#zoom-module">magnify a module</a>.</li>
+<li>
+<strong>Working with multiple datasets?</strong> <a href="multi-network-and-comparison.html#multi-forceatlas2">Compare networks</a>, <a href="network-environment.html#module-heatmap">link modules to the environment</a> or <a href="multi-omics-network-analysis.html#multi-omics-network-analysis">combine feature tables</a>.</li>
+</ul>
 </div>
 <div id="installation" class="section level2" number="1.2">
 <h2>
 <span class="header-section-number">1.2</span> Installation<a class="anchor" aria-label="anchor" href="#installation"><i class="fas fa-link"></i></a>
 </h2>
-<p>Use R 4.2 or later. The examples use the tidyverse and require <code>mascarade</code> 0.3.2 or later.</p>
-<p><strong>Step 1. Install dependencies</strong></p>
+<p>Use <strong>R 4.2 or later</strong> and a C++ toolchain for installation from source. The examples use ggNetView <strong>0.4.0</strong>. The GitHub development branch may change.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">cran_pkgs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
-<span>  <span class="st">"boot"</span>, <span class="st">"dplyr"</span>, <span class="st">"FNN"</span>, <span class="st">"future"</span>, <span class="st">"future.apply"</span>,</span>
-<span>  <span class="st">"ggforce"</span>, <span class="st">"ggnewscale"</span>, <span class="st">"ggplot2"</span>, <span class="st">"ggraph"</span>, <span class="st">"ggrepel"</span>,</span>
-<span>  <span class="st">"Hmisc"</span>, <span class="st">"huge"</span>, <span class="st">"igraph"</span>, <span class="st">"lifecycle"</span>, <span class="st">"magrittr"</span>, <span class="st">"mascarade"</span>, <span class="st">"MASS"</span>,</span>
-<span>  <span class="st">"Matrix"</span>, <span class="st">"patchwork"</span>, <span class="st">"progressr"</span>, <span class="st">"psych"</span>, <span class="st">"purrr"</span>,</span>
-<span>  <span class="st">"qgraph"</span>, <span class="st">"Rcpp"</span>, <span class="st">"RcppArmadillo"</span>, <span class="st">"readr"</span>, <span class="st">"rlang"</span>,</span>
-<span>  <span class="st">"scales"</span>, <span class="st">"scatterpie"</span>, <span class="st">"stringr"</span>, <span class="st">"tibble"</span>, <span class="st">"tidygraph"</span>,</span>
-<span>  <span class="st">"tidyr"</span>, <span class="st">"tidyverse"</span>, <span class="st">"vegan"</span>, <span class="st">"WGCNA"</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"remotes"</span>, <span class="st">"tidyverse"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html">install_github</a></span><span class="op">(</span><span class="st">"Jiawang1209/ggNetView"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span></code></pre></div>
+<p>With a local copy, run <code>R CMD INSTALL .</code> in the ggNetView <strong>package</strong> directory containing <code>DESCRIPTION</code>. Install any missing <a href="https://github.com/Jiawang1209/ggNetView/blob/main/DESCRIPTION">package dependencies</a> first, including <code>mascarade</code> 0.3.2 or later. If WGCNA needs <code>impute</code> or <code>preprocessCore</code>, install them with BiocManager. The IVI example requires <code>influential</code>.</p>
+<p>Restart R after an upgrade. If a call reports an unused argument such as <code>prevent_overlap</code>, check which copy the session loads.</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html">packageVersion</a></span><span class="op">(</span><span class="st">"ggNetView"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] '0.4.0'</code></pre>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/find.package.html">find.package</a></span><span class="op">(</span><span class="st">"ggNetView"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/libPaths.html">.libPaths</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="first-network" class="section level2" number="1.3">
+<h2>
+<span class="header-section-number">1.3</span> Your first network<a class="anchor" aria-label="anchor" href="#first-network"><i class="fas fa-link"></i></a>
+</h2>
+<p>Run this example in a fresh R session. The first 100 rows of the bundled table keep the simulation small. Rows are microbial features and columns are samples. The graph keeps pairs with absolute Pearson correlation of at least 0.7 and a BH-adjusted p-value below 0.05.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_rare_relative"</span><span class="op">)</span></span>
+<span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_mat.html">build_graph_from_mat</a></span><span class="op">(</span></span>
+<span>  mat <span class="op">=</span> <span class="va">otu_rare_relative</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">100</span>, <span class="op">]</span>,</span>
+<span>  method <span class="op">=</span> <span class="st">"WGCNA"</span>, cor.method <span class="op">=</span> <span class="st">"pearson"</span>,</span>
+<span>  r.threshold <span class="op">=</span> <span class="fl">0.7</span>, p.threshold <span class="op">=</span> <span class="fl">0.05</span>, proc <span class="op">=</span> <span class="st">"BH"</span>,</span>
+<span>  seed <span class="op">=</span> <span class="fl">1115</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">new_pkgs</span> <span class="op">&lt;-</span> <span class="va">cran_pkgs</span><span class="op">[</span><span class="op">!</span><span class="va">cran_pkgs</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/utils/installed.packages.html">installed.packages</a></span><span class="op">(</span><span class="op">)</span><span class="op">[</span>, <span class="st">"Package"</span><span class="op">]</span><span class="op">]</span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">new_pkgs</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="va">new_pkgs</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Step 2. Install optional packages</strong></p>
-<p>These packages are not required for the core functionality, but enable additional features (e.g. dynamic tree cut, node influence, vignettes, tests):</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"dynamicTreeCut"</span>, <span class="st">"influential"</span>,</span>
-<span>                   <span class="st">"knitr"</span>, <span class="st">"rmarkdown"</span>,</span>
-<span>                   <span class="st">"RobustRankAggreg"</span>, <span class="st">"testthat"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Step 3. Install ggNetView from GitHub</strong></p>
-<p>The development version may differ from v0.3.0. Check the installed version before comparing plots.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># install.packages("devtools")</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html">install_github</a></span><span class="op">(</span><span class="st">"Jiawang1209/ggNetView"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html">packageVersion</a></span><span class="op">(</span><span class="st">"ggNetView"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
+<span>  <span class="va">g</span>, layout <span class="op">=</span> <span class="st">"forceatlas2"</span>, seed <span class="op">=</span> <span class="fl">1115</span>,</span>
+<span>  iterations <span class="op">=</span> <span class="fl">300</span>, module_strength <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>  node_fill <span class="op">=</span> <span class="st">"Modularity"</span>, node_size_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">4</span><span class="op">)</span>,</span>
+<span>  prevent_overlap <span class="op">=</span> <span class="cn">TRUE</span>, overlap_padding <span class="op">=</span> <span class="fl">0.2</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">p</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/first-network-plot-1.png" alt="ForceAtlas2 view of a network built from the first 100 microbial features. Node size represents degree." width="92%" style="display: block; margin: auto;"></div>
+<p>Node size shows degree. Color shows the module assigned during graph construction. Set <code>module_strength = 0</code> to see how the same edges arrange these nodes without a pull toward their assigned modules. See <a href="network-layout.html#layout-data">the full dataset</a> to reproduce the opening figures.</p>
 </div>
-<div id="citation" class="section level2" number="1.3">
+<div id="citation" class="section level2" number="1.4">
 <h2>
-<span class="header-section-number">1.3</span> Citation<a class="anchor" aria-label="anchor" href="#citation"><i class="fas fa-link"></i></a>
+<span class="header-section-number">1.4</span> Citation<a class="anchor" aria-label="anchor" href="#citation"><i class="fas fa-link"></i></a>
 </h2>
 <p>If you use ggNetView in your research, please cite the following article.</p>
 <blockquote>
@@ -118,27 +140,13 @@
 </blockquote>
 <p>Run <code>citation("ggNetView")</code> in R for the reference and its BibTeX entry.</p>
 </div>
-<div id="source-code" class="section level2" number="1.4">
+<div id="source-code" class="section level2" number="1.5">
 <h2>
-<span class="header-section-number">1.4</span> Source Code<a class="anchor" aria-label="anchor" href="#source-code"><i class="fas fa-link"></i></a>
+<span class="header-section-number">1.5</span> Source code and contact<a class="anchor" aria-label="anchor" href="#source-code"><i class="fas fa-link"></i></a>
 </h2>
-<blockquote>
-<p>The source code for ggNetView is available in the ggNetView repository.</p>
-</blockquote>
-<p><a href="https://github.com/Jiawang1209/ggNetView" class="uri">https://github.com/Jiawang1209/ggNetView</a></p>
-</div>
-<div id="contact" class="section level2" number="1.5">
-<h2>
-<span class="header-section-number">1.5</span> Contact<a class="anchor" aria-label="anchor" href="#contact"><i class="fas fa-link"></i></a>
-</h2>
-<ul>
-<li>Email: <a href="mailto:Jiawang1209@163.com" class="email">Jiawang1209@163.com</a>
-</li>
-<li>Github: <a href="https://github.com/Jiawang1209/ggNetView" class="uri">https://github.com/Jiawang1209/ggNetView</a>
-</li>
-<li>ggNetView-manual: <a href="https://jiawang1209.github.io/ggNetView-manual/" class="uri">https://jiawang1209.github.io/ggNetView-manual/</a>
-</li>
-</ul>
+<p><a href="https://github.com/Jiawang1209/ggNetView">Package source</a> · <a href="https://github.com/Jiawang1209/ggNetView/blob/main/NEWS.md">Release notes</a> · <a href="https://doi.org/10.5281/zenodo.20175075">Software archive</a> · <a href="https://github.com/Jiawang1209/ggNetView/issues">Report an issue</a></p>
+<p>Contact <a href="mailto:Jiawang1209@163.com">Yue Liu</a> or visit the <a href="https://jiawang1209.github.io/ggNetView-manual/">online manual</a>.</p>
+
 </div>
 </div>
   <div class="chapter-nav">
@@ -147,18 +155,18 @@
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
-<li><a class="nav-link" href="#ggnetview-manual-documentation"><span class="header-section-number">1</span> ggNetView manual documentation</a></li>
-<li><a class="nav-link" href="#introduction"><span class="header-section-number">1.1</span> Introduction</a></li>
+<li><a class="nav-link" href="#getting-started"><span class="header-section-number">1</span> Getting started with ggNetView</a></li>
+<li><a class="nav-link" href="#layout-preview"><span class="header-section-number">1.1</span> One network, two layouts</a></li>
 <li><a class="nav-link" href="#installation"><span class="header-section-number">1.2</span> Installation</a></li>
-<li><a class="nav-link" href="#citation"><span class="header-section-number">1.3</span> Citation</a></li>
-<li><a class="nav-link" href="#source-code"><span class="header-section-number">1.4</span> Source Code</a></li>
-<li><a class="nav-link" href="#contact"><span class="header-section-number">1.5</span> Contact</a></li>
+<li><a class="nav-link" href="#first-network"><span class="header-section-number">1.3</span> Your first network</a></li>
+<li><a class="nav-link" href="#citation"><span class="header-section-number">1.4</span> Citation</a></li>
+<li><a class="nav-link" href="#source-code"><span class="header-section-number">1.5</span> Source code and contact</a></li>
 </ul>
 
       <div class="book-extra">
         <ul class="list-unstyled">
-<li><a id="book-source" href="https://github.com/Jiawang1209/ggNetView/blob/master/index.Rmd">View source <i class="fab fa-github"></i></a></li>
-          <li><a id="book-edit" href="https://github.com/Jiawang1209/ggNetView/edit/master/index.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+<li><a id="book-source" href="https://github.com/Jiawang1209/ggNetView-manual/blob/main/index.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/Jiawang1209/ggNetView-manual/edit/main/index.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
         </ul>
 </div>
     </nav>
@@ -170,7 +178,7 @@
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-12-26.</p>
+    <p>"<strong>ggNetView user manual</strong>" was written by Yue Liu. It was last built on 2026-12-28.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

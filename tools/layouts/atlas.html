@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout atlas · ggNetView 0.4.0</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#163349;--teal:#00756c;--muted:#50687a;--rule:#c7d6de;--pale:#edf6f5}
+body{margin:0}
+main{width:min(1460px,95%);margin:auto;padding:20px 0 44px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-.035em;line-height:1.18}
+h2{font:600 18px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}
+a,button.link{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+p{margin:7px 0;color:var(--muted)}
+nav,header,.bar,.views,.heading,.tools{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+nav{font-size:14px;margin:0 0 14px}
+nav strong{font-weight:650;letter-spacing:.04em;margin-right:auto}
+.heading{justify-content:space-between}
+button.link{padding:1px 0;border:0;background:none;border-radius:0}
+input,button,select{font:inherit;color:inherit;background:white;padding:6px 11px;border:1px solid #adc3ce;border-radius:6px;min-width:0}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{background:var(--pale)}
+:focus-visible{outline:3px solid #179a97;outline-offset:2px}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+#toolbar{background:#fff;position:sticky;top:0;z-index:2;box-shadow:0 1px var(--rule);margin-top:18px}
+.bar{border-top:1px solid var(--rule);padding:10px 0;gap:8px}
+input{width:min(225px,100%)}.views{gap:5px;margin-left:auto}
+#count,.fine,small{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:start}
+#labels{background:var(--pale);text-align:center;padding:8px 0;font-weight:600;line-height:1.35}
+#labels small{display:block;font-weight:400;margin-top:2px;font-size:12px}
+section{border-bottom:1px solid var(--rule);padding:18px 0;scroll-margin-top:160px}
+header{gap:5px 15px;margin-bottom:9px}
+header span,summary{font-size:14px;color:var(--muted)}
+header .link{margin-left:auto}
+.tile{border:0;padding:3px 3px 6px;display:block;width:100%;font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);line-height:1.45}
+.tile img{width:100%;height:auto;aspect-ratio:1;display:block;margin-bottom:6px}
+.tile:last-child,#labels span:last-child{color:var(--teal);font-weight:600}
+.tile b{display:none}.tile .extra{font-weight:400;display:block;font-size:13px}
+.two .grid,.large section .grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1100px;margin:auto}
+.final #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:0 20px}
+.final header{min-height:50px;margin:0}.final h2{font-size:15px}
+.final header span,.final header button,.final #labels,.large #labels{display:none}
+.final .grid{display:block}.large .tile b{display:block;font-size:16px}
+#empty{padding:36px 0;text-align:center}
+footer{padding-top:22px;max-width:1000px}
+dialog{border:0;border-radius:12px;width:min(870px,96vw);max-height:96dvh;padding:16px 24px;color:inherit}
+dialog::backdrop{background:#112c40bb}
+dialog header{justify-content:space-between}
+dialog img{width:100%;height:min(60vh,730px);object-fit:contain;display:block}
+dialog h2{font-size:16px;flex:1}
+#stats{text-align:center;font-variant-numeric:tabular-nums}
+#steps{justify-content:center;margin:6px 0}
+summary{color:var(--teal);font-weight:600}
+pre{background:#f4f7f8;padding:14px;font-size:14px;overflow:auto;line-height:1.55}
+.tools{margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:1050px){.views{margin-left:0}.bar{gap:6px}.bar button,.bar select,.bar input{font-size:14px}.tile{font-size:13px}}
+@media(max-width:800px){
+ main{width:93%;padding-top:12px}nav{gap:8px 13px}
+ #toolbar{position:static}#labels{display:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile b{display:block}
+ .five .tile:last-child{grid-column:1/-1;width:65%;margin:auto}
+ .large section .grid{grid-template-columns:minmax(0,1fr)}
+ input{flex:1 1 35%}select{max-width:50%;flex:1}#count{min-width:48px}
+ .views{width:100%}button,select,input,.bar button{font-size:13px;padding:5px 7px}
+ .views button{flex:1;padding:5px 3px;line-height:1.3;min-height:42px}
+ .final .tile b{display:none}header .link{margin-left:0}
+ h2{font-size:16px;width:100%}dialog{padding:12px}dialog img{height:min(46vh,85vw)}
+ .heading{gap:4px}#steps{gap:5px}
+}
+</style>
+</head>
+<body>
+<main class="five" id="top">
+<nav><strong>ggNetView &nbsp;/&nbsp; v0.4.0</strong><a id="back" href="gallery-of-reproducible-examples.html#gallery-layouts"></a><button id="lang"></button></nav>
+<div class="heading"><h1 id="title"></h1><div class="tools"><button class="link" id="download"></button><button class="link" id="csv"></button><a href="#notes" id="method"></a></div></div>
+<p id="intro"></p>
+<div id="toolbar">
+<div class="bar">
+<input id="search" type="search" autocomplete="off">
+<select id="family"></select>
+<button id="reset"></button><span id="count" aria-live="polite"></span>
+<div id="views" class="views"></div>
+</div>
+<div id="labels" class="grid"></div>
+</div>
+<div id="list"></div>
+<p id="empty" hidden></p>
+<footer id="notes"><h2 id="notesTitle"></h2><p id="sample"></p><p id="measure"></p><p id="neighbors"></p><a href="#top" id="return"></a></footer>
+<dialog id="zoom" aria-labelledby="label">
+<header><h2 id="label"></h2><button id="close"></button></header>
+<img id="big" alt=""><p id="stats"></p><nav id="steps"></nav>
+<details id="details"><summary id="codeTitle"></summary>
+<p id="hint" class="fine"></p>
+<div class="tools"><button id="copy"></button><button id="save"></button></div>
+<pre><code id="code"></code></pre></details>
+</dialog>
+</main>
+<script type="application/json" id="data">
+@@ATLAS@@
+</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), data=JSON.parse(el('data').textContent);
+const layouts=data.rows.slice(0,65), byId=new Map(data.rows.map(x=>[x.id,x]));
+const families={all:['All families','所有类别'],force:['Force and automatic','力导向与自动'],geometry:['Geometric and random','几何与随机'],disks:['Module disks and grids','独立模块'],tree:['Trees and rings','树状图与同心环'],blocks:['Multipartite','多分区'],circular:['Circular modules','环形模块'],equal:['Equal circular modules','等大环形模块']};
+const views={five:['Five steps','五步对照'],two:['Before / after','首尾对比'],final:['Final layouts','全部最终图'],large:['1,951 nodes','大网络实验']};
+const stages=[['Original','原布局'],['Attraction','模块聚集'],['Shrink','模块收缩'],['Jitter','节点扰动'],['Separation','节点避让']];
+const specs=['seed = 1115','module_strength = 0.5','shrink = 0.9','node_jitter = TRUE','prevent_overlap = TRUE'];
+const requested=new URLSearchParams(location.search).get('layout');
+let exact=layouts.find(r=>r.id===requested);
+let lang=0,view='five',row,index;
+const t=(a,b)=>lang?b:a;
+const fmt=n=>n.toLocaleString('en-US');
+function make(tag,text,cls) {
+  const a=document.createElement(tag);
+  if(text!=null)a.textContent=text;
+  if(cls)a.className=cls;
+  return a;
+}
+function btn(name,fn,cls){
+  const b=make('button',name,cls);
+  b.onclick=fn;
+  return b;
+}
+function download(name,text){
+  const a=make('a');
+  a.download=name;
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function largeRows(){
+  const full=data.rows.slice(65,71).map(r=>({...r,titles:[t('Original','原布局'),t('Four controls','四项调整')]}));
+  function test(id,keys,titles,caption){
+    const cases=keys.map(k=>byId.get('test-'+k));
+    return {...cases[0],id,steps:cases.map(x=>x.steps[0]),titles,caption};
+  }
+  full.push(test('forceatlas2 / LinLog',['natural','linlog','guided','firm'],
+    [t('Linear','线性引力'),'LinLog','module_strength = 0.5','module_strength = 1.25'],t('Strong gravity 0.025 · 800 iterations','强重力 0.025 · 800 次迭代')));
+  full.push(test('forceatlas2 / '+t('spacing','避让'),['normal_off','normal','crowded','wide'],
+    [t('No separation','关闭避让'),'1–5 · 180 mm','1–10 · 180 mm','1–10 · 360 mm'],t('Gravity 1 · 1,000 iterations','普通重力 1 · 1,000 次迭代')));
+  for(const id of ['pack','gephi','WGCNA','fr','circlepack']){
+    full.push(test(id+' / '+t('two controls','两项调整'),[id,id+'_new'],
+      [t('Baseline','起始布局'),t('Attraction and separation','模块聚集与避让')],t('No jitter','不加扰动')));
+  }
+  return full;
+}
+function title(r,i){return r.titles?r.titles[i]:stages[i][lang]}
+function overlap(s){return t(fmt(s.overlaps)+(s.overlaps===1?' overlapping pair':' overlapping pairs'),'重叠 '+fmt(s.overlaps)+' 对')}
+function extra(s){
+  return t('Min gap ','最小间距 ')+s.gap.toFixed(2)+' mm'+(s.same==null?'':' · '+s.same.toFixed(2)+t('% same module','% 同模块近邻'));
+}
+function render(){
+  const large=view==='large',q=el('search').value.trim().toLowerCase(),f=el('family').value;
+  const rows=(large?largeRows():layouts).filter(r=>(f==='all'||f===r.family)&&(exact?r.layout===exact.id:(r.layout+' '+r.id).toLowerCase().includes(q)));
+  el('top').className=view;
+  el('intro').textContent=view==='final'?
+    t('All four controls are enabled. Select a layout to inspect its earlier stages or get the R code.',
+      '这里显示四项调整全部开启后的结果。点击布局可查看前面的步骤或获取 R 代码。'):view==='two'?
+    t('Original layout on the left, all four controls on the right. Select a plot to inspect the intermediate steps.',
+      '左侧为原布局，右侧为四项调整全部开启后的结果。点击图形可查看中间步骤。'):large?
+    t('Compare the original and adjusted networks, then isolate the effects of LinLog, attraction and point size. Select a plot to inspect its R call.',
+    '先比较六种布局开启四项调整前后的效果，再单独看 LinLog、模块吸引和点径。点击图形可查看对应的 R 代码。'):
+    t('Each row uses the same graph and seed. From left to right, add module attraction, shrink, jitter and node separation. Select a plot to enlarge it or get the R code.',
+    '每行使用相同的网络和种子。从左到右依次加入模块聚集、收缩、扰动和避让。点击任意图放大或查看 R 代码。');
+  el('count').textContent=rows.length+t((large?' comparison':' layout')+(rows.length===1?'':'s'),large?' 组对比':' 种布局');
+  el('empty').hidden=!!rows.length;
+  el('list').replaceChildren();
+  el('views').replaceChildren();
+  for(const [id,name] of Object.entries(views)){
+    const b=btn(name[lang],()=>{view=id;render();window.scrollTo(0,0)});
+    b.setAttribute('aria-pressed',id===view);
+    el('views').append(b);
+  }
+  el('labels').replaceChildren();
+  const indices=view==='two'?[0,4]:view==='final'?[4]:[0,1,2,3,4];
+  for(const i of indices){
+    const label=make('span',stages[i][lang]);
+    label.append(make('small',specs[i]));
+    el('labels').append(label);
+  }
+  for(const r of rows){
+    const section=make('section'),head=make('header'),grid=make('div',null,'grid');
+    head.append(make('h2',r.id),make('span',(r.caption||families[r.family][lang])+' · '+fmt(r.nodes)+t(' nodes',' 个节点')+' / '+fmt(r.edges)+t(' edges',' 条边')));
+    head.append(btn(t('View R code','查看 R 代码'),()=>openPlot(r,r.steps.length-1,true),'link'));
+    for(const i of large?r.steps.keys():indices){
+      const s=r.steps[i],tile=btn('',()=>openPlot(r,i,false),'tile'),img=make('img');
+      img.loading='lazy';img.decoding='async';img.alt=r.id+' · '+title(r,i);
+      img.src='data:image/webp;base64,'+s.image;
+      tile.title=extra(s);
+      tile.append(img,make('b',title(r,i)),make('span',overlap(s)));
+      if(large)tile.append(make('span',extra(s),'extra'));
+      grid.append(tile);
+    }
+    section.append(head,grid);el('list').append(section);
+  }
+}
+const dialog=el('zoom');
+function show(i){
+  index=(i+row.steps.length)%row.steps.length;
+  const s=row.steps[index];
+  el('label').textContent=row.id+' · '+title(row,index);
+  el('big').src='data:image/webp;base64,'+s.image;el('big').alt=el('label').textContent;
+  el('stats').textContent=overlap(s)+' · '+extra(s)+(s.moved==null?'':' · '+fmt(s.moved)+t(' moved',' 个节点移动'));
+  el('steps').replaceChildren();
+  row.steps.forEach((_,j)=>{
+    const b=btn(title(row,j),()=>show(j));
+    b.setAttribute('aria-pressed',j===index);el('steps').append(b);
+  });
+  el('code').textContent=s.code;
+  el('copy').textContent=t('Copy call','复制调用代码');
+}
+function openPlot(r,i,code){
+  row=r;show(i);el('details').open=code;dialog.showModal();
+  dialog.scrollTop=0;
+  if(code)el('details').scrollIntoView({block:'nearest'});
+}
+dialog.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1));
+    el('steps').children[index].focus({preventScroll:true});
+  }
+};
+el('close').onclick=()=>dialog.close();
+el('save').onclick=()=>{
+  const name=row.id.replace(/[^a-z0-9_-]+/gi,'-')+'-'+index;
+  const pad=row.nodes===1951?'0.025':'0.04';
+  const style=' +\n  labs(title = NULL, subtitle = NULL) +\n  theme(legend.position = "none", plot.margin = margin(0, 0, 0, 0)) +\n  scale_x_continuous(expand = expansion(mult = '+pad+')) +\n  scale_y_continuous(expand = expansion(mult = '+pad+'))';
+  download('ggNetView-'+name+'.R',data.source+'\n\np <- '+el('code').textContent+style+'\nprint(p)\n');
+};
+el('copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(el('code').textContent);
+    el('copy').textContent=t('Copied','已复制');
+  }catch(e){
+    window.getSelection().selectAllChildren(el('code'));
+    el('copy').textContent=t('Selected · Ctrl/Cmd+C','已选中 · Ctrl/Cmd+C');
+  }
+};
+el('download').onclick=()=>download('layout-examples.R',data.source);
+el('csv').onclick=()=>download('layout-metrics.csv',data.csv);
+el('search').oninput=()=>{exact=null;render();window.scrollTo(0,0)};
+el('family').onchange=()=>{render();window.scrollTo(0,0)};
+el('reset').onclick=()=>{exact=null;el('family').value='all';el('search').value='';view='five';render();window.scrollTo(0,0)};
+function init(){
+  document.documentElement.lang=lang?'zh-CN':'en';
+  const labels={
+    title:['Network layout atlas','网络布局图册'],back:['Worked examples','返回案例章'],lang:['中文','English'],
+    download:['R examples','R 示例'],csv:['Measurements (CSV)','指标表 (CSV)'],method:['Methods','实验说明'],
+    reset:['Reset','重置'],empty:['No matches. Change the search or reset the filters.','没有匹配的结果，请调整条件或重置。'],
+    notesTitle:['How to read the figures','读图说明'],
+    sample:['The standard sample has 210 nodes and 716 edges from five modules of the microbial network. Multipartite views use the corresponding connected subsets. The dendrogram uses a simulated GO tree.',
+            '常规示例从微生物网络的五个模块抽取 210 个节点、716 条边。多分区使用相应的连通子图，树状图使用模拟的 GO 层级。'],
+    measure:['Small examples use 0.5% jitter relative to the span after shrink, a fixed 135 mm span and a 0.28 mm gap. The six large comparisons use 0.15% of the initial span, 173 mm and 0.19 mm. Overlap counts use circular points and strokes, excluding labels and links. For automatic spacing on redraw, omit overlap_span_mm.',
+             '小图按收缩后长边的 0.5% 扰动，固定长边 135 mm、间距 0.28 mm。六组大图按初始长边的 0.15% 扰动，固定长边 173 mm、间距 0.19 mm。重叠按圆形节点和描边估算，不计标签和连线。要随画布自动避让，可省略 overlap_span_mm。'],
+    neighbors:['Same module is the mean fraction of the ten nearest nodes with the same label. Large examples use the 1,640 focal nodes outside Others. This measures visual grouping and cannot independently validate community detection.',
+               '同模块近邻是每个节点最近十个邻居中同模块成员的平均占比。大图统计不属于 Others 的 1,640 个节点。这个指标描述视觉聚集程度，不能独立验证社区划分。'],
+    return:['Back to top ↑','回到顶部 ↑'],close:['Close','关闭'],codeTitle:['R call for this panel','本图 R 代码'],
+    hint:['Download a runnable script with the sample data setup, or run the R examples file once before copying a call. The atlas hides the title and legend.',
+          '下载含数据准备的独立脚本，或先运行一次 R 示例文件后再复制调用代码。图册隐藏了标题和图例。'],
+    save:['Download full R script','下载完整 R 脚本']
+  };
+  for(const [id,txt] of Object.entries(labels))el(id).textContent=txt[lang];
+  const family=el('family').value||'all';
+  el('family').replaceChildren();
+  for(const [id,txt] of Object.entries(families))el('family').add(new Option(txt[lang],id));
+  el('family').value=family;el('family').setAttribute('aria-label',t('Layout family','布局类别'));
+  el('search').placeholder=t('Find a layout…','搜索布局名称…');
+  el('search').setAttribute('aria-label',el('search').placeholder);
+  render();
+}
+el('lang').onclick=()=>{lang=1-lang;init()};
+if(exact)el('search').value=exact.id;
+if(location.hash==='#large')view='large';
+if(location.hash==='#zh')lang=1;
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 8 Zi-Pi | ggNetView user manual</title>
+  <meta name="description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
+  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 8 Zi-Pi | ggNetView user manual" />
+  <meta property="og:type" content="book" />
+
+  <meta property="og:description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
+  <meta name="github-repo" content="Jiawang1209/ggNetView-manual" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 8 Zi-Pi | ggNetView user manual" />
+
+  <meta name="twitter:description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
+
+
+<meta name="author" content="Yue Liu" />
+
+
+<meta name="date" content="2026-12-28" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+<link rel="prev" href="network-topology-information.html"/>
+<link rel="next" href="multi-network-and-comparison.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">ggNetView user manual</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Getting started with ggNetView</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#layout-preview"><i class="fa fa-check"></i><b>1.1</b> One network, two layouts</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#installation"><i class="fa fa-check"></i><b>1.2</b> Installation</a></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#first-network"><i class="fa fa-check"></i><b>1.3</b> Your first network</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#citation"><i class="fa fa-check"></i><b>1.4</b> Citation</a></li>
+<li class="chapter" data-level="1.5" data-path="index.html"><a href="index.html#source-code"><i class="fa fa-check"></i><b>1.5</b> Source code and contact</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="build-graph-object.html"><a href="build-graph-object.html"><i class="fa fa-check"></i><b>2</b> Build graph object</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="build-graph-object.html"><a href="build-graph-object.html#builder-guide"><i class="fa fa-check"></i><b>2.1</b> Choose a graph builder</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="build-graph-object.html"><a href="build-graph-object.html#load-the-packages"><i class="fa fa-check"></i><b>2.1.1</b> Load the packages</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-matrix"><i class="fa fa-check"></i><b>2.2</b> Build graph from matrix</a></li>
+<li class="chapter" data-level="2.3" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame"><i class="fa fa-check"></i><b>2.3</b> Build graph from data frame</a></li>
+<li class="chapter" data-level="2.4" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame-with-module"><i class="fa fa-check"></i><b>2.4</b> Build graph from data frame with module</a></li>
+<li class="chapter" data-level="2.5" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix"><i class="fa fa-check"></i><b>2.5</b> Build graph from adjacency matrix</a></li>
+<li class="chapter" data-level="2.6" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix-with-module-information"><i class="fa fa-check"></i><b>2.6</b> Build graph from adjacency matrix with module information</a></li>
+<li class="chapter" data-level="2.7" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-double-matrix"><i class="fa fa-check"></i><b>2.7</b> Build graph from double matrix</a></li>
+<li class="chapter" data-level="2.8" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-igraph-object"><i class="fa fa-check"></i><b>2.8</b> Build graph from igraph object</a></li>
+<li class="chapter" data-level="2.9" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-wgcna"><i class="fa fa-check"></i><b>2.9</b> Build graph from WGCNA</a></li>
+<li class="chapter" data-level="2.10" data-path="build-graph-object.html"><a href="build-graph-object.html#build-a-consensus-graph"><i class="fa fa-check"></i><b>2.10</b> Build a consensus graph</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html"><i class="fa fa-check"></i><b>3</b> Random Matrix Theory (RMT)–based random network</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#random-matrix-theory-rmt"><i class="fa fa-check"></i><b>3.1</b> Random Matrix Theory (RMT)</a></li>
+<li class="chapter" data-level="3.2" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#example-data"><i class="fa fa-check"></i><b>3.2</b> Example data</a></li>
+<li class="chapter" data-level="3.3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#compute-rmt-threshold"><i class="fa fa-check"></i><b>3.3</b> Compute RMT threshold</a></li>
+<li class="chapter" data-level="3.4" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#build-graph-from-matrix-based-on-rmt-threshold"><i class="fa fa-check"></i><b>3.4</b> Build graph from matrix based on RMT-threshold</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="get-network-information.html"><a href="get-network-information.html"><i class="fa fa-check"></i><b>4</b> Get network information</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="get-network-information.html"><a href="get-network-information.html#full-network-information"><i class="fa fa-check"></i><b>4.1</b> Full-network information</a></li>
+<li class="chapter" data-level="4.2" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-modularity-information"><i class="fa fa-check"></i><b>4.2</b> Sub-network (modularity) information</a></li>
+<li class="chapter" data-level="4.3" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-sample-information"><i class="fa fa-check"></i><b>4.3</b> Sub-network (sample) information</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="extract-subgraph.html"><a href="extract-subgraph.html"><i class="fa fa-check"></i><b>5</b> Extract subgraph</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-module"><i class="fa fa-check"></i><b>5.1</b> Extract subgraph by module</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#select-subgraph-by-modularity"><i class="fa fa-check"></i><b>5.1.1</b> select subgraph by modularity</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="extract-subgraph.html"><a href="extract-subgraph.html#zoom-module"><i class="fa fa-check"></i><b>5.2</b> Magnify a module with ForceAtlas2</a></li>
+<li class="chapter" data-level="5.3" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-sample"><i class="fa fa-check"></i><b>5.3</b> Extract subgraph by sample</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#select-subgraph-by-sample-name"><i class="fa fa-check"></i><b>5.3.1</b> select subgraph by sample name</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="network-layout.html"><a href="network-layout.html"><i class="fa fa-check"></i><b>6</b> Network layout</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="network-layout.html"><a href="network-layout.html#layout-data"><i class="fa fa-check"></i><b>6.1</b> Build the comparison graph</a>
+<ul>
+<li class="chapter" data-level="6.1.1" data-path="network-layout.html"><a href="network-layout.html#layout-palette"><i class="fa fa-check"></i><b>6.1.1</b> Keep colors comparable</a></li>
+</ul></li>
+<li class="chapter" data-level="6.2" data-path="network-layout.html"><a href="network-layout.html#forceatlas2"><i class="fa fa-check"></i><b>6.2</b> ForceAtlas2 and ordered WGCNA</a>
+<ul>
+<li class="chapter" data-level="6.2.1" data-path="network-layout.html"><a href="network-layout.html#forceatlas2-network"><i class="fa fa-check"></i><b>6.2.1</b> Follow edges with ForceAtlas2</a></li>
+<li class="chapter" data-level="6.2.2" data-path="network-layout.html"><a href="network-layout.html#ordered-wgcna"><i class="fa fa-check"></i><b>6.2.2</b> Compare module sizes with WGCNA</a></li>
+</ul></li>
+<li class="chapter" data-level="6.3" data-path="network-layout.html"><a href="network-layout.html#layout-controls"><i class="fa fa-check"></i><b>6.3</b> New layout arguments</a>
+<ul>
+<li class="chapter" data-level="6.3.1" data-path="network-layout.html"><a href="network-layout.html#grouping-and-spacing-across-layouts"><i class="fa fa-check"></i><b>6.3.1</b> Grouping and spacing across layouts</a></li>
+<li class="chapter" data-level="6.3.2" data-path="network-layout.html"><a href="network-layout.html#iterations-and-forceatlas2-settings"><i class="fa fa-check"></i><b>6.3.2</b> Iterations and ForceAtlas2 settings</a></li>
+<li class="chapter" data-level="6.3.3" data-path="network-layout.html"><a href="network-layout.html#how-the-controls-interact"><i class="fa fa-check"></i><b>6.3.3</b> How the controls interact</a></li>
+<li class="chapter" data-level="6.3.4" data-path="network-layout.html"><a href="network-layout.html#module-attraction"><i class="fa fa-check"></i><b>6.3.4</b> Compare module attraction and LinLog</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="network-layout.html"><a href="network-layout.html#node-spacing"><i class="fa fa-check"></i><b>6.4</b> Separate crowded nodes</a>
+<ul>
+<li class="chapter" data-level="6.4.1" data-path="network-layout.html"><a href="network-layout.html#export-sizes"><i class="fa fa-check"></i><b>6.4.1</b> Export the same plot at two sizes</a></li>
+<li class="chapter" data-level="6.4.2" data-path="network-layout.html"><a href="network-layout.html#fixed-coordinates"><i class="fa fa-check"></i><b>6.4.2</b> Retrieve fixed coordinates</a></li>
+</ul></li>
+<li class="chapter" data-level="6.5" data-path="network-layout.html"><a href="network-layout.html#full-graph-layout"><i class="fa fa-check"></i><b>6.5</b> Choose how to place modules</a>
+<ul>
+<li class="chapter" data-level="6.5.1" data-path="network-layout.html"><a href="network-layout.html#gephi-layout"><i class="fa fa-check"></i><b>6.5.1</b> Gephi and Pack</a>
+<ul>
+<li class="chapter" data-level="6.5.1.1" data-path="network-layout.html"><a href="network-layout.html#pack-layout"><i class="fa fa-check"></i><b>6.5.1.1</b> Compare rings and a disk</a></li>
+</ul></li>
+<li class="chapter" data-level="6.5.2" data-path="network-layout.html"><a href="network-layout.html#circular-and-consensus-modules"><i class="fa fa-check"></i><b>6.5.2</b> Circular and consensus modules</a></li>
+</ul></li>
+<li class="chapter" data-level="6.6" data-path="network-layout.html"><a href="network-layout.html#sub-graph-layout"><i class="fa fa-check"></i><b>6.6</b> Subgraph layouts</a></li>
+<li class="chapter" data-level="6.7" data-path="network-layout.html"><a href="network-layout.html#layout-index"><i class="fa fa-check"></i><b>6.7</b> Layout index</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="network-topology-information.html"><a href="network-topology-information.html"><i class="fa fa-check"></i><b>7</b> Network topology information</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information"><i class="fa fa-check"></i><b>7.1</b> Get network topology information</a></li>
+<li class="chapter" data-level="7.2" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-with-matrix"><i class="fa fa-check"></i><b>7.2</b> Get network topology information with matrix</a></li>
+<li class="chapter" data-level="7.3" data-path="network-topology-information.html"><a href="network-topology-information.html#sample-level-topology"><i class="fa fa-check"></i><b>7.3</b> Sample-level topology</a></li>
+<li class="chapter" data-level="7.4" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-without-an-abundance-matrix"><i class="fa fa-check"></i><b>7.4</b> Parallel analysis without an abundance matrix</a></li>
+<li class="chapter" data-level="7.5" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-with-an-abundance-matrix"><i class="fa fa-check"></i><b>7.5</b> Parallel analysis with an abundance matrix</a></li>
+<li class="chapter" data-level="7.6" data-path="network-topology-information.html"><a href="network-topology-information.html#integrated-value-of-influence-ivi"><i class="fa fa-check"></i><b>7.6</b> Integrated Value of Influence (IVI)</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="zi-pi.html"><a href="zi-pi.html"><i class="fa fa-check"></i><b>8</b> Zi-Pi</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="zi-pi.html"><a href="zi-pi.html#zi-pi-analysis-and-plot"><i class="fa fa-check"></i><b>8.1</b> Zi-Pi analysis and plot</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html"><i class="fa fa-check"></i><b>9</b> Multi-Network and comparison</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#comparison-of-multi-sample-networks"><i class="fa fa-check"></i><b>9.1</b> Comparison of multi-sample networks</a>
+<ul>
+<li class="chapter" data-level="9.1.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-false"><i class="fa fa-check"></i><b>9.1.1</b> layout = “gephi”, scale_groups = FALSE</a></li>
+<li class="chapter" data-level="9.1.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-true"><i class="fa fa-check"></i><b>9.1.2</b> layout = “gephi”, scale_groups = TRUE</a>
+<ul>
+<li class="chapter" data-level="9.1.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#gephi-with-a-network-outline"><i class="fa fa-check"></i><b>9.1.2.1</b> Gephi with a network outline</a></li>
+</ul></li>
+<li class="chapter" data-level="9.1.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-pack"><i class="fa fa-check"></i><b>9.1.3</b> Pack with adjacent modules</a></li>
+<li class="chapter" data-level="9.1.4" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-forceatlas2"><i class="fa fa-check"></i><b>9.1.4</b> ForceAtlas2 for linked networks</a></li>
+<li class="chapter" data-level="9.1.5" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#circular-modules-with-node-links"><i class="fa fa-check"></i><b>9.1.5</b> Circular modules with node links</a></li>
+<li class="chapter" data-level="9.1.6" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#combine-node-and-module-links"><i class="fa fa-check"></i><b>9.1.6</b> Combine node and module links</a></li>
+<li class="chapter" data-level="9.1.7" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#select-pairs-of-groups-to-compare"><i class="fa fa-check"></i><b>9.1.7</b> Select pairs of groups to compare</a></li>
+</ul></li>
+<li class="chapter" data-level="9.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-4-groups"><i class="fa fa-check"></i><b>9.2</b> multi network (4 groups)</a>
+<ul>
+<li class="chapter" data-level="9.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-row"><i class="fa fa-check"></i><b>9.2.1</b> group_layout = “row”</a></li>
+<li class="chapter" data-level="9.2.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-square"><i class="fa fa-check"></i><b>9.2.2</b> group_layout = “square”</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-8-groups"><i class="fa fa-check"></i><b>9.3</b> multi network (8 groups)</a>
+<ul>
+<li class="chapter" data-level="9.3.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-triangle_down"><i class="fa fa-check"></i><b>9.3.1</b> group_layout = “triangle_down”</a></li>
+<li class="chapter" data-level="9.3.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-snake_vertical"><i class="fa fa-check"></i><b>9.3.2</b> group_layout = “snake_vertical”</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="network-environment.html"><a href="network-environment.html"><i class="fa fa-check"></i><b>10</b> Network &amp; Environment</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="network-environment.html"><a href="network-environment.html#module-heatmap"><i class="fa fa-check"></i><b>10.1</b> Module associations with the environment</a></li>
+<li class="chapter" data-level="10.2" data-path="network-environment.html"><a href="network-environment.html#one-central-group-and-four-environmental-tables"><i class="fa fa-check"></i><b>10.2</b> One central group and four environmental tables</a></li>
+<li class="chapter" data-level="10.3" data-path="network-environment.html"><a href="network-environment.html#network-environment-one-core-with-3-environment-matrix"><i class="fa fa-check"></i><b>10.3</b> Network Environment (one core with 3 Environment matrix)</a></li>
+<li class="chapter" data-level="10.4" data-path="network-environment.html"><a href="network-environment.html#adjust-the-four-heatmaps"><i class="fa fa-check"></i><b>10.4</b> Adjust the four heatmaps</a></li>
+<li class="chapter" data-level="10.5" data-path="network-environment.html"><a href="network-environment.html#network-environment-two-core"><i class="fa fa-check"></i><b>10.5</b> Network Environment (two core)</a></li>
+<li class="chapter" data-level="10.6" data-path="network-environment.html"><a href="network-environment.html#network-environment-three-core"><i class="fa fa-check"></i><b>10.6</b> Network Environment (three core)</a></li>
+<li class="chapter" data-level="10.7" data-path="network-environment.html"><a href="network-environment.html#column-mantel"><i class="fa fa-check"></i><b>10.7</b> Mantel tests for individual columns</a></li>
+<li class="chapter" data-level="10.8" data-path="network-environment.html"><a href="network-environment.html#ten-networks"><i class="fa fa-check"></i><b>10.8</b> Show the ten networks</a></li>
+<li class="chapter" data-level="10.9" data-path="network-environment.html"><a href="network-environment.html#block-mantel"><i class="fa fa-check"></i><b>10.9</b> Mantel tests for whole blocks</a>
+<ul>
+<li class="chapter" data-level="10.9.1" data-path="network-environment.html"><a href="network-environment.html#change-group-angle"><i class="fa fa-check"></i><b>10.9.1</b> Rotate the groups into an arc</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html"><i class="fa fa-check"></i><b>11</b> Multi-omics network analysis</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#align-the-two-tables"><i class="fa fa-check"></i><b>11.1</b> Align the two tables</a></li>
+<li class="chapter" data-level="11.2" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-cross"><i class="fa fa-check"></i><b>11.2</b> Keep supplied groups</a></li>
+<li class="chapter" data-level="11.3" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-views"><i class="fa fa-check"></i><b>11.3</b> Compare the two views</a></li>
+<li class="chapter" data-level="11.4" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-multi"><i class="fa fa-check"></i><b>11.4</b> Add more matrices</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html"><i class="fa fa-check"></i><b>12</b> Gallery of Reproducible Examples</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-layouts"><i class="fa fa-check"></i><b>12.1</b> Five steps across 65 layouts</a>
+<ul>
+<li class="chapter" data-level="12.1.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#rebuild-atlas"><i class="fa fa-check"></i><b>12.1.1</b> Rebuild the examples</a></li>
+<li class="chapter" data-level="12.1.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#read-one-row-from-left-to-right"><i class="fa fa-check"></i><b>12.1.2</b> Read one row from left to right</a></li>
+<li class="chapter" data-level="12.1.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-changes-at-each-step"><i class="fa fa-check"></i><b>12.1.3</b> What changes at each step?</a></li>
+</ul></li>
+<li class="chapter" data-level="12.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-full"><i class="fa fa-check"></i><b>12.2</b> Six layouts on the full microbial network</a></li>
+<li class="chapter" data-level="12.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-fa"><i class="fa fa-check"></i><b>12.3</b> Four settings for ForceAtlas2</a></li>
+<li class="chapter" data-level="12.4" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-size"><i class="fa fa-check"></i><b>12.4</b> Point size, panel size and node separation</a>
+<ul>
+<li class="chapter" data-level="12.4.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-if-points-still-overlap"><i class="fa fa-check"></i><b>12.4.1</b> What if points still overlap?</a></li>
+</ul></li>
+<li class="chapter" data-level="12.5" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-two"><i class="fa fa-check"></i><b>12.5</b> Attraction and separation on five other layouts</a></li>
+<li class="chapter" data-level="12.6" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#microbial-community-network"><i class="fa fa-check"></i><b>12.6</b> Microbial Community Network</a></li>
+<li class="chapter" data-level="12.7" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#wgcna-network"><i class="fa fa-check"></i><b>12.7</b> WGCNA network</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/Jiawang1209/ggNetView" target="_blank">ggNetView package</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">ggNetView user manual</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="zi-pi" class="section level1 hasAnchor" number="8">
+<h1><span class="header-section-number">Chapter 8</span> Zi-Pi<a href="zi-pi.html#zi-pi" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<blockquote>
+<p>Load R Package</p>
+</blockquote>
+<div class="sourceCode" id="cb243"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb243-1"><a href="zi-pi.html#cb243-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)   <span class="co"># data manipulation / piping utilities</span></span>
+<span id="cb243-2"><a href="zi-pi.html#cb243-2" tabindex="-1"></a><span class="fu">library</span>(ggNetView)   <span class="co"># graph builders + info-extraction helpers</span></span></code></pre></div>
+<blockquote>
+<p>Example data</p>
+</blockquote>
+<div class="sourceCode" id="cb244"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb244-1"><a href="zi-pi.html#cb244-1" tabindex="-1"></a><span class="co"># Access built-in example datasets in ggNetView</span></span>
+<span id="cb244-2"><a href="zi-pi.html#cb244-2" tabindex="-1"></a></span>
+<span id="cb244-3"><a href="zi-pi.html#cb244-3" tabindex="-1"></a><span class="co"># ---- Dataset 1: Relative abundance table of rarefied ASVs/OTUs ----</span></span>
+<span id="cb244-4"><a href="zi-pi.html#cb244-4" tabindex="-1"></a><span class="co"># Rows = ASVs/OTUs (features / variables), Columns = samples</span></span>
+<span id="cb244-5"><a href="zi-pi.html#cb244-5" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;otu_rare_relative&quot;</span>)</span>
+<span id="cb244-6"><a href="zi-pi.html#cb244-6" tabindex="-1"></a><span class="fu">dim</span>(otu_rare_relative)  <span class="co"># Check matrix dimensions: n_features x n_samples </span></span></code></pre></div>
+<pre><code>## [1] 2859   18</code></pre>
+<div class="sourceCode" id="cb246"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb246-1"><a href="zi-pi.html#cb246-1" tabindex="-1"></a>otu_rare_relative[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>] <span class="co"># Preview first 5 rows x 5 cols to confirm data layout</span></span></code></pre></div>
+<pre><code>##              KO1        KO2        KO3        KO4        KO5
+## ASV_1 0.03306667 0.05453333 0.02013333 0.03613333 0.02686667
+## ASV_2 0.05750000 0.03393333 0.06046667 0.05810000 0.07320000
+## ASV_3 0.01733333 0.01296667 0.02290000 0.02336667 0.03106667
+## ASV_4 0.04266667 0.01093333 0.01416667 0.01933333 0.03346667
+## ASV_6 0.02646667 0.01856667 0.02110000 0.02353333 0.03806667</code></pre>
+<div class="sourceCode" id="cb248"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb248-1"><a href="zi-pi.html#cb248-1" tabindex="-1"></a><span class="co"># ---- Dataset 2: Taxonomic annotation table for ASVs/OTUs ----</span></span>
+<span id="cb248-2"><a href="zi-pi.html#cb248-2" tabindex="-1"></a><span class="co"># Rows = ASVs/OTUs (row names should match the abundance table above)</span></span>
+<span id="cb248-3"><a href="zi-pi.html#cb248-3" tabindex="-1"></a><span class="co"># Columns = taxonomic ranks (Kingdom ~ Species, etc.)</span></span>
+<span id="cb248-4"><a href="zi-pi.html#cb248-4" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;tax_tab&quot;</span>)</span>
+<span id="cb248-5"><a href="zi-pi.html#cb248-5" tabindex="-1"></a><span class="fu">dim</span>(tax_tab)</span></code></pre></div>
+<pre><code>## [1] 2859    8</code></pre>
+<div class="sourceCode" id="cb250"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb250-1"><a href="zi-pi.html#cb250-1" tabindex="-1"></a>tax_tab[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div>
+<pre><code>## # A tibble: 5 × 5
+##   OTUID  Kingdom  Phylum          Class          Order
+##   &lt;chr&gt;  &lt;chr&gt;    &lt;chr&gt;           &lt;chr&gt;          &lt;chr&gt;
+## 1 ASV_2  Archaea  Thaumarchaeota  Unassigned     Nitrososphaerales
+## 2 ASV_3  Bacteria Verrucomicrobia Spartobacteria Unassigned
+## 3 ASV_31 Bacteria Actinobacteria  Actinobacteria Actinomycetales
+## 4 ASV_27 Archaea  Thaumarchaeota  Unassigned     Nitrososphaerales
+## 5 ASV_9  Bacteria Unassigned      Unassigned     Unassigned</code></pre>
+<blockquote>
+<p>Build graph object</p>
+</blockquote>
+<div class="sourceCode" id="cb252"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb252-1"><a href="zi-pi.html#cb252-1" tabindex="-1"></a><span class="co"># ---- Build a co-occurrence network from an abundance matrix ----</span></span>
+<span id="cb252-2"><a href="zi-pi.html#cb252-2" tabindex="-1"></a><span class="co"># Internal pipeline: transform -&gt; correlation -&gt; p-value adjustment -&gt;</span></span>
+<span id="cb252-3"><a href="zi-pi.html#cb252-3" tabindex="-1"></a><span class="co"># edge filtering -&gt; community detection -&gt; attach taxonomy.</span></span>
+<span id="cb252-4"><a href="zi-pi.html#cb252-4" tabindex="-1"></a>graph_obj <span class="ot">&lt;-</span> <span class="fu">build_graph_from_mat</span>(</span>
+<span id="cb252-5"><a href="zi-pi.html#cb252-5" tabindex="-1"></a>  <span class="at">mat              =</span> otu_rare_relative,  <span class="co"># variables x samples numeric matrix</span></span>
+<span id="cb252-6"><a href="zi-pi.html#cb252-6" tabindex="-1"></a>  <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,             <span class="co"># input already relative abundance, no extra transform</span></span>
+<span id="cb252-7"><a href="zi-pi.html#cb252-7" tabindex="-1"></a>  <span class="at">method           =</span> <span class="st">&quot;WGCNA&quot;</span>,            <span class="co"># correlation backend: WGCNA::corAndPvalue</span></span>
+<span id="cb252-8"><a href="zi-pi.html#cb252-8" tabindex="-1"></a>  <span class="at">proc             =</span> <span class="st">&quot;bonferroni&quot;</span>,       <span class="co"># multiple-testing correction</span></span>
+<span id="cb252-9"><a href="zi-pi.html#cb252-9" tabindex="-1"></a>  <span class="at">r.threshold      =</span> <span class="fl">0.7</span>,                <span class="co"># |r| cutoff for keeping an edge</span></span>
+<span id="cb252-10"><a href="zi-pi.html#cb252-10" tabindex="-1"></a>  <span class="at">p.threshold      =</span> <span class="fl">0.05</span>,               <span class="co"># adjusted p-value cutoff</span></span>
+<span id="cb252-11"><a href="zi-pi.html#cb252-11" tabindex="-1"></a>  <span class="at">node_annotation  =</span> tax_tab,            <span class="co"># taxonomy joined onto each node by name</span></span>
+<span id="cb252-12"><a href="zi-pi.html#cb252-12" tabindex="-1"></a>  <span class="at">top_modules      =</span> <span class="dv">15</span>,                 <span class="co"># keep top-15 modules; rest -&gt; &quot;Others&quot;</span></span>
+<span id="cb252-13"><a href="zi-pi.html#cb252-13" tabindex="-1"></a>  <span class="at">seed             =</span> <span class="dv">1115</span>                <span class="co"># fix RNG for reproducibility</span></span>
+<span id="cb252-14"><a href="zi-pi.html#cb252-14" tabindex="-1"></a>)</span>
+<span id="cb252-15"><a href="zi-pi.html#cb252-15" tabindex="-1"></a></span>
+<span id="cb252-16"><a href="zi-pi.html#cb252-16" tabindex="-1"></a>graph_obj   <span class="co"># tbl_graph with Modularity / Degree / Strength + taxonomy columns</span></span></code></pre></div>
+<pre><code>## # A tbl_graph: 236 nodes and 924 edges
+## #
+## # An undirected simple graph with 33 components
+## #
+## # Node Data: 236 × 14 (active)
+##    name     modularity modularity2 modularity3 Modularity Degree Strength Kingdom
+##    &lt;chr&gt;    &lt;fct&gt;      &lt;ord&gt;       &lt;chr&gt;       &lt;ord&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;
+##  1 ASV_1234 6          6           6           6              29     28.3 Bacteria
+##  2 ASV_1479 6          6           6           6              28     27.4 Bacteria
+##  3 ASV_649  6          6           6           6              27     26.5 Bacteria
+##  4 ASV_705  6          6           6           6              27     26.5 Bacteria
+##  5 ASV_913  6          6           6           6              27     26.2 Bacteria
+##  6 ASV_1373 6          6           6           6              27     26.5 Bacteria
+##  7 ASV_1481 6          6           6           6              27     26.5 Bacteria
+##  8 ASV_1725 6          6           6           6              27     26.3 Bacteria
+##  9 ASV_2453 6          6           6           6              27     26.5 Bacteria
+## 10 ASV_2562 6          6           6           6              27     26.4 Bacteria
+## # ℹ 226 more rows
+## # ℹ 6 more variables: Phylum &lt;chr&gt;, Class &lt;chr&gt;, Order &lt;chr&gt;, Family &lt;chr&gt;,
+## #   Genus &lt;chr&gt;, Species &lt;chr&gt;
+## #
+## # Edge Data: 924 × 5
+##    from    to weight correlation corr_direction
+##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;
+## 1   182   183  0.959       0.959 Positive
+## 2   182   184  0.941       0.941 Positive
+## 3   182   185  0.940       0.940 Positive
+## # ℹ 921 more rows</code></pre>
+<blockquote>
+<p>Extract the two inputs Zi-Pi needs from graph object</p>
+</blockquote>
+<div class="sourceCode" id="cb254"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb254-1"><a href="zi-pi.html#cb254-1" tabindex="-1"></a>nodes_bulk <span class="ot">&lt;-</span> <span class="fu">get_graph_nodes</span>(graph_obj)      <span class="co"># node table (module + degree cols)</span></span>
+<span id="cb254-2"><a href="zi-pi.html#cb254-2" tabindex="-1"></a>adj_mat    <span class="ot">&lt;-</span> <span class="fu">get_graph_adjacency</span>(graph_obj)  <span class="co"># adjacency / correlation matrix</span></span></code></pre></div>
+<div id="zi-pi-analysis-and-plot" class="section level2 hasAnchor" number="8.1">
+<h2><span class="header-section-number">8.1</span> Zi-Pi analysis and plot<a href="zi-pi.html#zi-pi-analysis-and-plot" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb255"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb255-1"><a href="zi-pi.html#cb255-1" tabindex="-1"></a>role_palette <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb255-2"><a href="zi-pi.html#cb255-2" tabindex="-1"></a>  <span class="st">&quot;Peripherals&quot;</span>  <span class="ot">=</span> <span class="st">&quot;#377eb8&quot;</span>,</span>
+<span id="cb255-3"><a href="zi-pi.html#cb255-3" tabindex="-1"></a>  <span class="st">&quot;Connectors&quot;</span>   <span class="ot">=</span> <span class="st">&quot;#4daf4a&quot;</span>,</span>
+<span id="cb255-4"><a href="zi-pi.html#cb255-4" tabindex="-1"></a>  <span class="st">&quot;Module hubs&quot;</span>  <span class="ot">=</span> <span class="st">&quot;#e41a1c&quot;</span>,</span>
+<span id="cb255-5"><a href="zi-pi.html#cb255-5" tabindex="-1"></a>  <span class="st">&quot;Network hubs&quot;</span> <span class="ot">=</span> <span class="st">&quot;#ff7f00&quot;</span></span>
+<span id="cb255-6"><a href="zi-pi.html#cb255-6" tabindex="-1"></a>)</span>
+<span id="cb255-7"><a href="zi-pi.html#cb255-7" tabindex="-1"></a></span>
+<span id="cb255-8"><a href="zi-pi.html#cb255-8" tabindex="-1"></a>zp <span class="ot">&lt;-</span> <span class="fu">ggnetview_zipi</span>(</span>
+<span id="cb255-9"><a href="zi-pi.html#cb255-9" tabindex="-1"></a>  <span class="at">nodes_bulk     =</span> nodes_bulk,    <span class="co"># node table: IDs in rownames or a `name` col</span></span>
+<span id="cb255-10"><a href="zi-pi.html#cb255-10" tabindex="-1"></a>  <span class="at">z_bulk_mat     =</span> adj_mat,       <span class="co"># adjacency matrix; non-zero entries = edges</span></span>
+<span id="cb255-11"><a href="zi-pi.html#cb255-11" tabindex="-1"></a>  <span class="at">modularity_col =</span> <span class="st">&quot;Modularity&quot;</span>,  <span class="co"># column holding module labels (no NAs)</span></span>
+<span id="cb255-12"><a href="zi-pi.html#cb255-12" tabindex="-1"></a>  <span class="at">degree_col     =</span> <span class="st">&quot;Degree&quot;</span>,      <span class="co"># column holding node degree   (no NAs)</span></span>
+<span id="cb255-13"><a href="zi-pi.html#cb255-13" tabindex="-1"></a>  <span class="at">zi_threshold   =</span> <span class="fl">2.5</span>,           <span class="co"># Zi cutoff for role classification</span></span>
+<span id="cb255-14"><a href="zi-pi.html#cb255-14" tabindex="-1"></a>  <span class="at">pi_threshold   =</span> <span class="fl">0.62</span>,          <span class="co"># Pi cutoff for role classification</span></span>
+<span id="cb255-15"><a href="zi-pi.html#cb255-15" tabindex="-1"></a>  <span class="at">na.rm          =</span> <span class="cn">FALSE</span>,         <span class="co"># FALSE = keep unclassifiable nodes (type = NA)</span></span>
+<span id="cb255-16"><a href="zi-pi.html#cb255-16" tabindex="-1"></a>  <span class="at">point_colors   =</span> role_palette,  <span class="co"># point + legend colours, keyed by role</span></span>
+<span id="cb255-17"><a href="zi-pi.html#cb255-17" tabindex="-1"></a>  <span class="at">bg_colors      =</span> <span class="fu">c</span>(             <span class="co"># quadrant background fills, keyed by role</span></span>
+<span id="cb255-18"><a href="zi-pi.html#cb255-18" tabindex="-1"></a>    <span class="st">&quot;Peripherals&quot;</span>  <span class="ot">=</span> <span class="st">&quot;#f0f0f0&quot;</span>,</span>
+<span id="cb255-19"><a href="zi-pi.html#cb255-19" tabindex="-1"></a>    <span class="st">&quot;Connectors&quot;</span>   <span class="ot">=</span> <span class="st">&quot;#d9f0d3&quot;</span>,</span>
+<span id="cb255-20"><a href="zi-pi.html#cb255-20" tabindex="-1"></a>    <span class="st">&quot;Module hubs&quot;</span>  <span class="ot">=</span> <span class="st">&quot;#fde0dd&quot;</span>,</span>
+<span id="cb255-21"><a href="zi-pi.html#cb255-21" tabindex="-1"></a>    <span class="st">&quot;Network hubs&quot;</span> <span class="ot">=</span> <span class="st">&quot;#fee8c8&quot;</span></span>
+<span id="cb255-22"><a href="zi-pi.html#cb255-22" tabindex="-1"></a>  ),</span>
+<span id="cb255-23"><a href="zi-pi.html#cb255-23" tabindex="-1"></a>  <span class="at">label_colors   =</span> role_palette,  <span class="co"># quadrant text-label colours (default: black)</span></span>
+<span id="cb255-24"><a href="zi-pi.html#cb255-24" tabindex="-1"></a>  <span class="at">label_size     =</span> <span class="dv">5</span>,             <span class="co"># quadrant text-label size  (default 5.5)</span></span>
+<span id="cb255-25"><a href="zi-pi.html#cb255-25" tabindex="-1"></a>  <span class="at">bg_alpha       =</span> <span class="fl">0.35</span>           <span class="co"># background opacity 0..1    (default 0.25)</span></span>
+<span id="cb255-26"><a href="zi-pi.html#cb255-26" tabindex="-1"></a>)</span>
+<span id="cb255-27"><a href="zi-pi.html#cb255-27" tabindex="-1"></a></span>
+<span id="cb255-28"><a href="zi-pi.html#cb255-28" tabindex="-1"></a></span>
+<span id="cb255-29"><a href="zi-pi.html#cb255-29" tabindex="-1"></a><span class="fu">class</span>(zp)</span></code></pre></div>
+<pre><code>## [1] &quot;list&quot;</code></pre>
+<div class="sourceCode" id="cb257"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb257-1"><a href="zi-pi.html#cb257-1" tabindex="-1"></a><span class="fu">names</span>(zp)</span></code></pre></div>
+<pre><code>## [1] &quot;data&quot; &quot;plot&quot;</code></pre>
+<blockquote>
+<p>Output</p>
+</blockquote>
+<div class="sourceCode" id="cb259"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb259-1"><a href="zi-pi.html#cb259-1" tabindex="-1"></a>zp<span class="sc">$</span>plot                              <span class="co"># the Zi-Pi quadrant plot</span></span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/unnamed-chunk-56-1.png" alt="" width="768" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb260"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb260-1"><a href="zi-pi.html#cb260-1" tabindex="-1"></a><span class="fu">head</span>(zp<span class="sc">$</span>data)                        <span class="co"># node table + Zi / Pi / type</span></span></code></pre></div>
+<pre><code>##       name modularity modularity2 modularity3 Modularity Degree Strength  Kingdom
+## 1 ASV_1234          6           6           6          6     29 28.32944 Bacteria
+## 2 ASV_1479          6           6           6          6     28 27.43456 Bacteria
+## 3  ASV_649          6           6           6          6     27 26.51226 Bacteria
+## 4  ASV_705          6           6           6          6     27 26.46287 Bacteria
+## 5  ASV_913          6           6           6          6     27 26.15790 Bacteria
+## 6 ASV_1373          6           6           6          6     27 26.51017 Bacteria
+##             Phylum               Class               Order               Family
+## 1 Gemmatimonadetes    Gemmatimonadetes    Gemmatimonadales    Gemmatimonadaceae
+## 2  Verrucomicrobia      Spartobacteria          Unassigned           Unassigned
+## 3   Proteobacteria Alphaproteobacteria         Rhizobiales           Unassigned
+## 4   Actinobacteria      Actinobacteria     Actinomycetales    Cellulomonadaceae
+## 5    Acidobacteria  Acidobacteria_Gp16          Unassigned           Unassigned
+## 6   Actinobacteria      Actinobacteria Solirubrobacterales Solirubrobacteraceae
+##                                  Genus                 Species
+## 1                         Gemmatimonas Gemmatimonas_aurantiaca
+## 2 Spartobacteria_genera_incertae_sedis              Unassigned
+## 3                           Unassigned              Unassigned
+## 4                         Cellulomonas   Cellulomonas_aerilata
+## 5                                 Gp16              Unassigned
+## 6                      Solirubrobacter              Unassigned
+##   within_module_connectivities among_module_connectivities        type
+## 1                    0.9359538                           0 Peripherals
+## 2                    0.8121913                           0 Peripherals
+## 3                    0.6884288                           0 Peripherals
+## 4                    0.6884288                           0 Peripherals
+## 5                    0.6884288                           0 Peripherals
+## 6                    0.6884288                           0 Peripherals</code></pre>
+<div class="sourceCode" id="cb262"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb262-1"><a href="zi-pi.html#cb262-1" tabindex="-1"></a><span class="fu">table</span>(zp<span class="sc">$</span>data<span class="sc">$</span>type, <span class="at">useNA =</span> <span class="st">&quot;ifany&quot;</span>) </span></code></pre></div>
+<pre><code>##
+##  Peripherals   Connectors  Module hubs Network hubs
+##          236            0            0            0</code></pre>
+<blockquote>
+<p>Minimal call: only the required arguments</p>
+</blockquote>
+<div class="sourceCode" id="cb264"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb264-1"><a href="zi-pi.html#cb264-1" tabindex="-1"></a><span class="co">#  Minimal call: only the required arguments</span></span>
+<span id="cb264-2"><a href="zi-pi.html#cb264-2" tabindex="-1"></a></span>
+<span id="cb264-3"><a href="zi-pi.html#cb264-3" tabindex="-1"></a>zp_min <span class="ot">&lt;-</span> <span class="fu">ggnetview_zipi</span>(</span>
+<span id="cb264-4"><a href="zi-pi.html#cb264-4" tabindex="-1"></a>  nodes_bulk, adj_mat,</span>
+<span id="cb264-5"><a href="zi-pi.html#cb264-5" tabindex="-1"></a>  <span class="at">modularity_col =</span> <span class="st">&quot;Modularity&quot;</span>,</span>
+<span id="cb264-6"><a href="zi-pi.html#cb264-6" tabindex="-1"></a>  <span class="at">degree_col     =</span> <span class="st">&quot;Degree&quot;</span></span>
+<span id="cb264-7"><a href="zi-pi.html#cb264-7" tabindex="-1"></a>)</span>
+<span id="cb264-8"><a href="zi-pi.html#cb264-8" tabindex="-1"></a></span>
+<span id="cb264-9"><a href="zi-pi.html#cb264-9" tabindex="-1"></a></span>
+<span id="cb264-10"><a href="zi-pi.html#cb264-10" tabindex="-1"></a><span class="co"># The three point_colors styles</span></span>
+<span id="cb264-11"><a href="zi-pi.html#cb264-11" tabindex="-1"></a>zp_unnamed <span class="ot">&lt;-</span> <span class="fu">ggnetview_zipi</span>(</span>
+<span id="cb264-12"><a href="zi-pi.html#cb264-12" tabindex="-1"></a>  nodes_bulk, adj_mat, <span class="st">&quot;Modularity&quot;</span>, <span class="st">&quot;Degree&quot;</span>,</span>
+<span id="cb264-13"><a href="zi-pi.html#cb264-13" tabindex="-1"></a>  <span class="at">point_colors =</span> <span class="fu">c</span>(<span class="st">&quot;#1b9e77&quot;</span>, <span class="st">&quot;#d95f02&quot;</span>, <span class="st">&quot;#7570b3&quot;</span>, <span class="st">&quot;#e7298a&quot;</span>)  <span class="co"># by fixed order</span></span>
+<span id="cb264-14"><a href="zi-pi.html#cb264-14" tabindex="-1"></a>)</span>
+<span id="cb264-15"><a href="zi-pi.html#cb264-15" tabindex="-1"></a></span>
+<span id="cb264-16"><a href="zi-pi.html#cb264-16" tabindex="-1"></a>zp_named <span class="ot">&lt;-</span> <span class="fu">ggnetview_zipi</span>(</span>
+<span id="cb264-17"><a href="zi-pi.html#cb264-17" tabindex="-1"></a>  nodes_bulk, adj_mat, <span class="st">&quot;Modularity&quot;</span>, <span class="st">&quot;Degree&quot;</span>,</span>
+<span id="cb264-18"><a href="zi-pi.html#cb264-18" tabindex="-1"></a>  <span class="at">point_colors =</span> <span class="fu">c</span>(<span class="st">&quot;Network hubs&quot;</span> <span class="ot">=</span> <span class="st">&quot;purple&quot;</span>,                  <span class="co"># override a subset;</span></span>
+<span id="cb264-19"><a href="zi-pi.html#cb264-19" tabindex="-1"></a>                   <span class="st">&quot;Module hubs&quot;</span>  <span class="ot">=</span> <span class="st">&quot;firebrick&quot;</span>)               <span class="co"># others stay default</span></span>
+<span id="cb264-20"><a href="zi-pi.html#cb264-20" tabindex="-1"></a>)</span>
+<span id="cb264-21"><a href="zi-pi.html#cb264-21" tabindex="-1"></a></span>
+<span id="cb264-22"><a href="zi-pi.html#cb264-22" tabindex="-1"></a>zp_single <span class="ot">&lt;-</span> <span class="fu">ggnetview_zipi</span>(</span>
+<span id="cb264-23"><a href="zi-pi.html#cb264-23" tabindex="-1"></a>  nodes_bulk, adj_mat, <span class="st">&quot;Modularity&quot;</span>, <span class="st">&quot;Degree&quot;</span>,</span>
+<span id="cb264-24"><a href="zi-pi.html#cb264-24" tabindex="-1"></a>  <span class="at">point_colors =</span> <span class="st">&quot;steelblue&quot;</span>                                   <span class="co"># all four roles</span></span>
+<span id="cb264-25"><a href="zi-pi.html#cb264-25" tabindex="-1"></a>)</span>
+<span id="cb264-26"><a href="zi-pi.html#cb264-26" tabindex="-1"></a></span>
+<span id="cb264-27"><a href="zi-pi.html#cb264-27" tabindex="-1"></a><span class="co"># Background tweaks</span></span>
+<span id="cb264-28"><a href="zi-pi.html#cb264-28" tabindex="-1"></a></span>
+<span id="cb264-29"><a href="zi-pi.html#cb264-29" tabindex="-1"></a>zp_nobg <span class="ot">&lt;-</span> <span class="fu">ggnetview_zipi</span>(</span>
+<span id="cb264-30"><a href="zi-pi.html#cb264-30" tabindex="-1"></a>  nodes_bulk, adj_mat, <span class="st">&quot;Modularity&quot;</span>, <span class="st">&quot;Degree&quot;</span>,</span>
+<span id="cb264-31"><a href="zi-pi.html#cb264-31" tabindex="-1"></a>  <span class="at">bg_alpha =</span> <span class="dv">0</span>                       <span class="co"># disable quadrant shading entirely</span></span>
+<span id="cb264-32"><a href="zi-pi.html#cb264-32" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb265"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb265-1"><a href="zi-pi.html#cb265-1" tabindex="-1"></a>final_plot <span class="ot">&lt;-</span> zp<span class="sc">$</span>plot <span class="sc">+</span></span>
+<span id="cb265-2"><a href="zi-pi.html#cb265-2" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Zi-Pi topological roles&quot;</span>) <span class="sc">+</span></span>
+<span id="cb265-3"><a href="zi-pi.html#cb265-3" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>)</span>
+<span id="cb265-4"><a href="zi-pi.html#cb265-4" tabindex="-1"></a></span>
+<span id="cb265-5"><a href="zi-pi.html#cb265-5" tabindex="-1"></a>final_plot</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/unnamed-chunk-58-1.png" alt="" width="768" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb266"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb266-1"><a href="zi-pi.html#cb266-1" tabindex="-1"></a><span class="co"># ggsave(&quot;zipi_demo.pdf&quot;, final_plot, width = 6, height = 6)  # square fits aspect.ratio = 1</span></span></code></pre></div>
+<div class="sourceCode" id="cb267"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb267-1"><a href="zi-pi.html#cb267-1" tabindex="-1"></a><span class="co"># Pull out the most structurally important nodes (Network hubs):</span></span>
+<span id="cb267-2"><a href="zi-pi.html#cb267-2" tabindex="-1"></a><span class="fu">subset</span>(</span>
+<span id="cb267-3"><a href="zi-pi.html#cb267-3" tabindex="-1"></a>  zp<span class="sc">$</span>data,</span>
+<span id="cb267-4"><a href="zi-pi.html#cb267-4" tabindex="-1"></a>  type <span class="sc">==</span> <span class="st">&quot;Network hubs&quot;</span>,</span>
+<span id="cb267-5"><a href="zi-pi.html#cb267-5" tabindex="-1"></a>  <span class="at">select =</span> <span class="fu">c</span>(name, type, within_module_connectivities, among_module_connectivities)</span>
+<span id="cb267-6"><a href="zi-pi.html#cb267-6" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## [1] name                         type
+## [3] within_module_connectivities among_module_connectivities
+## &lt;0 rows&gt; (or 0-length row.names)</code></pre>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="network-topology-information.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="multi-network-and-comparison.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/Jiawang1209/ggNetView-manual/edit/main/07-Zi-Pi.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["ggNetView-manual.pdf", "ggNetView-manual.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "none"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>

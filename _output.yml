@@ -5,15 +5,17 @@ bookdown::gitbook:
     toc:
       collapse: none
       before: |
-        <li><a href="./">ggNetView-manial</a></li>
+        <li><a href="./">ggNetView user manual</a></li>
       after: |
-        <li><a href="https://github.com/Jiawang1209/ggNetView" target="blank">Published with bookdown</a></li>
-    edit: https://github.com/Jiawang1209/ggNetView/%s
+        <li><a href="https://github.com/Jiawang1209/ggNetView" target="_blank">ggNetView package</a></li>
+    edit: https://github.com/Jiawang1209/ggNetView-manual/edit/main/%s
     download: ["pdf", "epub"]
 
 bookdown::bs4_book:
   css: style.css
-  repo: https://github.com/Jiawang1209/ggNetView
+  repo:
+    base: https://github.com/Jiawang1209/ggNetView-manual
+    branch: main
   config:
     toc:
       depth: 4

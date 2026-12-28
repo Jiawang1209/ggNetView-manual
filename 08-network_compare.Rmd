@@ -173,7 +173,31 @@ out_pack <- ggNetView_multi_link(
 out_pack$p
 ```
 
-### layout = "circular_modules_equal_gephi_layout"
+### ForceAtlas2 for linked networks {#multi-forceatlas2}
+
+Reuse `out3$graph` to keep every group network unchanged. `layout` positions nodes **inside** each network. `group_layout` positions the networks **relative to one another**. Here three networks share one row.
+
+```{r multi-forceatlas2-plot, fig.width=13, fig.height=5.6, dpi=150, out.width='100%', fig.alt="Three group networks in a row, each using ForceAtlas2 and automatic node spacing."}
+linked <- ggNetView_multi_link(
+  graph_obj_list = out3$graph,
+  layout = "forceatlas2", group_layout = "row",
+  scale_groups = TRUE, anchor_dist = 1.4,
+  iterations = 400, gravity = 0.025, strong_gravity = TRUE,
+  module_strength = 0.5, shrink = 0.9,
+  node_size_range = c(0.5, 1.6), edge_alpha = 0.15,
+  prevent_overlap = TRUE, overlap_padding = 0.1,
+  link_level = "Module", seed = 1115
+)
+linked$p
+```
+
+- If **points within one network** touch, reduce point sizes or enlarge the figure. Automatic spacing happens after placement and jitter. It ignores labels, links and collisions between separate networks.
+- If **whole networks** overlap, increase `anchor_dist`. Set `layout_anchor_dist` separately to control the initial span within each ForceAtlas2 network before normalization.
+- With automatic spacing, `linked$link_info` stores the positions before the device adjustment. With a numeric `overlap_span_mm`, each network uses that fixed estimate before placement. Subsequent scaling or jitter can change the gap.
+
+The module comparison uses the original `Modularity` field even when `group_by` changes the visual grouping. For separate panels without cross-network links, `ggNetView_multi()` forwards the [layout arguments](#layout-controls) to each panel.
+
+### Circular modules with node links
 
 ```{r fig.align='center', fig.width=8, fig.height=8}
 # ---- Circular-modules layout: nodes within each module on equal arcs ----
@@ -209,45 +233,7 @@ p_multi_link
 
 
 
-### layout = "circular_modules_equal_gephi_layout"
-
-> link_level = "Node"
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-# ---- Duplicate of the previous chunk (kept here for reference) ----
-out_multi_link <- ggNetView_multi_link(
-  mat                 = otu_rare_relative,
-  group_info          = otu_sample,
-  transfrom.method    = "none",
-  r.threshold         = 0.7,
-  p.threshold         = 0.05,
-  method              = "WGCNA",
-  cor.method          = "pearson",
-  proc                = "BH",
-  module.method       = "Fast_greedy",
-  layout              = "circular_modules_equal_gephi_layout",
-  layout_module       = "order",
-  top_modules         = 15,
-  scale_groups        = T,
-  module_outline      = "circle",
-  r                   = 5,
-  node_jitter         = F,
-  anchor_dist         = 1,
-  layout_anchor_dist  = 150,
-  seed                = 1115,
-  drop_others         = T,
-  link_level          = "Node"
-)
-
-p_multi_link <- out_multi_link[["p"]]
-p_multi_link
-```
-
-
-
-
-
-### layout = "circular_modules_equal_gephi_layout"
+### Combine node and module links
 
 > link_level = "Module&Node2"
 
@@ -285,7 +271,7 @@ p_multi_link2
 ```
 
 
-### add group compare
+### Select pairs of groups to compare
 
 ```{r fig.align='center', fig.width=8, fig.height=8}
 # ---- Add cross-group comparison brackets + heavy styling -----------------
@@ -485,11 +471,16 @@ p_group_4_2
 # This is purely for demoing the 8-group layouts below; abundance values are
 # borrowed from the original matrix and renamed so each fake group has 6 samples.
 otu_rare_relative3 <- otu_rare_relative %>%
-  dplyr::bind_cols(otu_rare_relative %>% dplyr::select(1:6)   %>% purrr::set_names(paste0("ko",  1:6))) %>%
-  dplyr::bind_cols(otu_rare_relative %>% dplyr::select(7:12)  %>% purrr::set_names(paste0("oe",  1:6))) %>%
-  dplyr::bind_cols(otu_rare_relative %>% dplyr::select(13:18) %>% purrr::set_names(paste0("wt",  1:6))) %>%
-  dplyr::bind_cols(otu_rare_relative %>% dplyr::select(1:6)   %>% purrr::set_names(paste0("aaa", 1:6))) %>%
-  dplyr::bind_cols(otu_rare_relative %>% dplyr::select(7:12)  %>% purrr::set_names(paste0("bbb", 1:6)))
+  dplyr::bind_cols(otu_rare_relative %>% dplyr::select(1:6) %>%
+                     purrr::set_names(paste0("ko",  1:6))) %>%
+  dplyr::bind_cols(otu_rare_relative %>% dplyr::select(7:12) %>%
+                     purrr::set_names(paste0("oe",  1:6))) %>%
+  dplyr::bind_cols(otu_rare_relative %>% dplyr::select(13:18) %>%
+                     purrr::set_names(paste0("wt",  1:6))) %>%
+  dplyr::bind_cols(otu_rare_relative %>% dplyr::select(1:6) %>%
+                     purrr::set_names(paste0("aaa", 1:6))) %>%
+  dplyr::bind_cols(otu_rare_relative %>% dplyr::select(7:12) %>%
+                     purrr::set_names(paste0("bbb", 1:6)))
 
 otu_sample3 <- otu_sample %>%
   dplyr::bind_rows(otu_sample %>% dplyr::slice(1:6) %>%

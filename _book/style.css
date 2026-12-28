@@ -56,3 +56,119 @@ pre.sourceCode > code.sourceCode > span::before {
   user-select: none;
   pointer-events: none;
 }
+
+/* Keep large network figures inside their reading column, even offline. */
+main img, .book .book-body .page-wrapper .page-inner section.normal img {
+  max-width: 100%;
+  height: auto;
+}
+main .section, .book .section {
+  scroll-margin-top: 1.5rem;
+}
+main p code, main li code, main td code, .book .section li code {
+  overflow-wrap: anywhere;
+}
+main h1, main h2, main h3, main h4 {
+  color: #163349;
+}
+main a, .sidebar a, main a code {
+  color: #006e72;
+}
+main a:hover, .sidebar a:hover {
+  color: #004f55;
+  text-decoration: underline;
+}
+#layout-preview > p:first-of-type {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#layout-preview > p img {
+  min-width: 0;
+}
+#layout-preview li {
+  margin-bottom: .45em;
+}
+#gallery-layouts > p:first-of-type,
+#getting-started > p:nth-of-type(2) {
+  font-size: .94em;
+  line-height: 1.9;
+  padding: .55em .8em;
+  background: #eff7f6;
+  border-left: .23em solid #00756c;
+}
+main .inline-table {
+  display: block;
+  margin: 1em 0 1.35em;
+  overflow-x: auto;
+}
+main .inline-table .table {
+  width: 100%;
+  font-size: .93em;
+  line-height: 1.5;
+  margin: 0;
+}
+main .inline-table .table th, main .inline-table .table td {
+  padding: .56em;
+  border: 0;
+  border-bottom: 1px solid #d6e3e6;
+  vertical-align: top;
+}
+main .inline-table .table th {
+  color: #174650;
+  background: #eff7f6;
+}
+main #layout-controls .table td:nth-child(1) code {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  /* Keep the parameter and default together, then show the explanation below. */
+  #layout-controls table, #layout-controls tbody {
+    display: block;
+    width: 100%;
+  }
+  #layout-controls thead, #layout-controls colgroup {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #layout-controls tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: .55em 0;
+    border-bottom: 1px solid #cedee2;
+  }
+  #layout-controls .table tbody tr td, .book #layout-controls tbody tr td {
+    padding: .2em 0;
+    border: 0;
+  }
+  #layout-controls td:nth-child(2)::before {
+    content: "Default ";
+    color: #456276;
+    font-size: .93em;
+  }
+  #layout-controls td:first-child code {
+    color: #006e72;
+    font-weight: 600;
+  }
+  #layout-controls td:last-child {
+    grid-column: 1 / -1;
+  }
+  .sidebar-book button[data-target="#main-nav"]::before {
+    content: "Contents";
+  }
+  .sidebar-book button[data-target="#main-nav"] i {
+    display: none;
+  }
+}
+#layout-index li a[href*="layout-atlas.html"] code {
+  color: #006e72;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  text-decoration-color: #83b6b7;
+}
+#layout-index li a[href*="layout-atlas.html"]:hover code {
+  background: #dbefec;
+}

@@ -1,79 +1,110 @@
---- 
-title: "ggNetView manual documentation"
+---
+title: "ggNetView user manual"
 author: "Yue Liu"
 date: "`r Sys.Date()`"
 site: bookdown::bookdown_site
-output: bookdown::gitbook
+output: bookdown::bs4_book
 documentclass: book
 bibliography: [book.bib, packages.bib]
 biblio-style: apalike
 link-citations: yes
 github-repo: Jiawang1209/ggNetView-manual
-description: "A practical guide to building, analyzing and visualizing biological networks with ggNetView v0.3.0."
+description: "Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures."
 ---
 
-# ggNetView manual documentation
+# Getting started with ggNetView {#getting-started}
 
 ```{r code-line-numbers, include=FALSE}
-# Web editions use CSS so downlit can still link functions to their help pages.
+if (packageVersion("ggNetView") != "0.4.0") {
+  stop("This edition requires ggNetView 0.4.0. Check .libPaths() and find.package('ggNetView').")
+}
+knitr::opts_chunk$set(error = FALSE)
+options(width = 82)
 if (knitr::pandoc_to(c("latex", "epub", "epub2", "epub3"))) {
   knitr::opts_chunk$set(class.source = "numberLines")
+  # Keep long comments inside the print margins. Never split R strings.
+  book_source <- knitr::knit_hooks$get("source")
+  knitr::knit_hooks$set(source = function(x, options) {
+    lines <- strsplit(paste(x, collapse = "\n"), "\n", fixed = TRUE)[[1]]
+    wrap <- function(line) {
+      mark <- regexpr("(^|[[:space:]])# ", line)
+      if (mark < 0 || nchar(line) <= 88) return(line)
+      code <- trimws(substr(line, 1, mark - 1), "right")
+      note <- sub("^[[:space:]]*# ", "", substring(line, mark))
+      c(paste0("# ", strwrap(note, width = 84)), if (nzchar(code)) code)
+    }
+    book_source(paste(unlist(lapply(lines, wrap)), collapse = "\n"), options)
+  })
 }
 ```
 
-The examples use **ggNetView v0.3.0**. See [Gephi and pack layouts](#pack-layout) to compare two ways of drawing the same network.
+**ggNetView v0.4.0** brings ForceAtlas2 to R and adds controls for grouping and spacing nodes. Start with a feature table, an edge list or a graph. You can use the same network to compare layouts, measure topology and explore environmental associations.
 
-## Introduction
+```{r downloads, echo=FALSE, results='asis'}
+if (knitr::is_html_output() && !knitr::pandoc_to(c("epub", "epub2", "epub3"))) {
+  cat("[Download PDF](ggNetView-manual.pdf) · [Download EPUB](ggNetView-manual.epub) · [Interactive layout atlas](layout-atlas.html) · [Example code and data](https://github.com/Jiawang1209/ggNetView-manual)\n\n")
+}
+```
 
-**Network analysis** has been widely applied in the **life sciences, microbiology, ecology, and agronomy** to quantify interactions among **genes, proteins, metabolites, microorganisms, and environmental factors**. These interactions collectively shape the functioning of biological and ecological systems. Despite its broad adoption, existing tools often face limitations in flexibility, customization, reproducibility, and the generation of publication-ready figures.
+## One network, two layouts {#layout-preview}
 
-To address these challenges, **ggNetView** was developed as an **R package** that integrates **ggplot2, ggraph, and tidygraph** within the **Grammar of Graphics framework**, enabling fully reproducible and highly customizable network visualizations. The package provides deterministic layout algorithms, comprehensive topological analyses, modular coloring schemes, hierarchical annotations, and consistent theming, ensuring standardized and interpretable graphical output.
+![ForceAtlas2 with module attraction](man/figures/README-forceatlas2-1.png){width=48%}
+![WGCNA with ordered modules](man/figures/README-wgcna-order-1.png){width=48%}
 
-Although initially designed for applications in **soil science and microbial ecology**, **ggNetView** is broadly applicable to network analyses in `molecular biology`, including **WGCNA and protein–protein interaction (PPI) networks**. By lowering technical barriers in network construction and visualization, **ggNetView** enables researchers across disciplines to efficiently produce reproducible, publication-quality network figures.
+**[ForceAtlas2](#forceatlas2)** (left) uses edges and a gentle pull toward existing groups. **[Ordered WGCNA](#ordered-wgcna)** (right) gives each module its own disk. Both show the same 1,951 nodes and 8,732 edges. Colors identify modules, and gray-blue lines connect groups.
 
-
+- **New to ggNetView?** [Install the package](#installation), [draw your first network](#first-network) or [choose a graph builder](#builder-guide).
+- **Upgrading from 0.3?** Look up the [nine new arguments](#layout-controls), [compare module attraction](#module-attraction) or [browse all 65 layouts](#layout-index).
+- **Reproducing the layout experiments?** Start with [the five steps](#gallery-layouts), [the full network](#gallery-full) or [the size test](#gallery-size).
+- **Preparing a figure?** [Separate crowded nodes](#node-spacing), [export coordinates](#fixed-coordinates) or [magnify a module](#zoom-module).
+- **Working with multiple datasets?** [Compare networks](#multi-forceatlas2), [link modules to the environment](#module-heatmap) or [combine feature tables](#multi-omics-network-analysis).
 
 ## Installation
 
-Use R 4.2 or later. The examples use the tidyverse and require `mascarade` 0.3.2 or later.
+Use **R 4.2 or later** and a C++ toolchain for installation from source. The examples use ggNetView **0.4.0**. The GitHub development branch may change.
 
-**Step 1. Install dependencies**
-
-```{r eval=FALSE}
-cran_pkgs <- c(
-  "boot", "dplyr", "FNN", "future", "future.apply",
-  "ggforce", "ggnewscale", "ggplot2", "ggraph", "ggrepel",
-  "Hmisc", "huge", "igraph", "lifecycle", "magrittr", "mascarade", "MASS",
-  "Matrix", "patchwork", "progressr", "psych", "purrr",
-  "qgraph", "Rcpp", "RcppArmadillo", "readr", "rlang",
-  "scales", "scatterpie", "stringr", "tibble", "tidygraph",
-  "tidyr", "tidyverse", "vegan", "WGCNA"
-)
-
-new_pkgs <- cran_pkgs[!cran_pkgs %in% installed.packages()[, "Package"]]
-if (length(new_pkgs)) install.packages(new_pkgs)
+```{r install-package, eval=FALSE}
+install.packages(c("remotes", "tidyverse"))
+remotes::install_github("Jiawang1209/ggNetView", upgrade = "never")
 ```
 
-**Step 2. Install optional packages**
+With a local copy, run `R CMD INSTALL .` in the ggNetView **package** directory containing `DESCRIPTION`. Install any missing [package dependencies](https://github.com/Jiawang1209/ggNetView/blob/main/DESCRIPTION) first, including `mascarade` 0.3.2 or later. If WGCNA needs `impute` or `preprocessCore`, install them with BiocManager. The IVI example requires `influential`.
 
-These packages are not required for the core functionality, but enable additional features (e.g. dynamic tree cut, node influence, vignettes, tests):
+Restart R after an upgrade. If a call reports an unused argument such as `prevent_overlap`, check which copy the session loads.
 
-```{r eval=FALSE}
-install.packages(c("dynamicTreeCut", "influential",
-                   "knitr", "rmarkdown",
-                   "RobustRankAggreg", "testthat"))
-```
-
-**Step 3. Install ggNetView from GitHub**
-
-The development version may differ from v0.3.0. Check the installed version before comparing plots.
-
-```{r eval=FALSE}
-# install.packages("devtools")
-devtools::install_github("Jiawang1209/ggNetView")
+```{r version-check}
 packageVersion("ggNetView")
 ```
 
+```{r library-check, eval=FALSE}
+find.package("ggNetView")
+.libPaths()
+```
+
+## Your first network {#first-network}
+
+Run this example in a fresh R session. The first 100 rows of the bundled table keep the simulation small. Rows are microbial features and columns are samples. The graph keeps pairs with absolute Pearson correlation of at least 0.7 and a BH-adjusted p-value below 0.05.
+
+```{r first-network-plot, message=FALSE, fig.align='center', fig.width=6.5, fig.height=4.7, out.width='92%', fig.alt="ForceAtlas2 view of a network built from the first 100 microbial features. Node size represents degree."}
+library(ggNetView)
+data("otu_rare_relative")
+g <- build_graph_from_mat(
+  mat = otu_rare_relative[1:100, ],
+  method = "WGCNA", cor.method = "pearson",
+  r.threshold = 0.7, p.threshold = 0.05, proc = "BH",
+  seed = 1115
+)
+
+p <- ggNetView(
+  g, layout = "forceatlas2", seed = 1115,
+  iterations = 300, module_strength = 0.5,
+  node_fill = "Modularity", node_size_range = c(1, 4),
+  prevent_overlap = TRUE, overlap_padding = 0.2
+)
+p
+```
+
+Node size shows degree. Color shows the module assigned during graph construction. Set `module_strength = 0` to see how the same edges arrange these nodes without a pull toward their assigned modules. See [the full dataset](#layout-data) to reproduce the opening figures.
 
 ## Citation
 
@@ -85,19 +116,8 @@ If you use ggNetView in your research, please cite the following article.
 
 Run `citation("ggNetView")` in R for the reference and its BibTeX entry.
 
-## Source Code
+## Source code and contact {#source-code}
 
-> The source code for ggNetView is available in the ggNetView repository.
+[Package source](https://github.com/Jiawang1209/ggNetView) · [Release notes](https://github.com/Jiawang1209/ggNetView/blob/main/NEWS.md) · [Software archive](https://doi.org/10.5281/zenodo.20175075) · [Report an issue](https://github.com/Jiawang1209/ggNetView/issues)
 
-<https://github.com/Jiawang1209/ggNetView>
-
-## Contact
-
-- Email: Jiawang1209@163.com
-- Github: https://github.com/Jiawang1209/ggNetView
-- ggNetView-manual: https://jiawang1209.github.io/ggNetView-manual/
-
-
-
-
-
+Contact [Yue Liu](mailto:Jiawang1209@163.com) or visit the [online manual](https://jiawang1209.github.io/ggNetView-manual/).

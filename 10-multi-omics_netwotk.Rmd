@@ -1,10 +1,83 @@
-# Multi-omics network analysis
+# Multi-omics network analysis {#multi-omics-network-analysis}
 
+Two assays on the same samples can be represented in one graph. The example uses bundled bacterial and fungal feature tables as two data blocks. Replace them with your own assays only after checking the sample IDs, feature names and transformations.
 
-## Multi-omics 
+## Align the two tables
 
+Each table contains 50 features and 10 samples. Give every feature a distinct name across both tables. If a name occurs in both assays, prefix the IDs and update the first column of the annotation table to match.
 
+```{r omics-input, message=FALSE}
+library(ggNetView)
+data("BASV_tab")
+data("FASV_tab")
+data("double_mat_node_df_with_modularity")
+stopifnot(
+  setequal(colnames(BASV_tab), colnames(FASV_tab)),
+  !anyDuplicated(c(rownames(BASV_tab), rownames(FASV_tab)))
+)
+fungi <- FASV_tab[, colnames(BASV_tab), drop = FALSE]
+annotation <- double_mat_node_df_with_modularity
+# Normalize the spelling of the supplied group label in this local copy.
+annotation$Modularity <- as.character(annotation$Modularity)
+annotation$Modularity[annotation$Modularity == "Fungle"] <- "Fungal"
+table(annotation$Modularity)
+```
 
+## Keep supplied groups {#omics-cross}
 
+`build_graph_from_double_mat_with_module()` reads `Modularity` from the annotation table. Here it identifies two assay groups. Use `build_graph_from_double_mat()` instead to detect communities from the retained edges.
 
+The two-matrix builders default to cross-matrix Pearson correlations with both filters off. This example keeps absolute correlations of at least 0.6 to make a readable figure. It leaves `p.threshold = NULL`, so the edges do **not** represent a significance screen.
 
+```{r omics-cross-graph, message=FALSE}
+cross <- build_graph_from_double_mat_with_module(
+  mat1 = BASV_tab, mat2 = fungi,
+  node_annotation = annotation,
+  transfrom.method = c("none", "none"), edge_scope = "cross",
+  method = "cor", cor.method = "pearson", proc = "BH",
+  r.threshold = 0.6, p.threshold = NULL, seed = 1115
+)
+table(igraph::V(cross)$matrix_source)
+links <- igraph::as_data_frame(cross, what = "edges")
+head(links[, c("from", "to", "correlation", "p_value", "p_adjusted")])
+sum(links$p_adjusted < 0.05, na.rm = TRUE)
+```
+
+`proc` adjusts p-values over all unique tested pairs in scope before filtering. The last line counts retained edges that also pass the strict adjusted p-value cutoff. Setting `p.threshold = 0.05` here would produce an empty graph. Inspect the edge count before plotting.
+
+## Compare the two views {#omics-views}
+
+The left panel fixes the two assay groups in separate regions. The right panel uses the same edges without extra attraction to the assay groups. Node colors retain their meaning in both views.
+
+```{r omics-views-plot, fig.width=10, fig.height=5.4, out.width='100%', dpi=150, fig.alt="Bacterial and fungal features in two blocks compared with ForceAtlas2 using the same cross-assay edges."}
+view_assays <- function(layout, ...) {
+  ggNetView(
+    cross, layout = layout, seed = 1115,
+    node_fill = "Modularity", node_size_range = c(1.5, 4),
+    node_fill_values = c(Bacterial = "#176FAB", Fungal = "#E69C21"),
+    edge_color = "#375972", edge_alpha = 0.35,
+    prevent_overlap = TRUE, overlap_padding = 0.2, ...
+  )
+}
+patchwork::wrap_plots(
+  view_assays("bipartite_gephi_layout", layout_module = "order"),
+  view_assays("forceatlas2", iterations = 400, module_strength = 0),
+  nrow = 1, guides = "collect"
+) & ggplot2::theme(legend.position = "bottom")
+```
+
+## Add more matrices {#omics-multi}
+
+`build_graph_from_multi_mat()` keeps shared sample IDs in the order of the first matrix. Here we split the fungal table into two blocks solely to demonstrate the third input. The split changes which pairs count as cross-block pairs. It does not create a new assay.
+
+```{r omics-three, message=FALSE}
+three <- build_graph_from_multi_mat(
+  BASV_tab, fungi[1:25, ], fungi_b = fungi[26:50, ],
+  transfrom.method = c("none", "none", "none"),
+  r.threshold = 0.6, edge_scope = "cross", proc = "BH",
+  seed = 1115
+)
+table(igraph::V(three)$matrix_source)
+```
+
+Use `edge_scope = "all"` to include within-matrix pairs as well. For three or more matrices, name any options following the inputs explicitly. SPIEC-EASI selects nonzero model estimates, ignores both thresholds and `proc`, and returns no pairwise p-values. SparCC and SPIEC-EASI require nonnegative blocks that can be interpreted together as one composition.

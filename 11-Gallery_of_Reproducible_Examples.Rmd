@@ -1,5 +1,181 @@
 # Gallery of Reproducible Examples
 
+The first five case studies use data shipped with ggNetView. They cover [all 65 layouts](#gallery-layouts), [six full-network comparisons](#gallery-full), [four ForceAtlas2 settings](#gallery-fa), [point size and spacing](#gallery-size) and [two controls on five other layouts](#gallery-two). The [activated sludge](#microbial-community-network) and [WGCNA](#wgcna-network) studies use files in the manual's `Input` folder.
+
+## Five steps across 65 layouts {#gallery-layouts}
+
+```{r gallery-links, results='asis', echo=FALSE}
+if (knitr::is_html_output() && !knitr::pandoc_to(c("epub", "epub2", "epub3"))) {
+  cat("[**Open the interactive layout atlas**](layout-atlas.html) · [R examples](examples/layout-examples.R) · [Measurements (CSV)](examples/layout-metrics.csv)\n\n")
+} else {
+  cat("[Interactive atlas](https://jiawang1209.github.io/ggNetView-manual/layout-atlas.html) · [R examples and measurements](https://github.com/Jiawang1209/ggNetView-manual/tree/main/examples)\n\n")
+}
+```
+
+### Rebuild the examples {#rebuild-atlas}
+
+Open the [manual repository](https://github.com/Jiawang1209/ggNetView-manual) as your working directory or download the R examples into an `examples` folder. Run the setup once in a fresh R session. The script constructs the microbial network from `otu_rare_relative` and `tax_tab` using the [comparison graph settings](#layout-data). It creates `network`, a list of smaller `graphs`, and the plotting functions used below.
+
+```{r gallery-setup, message=FALSE}
+source("examples/layout-examples.R")
+vapply(graphs, igraph::vcount, numeric(1))
+vapply(graphs, igraph::ecount, numeric(1))
+```
+
+The five-module sample contains 210 nodes and 716 edges. Starting in the largest connected component of modules 1, 4, 6, 3 and 2, the script adds neighbors until it has 56, 49, 42, 35 and 28 nodes from those modules. It keeps the observed edges between selected nodes and recalculates degree. Two-, three- and four-part layouts use the corresponding connected subsets. The dendrogram uses a simulated hierarchy of 34 GO terms in three categories.
+
+### Read one row from left to right
+
+Each column retains the preceding settings. The same seed (`1115`) and node colors make changes in position visible. Start with ForceAtlas2 and watch the blue and orange groups as you move across the first row.
+
+| Stage | What changes |
+|:-----------------|:---------------------------------------------------------------|
+| 0. Original | Use the starting layout with no additional controls. |
+| 1. Attraction | Add `module_strength = 0.5`. |
+| 2. Shrink | Add `shrink = 0.9`. |
+| 3. Jitter | Enable `node_jitter`. Its standard deviation is 0.5% of the longer axis after shrink. |
+| 4. Separation | Add `prevent_overlap = TRUE` at a fixed span of 135 mm with `overlap_padding = 0.28`. |
+
+```{r gallery-replay, eval=FALSE}
+# Print one stage or compare the full sequence.
+layout_example("forceatlas2", stage = 4)
+for (step in 0:4) print(layout_example("forceatlas2", stage = step))
+layout_example("multirings", stage = 2)
+layout_example("dendrogram", stage = 4)
+```
+
+Here is the complete positioning sequence for the first row using `ggNetView()` directly. `base_settings()` in the script also supplies the palette and edge style used in the atlas.
+
+```{r gallery-first-row, message=FALSE}
+params <- base_settings("forceatlas2", full = FALSE)
+params$graph_obj <- graphs[["5"]]
+params$return_layout <- TRUE
+initial <- do.call(ggNetView, params)
+params$module_strength <- 0.5
+attracted <- do.call(ggNetView, params)
+params$shrink <- 0.9
+contracted <- do.call(ggNetView, params)
+d <- contracted$layout_data$graph_ly_final
+params$node_jitter <- TRUE
+params$node_jitter_sd <- max(diff(range(d$x)), diff(range(d$y))) * 0.005
+jittered <- do.call(ggNetView, params)
+params$prevent_overlap <- TRUE
+separated <- do.call(ggNetView, params)
+```
+
+Each number under a panel counts **overlapping pairs of nodes**, estimated from the plotted size and stroke as circles at the specified network span. The same node can occur in several pairs. Labels and edges are excluded. Here all 65 final panels have zero estimated overlaps. Different sizes, shapes or spans can give different results. For adaptive redraws, [leave the span unset](#export-sizes).
+
+### What changes at each step?
+
+In ForceAtlas2 the number of overlapping pairs rises from 261 to 506 after attraction and reaches 604 after shrink. Jitter still leaves 577. The final separation step brings the count to zero. In Pack, the colors rearrange while the overlap count stays at zero throughout.
+
+![Four layouts with the same five adjustments](man/figures/layout-steps.png){width=100%}
+
+The interactive atlas and the R script cover every name in the [layout index](#layout-index). For multipartite layouts the script selects the correct number of groups. For the simulated tree, it moves sibling leaves along arcs.
+
+```{r gallery-blocks, eval=FALSE}
+layout_example("bipartite_gephi_layout")
+layout_example("cross_quadripartite_equal_gephi_layout")
+layout_example("circular_modules_petal_layout")
+```
+
+## Six layouts on the full microbial network {#gallery-full}
+
+Keep all **1,951 nodes and 8,732 edges**. The left panel in each row uses the original layout. The right adds attraction (`0.5`), shrink (`0.9`), jitter and separation. For this denser network, the jitter standard deviation is **0.15% of the initial longer axis**. The point size range is 0.67 to 2.4, the fixed span is 173 mm and the extra gap is 0.19 mm.
+
+```{r gallery-full-code, eval=FALSE}
+layouts <- c("pack", "forceatlas2", "fr", "gephi", "circlepack", "WGCNA")
+for (id in layouts) {
+  print(layout_example(id, stage = 0, full = TRUE))
+  print(layout_example(id, stage = 4, full = TRUE))
+}
+```
+
+**How to read the percentages.** For each of the 1,640 nodes in the 15 main modules, find its ten nearest neighbors in the full drawing. Average the fraction that belong to the same module. Gray `Others` nodes can be neighbors but are excluded as focal nodes. This percentage describes spatial grouping in the drawing. Supplying module labels to guide the layout makes it unsuitable as independent evidence of community structure.
+
+![Pack and ForceAtlas2 before and after the four adjustments](man/figures/cases/full-pack.jpg){width=100%}
+
+![Fruchterman-Reingold and Gephi before and after the four adjustments](man/figures/cases/full-fr.jpg){width=100%}
+
+![Circlepack and WGCNA before and after the four adjustments](man/figures/cases/full-circlepack.jpg){width=100%}
+
+## Four settings for ForceAtlas2 {#gallery-fa}
+
+Compare **A with B** to isolate the effect of LinLog. Compare **A, C and D** to change only the pull toward known groups. Follow the blue and red modules and the nodes between them. Every panel uses strong gravity of 0.025, 800 iterations and fixed separation at 173 mm.
+
+```{r gallery-fa-code, eval=FALSE}
+layout_test("natural")  # A. Linear attraction, no group pull
+layout_test("linlog")   # B. Logarithmic attraction, no group pull
+layout_test("guided")   # C. Linear attraction, module_strength = 0.5
+layout_test("firm")     # D. Linear attraction, module_strength = 1.25
+```
+
+![Four ForceAtlas2 settings on the same microbial network](man/figures/cases/forces-large.jpg){width=100%}
+
+To adapt panel C to another network, replace `network` with your graph. The call below specifies the layout and point sizes. `layout_test("guided")` also applies the gallery palette and edge styling.
+
+```{r gallery-guided, eval=FALSE}
+ggNetView(
+  network, layout = "forceatlas2", seed = 1115,
+  iterations = 800, strong_gravity = TRUE, gravity = 0.025,
+  scaling_ratio = 2, linlog = FALSE, module_strength = 0.5,
+  node_size_range = c(0.67, 2.4), node_stroke = 0.07,
+  prevent_overlap = TRUE, overlap_span_mm = 173, overlap_padding = 0.19
+)
+```
+
+## Point size, panel size and node separation {#gallery-size}
+
+Return to ordinary gravity (`1`), 1,000 iterations, `module_strength = 0.5` and `shrink = 0.9`. At a point size range of 1 to 5 and 180 mm span, switching on separation reduces the estimated overlapping pairs from 125,868 to zero. The proportion of same-module neighbors also falls as crowded nodes spread out.
+
+```{r gallery-size-code, eval=FALSE}
+layout_test("normal_off")  # Separation off
+layout_test("normal")      # Separation on
+layout_test("crowded")     # Larger nodes at the same span
+layout_test("wide")        # Same larger nodes at twice the span
+```
+
+![ForceAtlas2 at ordinary gravity with separation disabled and enabled](man/figures/cases/overlap.jpg){width=100%}
+
+### What if points still overlap?
+
+Each test below requests an extra 0.1 mm between circular nodes. The middle call intentionally produces an overlap warning. Increasing `overlap_span_mm` changes the calculation. Export at the corresponding physical size or let the package measure the actual panel automatically.
+
+| Node size range | Assumed span | Overlapping pairs | Minimum gap |
+|:----------------|-------------:|------------------:|------------:|
+| 1 to 5 | 180 mm | 0 | 0.10 mm |
+| 1 to 10 | 180 mm | 1,615 | -1.21 mm |
+| 1 to 10 | 360 mm | 0 | 0.10 mm |
+
+A negative gap means two estimated point boundaries intersect. The drawings below are scaled to the page. The numbers describe the original spans.
+
+![The same large points at estimated spans of 180 and 360 mm](man/figures/cases/size.jpg){width=100%}
+
+## Attraction and separation on five other layouts {#gallery-two}
+
+This comparison adds **only two controls** to each baseline, `module_strength = 0.5` and `prevent_overlap = TRUE`. Both sides use the same shrink and no jitter. Pack and Gephi use `shrink = 0.9`, WGCNA uses `inner_shrink = 0.9`, and FR and circlepack keep their default spread.
+
+```{r gallery-two-code, eval=FALSE}
+for (id in c("pack", "gephi", "WGCNA", "fr", "circlepack")) {
+  print(layout_test(id))
+  print(layout_test(paste0(id, "_new")))
+}
+```
+
+| Layout | Baseline overlaps | After both controls |
+|:--------------------|--------------------:|---------------------:|
+| Pack | 1 | 0 |
+| Gephi | 2 | 0 |
+| Ordered WGCNA | 8,281 | 0 |
+| FR | 9,967 | 0 |
+| Circlepack | 0 | 0 |
+
+The atlas includes both drawings for each row. Compare this table with the [four-control experiment](#gallery-full) only after checking the different baseline shrink settings.
+
+## Microbial Community Network {#microbial-community-network}
+
+The following two studies read the original data from the [Input directory](https://github.com/Jiawang1209/ggNetView-manual/tree/main/Input). Run them from the root of the manual repository.
+
 > Load R Package
 
 ```{r warning=F, message=F}
@@ -9,7 +185,6 @@ library(ggNetView)   # graph builders + info-extraction helpers
 
 
 
-## Microbial Community Network
 
 > The data from `Liu, X., Wang, M., Liu, B. et al. Keystone taxa mediate the trade-off between microbial community stability and performance in activated sludges. Nat Water 3, 723–733 (2025).` [DOI:10.1038/s44221-025-00451-6](https://doi.org/10.1038/s44221-025-00451-6)
 
@@ -18,13 +193,19 @@ library(ggNetView)   # graph builders + info-extraction helpers
 
 # OTU table: read the pre-filtered ASV abundance data (relative abundance range 0.00001-0.01)
 # Use read_delim() to read the CSV file, and convert the first column ("...1") to row names
-otu <- read_delim(file = "./Input/Figure3a-b_ASV_data_0.00001_0.01.csv", delim = ",", col_names = T) %>%
+otu <- read_delim(
+  file = "./Input/Figure3a-b_ASV_data_0.00001_0.01.csv",
+  delim = ",", col_names = TRUE
+) %>%
   tibble::column_to_rownames(var = "...1")
 
 # OTU taxonomy table: read the ASV annotation information from the MiDAS database,
 # including taxonomy, Mean Relative Abundance (MRA), and functional annotations.
 # This table will be used to annotate the network nodes (e.g. by Phylum).
-tax <- read_delim(file = "./Input/Figure3a-b_ASV-MiDAS-MRA-function-taxonomy-all-new.csv", col_names = T, delim = ",")
+tax <- read_delim(
+  file = "./Input/Figure3a-b_ASV-MiDAS-MRA-function-taxonomy-all-new.csv",
+  col_names = TRUE, delim = ","
+)
 
 # Build the network graph object
 # build_graph_from_mat() computes pairwise correlations among taxa from the OTU abundance matrix
@@ -237,7 +418,7 @@ p5   # display Figure 5
 
 
 
-## WGCNA network
+## WGCNA network {#wgcna-network}
 
 The saved TOM is a `dist` object without feature labels. In this example, the first WGCNA block contains all 4,787 features. Use the block order recorded in `net$blockGenes` to label its rows and columns.
 

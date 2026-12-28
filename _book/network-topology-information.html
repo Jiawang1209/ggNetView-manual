@@ -4,34 +4,34 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Chapter 7 Network topology information | ggNetView manual documentation</title>
-  <meta name="description" content="This book serves as a systematic user guide for the R package ggNetView. It is built with bookdown and published in gitbook format, aiming to provide a clear, reproducible, and extensible practical guide for network analysis and visualization." />
-  <meta name="generator" content="bookdown 0.45 and GitBook 2.6.7" />
+  <title>Chapter 7 Network topology information | ggNetView user manual</title>
+  <meta name="description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
+  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="Chapter 7 Network topology information | ggNetView manual documentation" />
+  <meta property="og:title" content="Chapter 7 Network topology information | ggNetView user manual" />
   <meta property="og:type" content="book" />
-  
-  <meta property="og:description" content="This book serves as a systematic user guide for the R package ggNetView. It is built with bookdown and published in gitbook format, aiming to provide a clear, reproducible, and extensible practical guide for network analysis and visualization." />
+
+  <meta property="og:description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
   <meta name="github-repo" content="Jiawang1209/ggNetView-manual" />
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Chapter 7 Network topology information | ggNetView manual documentation" />
-  
-  <meta name="twitter:description" content="This book serves as a systematic user guide for the R package ggNetView. It is built with bookdown and published in gitbook format, aiming to provide a clear, reproducible, and extensible practical guide for network analysis and visualization." />
-  
+  <meta name="twitter:title" content="Chapter 7 Network topology information | ggNetView user manual" />
+
+  <meta name="twitter:description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
+
 
 <meta name="author" content="Yue Liu" />
 
 
-<meta name="date" content="2026-01-08" />
+<meta name="date" content="2026-12-28" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  
-  
+
+
 <link rel="prev" href="network-layout.html"/>
-<link rel="next" href="network-comparison.html"/>
+<link rel="next" href="zi-pi.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
@@ -54,9 +54,74 @@
 <script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
 
 
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
 
 <style type="text/css">
-  
+
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
 
@@ -73,85 +138,173 @@
       <nav role="navigation">
 
 <ul class="summary">
-<li><a href="./">ggNetView-manial</a></li>
+<li><a href="./">ggNetView user manual</a></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> ggNetView manual documentation</a>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Getting started with ggNetView</a>
 <ul>
-<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#introdution"><i class="fa fa-check"></i><b>1.1</b> Introdution</a></li>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#layout-preview"><i class="fa fa-check"></i><b>1.1</b> One network, two layouts</a></li>
 <li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#installation"><i class="fa fa-check"></i><b>1.2</b> Installation</a></li>
-<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#citation"><i class="fa fa-check"></i><b>1.3</b> Citation</a></li>
-<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#source-code"><i class="fa fa-check"></i><b>1.4</b> Source Code</a></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#first-network"><i class="fa fa-check"></i><b>1.3</b> Your first network</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#citation"><i class="fa fa-check"></i><b>1.4</b> Citation</a></li>
+<li class="chapter" data-level="1.5" data-path="index.html"><a href="index.html#source-code"><i class="fa fa-check"></i><b>1.5</b> Source code and contact</a></li>
 </ul></li>
 <li class="chapter" data-level="2" data-path="build-graph-object.html"><a href="build-graph-object.html"><i class="fa fa-check"></i><b>2</b> Build graph object</a>
 <ul>
-<li class="chapter" data-level="2.1" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-matrix"><i class="fa fa-check"></i><b>2.1</b> Build graph from matrix</a></li>
-<li class="chapter" data-level="2.2" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame"><i class="fa fa-check"></i><b>2.2</b> Build graph from data frame</a></li>
-<li class="chapter" data-level="2.3" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-igraph"><i class="fa fa-check"></i><b>2.3</b> Build graph from igraph</a></li>
-<li class="chapter" data-level="2.4" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-double-matrix"><i class="fa fa-check"></i><b>2.4</b> Build graph from double matrix</a></li>
+<li class="chapter" data-level="2.1" data-path="build-graph-object.html"><a href="build-graph-object.html#builder-guide"><i class="fa fa-check"></i><b>2.1</b> Choose a graph builder</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="build-graph-object.html"><a href="build-graph-object.html#load-the-packages"><i class="fa fa-check"></i><b>2.1.1</b> Load the packages</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-matrix"><i class="fa fa-check"></i><b>2.2</b> Build graph from matrix</a></li>
+<li class="chapter" data-level="2.3" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame"><i class="fa fa-check"></i><b>2.3</b> Build graph from data frame</a></li>
+<li class="chapter" data-level="2.4" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame-with-module"><i class="fa fa-check"></i><b>2.4</b> Build graph from data frame with module</a></li>
 <li class="chapter" data-level="2.5" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix"><i class="fa fa-check"></i><b>2.5</b> Build graph from adjacency matrix</a></li>
-<li class="chapter" data-level="2.6" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix-with-module-information"><i class="fa fa-check"></i><b>2.6</b> Build graph from adjacency matrix with module Information</a></li>
+<li class="chapter" data-level="2.6" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix-with-module-information"><i class="fa fa-check"></i><b>2.6</b> Build graph from adjacency matrix with module information</a></li>
+<li class="chapter" data-level="2.7" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-double-matrix"><i class="fa fa-check"></i><b>2.7</b> Build graph from double matrix</a></li>
+<li class="chapter" data-level="2.8" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-igraph-object"><i class="fa fa-check"></i><b>2.8</b> Build graph from igraph object</a></li>
+<li class="chapter" data-level="2.9" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-wgcna"><i class="fa fa-check"></i><b>2.9</b> Build graph from WGCNA</a></li>
+<li class="chapter" data-level="2.10" data-path="build-graph-object.html"><a href="build-graph-object.html#build-a-consensus-graph"><i class="fa fa-check"></i><b>2.10</b> Build a consensus graph</a></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html"><i class="fa fa-check"></i><b>3</b> Random Matrix Theory (RMT)–based random network</a>
 <ul>
-<li class="chapter" data-level="3.1" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#rmt"><i class="fa fa-check"></i><b>3.1</b> RMT</a></li>
+<li class="chapter" data-level="3.1" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#random-matrix-theory-rmt"><i class="fa fa-check"></i><b>3.1</b> Random Matrix Theory (RMT)</a></li>
+<li class="chapter" data-level="3.2" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#example-data"><i class="fa fa-check"></i><b>3.2</b> Example data</a></li>
+<li class="chapter" data-level="3.3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#compute-rmt-threshold"><i class="fa fa-check"></i><b>3.3</b> Compute RMT threshold</a></li>
+<li class="chapter" data-level="3.4" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#build-graph-from-matrix-based-on-rmt-threshold"><i class="fa fa-check"></i><b>3.4</b> Build graph from matrix based on RMT-threshold</a></li>
 </ul></li>
 <li class="chapter" data-level="4" data-path="get-network-information.html"><a href="get-network-information.html"><i class="fa fa-check"></i><b>4</b> Get network information</a>
 <ul>
-<li class="chapter" data-level="4.1" data-path="get-network-information.html"><a href="get-network-information.html#full-network"><i class="fa fa-check"></i><b>4.1</b> Full-network</a></li>
-<li class="chapter" data-level="4.2" data-path="get-network-information.html"><a href="get-network-information.html#sub-network"><i class="fa fa-check"></i><b>4.2</b> Sub-network</a></li>
+<li class="chapter" data-level="4.1" data-path="get-network-information.html"><a href="get-network-information.html#full-network-information"><i class="fa fa-check"></i><b>4.1</b> Full-network information</a></li>
+<li class="chapter" data-level="4.2" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-modularity-information"><i class="fa fa-check"></i><b>4.2</b> Sub-network (modularity) information</a></li>
+<li class="chapter" data-level="4.3" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-sample-information"><i class="fa fa-check"></i><b>4.3</b> Sub-network (sample) information</a></li>
 </ul></li>
 <li class="chapter" data-level="5" data-path="extract-subgraph.html"><a href="extract-subgraph.html"><i class="fa fa-check"></i><b>5</b> Extract subgraph</a>
 <ul>
-<li class="chapter" data-level="5.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-module"><i class="fa fa-check"></i><b>5.1</b> Extract subgraph by module</a></li>
-<li class="chapter" data-level="5.2" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-sample"><i class="fa fa-check"></i><b>5.2</b> Extract subgraph by sample</a></li>
+<li class="chapter" data-level="5.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-module"><i class="fa fa-check"></i><b>5.1</b> Extract subgraph by module</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#select-subgraph-by-modularity"><i class="fa fa-check"></i><b>5.1.1</b> select subgraph by modularity</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="extract-subgraph.html"><a href="extract-subgraph.html#zoom-module"><i class="fa fa-check"></i><b>5.2</b> Magnify a module with ForceAtlas2</a></li>
+<li class="chapter" data-level="5.3" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-sample"><i class="fa fa-check"></i><b>5.3</b> Extract subgraph by sample</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#select-subgraph-by-sample-name"><i class="fa fa-check"></i><b>5.3.1</b> select subgraph by sample name</a></li>
+</ul></li>
 </ul></li>
 <li class="chapter" data-level="6" data-path="network-layout.html"><a href="network-layout.html"><i class="fa fa-check"></i><b>6</b> Network layout</a>
 <ul>
-<li class="chapter" data-level="6.1" data-path="network-layout.html"><a href="network-layout.html#gephi-layout"><i class="fa fa-check"></i><b>6.1</b> Gephi layout</a></li>
-<li class="chapter" data-level="6.2" data-path="network-layout.html"><a href="network-layout.html#fruchtermanreingold-force-directed-layout"><i class="fa fa-check"></i><b>6.2</b> Fruchterman–Reingold force-directed layout</a></li>
-<li class="chapter" data-level="6.3" data-path="network-layout.html"><a href="network-layout.html#diamond-layout"><i class="fa fa-check"></i><b>6.3</b> Diamond layout</a></li>
-<li class="chapter" data-level="6.4" data-path="network-layout.html"><a href="network-layout.html#kk-layout"><i class="fa fa-check"></i><b>6.4</b> Kk layout</a></li>
-<li class="chapter" data-level="6.5" data-path="network-layout.html"><a href="network-layout.html#nicley-layout"><i class="fa fa-check"></i><b>6.5</b> Nicley layout</a></li>
-<li class="chapter" data-level="6.6" data-path="network-layout.html"><a href="network-layout.html#multrings-layout"><i class="fa fa-check"></i><b>6.6</b> Multrings layout</a></li>
-<li class="chapter" data-level="6.7" data-path="network-layout.html"><a href="network-layout.html#petal-layout"><i class="fa fa-check"></i><b>6.7</b> Petal layout</a></li>
-<li class="chapter" data-level="6.8" data-path="network-layout.html"><a href="network-layout.html#circle-layout"><i class="fa fa-check"></i><b>6.8</b> Circle layout</a></li>
-<li class="chapter" data-level="6.9" data-path="network-layout.html"><a href="network-layout.html#circle-outline-layout"><i class="fa fa-check"></i><b>6.9</b> Circle outline layout</a></li>
-<li class="chapter" data-level="6.10" data-path="network-layout.html"><a href="network-layout.html#diamond-outline-layout"><i class="fa fa-check"></i><b>6.10</b> Diamond outline layout</a></li>
-<li class="chapter" data-level="6.11" data-path="network-layout.html"><a href="network-layout.html#grid-layout"><i class="fa fa-check"></i><b>6.11</b> Grid layout</a></li>
-<li class="chapter" data-level="6.12" data-path="network-layout.html"><a href="network-layout.html#heart_centered-layout"><i class="fa fa-check"></i><b>6.12</b> Heart_centered layout</a></li>
-<li class="chapter" data-level="6.13" data-path="network-layout.html"><a href="network-layout.html#lgl-layout"><i class="fa fa-check"></i><b>6.13</b> Lgl layout</a></li>
-<li class="chapter" data-level="6.14" data-path="network-layout.html"><a href="network-layout.html#randomly-layout"><i class="fa fa-check"></i><b>6.14</b> Randomly layout</a></li>
-<li class="chapter" data-level="6.15" data-path="network-layout.html"><a href="network-layout.html#rectangle-layout"><i class="fa fa-check"></i><b>6.15</b> Rectangle layout</a></li>
-<li class="chapter" data-level="6.16" data-path="network-layout.html"><a href="network-layout.html#rightiso-layout"><i class="fa fa-check"></i><b>6.16</b> Rightiso layout</a></li>
-<li class="chapter" data-level="6.17" data-path="network-layout.html"><a href="network-layout.html#square-layout"><i class="fa fa-check"></i><b>6.17</b> Square layout</a></li>
-<li class="chapter" data-level="6.18" data-path="network-layout.html"><a href="network-layout.html#square-outline-layout"><i class="fa fa-check"></i><b>6.18</b> Square outline layout</a></li>
-<li class="chapter" data-level="6.19" data-path="network-layout.html"><a href="network-layout.html#star-layout"><i class="fa fa-check"></i><b>6.19</b> Star layout</a></li>
-<li class="chapter" data-level="6.20" data-path="network-layout.html"><a href="network-layout.html#star_concentric-layout"><i class="fa fa-check"></i><b>6.20</b> Star_concentric layout</a></li>
-<li class="chapter" data-level="6.21" data-path="network-layout.html"><a href="network-layout.html#stress-layout"><i class="fa fa-check"></i><b>6.21</b> Stress layout</a></li>
+<li class="chapter" data-level="6.1" data-path="network-layout.html"><a href="network-layout.html#layout-data"><i class="fa fa-check"></i><b>6.1</b> Build the comparison graph</a>
+<ul>
+<li class="chapter" data-level="6.1.1" data-path="network-layout.html"><a href="network-layout.html#layout-palette"><i class="fa fa-check"></i><b>6.1.1</b> Keep colors comparable</a></li>
+</ul></li>
+<li class="chapter" data-level="6.2" data-path="network-layout.html"><a href="network-layout.html#forceatlas2"><i class="fa fa-check"></i><b>6.2</b> ForceAtlas2 and ordered WGCNA</a>
+<ul>
+<li class="chapter" data-level="6.2.1" data-path="network-layout.html"><a href="network-layout.html#forceatlas2-network"><i class="fa fa-check"></i><b>6.2.1</b> Follow edges with ForceAtlas2</a></li>
+<li class="chapter" data-level="6.2.2" data-path="network-layout.html"><a href="network-layout.html#ordered-wgcna"><i class="fa fa-check"></i><b>6.2.2</b> Compare module sizes with WGCNA</a></li>
+</ul></li>
+<li class="chapter" data-level="6.3" data-path="network-layout.html"><a href="network-layout.html#layout-controls"><i class="fa fa-check"></i><b>6.3</b> New layout arguments</a>
+<ul>
+<li class="chapter" data-level="6.3.1" data-path="network-layout.html"><a href="network-layout.html#grouping-and-spacing-across-layouts"><i class="fa fa-check"></i><b>6.3.1</b> Grouping and spacing across layouts</a></li>
+<li class="chapter" data-level="6.3.2" data-path="network-layout.html"><a href="network-layout.html#iterations-and-forceatlas2-settings"><i class="fa fa-check"></i><b>6.3.2</b> Iterations and ForceAtlas2 settings</a></li>
+<li class="chapter" data-level="6.3.3" data-path="network-layout.html"><a href="network-layout.html#how-the-controls-interact"><i class="fa fa-check"></i><b>6.3.3</b> How the controls interact</a></li>
+<li class="chapter" data-level="6.3.4" data-path="network-layout.html"><a href="network-layout.html#module-attraction"><i class="fa fa-check"></i><b>6.3.4</b> Compare module attraction and LinLog</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="network-layout.html"><a href="network-layout.html#node-spacing"><i class="fa fa-check"></i><b>6.4</b> Separate crowded nodes</a>
+<ul>
+<li class="chapter" data-level="6.4.1" data-path="network-layout.html"><a href="network-layout.html#export-sizes"><i class="fa fa-check"></i><b>6.4.1</b> Export the same plot at two sizes</a></li>
+<li class="chapter" data-level="6.4.2" data-path="network-layout.html"><a href="network-layout.html#fixed-coordinates"><i class="fa fa-check"></i><b>6.4.2</b> Retrieve fixed coordinates</a></li>
+</ul></li>
+<li class="chapter" data-level="6.5" data-path="network-layout.html"><a href="network-layout.html#full-graph-layout"><i class="fa fa-check"></i><b>6.5</b> Choose how to place modules</a>
+<ul>
+<li class="chapter" data-level="6.5.1" data-path="network-layout.html"><a href="network-layout.html#gephi-layout"><i class="fa fa-check"></i><b>6.5.1</b> Gephi and Pack</a>
+<ul>
+<li class="chapter" data-level="6.5.1.1" data-path="network-layout.html"><a href="network-layout.html#pack-layout"><i class="fa fa-check"></i><b>6.5.1.1</b> Compare rings and a disk</a></li>
+</ul></li>
+<li class="chapter" data-level="6.5.2" data-path="network-layout.html"><a href="network-layout.html#circular-and-consensus-modules"><i class="fa fa-check"></i><b>6.5.2</b> Circular and consensus modules</a></li>
+</ul></li>
+<li class="chapter" data-level="6.6" data-path="network-layout.html"><a href="network-layout.html#sub-graph-layout"><i class="fa fa-check"></i><b>6.6</b> Subgraph layouts</a></li>
+<li class="chapter" data-level="6.7" data-path="network-layout.html"><a href="network-layout.html#layout-index"><i class="fa fa-check"></i><b>6.7</b> Layout index</a></li>
 </ul></li>
 <li class="chapter" data-level="7" data-path="network-topology-information.html"><a href="network-topology-information.html"><i class="fa fa-check"></i><b>7</b> Network topology information</a>
 <ul>
 <li class="chapter" data-level="7.1" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information"><i class="fa fa-check"></i><b>7.1</b> Get network topology information</a></li>
 <li class="chapter" data-level="7.2" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-with-matrix"><i class="fa fa-check"></i><b>7.2</b> Get network topology information with matrix</a></li>
-<li class="chapter" data-level="7.3" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-by-parallel"><i class="fa fa-check"></i><b>7.3</b> Get network topology information by parallel</a></li>
-<li class="chapter" data-level="7.4" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-with-matrix-by-parallel"><i class="fa fa-check"></i><b>7.4</b> Get network topology information with matrix by parallel</a></li>
+<li class="chapter" data-level="7.3" data-path="network-topology-information.html"><a href="network-topology-information.html#sample-level-topology"><i class="fa fa-check"></i><b>7.3</b> Sample-level topology</a></li>
+<li class="chapter" data-level="7.4" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-without-an-abundance-matrix"><i class="fa fa-check"></i><b>7.4</b> Parallel analysis without an abundance matrix</a></li>
+<li class="chapter" data-level="7.5" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-with-an-abundance-matrix"><i class="fa fa-check"></i><b>7.5</b> Parallel analysis with an abundance matrix</a></li>
+<li class="chapter" data-level="7.6" data-path="network-topology-information.html"><a href="network-topology-information.html#integrated-value-of-influence-ivi"><i class="fa fa-check"></i><b>7.6</b> Integrated Value of Influence (IVI)</a></li>
 </ul></li>
-<li class="chapter" data-level="8" data-path="network-comparison.html"><a href="network-comparison.html"><i class="fa fa-check"></i><b>8</b> Network comparison</a>
+<li class="chapter" data-level="8" data-path="zi-pi.html"><a href="zi-pi.html"><i class="fa fa-check"></i><b>8</b> Zi-Pi</a>
 <ul>
-<li class="chapter" data-level="8.1" data-path="network-comparison.html"><a href="network-comparison.html#subgraph-comparisopn"><i class="fa fa-check"></i><b>8.1</b> Subgraph comparisopn</a></li>
-<li class="chapter" data-level="8.2" data-path="network-comparison.html"><a href="network-comparison.html#comparison-of-multi-sample-networks"><i class="fa fa-check"></i><b>8.2</b> Comparison of multi-sample networks</a></li>
+<li class="chapter" data-level="8.1" data-path="zi-pi.html"><a href="zi-pi.html#zi-pi-analysis-and-plot"><i class="fa fa-check"></i><b>8.1</b> Zi-Pi analysis and plot</a></li>
 </ul></li>
-<li class="chapter" data-level="9" data-path="network-environment.html"><a href="network-environment.html"><i class="fa fa-check"></i><b>9</b> Network &amp; Environment</a>
+<li class="chapter" data-level="9" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html"><i class="fa fa-check"></i><b>9</b> Multi-Network and comparison</a>
 <ul>
-<li class="chapter" data-level="9.1" data-path="network-environment.html"><a href="network-environment.html#network-environment-1"><i class="fa fa-check"></i><b>9.1</b> Network Environment</a></li>
+<li class="chapter" data-level="9.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#comparison-of-multi-sample-networks"><i class="fa fa-check"></i><b>9.1</b> Comparison of multi-sample networks</a>
+<ul>
+<li class="chapter" data-level="9.1.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-false"><i class="fa fa-check"></i><b>9.1.1</b> layout = “gephi”, scale_groups = FALSE</a></li>
+<li class="chapter" data-level="9.1.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-true"><i class="fa fa-check"></i><b>9.1.2</b> layout = “gephi”, scale_groups = TRUE</a>
+<ul>
+<li class="chapter" data-level="9.1.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#gephi-with-a-network-outline"><i class="fa fa-check"></i><b>9.1.2.1</b> Gephi with a network outline</a></li>
 </ul></li>
-<li class="chapter" data-level="10" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html"><i class="fa fa-check"></i><b>10</b> Multi-omics network analysis</a>
+<li class="chapter" data-level="9.1.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-pack"><i class="fa fa-check"></i><b>9.1.3</b> Pack with adjacent modules</a></li>
+<li class="chapter" data-level="9.1.4" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-forceatlas2"><i class="fa fa-check"></i><b>9.1.4</b> ForceAtlas2 for linked networks</a></li>
+<li class="chapter" data-level="9.1.5" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#circular-modules-with-node-links"><i class="fa fa-check"></i><b>9.1.5</b> Circular modules with node links</a></li>
+<li class="chapter" data-level="9.1.6" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#combine-node-and-module-links"><i class="fa fa-check"></i><b>9.1.6</b> Combine node and module links</a></li>
+<li class="chapter" data-level="9.1.7" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#select-pairs-of-groups-to-compare"><i class="fa fa-check"></i><b>9.1.7</b> Select pairs of groups to compare</a></li>
+</ul></li>
+<li class="chapter" data-level="9.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-4-groups"><i class="fa fa-check"></i><b>9.2</b> multi network (4 groups)</a>
 <ul>
-<li class="chapter" data-level="10.1" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#multi-omics"><i class="fa fa-check"></i><b>10.1</b> Multi-omics</a></li>
+<li class="chapter" data-level="9.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-row"><i class="fa fa-check"></i><b>9.2.1</b> group_layout = “row”</a></li>
+<li class="chapter" data-level="9.2.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-square"><i class="fa fa-check"></i><b>9.2.2</b> group_layout = “square”</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-8-groups"><i class="fa fa-check"></i><b>9.3</b> multi network (8 groups)</a>
+<ul>
+<li class="chapter" data-level="9.3.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-triangle_down"><i class="fa fa-check"></i><b>9.3.1</b> group_layout = “triangle_down”</a></li>
+<li class="chapter" data-level="9.3.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-snake_vertical"><i class="fa fa-check"></i><b>9.3.2</b> group_layout = “snake_vertical”</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="network-environment.html"><a href="network-environment.html"><i class="fa fa-check"></i><b>10</b> Network &amp; Environment</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="network-environment.html"><a href="network-environment.html#module-heatmap"><i class="fa fa-check"></i><b>10.1</b> Module associations with the environment</a></li>
+<li class="chapter" data-level="10.2" data-path="network-environment.html"><a href="network-environment.html#one-central-group-and-four-environmental-tables"><i class="fa fa-check"></i><b>10.2</b> One central group and four environmental tables</a></li>
+<li class="chapter" data-level="10.3" data-path="network-environment.html"><a href="network-environment.html#network-environment-one-core-with-3-environment-matrix"><i class="fa fa-check"></i><b>10.3</b> Network Environment (one core with 3 Environment matrix)</a></li>
+<li class="chapter" data-level="10.4" data-path="network-environment.html"><a href="network-environment.html#adjust-the-four-heatmaps"><i class="fa fa-check"></i><b>10.4</b> Adjust the four heatmaps</a></li>
+<li class="chapter" data-level="10.5" data-path="network-environment.html"><a href="network-environment.html#network-environment-two-core"><i class="fa fa-check"></i><b>10.5</b> Network Environment (two core)</a></li>
+<li class="chapter" data-level="10.6" data-path="network-environment.html"><a href="network-environment.html#network-environment-three-core"><i class="fa fa-check"></i><b>10.6</b> Network Environment (three core)</a></li>
+<li class="chapter" data-level="10.7" data-path="network-environment.html"><a href="network-environment.html#column-mantel"><i class="fa fa-check"></i><b>10.7</b> Mantel tests for individual columns</a></li>
+<li class="chapter" data-level="10.8" data-path="network-environment.html"><a href="network-environment.html#ten-networks"><i class="fa fa-check"></i><b>10.8</b> Show the ten networks</a></li>
+<li class="chapter" data-level="10.9" data-path="network-environment.html"><a href="network-environment.html#block-mantel"><i class="fa fa-check"></i><b>10.9</b> Mantel tests for whole blocks</a>
+<ul>
+<li class="chapter" data-level="10.9.1" data-path="network-environment.html"><a href="network-environment.html#change-group-angle"><i class="fa fa-check"></i><b>10.9.1</b> Rotate the groups into an arc</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html"><i class="fa fa-check"></i><b>11</b> Multi-omics network analysis</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#align-the-two-tables"><i class="fa fa-check"></i><b>11.1</b> Align the two tables</a></li>
+<li class="chapter" data-level="11.2" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-cross"><i class="fa fa-check"></i><b>11.2</b> Keep supplied groups</a></li>
+<li class="chapter" data-level="11.3" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-views"><i class="fa fa-check"></i><b>11.3</b> Compare the two views</a></li>
+<li class="chapter" data-level="11.4" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-multi"><i class="fa fa-check"></i><b>11.4</b> Add more matrices</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html"><i class="fa fa-check"></i><b>12</b> Gallery of Reproducible Examples</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-layouts"><i class="fa fa-check"></i><b>12.1</b> Five steps across 65 layouts</a>
+<ul>
+<li class="chapter" data-level="12.1.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#rebuild-atlas"><i class="fa fa-check"></i><b>12.1.1</b> Rebuild the examples</a></li>
+<li class="chapter" data-level="12.1.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#read-one-row-from-left-to-right"><i class="fa fa-check"></i><b>12.1.2</b> Read one row from left to right</a></li>
+<li class="chapter" data-level="12.1.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-changes-at-each-step"><i class="fa fa-check"></i><b>12.1.3</b> What changes at each step?</a></li>
+</ul></li>
+<li class="chapter" data-level="12.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-full"><i class="fa fa-check"></i><b>12.2</b> Six layouts on the full microbial network</a></li>
+<li class="chapter" data-level="12.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-fa"><i class="fa fa-check"></i><b>12.3</b> Four settings for ForceAtlas2</a></li>
+<li class="chapter" data-level="12.4" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-size"><i class="fa fa-check"></i><b>12.4</b> Point size, panel size and node separation</a>
+<ul>
+<li class="chapter" data-level="12.4.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-if-points-still-overlap"><i class="fa fa-check"></i><b>12.4.1</b> What if points still overlap?</a></li>
+</ul></li>
+<li class="chapter" data-level="12.5" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-two"><i class="fa fa-check"></i><b>12.5</b> Attraction and separation on five other layouts</a></li>
+<li class="chapter" data-level="12.6" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#microbial-community-network"><i class="fa fa-check"></i><b>12.6</b> Microbial Community Network</a></li>
+<li class="chapter" data-level="12.7" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#wgcna-network"><i class="fa fa-check"></i><b>12.7</b> WGCNA network</a></li>
 </ul></li>
 <li class="divider"></li>
-<li><a href="https://github.com/Jiawang1209/ggNetView" target="blank">Published with bookdown</a></li>
+<li><a href="https://github.com/Jiawang1209/ggNetView" target="_blank">ggNetView package</a></li>
 
 </ul>
 
@@ -162,7 +315,7 @@
       <div class="body-inner">
         <div class="book-header" role="navigation">
           <h1>
-            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">ggNetView manual documentation</a>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">ggNetView user manual</a>
           </h1>
         </div>
 
@@ -172,17 +325,562 @@
             <section class="normal" id="section-">
 <div id="network-topology-information" class="section level1 hasAnchor" number="7">
 <h1><span class="header-section-number">Chapter 7</span> Network topology information<a href="network-topology-information.html#network-topology-information" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<blockquote>
+<p>Load R Package</p>
+</blockquote>
+<div class="sourceCode" id="cb208"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb208-1"><a href="network-topology-information.html#cb208-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)   <span class="co"># data manipulation / piping utilities</span></span>
+<span id="cb208-2"><a href="network-topology-information.html#cb208-2" tabindex="-1"></a><span class="fu">library</span>(ggNetView)   <span class="co"># graph builders + info-extraction helpers</span></span></code></pre></div>
+<blockquote>
+<p>Example data</p>
+</blockquote>
+<div class="sourceCode" id="cb209"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb209-1"><a href="network-topology-information.html#cb209-1" tabindex="-1"></a><span class="co"># Access built-in example datasets in ggNetView</span></span>
+<span id="cb209-2"><a href="network-topology-information.html#cb209-2" tabindex="-1"></a></span>
+<span id="cb209-3"><a href="network-topology-information.html#cb209-3" tabindex="-1"></a><span class="co"># ---- Dataset 1: Relative abundance table of rarefied ASVs/OTUs ----</span></span>
+<span id="cb209-4"><a href="network-topology-information.html#cb209-4" tabindex="-1"></a><span class="co"># Rows = ASVs/OTUs (features / variables), Columns = samples</span></span>
+<span id="cb209-5"><a href="network-topology-information.html#cb209-5" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;otu_rare_relative&quot;</span>)</span>
+<span id="cb209-6"><a href="network-topology-information.html#cb209-6" tabindex="-1"></a><span class="fu">dim</span>(otu_rare_relative)  <span class="co"># Check matrix dimensions: n_features x n_samples </span></span></code></pre></div>
+<pre><code>## [1] 2859   18</code></pre>
+<div class="sourceCode" id="cb211"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb211-1"><a href="network-topology-information.html#cb211-1" tabindex="-1"></a>otu_rare_relative[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>] <span class="co"># Preview first 5 rows x 5 cols to confirm data layout</span></span></code></pre></div>
+<pre><code>##              KO1        KO2        KO3        KO4        KO5
+## ASV_1 0.03306667 0.05453333 0.02013333 0.03613333 0.02686667
+## ASV_2 0.05750000 0.03393333 0.06046667 0.05810000 0.07320000
+## ASV_3 0.01733333 0.01296667 0.02290000 0.02336667 0.03106667
+## ASV_4 0.04266667 0.01093333 0.01416667 0.01933333 0.03346667
+## ASV_6 0.02646667 0.01856667 0.02110000 0.02353333 0.03806667</code></pre>
+<div class="sourceCode" id="cb213"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb213-1"><a href="network-topology-information.html#cb213-1" tabindex="-1"></a><span class="co"># ---- Dataset 2: Taxonomic annotation table for ASVs/OTUs ----</span></span>
+<span id="cb213-2"><a href="network-topology-information.html#cb213-2" tabindex="-1"></a><span class="co"># Rows = ASVs/OTUs (row names should match the abundance table above)</span></span>
+<span id="cb213-3"><a href="network-topology-information.html#cb213-3" tabindex="-1"></a><span class="co"># Columns = taxonomic ranks (Kingdom ~ Species, etc.)</span></span>
+<span id="cb213-4"><a href="network-topology-information.html#cb213-4" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;tax_tab&quot;</span>)</span>
+<span id="cb213-5"><a href="network-topology-information.html#cb213-5" tabindex="-1"></a><span class="fu">dim</span>(tax_tab)</span></code></pre></div>
+<pre><code>## [1] 2859    8</code></pre>
+<div class="sourceCode" id="cb215"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb215-1"><a href="network-topology-information.html#cb215-1" tabindex="-1"></a>tax_tab[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div>
+<pre><code>## # A tibble: 5 × 5
+##   OTUID  Kingdom  Phylum          Class          Order
+##   &lt;chr&gt;  &lt;chr&gt;    &lt;chr&gt;           &lt;chr&gt;          &lt;chr&gt;
+## 1 ASV_2  Archaea  Thaumarchaeota  Unassigned     Nitrososphaerales
+## 2 ASV_3  Bacteria Verrucomicrobia Spartobacteria Unassigned
+## 3 ASV_31 Bacteria Actinobacteria  Actinobacteria Actinomycetales
+## 4 ASV_27 Archaea  Thaumarchaeota  Unassigned     Nitrososphaerales
+## 5 ASV_9  Bacteria Unassigned      Unassigned     Unassigned</code></pre>
+<blockquote>
+<p>Build graph object</p>
+</blockquote>
+<div class="sourceCode" id="cb217"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb217-1"><a href="network-topology-information.html#cb217-1" tabindex="-1"></a><span class="co"># ---- Build a co-occurrence network from an abundance matrix ----</span></span>
+<span id="cb217-2"><a href="network-topology-information.html#cb217-2" tabindex="-1"></a><span class="co"># Internal pipeline: transform -&gt; correlation -&gt; p-value adjustment -&gt;</span></span>
+<span id="cb217-3"><a href="network-topology-information.html#cb217-3" tabindex="-1"></a><span class="co"># edge filtering -&gt; community detection -&gt; attach taxonomy.</span></span>
+<span id="cb217-4"><a href="network-topology-information.html#cb217-4" tabindex="-1"></a>graph_obj <span class="ot">&lt;-</span> <span class="fu">build_graph_from_mat</span>(</span>
+<span id="cb217-5"><a href="network-topology-information.html#cb217-5" tabindex="-1"></a>  <span class="at">mat              =</span> otu_rare_relative,  <span class="co"># variables x samples numeric matrix</span></span>
+<span id="cb217-6"><a href="network-topology-information.html#cb217-6" tabindex="-1"></a>  <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,             <span class="co"># input already relative abundance, no extra transform</span></span>
+<span id="cb217-7"><a href="network-topology-information.html#cb217-7" tabindex="-1"></a>  <span class="at">method           =</span> <span class="st">&quot;WGCNA&quot;</span>,            <span class="co"># correlation backend: WGCNA::corAndPvalue</span></span>
+<span id="cb217-8"><a href="network-topology-information.html#cb217-8" tabindex="-1"></a>  <span class="at">proc             =</span> <span class="st">&quot;bonferroni&quot;</span>,       <span class="co"># multiple-testing correction</span></span>
+<span id="cb217-9"><a href="network-topology-information.html#cb217-9" tabindex="-1"></a>  <span class="at">r.threshold      =</span> <span class="fl">0.7</span>,                <span class="co"># |r| cutoff for keeping an edge</span></span>
+<span id="cb217-10"><a href="network-topology-information.html#cb217-10" tabindex="-1"></a>  <span class="at">p.threshold      =</span> <span class="fl">0.05</span>,               <span class="co"># adjusted p-value cutoff</span></span>
+<span id="cb217-11"><a href="network-topology-information.html#cb217-11" tabindex="-1"></a>  <span class="at">node_annotation  =</span> tax_tab,            <span class="co"># taxonomy joined onto each node by name</span></span>
+<span id="cb217-12"><a href="network-topology-information.html#cb217-12" tabindex="-1"></a>  <span class="at">top_modules      =</span> <span class="dv">15</span>,                 <span class="co"># keep top-15 modules; rest -&gt; &quot;Others&quot;</span></span>
+<span id="cb217-13"><a href="network-topology-information.html#cb217-13" tabindex="-1"></a>  <span class="at">seed             =</span> <span class="dv">1115</span>                <span class="co"># fix RNG for reproducibility</span></span>
+<span id="cb217-14"><a href="network-topology-information.html#cb217-14" tabindex="-1"></a>)</span>
+<span id="cb217-15"><a href="network-topology-information.html#cb217-15" tabindex="-1"></a></span>
+<span id="cb217-16"><a href="network-topology-information.html#cb217-16" tabindex="-1"></a>graph_obj   <span class="co"># tbl_graph with Modularity / Degree / Strength + taxonomy columns</span></span></code></pre></div>
+<pre><code>## # A tbl_graph: 236 nodes and 924 edges
+## #
+## # An undirected simple graph with 33 components
+## #
+## # Node Data: 236 × 14 (active)
+##    name     modularity modularity2 modularity3 Modularity Degree Strength Kingdom
+##    &lt;chr&gt;    &lt;fct&gt;      &lt;ord&gt;       &lt;chr&gt;       &lt;ord&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;
+##  1 ASV_1234 6          6           6           6              29     28.3 Bacteria
+##  2 ASV_1479 6          6           6           6              28     27.4 Bacteria
+##  3 ASV_649  6          6           6           6              27     26.5 Bacteria
+##  4 ASV_705  6          6           6           6              27     26.5 Bacteria
+##  5 ASV_913  6          6           6           6              27     26.2 Bacteria
+##  6 ASV_1373 6          6           6           6              27     26.5 Bacteria
+##  7 ASV_1481 6          6           6           6              27     26.5 Bacteria
+##  8 ASV_1725 6          6           6           6              27     26.3 Bacteria
+##  9 ASV_2453 6          6           6           6              27     26.5 Bacteria
+## 10 ASV_2562 6          6           6           6              27     26.4 Bacteria
+## # ℹ 226 more rows
+## # ℹ 6 more variables: Phylum &lt;chr&gt;, Class &lt;chr&gt;, Order &lt;chr&gt;, Family &lt;chr&gt;,
+## #   Genus &lt;chr&gt;, Species &lt;chr&gt;
+## #
+## # Edge Data: 924 × 5
+##    from    to weight correlation corr_direction
+##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;
+## 1   182   183  0.959       0.959 Positive
+## 2   182   184  0.941       0.941 Positive
+## 3   182   185  0.940       0.940 Positive
+## # ℹ 921 more rows</code></pre>
 <div id="get-network-topology-information" class="section level2 hasAnchor" number="7.1">
 <h2><span class="header-section-number">7.1</span> Get network topology information<a href="network-topology-information.html#get-network-topology-information" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<blockquote>
+<p>when <code>mat = NULL</code></p>
+</blockquote>
+<div class="sourceCode" id="cb219"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb219-1"><a href="network-topology-information.html#cb219-1" tabindex="-1"></a><span class="co"># ---- Compute network topology + robustness for a single graph ----</span></span>
+<span id="cb219-2"><a href="network-topology-information.html#cb219-2" tabindex="-1"></a><span class="co"># When `mat = NULL`, the function still computes all *purely topological*</span></span>
+<span id="cb219-3"><a href="network-topology-information.html#cb219-3" tabindex="-1"></a><span class="co"># metrics from the igraph object, but the following fields are returned as NA</span></span>
+<span id="cb219-4"><a href="network-topology-information.html#cb219-4" tabindex="-1"></a><span class="co"># because they require the original abundance matrix:</span></span>
+<span id="cb219-5"><a href="network-topology-information.html#cb219-5" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb219-6"><a href="network-topology-information.html#cb219-6" tabindex="-1"></a><span class="co">#   * Cohension_Positive  - needs per-ASV mean abundance to weight positive r</span></span>
+<span id="cb219-7"><a href="network-topology-information.html#cb219-7" tabindex="-1"></a><span class="co">#   * Cohension_Negative  - needs per-ASV mean abundance to weight negative r</span></span>
+<span id="cb219-8"><a href="network-topology-information.html#cb219-8" tabindex="-1"></a><span class="co">#   * Robustness_weight   - abundance-weighted node-removal bootstrap (needs sp.ra)</span></span>
+<span id="cb219-9"><a href="network-topology-information.html#cb219-9" tabindex="-1"></a><span class="co">#   * Robustness_unweight - tied to the same `mat` branch in the code, so also NA</span></span>
+<span id="cb219-10"><a href="network-topology-information.html#cb219-10" tabindex="-1"></a><span class="co">#   * Stability           - mean of the two Robustness_* fields, so also NA</span></span>
+<span id="cb219-11"><a href="network-topology-information.html#cb219-11" tabindex="-1"></a><span class="co">#   * out$Robustness      - the whole 5%-100% removal curve is NA (mean/sd/se)</span></span>
+<span id="cb219-12"><a href="network-topology-information.html#cb219-12" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb219-13"><a href="network-topology-information.html#cb219-13" tabindex="-1"></a><span class="co"># All other fields (Node, Edge, Degree, Distance, Diameter, Density,</span></span>
+<span id="cb219-14"><a href="network-topology-information.html#cb219-14" tabindex="-1"></a><span class="co"># Transitivity_global/local, Betweenness, Betweenness_edge, Closeness,</span></span>
+<span id="cb219-15"><a href="network-topology-information.html#cb219-15" tabindex="-1"></a><span class="co"># Eigen_centrality, Modularity, K_core_mean/max/min, Network_efficiency,</span></span>
+<span id="cb219-16"><a href="network-topology-information.html#cb219-16" tabindex="-1"></a><span class="co"># Network_info.centrality, Vulenrability) are computed normally from `graph_obj`.</span></span>
+<span id="cb219-17"><a href="network-topology-information.html#cb219-17" tabindex="-1"></a>topology_out <span class="ot">&lt;-</span> <span class="fu">get_network_topology</span>(</span>
+<span id="cb219-18"><a href="network-topology-information.html#cb219-18" tabindex="-1"></a>  <span class="at">graph_obj        =</span> graph_obj,   <span class="co"># input tbl_graph (required)</span></span>
+<span id="cb219-19"><a href="network-topology-information.html#cb219-19" tabindex="-1"></a>  <span class="at">mat              =</span> <span class="cn">NULL</span>,        <span class="co"># raw abundance matrix; NULL -&gt; skip cohesion + robustness</span></span>
+<span id="cb219-20"><a href="network-topology-information.html#cb219-20" tabindex="-1"></a>  <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,      <span class="co"># pre-correlation transform (ignored when mat = NULL)</span></span>
+<span id="cb219-21"><a href="network-topology-information.html#cb219-21" tabindex="-1"></a>  <span class="at">method           =</span> <span class="st">&quot;WGCNA&quot;</span>,     <span class="co"># correlation backend used to rebuild network.raw from `mat`</span></span>
+<span id="cb219-22"><a href="network-topology-information.html#cb219-22" tabindex="-1"></a>  <span class="at">proc             =</span> <span class="st">&quot;bonferroni&quot;</span>,<span class="co"># multiple-testing correction for p-values (used with `mat`)</span></span>
+<span id="cb219-23"><a href="network-topology-information.html#cb219-23" tabindex="-1"></a>  <span class="at">r.threshold      =</span> <span class="fl">0.7</span>,         <span class="co"># |r| cutoff applied when rebuilding network.raw from `mat`</span></span>
+<span id="cb219-24"><a href="network-topology-information.html#cb219-24" tabindex="-1"></a>  <span class="at">p.threshold      =</span> <span class="fl">0.05</span>,        <span class="co"># adjusted p-value cutoff applied when rebuilding network.raw</span></span>
+<span id="cb219-25"><a href="network-topology-information.html#cb219-25" tabindex="-1"></a>  <span class="at">bootstrap        =</span> <span class="dv">100</span>          <span class="co"># # of random ER networks for `Random_nerwork` column;</span></span>
+<span id="cb219-26"><a href="network-topology-information.html#cb219-26" tabindex="-1"></a>                                  <span class="co"># also # of bootstrap iterations for robustness (only when mat != NULL)</span></span>
+<span id="cb219-27"><a href="network-topology-information.html#cb219-27" tabindex="-1"></a>)</span>
+<span id="cb219-28"><a href="network-topology-information.html#cb219-28" tabindex="-1"></a></span>
+<span id="cb219-29"><a href="network-topology-information.html#cb219-29" tabindex="-1"></a><span class="fu">class</span>(topology_out)</span></code></pre></div>
+<pre><code>## [1] &quot;list&quot;</code></pre>
+<div class="sourceCode" id="cb221"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb221-1"><a href="network-topology-information.html#cb221-1" tabindex="-1"></a><span class="fu">names</span>(topology_out)</span></code></pre></div>
+<pre><code>## [1] &quot;topology&quot;   &quot;Robustness&quot;</code></pre>
+<div class="sourceCode" id="cb223"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb223-1"><a href="network-topology-information.html#cb223-1" tabindex="-1"></a>topology_out</span></code></pre></div>
+<pre><code>## $topology
+## # A tibble: 24 × 3
+##    Topology            Target_network Random_nerwork
+##    &lt;chr&gt;                        &lt;dbl&gt;          &lt;dbl&gt;
+##  1 Node                      236            236
+##  2 Edge                      924            924
+##  3 Degree                      7.83           7.83
+##  4 Distance                    1.53           2.87
+##  5 Diameter                    5              5.13
+##  6 Density                     0.0333         0.0333
+##  7 Transitivity_global         0.849          0.0339
+##  8 Transitivity_local          0.809          0.0341
+##  9 Betweenness                 3.56         220.
+## 10 Betweenness_edge            2.63          86.1
+## # ℹ 14 more rows
+##
+## $Robustness
+##    Proportion.removed remain.mean remain.sd remain.se   weighted
+## 1                0.05          NA        NA        NA   weighted
+## 2                0.10          NA        NA        NA   weighted
+## 3                0.15          NA        NA        NA   weighted
+## 4                0.20          NA        NA        NA   weighted
+## 5                0.25          NA        NA        NA   weighted
+## 6                0.30          NA        NA        NA   weighted
+## 7                0.35          NA        NA        NA   weighted
+## 8                0.40          NA        NA        NA   weighted
+## 9                0.45          NA        NA        NA   weighted
+## 10               0.50          NA        NA        NA   weighted
+## 11               0.55          NA        NA        NA   weighted
+## 12               0.60          NA        NA        NA   weighted
+## 13               0.65          NA        NA        NA   weighted
+## 14               0.70          NA        NA        NA   weighted
+## 15               0.75          NA        NA        NA   weighted
+## 16               0.80          NA        NA        NA   weighted
+## 17               0.85          NA        NA        NA   weighted
+## 18               0.90          NA        NA        NA   weighted
+## 19               0.95          NA        NA        NA   weighted
+## 20               1.00          NA        NA        NA   weighted
+## 21               0.05          NA        NA        NA unweighted
+## 22               0.10          NA        NA        NA unweighted
+## 23               0.15          NA        NA        NA unweighted
+## 24               0.20          NA        NA        NA unweighted
+## 25               0.25          NA        NA        NA unweighted
+## 26               0.30          NA        NA        NA unweighted
+## 27               0.35          NA        NA        NA unweighted
+## 28               0.40          NA        NA        NA unweighted
+## 29               0.45          NA        NA        NA unweighted
+## 30               0.50          NA        NA        NA unweighted
+## 31               0.55          NA        NA        NA unweighted
+## 32               0.60          NA        NA        NA unweighted
+## 33               0.65          NA        NA        NA unweighted
+## 34               0.70          NA        NA        NA unweighted
+## 35               0.75          NA        NA        NA unweighted
+## 36               0.80          NA        NA        NA unweighted
+## 37               0.85          NA        NA        NA unweighted
+## 38               0.90          NA        NA        NA unweighted
+## 39               0.95          NA        NA        NA unweighted
+## 40               1.00          NA        NA        NA unweighted</code></pre>
 </div>
 <div id="get-network-topology-information-with-matrix" class="section level2 hasAnchor" number="7.2">
 <h2><span class="header-section-number">7.2</span> Get network topology information with matrix<a href="network-topology-information.html#get-network-topology-information-with-matrix" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<blockquote>
+<p>When a matrix is passed to <code>mat</code>, all topology properties are computed.</p>
+</blockquote>
+<div class="sourceCode" id="cb225"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb225-1"><a href="network-topology-information.html#cb225-1" tabindex="-1"></a><span class="co"># ---- Compute the FULL set of network topology + robustness metrics ----</span></span>
+<span id="cb225-2"><a href="network-topology-information.html#cb225-2" tabindex="-1"></a><span class="co"># When `mat` is provided, the function recomputes the thresholded correlation</span></span>
+<span id="cb225-3"><a href="network-topology-information.html#cb225-3" tabindex="-1"></a><span class="co"># matrix from `mat` (used as `network.raw`) and ALL topology fields are</span></span>
+<span id="cb225-4"><a href="network-topology-information.html#cb225-4" tabindex="-1"></a><span class="co"># returned with real values - including the ones that are NA when mat = NULL:</span></span>
+<span id="cb225-5"><a href="network-topology-information.html#cb225-5" tabindex="-1"></a><span class="co">#   Cohension_Positive / Cohension_Negative</span></span>
+<span id="cb225-6"><a href="network-topology-information.html#cb225-6" tabindex="-1"></a><span class="co">#   Robustness_weight  / Robustness_unweight</span></span>
+<span id="cb225-7"><a href="network-topology-information.html#cb225-7" tabindex="-1"></a><span class="co">#   Stability</span></span>
+<span id="cb225-8"><a href="network-topology-information.html#cb225-8" tabindex="-1"></a><span class="co">#   out$Robustness     (the 5%-100% node-removal curve)</span></span>
+<span id="cb225-9"><a href="network-topology-information.html#cb225-9" tabindex="-1"></a>topology_with_mat <span class="ot">&lt;-</span> <span class="fu">get_network_topology</span>(</span>
+<span id="cb225-10"><a href="network-topology-information.html#cb225-10" tabindex="-1"></a>  <span class="at">graph_obj        =</span> graph_obj,         <span class="co"># input tbl_graph (required)</span></span>
+<span id="cb225-11"><a href="network-topology-information.html#cb225-11" tabindex="-1"></a>  <span class="at">mat              =</span> otu_rare_relative, <span class="co"># raw abundance matrix used to derive sp.ra and rebuild network.raw</span></span>
+<span id="cb225-12"><a href="network-topology-information.html#cb225-12" tabindex="-1"></a>  <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,            <span class="co"># pre-correlation transform on `mat`; &quot;none&quot; = keep as-is</span></span>
+<span id="cb225-13"><a href="network-topology-information.html#cb225-13" tabindex="-1"></a>  <span class="at">method           =</span> <span class="st">&quot;WGCNA&quot;</span>,           <span class="co"># correlation backend: WGCNA::corAndPvalue</span></span>
+<span id="cb225-14"><a href="network-topology-information.html#cb225-14" tabindex="-1"></a>  <span class="at">proc             =</span> <span class="st">&quot;bonferroni&quot;</span>,      <span class="co"># multiple-testing correction</span></span>
+<span id="cb225-15"><a href="network-topology-information.html#cb225-15" tabindex="-1"></a>  <span class="at">r.threshold      =</span> <span class="fl">0.7</span>,               <span class="co"># |r| cutoff for keeping an edge in network.raw</span></span>
+<span id="cb225-16"><a href="network-topology-information.html#cb225-16" tabindex="-1"></a>  <span class="at">p.threshold      =</span> <span class="fl">0.05</span>,              <span class="co"># adjusted p-value cutoff for keeping an edge</span></span>
+<span id="cb225-17"><a href="network-topology-information.html#cb225-17" tabindex="-1"></a>  <span class="at">bootstrap        =</span> <span class="dv">100</span>                <span class="co"># # of bootstrap iterations for robustness AND # of random ER networks for the Random_nerwork column</span></span>
+<span id="cb225-18"><a href="network-topology-information.html#cb225-18" tabindex="-1"></a>)</span>
+<span id="cb225-19"><a href="network-topology-information.html#cb225-19" tabindex="-1"></a></span>
+<span id="cb225-20"><a href="network-topology-information.html#cb225-20" tabindex="-1"></a></span>
+<span id="cb225-21"><a href="network-topology-information.html#cb225-21" tabindex="-1"></a>topology_with_mat</span></code></pre></div>
+<pre><code>## $topology
+## # A tibble: 24 × 3
+##    Topology            Target_network Random_nerwork
+##    &lt;chr&gt;                        &lt;dbl&gt;          &lt;dbl&gt;
+##  1 Node                      236            236
+##  2 Edge                      924            924
+##  3 Degree                      7.83           7.83
+##  4 Distance                    1.53           2.87
+##  5 Diameter                    5              5.11
+##  6 Density                     0.0333         0.0333
+##  7 Transitivity_global         0.849          0.0330
+##  8 Transitivity_local          0.809          0.0336
+##  9 Betweenness                 3.56         220.
+## 10 Betweenness_edge            2.63          86.1
+## # ℹ 14 more rows
+##
+## $Robustness
+##    Proportion.removed remain.mean   remain.sd    remain.se   weighted
+## 1                0.05  0.93894068 0.006736051 0.0006736051   weighted
+## 2                0.10  0.87703390 0.008235367 0.0008235367   weighted
+## 3                0.15  0.82266949 0.010712392 0.0010712392   weighted
+## 4                0.20  0.76203390 0.013052837 0.0013052837   weighted
+## 5                0.25  0.70402542 0.013048043 0.0013048043   weighted
+## 6                0.30  0.64381356 0.013068112 0.0013068112   weighted
+## 7                0.35  0.58542373 0.015351419 0.0015351419   weighted
+## 8                0.40  0.53025424 0.014862819 0.0014862819   weighted
+## 9                0.45  0.47394068 0.017006569 0.0017006569   weighted
+## 10               0.50  0.42279661 0.017083231 0.0017083231   weighted
+## 11               0.55  0.36605932 0.019139188 0.0019139188   weighted
+## 12               0.60  0.31377119 0.018934170 0.0018934170   weighted
+## 13               0.65  0.26504237 0.016164591 0.0016164591   weighted
+## 14               0.70  0.21809322 0.016388331 0.0016388331   weighted
+## 15               0.75  0.16758475 0.015323690 0.0015323690   weighted
+## 16               0.80  0.12334746 0.014364862 0.0014364862   weighted
+## 17               0.85  0.07881356 0.015843037 0.0015843037   weighted
+## 18               0.90  0.04635593 0.011675496 0.0011675496   weighted
+## 19               0.95  0.01347458 0.008588939 0.0008588939   weighted
+## 20               1.00  0.00000000 0.000000000 0.0000000000   weighted
+## 21               0.05  0.93877119 0.007084582 0.0007084582 unweighted
+## 22               0.10  0.87728814 0.009894707 0.0009894707 unweighted
+## 23               0.15  0.82177966 0.009911189 0.0009911189 unweighted
+## 24               0.20  0.76169492 0.013495506 0.0013495506 unweighted
+## 25               0.25  0.70389831 0.013212479 0.0013212479 unweighted
+## 26               0.30  0.64474576 0.014223075 0.0014223075 unweighted
+## 27               0.35  0.58618644 0.014962542 0.0014962542 unweighted
+## 28               0.40  0.53211864 0.015718690 0.0015718690 unweighted
+## 29               0.45  0.47762712 0.018078695 0.0018078695 unweighted
+## 30               0.50  0.42050847 0.015057993 0.0015057993 unweighted
+## 31               0.55  0.36686441 0.018069664 0.0018069664 unweighted
+## 32               0.60  0.31233051 0.017058956 0.0017058956 unweighted
+## 33               0.65  0.26661017 0.019761901 0.0019761901 unweighted
+## 34               0.70  0.21406780 0.018331729 0.0018331729 unweighted
+## 35               0.75  0.17063559 0.018374961 0.0018374961 unweighted
+## 36               0.80  0.12317797 0.017838089 0.0017838089 unweighted
+## 37               0.85  0.08114407 0.015429840 0.0015429840 unweighted
+## 38               0.90  0.04597458 0.010593220 0.0010593220 unweighted
+## 39               0.95  0.01440678 0.008602021 0.0008602021 unweighted
+## 40               1.00  0.00000000 0.000000000 0.0000000000 unweighted</code></pre>
 </div>
-<div id="get-network-topology-information-by-parallel" class="section level2 hasAnchor" number="7.3">
-<h2><span class="header-section-number">7.3</span> Get network topology information by parallel<a href="network-topology-information.html#get-network-topology-information-by-parallel" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="sample-level-topology" class="section level2 hasAnchor" number="7.3">
+<h2><span class="header-section-number">7.3</span> Sample-level topology<a href="network-topology-information.html#sample-level-topology" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb227"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb227-1"><a href="network-topology-information.html#cb227-1" tabindex="-1"></a><span class="co"># ---- Per-sample subgraph topology -------------------------------------------</span></span>
+<span id="cb227-2"><a href="network-topology-information.html#cb227-2" tabindex="-1"></a><span class="co"># Step 1: split `graph_obj` into per-sample subgraphs by the abundance matrix</span></span>
+<span id="cb227-3"><a href="network-topology-information.html#cb227-3" tabindex="-1"></a><span class="co">#         (the package selects OTUs with nonzero abundance in the sample).</span></span>
+<span id="cb227-4"><a href="network-topology-information.html#cb227-4" tabindex="-1"></a><span class="co"># Step 2: run the full `get_network_topology()` pipeline on EACH sample subgraph.</span></span>
+<span id="cb227-5"><a href="network-topology-information.html#cb227-5" tabindex="-1"></a><span class="co"># When `mat` is supplied, every topology field (including cohesion, robustness,</span></span>
+<span id="cb227-6"><a href="network-topology-information.html#cb227-6" tabindex="-1"></a><span class="co"># stability) is computed for each sample.</span></span>
+<span id="cb227-7"><a href="network-topology-information.html#cb227-7" tabindex="-1"></a>t3_group <span class="ot">&lt;-</span> <span class="fu">system.time</span>(</span>
+<span id="cb227-8"><a href="network-topology-information.html#cb227-8" tabindex="-1"></a>  topology_from_sample <span class="ot">&lt;-</span> <span class="fu">get_sample_subgraph_topology</span>(</span>
+<span id="cb227-9"><a href="network-topology-information.html#cb227-9" tabindex="-1"></a>    <span class="at">graph_obj        =</span> graph_obj,         <span class="co"># input tbl_graph (the full network)</span></span>
+<span id="cb227-10"><a href="network-topology-information.html#cb227-10" tabindex="-1"></a>    <span class="at">mat              =</span> otu_rare_relative, <span class="co"># abundance matrix used for both presence-call AND cohesion/robustness</span></span>
+<span id="cb227-11"><a href="network-topology-information.html#cb227-11" tabindex="-1"></a>    <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,            <span class="co"># pre-correlation transform on `mat`; &quot;none&quot; = keep as-is</span></span>
+<span id="cb227-12"><a href="network-topology-information.html#cb227-12" tabindex="-1"></a>    <span class="at">method           =</span> <span class="st">&quot;WGCNA&quot;</span>,           <span class="co"># correlation backend: WGCNA::corAndPvalue</span></span>
+<span id="cb227-13"><a href="network-topology-information.html#cb227-13" tabindex="-1"></a>    <span class="at">cor.method       =</span> <span class="st">&quot;pearson&quot;</span>,         <span class="co"># Pearson correlation</span></span>
+<span id="cb227-14"><a href="network-topology-information.html#cb227-14" tabindex="-1"></a>    <span class="at">proc             =</span> <span class="st">&quot;bonferroni&quot;</span>,      <span class="co"># multiple-testing correction </span></span>
+<span id="cb227-15"><a href="network-topology-information.html#cb227-15" tabindex="-1"></a>    <span class="at">bootstrap        =</span> <span class="dv">100</span>                <span class="co"># # of bootstrap iterations for robustness; also # of random ER nets for reference</span></span>
+<span id="cb227-16"><a href="network-topology-information.html#cb227-16" tabindex="-1"></a>  )</span>
+<span id="cb227-17"><a href="network-topology-information.html#cb227-17" tabindex="-1"></a>)</span>
+<span id="cb227-18"><a href="network-topology-information.html#cb227-18" tabindex="-1"></a></span>
+<span id="cb227-19"><a href="network-topology-information.html#cb227-19" tabindex="-1"></a><span class="co"># Check all sample statuses before inspecting the results.</span></span>
+<span id="cb227-20"><a href="network-topology-information.html#cb227-20" tabindex="-1"></a>topology_from_sample<span class="sc">$</span>sample_stat</span></code></pre></div>
+<pre><code>##     Sample Node Edge Status
+## KO1    KO1  131  187     OK
+## KO2    KO2  141  194     OK
+## KO3    KO3  116  404     OK
+## KO4    KO4  110  126     OK
+## KO5    KO5   85   73     OK
+## KO6    KO6  114  146     OK
+## OE1    OE1  158  353     OK
+## OE2    OE2  156  265     OK
+## OE3    OE3  140  188     OK
+## OE4    OE4  137  196     OK
+## OE5    OE5  132  194     OK
+## OE6    OE6  162  276     OK
+## WT1    WT1  124  153     OK
+## WT2    WT2   99   78     OK
+## WT3    WT3  136  205     OK
+## WT4    WT4  131  250     OK
+## WT5    WT5  106  121     OK
+## WT6    WT6  131  183     OK</code></pre>
+<div class="sourceCode" id="cb229"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb229-1"><a href="network-topology-information.html#cb229-1" tabindex="-1"></a><span class="fu">head</span>(topology_from_sample<span class="sc">$</span>topology)</span></code></pre></div>
+<pre><code>## # A tibble: 6 × 4
+##   Sample Topology Target_network Random_nerwork
+##   &lt;chr&gt;  &lt;chr&gt;             &lt;dbl&gt;          &lt;dbl&gt;
+## 1 KO1    Node           131            131
+## 2 KO1    Edge           187            187
+## 3 KO1    Degree           2.85           2.85
+## 4 KO1    Distance         1.53           4.49
+## 5 KO1    Diameter         3             10.1
+## 6 KO1    Density          0.0220         0.0220</code></pre>
+<div class="sourceCode" id="cb231"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb231-1"><a href="network-topology-information.html#cb231-1" tabindex="-1"></a><span class="fu">head</span>(topology_from_sample<span class="sc">$</span>Robustness)</span></code></pre></div>
+<pre><code>##       Sample Proportion.removed remain.mean   remain.sd    remain.se weighted
+## KO1.1    KO1               0.05   0.9476562 0.006427023 0.0006427023 weighted
+## KO1.2    KO1               0.10   0.8853125 0.009544449 0.0009544449 weighted
+## KO1.3    KO1               0.15   0.8332812 0.010129810 0.0010129810 weighted
+## KO1.4    KO1               0.20   0.7726563 0.010851484 0.0010851484 weighted
+## KO1.5    KO1               0.25   0.7202344 0.012935087 0.0012935087 weighted
+## KO1.6    KO1               0.30   0.6703125 0.014045830 0.0014045830 weighted</code></pre>
 </div>
-<div id="get-network-topology-information-with-matrix-by-parallel" class="section level2 hasAnchor" number="7.4">
-<h2><span class="header-section-number">7.4</span> Get network topology information with matrix by parallel<a href="network-topology-information.html#get-network-topology-information-with-matrix-by-parallel" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="parallel-analysis-without-an-abundance-matrix" class="section level2 hasAnchor" number="7.4">
+<h2><span class="header-section-number">7.4</span> Parallel analysis without an abundance matrix<a href="network-topology-information.html#parallel-analysis-without-an-abundance-matrix" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb233"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb233-1"><a href="network-topology-information.html#cb233-1" tabindex="-1"></a><span class="co"># ---- Same as get_network_topology(), but with parallel execution ------------</span></span>
+<span id="cb233-2"><a href="network-topology-information.html#cb233-2" tabindex="-1"></a><span class="co"># Useful when `bootstrap` is large (the random-ER-network reference loop is</span></span>
+<span id="cb233-3"><a href="network-topology-information.html#cb233-3" tabindex="-1"></a><span class="co"># the main bottleneck) or when running on `graph_obj_list` of many networks.</span></span>
+<span id="cb233-4"><a href="network-topology-information.html#cb233-4" tabindex="-1"></a><span class="co"># With `mat = NULL`, cohesion / robustness / stability fields are NA - see</span></span>
+<span id="cb233-5"><a href="network-topology-information.html#cb233-5" tabindex="-1"></a><span class="co"># get_network_topology() docs for the full list of skipped metrics.</span></span>
+<span id="cb233-6"><a href="network-topology-information.html#cb233-6" tabindex="-1"></a>t4 <span class="ot">&lt;-</span> <span class="fu">system.time</span>(</span>
+<span id="cb233-7"><a href="network-topology-information.html#cb233-7" tabindex="-1"></a>  topology_parallel <span class="ot">&lt;-</span> <span class="fu">get_network_topology_parallel</span>(</span>
+<span id="cb233-8"><a href="network-topology-information.html#cb233-8" tabindex="-1"></a>    <span class="at">graph_obj        =</span> graph_obj,</span>
+<span id="cb233-9"><a href="network-topology-information.html#cb233-9" tabindex="-1"></a>    <span class="at">mat              =</span> <span class="cn">NULL</span>,           <span class="co"># no abundance matrix -&gt; cohesion + robustness = NA</span></span>
+<span id="cb233-10"><a href="network-topology-information.html#cb233-10" tabindex="-1"></a>    <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,         <span class="co"># ignored when mat = NULL</span></span>
+<span id="cb233-11"><a href="network-topology-information.html#cb233-11" tabindex="-1"></a>    <span class="at">method           =</span> <span class="st">&quot;WGCNA&quot;</span>,        <span class="co"># ignored when mat = NULL (no correlation rebuild)</span></span>
+<span id="cb233-12"><a href="network-topology-information.html#cb233-12" tabindex="-1"></a>    <span class="at">cor.method       =</span> <span class="st">&quot;pearson&quot;</span>,      <span class="co"># ignored when mat = NULL</span></span>
+<span id="cb233-13"><a href="network-topology-information.html#cb233-13" tabindex="-1"></a>    <span class="at">proc             =</span> <span class="st">&quot;bonferroni&quot;</span>,   <span class="co"># ignored when mat = NULL</span></span>
+<span id="cb233-14"><a href="network-topology-information.html#cb233-14" tabindex="-1"></a>    <span class="at">bootstrap        =</span> <span class="dv">100</span>,            <span class="co"># # of random ER networks for the Random_nerwork column</span></span>
+<span id="cb233-15"><a href="network-topology-information.html#cb233-15" tabindex="-1"></a>    <span class="at">parallel         =</span> <span class="cn">TRUE</span>,           <span class="co"># enable parallel backend</span></span>
+<span id="cb233-16"><a href="network-topology-information.html#cb233-16" tabindex="-1"></a>    <span class="at">n_workers        =</span> <span class="dv">2</span>               <span class="co"># # of parallel workers (keep &lt;= cores; 2 is safe under R CMD check)</span></span>
+<span id="cb233-17"><a href="network-topology-information.html#cb233-17" tabindex="-1"></a>  )</span>
+<span id="cb233-18"><a href="network-topology-information.html#cb233-18" tabindex="-1"></a>)</span>
+<span id="cb233-19"><a href="network-topology-information.html#cb233-19" tabindex="-1"></a></span>
+<span id="cb233-20"><a href="network-topology-information.html#cb233-20" tabindex="-1"></a>topology_parallel</span></code></pre></div>
+<pre><code>## $topology
+## # A tibble: 24 × 3
+##    Topology            Target_network Random_nerwork
+##    &lt;chr&gt;                        &lt;dbl&gt;          &lt;dbl&gt;
+##  1 Node                      236            236
+##  2 Edge                      924            924
+##  3 Degree                      7.83           7.83
+##  4 Distance                    1.53           2.87
+##  5 Diameter                    5              5.13
+##  6 Density                     0.0333         0.0333
+##  7 Transitivity_global         0.849          0.0339
+##  8 Transitivity_local          0.809          0.0341
+##  9 Betweenness                 3.56         220.
+## 10 Betweenness_edge            2.63          86.1
+## # ℹ 14 more rows
+##
+## $Robustness
+##    Proportion.removed remain.mean remain.sd remain.se   weighted
+## 1                0.05          NA        NA        NA   weighted
+## 2                0.10          NA        NA        NA   weighted
+## 3                0.15          NA        NA        NA   weighted
+## 4                0.20          NA        NA        NA   weighted
+## 5                0.25          NA        NA        NA   weighted
+## 6                0.30          NA        NA        NA   weighted
+## 7                0.35          NA        NA        NA   weighted
+## 8                0.40          NA        NA        NA   weighted
+## 9                0.45          NA        NA        NA   weighted
+## 10               0.50          NA        NA        NA   weighted
+## 11               0.55          NA        NA        NA   weighted
+## 12               0.60          NA        NA        NA   weighted
+## 13               0.65          NA        NA        NA   weighted
+## 14               0.70          NA        NA        NA   weighted
+## 15               0.75          NA        NA        NA   weighted
+## 16               0.80          NA        NA        NA   weighted
+## 17               0.85          NA        NA        NA   weighted
+## 18               0.90          NA        NA        NA   weighted
+## 19               0.95          NA        NA        NA   weighted
+## 20               1.00          NA        NA        NA   weighted
+## 21               0.05          NA        NA        NA unweighted
+## 22               0.10          NA        NA        NA unweighted
+## 23               0.15          NA        NA        NA unweighted
+## 24               0.20          NA        NA        NA unweighted
+## 25               0.25          NA        NA        NA unweighted
+## 26               0.30          NA        NA        NA unweighted
+## 27               0.35          NA        NA        NA unweighted
+## 28               0.40          NA        NA        NA unweighted
+## 29               0.45          NA        NA        NA unweighted
+## 30               0.50          NA        NA        NA unweighted
+## 31               0.55          NA        NA        NA unweighted
+## 32               0.60          NA        NA        NA unweighted
+## 33               0.65          NA        NA        NA unweighted
+## 34               0.70          NA        NA        NA unweighted
+## 35               0.75          NA        NA        NA unweighted
+## 36               0.80          NA        NA        NA unweighted
+## 37               0.85          NA        NA        NA unweighted
+## 38               0.90          NA        NA        NA unweighted
+## 39               0.95          NA        NA        NA unweighted
+## 40               1.00          NA        NA        NA unweighted</code></pre>
+</div>
+<div id="parallel-analysis-with-an-abundance-matrix" class="section level2 hasAnchor" number="7.5">
+<h2><span class="header-section-number">7.5</span> Parallel analysis with an abundance matrix<a href="network-topology-information.html#parallel-analysis-with-an-abundance-matrix" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb235"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb235-1"><a href="network-topology-information.html#cb235-1" tabindex="-1"></a><span class="co"># ---- Parallel + abundance matrix -&gt; FULL topology panel ---------------------</span></span>
+<span id="cb235-2"><a href="network-topology-information.html#cb235-2" tabindex="-1"></a><span class="co"># Same as above, but `mat` is now provided, so every topology field gets a</span></span>
+<span id="cb235-3"><a href="network-topology-information.html#cb235-3" tabindex="-1"></a><span class="co"># real value (cohesion, robustness, stability included).</span></span>
+<span id="cb235-4"><a href="network-topology-information.html#cb235-4" tabindex="-1"></a>t5 <span class="ot">&lt;-</span> <span class="fu">system.time</span>(</span>
+<span id="cb235-5"><a href="network-topology-information.html#cb235-5" tabindex="-1"></a>  topology_parallel_with_mat <span class="ot">&lt;-</span> <span class="fu">get_network_topology_parallel</span>(</span>
+<span id="cb235-6"><a href="network-topology-information.html#cb235-6" tabindex="-1"></a>    <span class="at">graph_obj        =</span> graph_obj,</span>
+<span id="cb235-7"><a href="network-topology-information.html#cb235-7" tabindex="-1"></a>    <span class="at">mat              =</span> otu_rare_relative, <span class="co"># abundance matrix -&gt; enables cohesion + robustness</span></span>
+<span id="cb235-8"><a href="network-topology-information.html#cb235-8" tabindex="-1"></a>    <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,            <span class="co"># pre-correlation transform on `mat`</span></span>
+<span id="cb235-9"><a href="network-topology-information.html#cb235-9" tabindex="-1"></a>    <span class="at">method           =</span> <span class="st">&quot;WGCNA&quot;</span>,           <span class="co"># correlation backend used to rebuild network.raw from `mat`</span></span>
+<span id="cb235-10"><a href="network-topology-information.html#cb235-10" tabindex="-1"></a>    <span class="at">cor.method       =</span> <span class="st">&quot;pearson&quot;</span>,         <span class="co"># Pearson correlation</span></span>
+<span id="cb235-11"><a href="network-topology-information.html#cb235-11" tabindex="-1"></a>    <span class="at">proc             =</span> <span class="st">&quot;bonferroni&quot;</span>,      <span class="co"># multiple-testing correction</span></span>
+<span id="cb235-12"><a href="network-topology-information.html#cb235-12" tabindex="-1"></a>    <span class="at">bootstrap        =</span> <span class="dv">100</span>,               <span class="co"># bootstrap iterations for robustness + # of random ER reference nets</span></span>
+<span id="cb235-13"><a href="network-topology-information.html#cb235-13" tabindex="-1"></a>    <span class="at">parallel         =</span> <span class="cn">TRUE</span>,              <span class="co"># enable parallel backend</span></span>
+<span id="cb235-14"><a href="network-topology-information.html#cb235-14" tabindex="-1"></a>    <span class="at">n_workers        =</span> <span class="dv">2</span>                  <span class="co"># # of parallel workers</span></span>
+<span id="cb235-15"><a href="network-topology-information.html#cb235-15" tabindex="-1"></a>  )</span>
+<span id="cb235-16"><a href="network-topology-information.html#cb235-16" tabindex="-1"></a>)</span>
+<span id="cb235-17"><a href="network-topology-information.html#cb235-17" tabindex="-1"></a></span>
+<span id="cb235-18"><a href="network-topology-information.html#cb235-18" tabindex="-1"></a>topology_parallel_with_mat</span></code></pre></div>
+<pre><code>## $topology
+## # A tibble: 24 × 3
+##    Topology            Target_network Random_nerwork
+##    &lt;chr&gt;                        &lt;dbl&gt;          &lt;dbl&gt;
+##  1 Node                      236            236
+##  2 Edge                      924            924
+##  3 Degree                      7.83           7.83
+##  4 Distance                    1.53           2.87
+##  5 Diameter                    5              5.11
+##  6 Density                     0.0333         0.0333
+##  7 Transitivity_global         0.849          0.0330
+##  8 Transitivity_local          0.809          0.0336
+##  9 Betweenness                 3.56         220.
+## 10 Betweenness_edge            2.63          86.1
+## # ℹ 14 more rows
+##
+## $Robustness
+##    Proportion.removed remain.mean   remain.sd    remain.se   weighted
+## 1                0.05  0.93894068 0.006736051 0.0006736051   weighted
+## 2                0.10  0.87703390 0.008235367 0.0008235367   weighted
+## 3                0.15  0.82266949 0.010712392 0.0010712392   weighted
+## 4                0.20  0.76203390 0.013052837 0.0013052837   weighted
+## 5                0.25  0.70402542 0.013048043 0.0013048043   weighted
+## 6                0.30  0.64381356 0.013068112 0.0013068112   weighted
+## 7                0.35  0.58542373 0.015351419 0.0015351419   weighted
+## 8                0.40  0.53025424 0.014862819 0.0014862819   weighted
+## 9                0.45  0.47394068 0.017006569 0.0017006569   weighted
+## 10               0.50  0.42279661 0.017083231 0.0017083231   weighted
+## 11               0.55  0.36605932 0.019139188 0.0019139188   weighted
+## 12               0.60  0.31377119 0.018934170 0.0018934170   weighted
+## 13               0.65  0.26504237 0.016164591 0.0016164591   weighted
+## 14               0.70  0.21809322 0.016388331 0.0016388331   weighted
+## 15               0.75  0.16758475 0.015323690 0.0015323690   weighted
+## 16               0.80  0.12334746 0.014364862 0.0014364862   weighted
+## 17               0.85  0.07881356 0.015843037 0.0015843037   weighted
+## 18               0.90  0.04635593 0.011675496 0.0011675496   weighted
+## 19               0.95  0.01347458 0.008588939 0.0008588939   weighted
+## 20               1.00  0.00000000 0.000000000 0.0000000000   weighted
+## 21               0.05  0.93877119 0.007084582 0.0007084582 unweighted
+## 22               0.10  0.87728814 0.009894707 0.0009894707 unweighted
+## 23               0.15  0.82177966 0.009911189 0.0009911189 unweighted
+## 24               0.20  0.76169492 0.013495506 0.0013495506 unweighted
+## 25               0.25  0.70389831 0.013212479 0.0013212479 unweighted
+## 26               0.30  0.64474576 0.014223075 0.0014223075 unweighted
+## 27               0.35  0.58618644 0.014962542 0.0014962542 unweighted
+## 28               0.40  0.53211864 0.015718690 0.0015718690 unweighted
+## 29               0.45  0.47762712 0.018078695 0.0018078695 unweighted
+## 30               0.50  0.42050847 0.015057993 0.0015057993 unweighted
+## 31               0.55  0.36686441 0.018069664 0.0018069664 unweighted
+## 32               0.60  0.31233051 0.017058956 0.0017058956 unweighted
+## 33               0.65  0.26661017 0.019761901 0.0019761901 unweighted
+## 34               0.70  0.21406780 0.018331729 0.0018331729 unweighted
+## 35               0.75  0.17063559 0.018374961 0.0018374961 unweighted
+## 36               0.80  0.12317797 0.017838089 0.0017838089 unweighted
+## 37               0.85  0.08114407 0.015429840 0.0015429840 unweighted
+## 38               0.90  0.04597458 0.010593220 0.0010593220 unweighted
+## 39               0.95  0.01440678 0.008602021 0.0008602021 unweighted
+## 40               1.00  0.00000000 0.000000000 0.0000000000 unweighted</code></pre>
+</div>
+<div id="integrated-value-of-influence-ivi" class="section level2 hasAnchor" number="7.6">
+<h2><span class="header-section-number">7.6</span> Integrated Value of Influence (IVI)<a href="network-topology-information.html#integrated-value-of-influence-ivi" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb237"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb237-1"><a href="network-topology-information.html#cb237-1" tabindex="-1"></a><span class="co"># ---- Compute IVI (Salavaty et al. 2020) per node ----------------------------</span></span>
+<span id="cb237-2"><a href="network-topology-information.html#cb237-2" tabindex="-1"></a><span class="co"># IVI integrates 6 centrality measures across 3 scales (local / semi-local /</span></span>
+<span id="cb237-3"><a href="network-topology-information.html#cb237-3" tabindex="-1"></a><span class="co"># global) into a single robust influence score. Thin wrapper over</span></span>
+<span id="cb237-4"><a href="network-topology-information.html#cb237-4" tabindex="-1"></a><span class="co"># influential::ivi() — that package must be installed.</span></span>
+<span id="cb237-5"><a href="network-topology-information.html#cb237-5" tabindex="-1"></a>obj_aug <span class="ot">&lt;-</span> <span class="fu">get_node_ivi</span>(</span>
+<span id="cb237-6"><a href="network-topology-information.html#cb237-6" tabindex="-1"></a>  <span class="at">graph_obj =</span> graph_obj,   <span class="co"># input tbl_graph</span></span>
+<span id="cb237-7"><a href="network-topology-information.html#cb237-7" tabindex="-1"></a>  <span class="at">weights   =</span> <span class="cn">NULL</span>,        <span class="co"># NULL = unweighted IVI; pass &quot;weight&quot; to use the graph&#39;s `weight` edge attribute</span></span>
+<span id="cb237-8"><a href="network-topology-information.html#cb237-8" tabindex="-1"></a>  <span class="at">mode      =</span> <span class="st">&quot;all&quot;</span>,       <span class="co"># edge mode; &quot;all&quot; is the right choice for undirected graphs</span></span>
+<span id="cb237-9"><a href="network-topology-information.html#cb237-9" tabindex="-1"></a>  <span class="at">directed  =</span> <span class="cn">FALSE</span>,       <span class="co"># treat the graph as undirected</span></span>
+<span id="cb237-10"><a href="network-topology-information.html#cb237-10" tabindex="-1"></a>  <span class="at">d         =</span> <span class="dv">3</span>,           <span class="co"># search radius for the collective-influence component (paper recommends 3)</span></span>
+<span id="cb237-11"><a href="network-topology-information.html#cb237-11" tabindex="-1"></a>  <span class="at">scale     =</span> <span class="st">&quot;z-scale&quot;</span>,   <span class="co"># &quot;range&quot; [1,100] for single-network view, &quot;z-scale&quot; for cross-network / thresholding (z &gt; 1.645), &quot;none&quot; for raw</span></span>
+<span id="cb237-12"><a href="network-topology-information.html#cb237-12" tabindex="-1"></a>  <span class="at">ncores    =</span> <span class="dv">1</span>            <span class="co"># parallel cores for the cluster-rank step; 1 is the safe default</span></span>
+<span id="cb237-13"><a href="network-topology-information.html#cb237-13" tabindex="-1"></a>)</span>
+<span id="cb237-14"><a href="network-topology-information.html#cb237-14" tabindex="-1"></a></span>
+<span id="cb237-15"><a href="network-topology-information.html#cb237-15" tabindex="-1"></a></span>
+<span id="cb237-16"><a href="network-topology-information.html#cb237-16" tabindex="-1"></a>obj_aug         <span class="co"># tbl_graph with one extra node column: IVI</span></span></code></pre></div>
+<pre><code>## # A tbl_graph: 236 nodes and 924 edges
+## #
+## # An undirected simple graph with 33 components
+## #
+## # Node Data: 236 × 15 (active)
+##    name     modularity modularity2 modularity3 Modularity Degree Strength Kingdom
+##    &lt;chr&gt;    &lt;fct&gt;      &lt;ord&gt;       &lt;chr&gt;       &lt;ord&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;
+##  1 ASV_1234 6          6           6           6              29     28.3 Bacteria
+##  2 ASV_1479 6          6           6           6              28     27.4 Bacteria
+##  3 ASV_649  6          6           6           6              27     26.5 Bacteria
+##  4 ASV_705  6          6           6           6              27     26.5 Bacteria
+##  5 ASV_913  6          6           6           6              27     26.2 Bacteria
+##  6 ASV_1373 6          6           6           6              27     26.5 Bacteria
+##  7 ASV_1481 6          6           6           6              27     26.5 Bacteria
+##  8 ASV_1725 6          6           6           6              27     26.3 Bacteria
+##  9 ASV_2453 6          6           6           6              27     26.5 Bacteria
+## 10 ASV_2562 6          6           6           6              27     26.4 Bacteria
+## # ℹ 226 more rows
+## # ℹ 7 more variables: Phylum &lt;chr&gt;, Class &lt;chr&gt;, Order &lt;chr&gt;, Family &lt;chr&gt;,
+## #   Genus &lt;chr&gt;, Species &lt;chr&gt;, IVI &lt;dbl&gt;
+## #
+## # Edge Data: 924 × 5
+##    from    to weight correlation corr_direction
+##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;
+## 1   182   183  0.959       0.959 Positive
+## 2   182   184  0.941       0.941 Positive
+## 3   182   185  0.940       0.940 Positive
+## # ℹ 921 more rows</code></pre>
+<div class="sourceCode" id="cb239"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb239-1"><a href="network-topology-information.html#cb239-1" tabindex="-1"></a><span class="fu">class</span>(obj_aug)  <span class="co"># still a tbl_graph - all other vertex/edge columns are preserved</span></span></code></pre></div>
+<pre><code>## [1] &quot;tbl_graph&quot; &quot;igraph&quot;</code></pre>
+<div class="sourceCode" id="cb241"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb241-1"><a href="network-topology-information.html#cb241-1" tabindex="-1"></a><span class="co"># ---- Top-10 most influential nodes ------------------------------------------</span></span>
+<span id="cb241-2"><a href="network-topology-information.html#cb241-2" tabindex="-1"></a><span class="co"># Activate the node table, convert to tibble, sort by IVI descending, take 10.</span></span>
+<span id="cb241-3"><a href="network-topology-information.html#cb241-3" tabindex="-1"></a>obj_aug <span class="sc">%&gt;%</span></span>
+<span id="cb241-4"><a href="network-topology-information.html#cb241-4" tabindex="-1"></a>  tidygraph<span class="sc">::</span><span class="fu">activate</span>(nodes) <span class="sc">%&gt;%</span></span>
+<span id="cb241-5"><a href="network-topology-information.html#cb241-5" tabindex="-1"></a>  tidygraph<span class="sc">::</span><span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb241-6"><a href="network-topology-information.html#cb241-6" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(<span class="fu">desc</span>(IVI)) <span class="sc">%&gt;%</span></span>
+<span id="cb241-7"><a href="network-topology-information.html#cb241-7" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">10</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 10 × 15
+##    name     modularity modularity2 modularity3 Modularity Degree Strength Kingdom
+##    &lt;chr&gt;    &lt;fct&gt;      &lt;ord&gt;       &lt;chr&gt;       &lt;ord&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;
+##  1 ASV_996  6          6           6           6              21     20.1 Bacteria
+##  2 ASV_1234 6          6           6           6              29     28.3 Bacteria
+##  3 ASV_913  6          6           6           6              27     26.2 Bacteria
+##  4 ASV_2842 6          6           6           6              24     23.5 Bacteria
+##  5 ASV_1479 6          6           6           6              28     27.4 Bacteria
+##  6 ASV_1119 6          6           6           6              21     20.0 Bacteria
+##  7 ASV_1531 6          6           6           6              20     19.0 Bacteria
+##  8 ASV_2686 6          6           6           6              21     20.4 Bacteria
+##  9 ASV_2449 6          6           6           6              25     24.4 Bacteria
+## 10 ASV_1889 6          6           6           6              19     18.2 Bacteria
+## # ℹ 7 more variables: Phylum &lt;chr&gt;, Class &lt;chr&gt;, Order &lt;chr&gt;, Family &lt;chr&gt;,
+## #   Genus &lt;chr&gt;, Species &lt;chr&gt;, IVI &lt;dbl&gt;</code></pre>
 
 </div>
 </div>
@@ -192,7 +890,7 @@
         </div>
       </div>
 <a href="network-layout.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
-<a href="network-comparison.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+<a href="zi-pi.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>
@@ -223,7 +921,7 @@ gitbook.start({
     "size": 2
   },
   "edit": {
-    "link": "https://github.com/Jiawang1209/ggNetView/06-network_topology.Rmd",
+    "link": "https://github.com/Jiawang1209/ggNetView-manual/edit/main/06-network_topology.Rmd",
     "text": "Edit"
   },
   "history": {
@@ -240,7 +938,7 @@ gitbook.start({
     "options": null
   },
   "toc": {
-    "collapse": "subsection"
+    "collapse": "none"
   }
 });
 });

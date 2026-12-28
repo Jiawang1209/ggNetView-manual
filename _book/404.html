@@ -4,32 +4,32 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Page not found | ggNetView manual documentation</title>
-  <meta name="description" content="This book serves as a systematic user guide for the R package ggNetView. It is built with bookdown and published in gitbook format, aiming to provide a clear, reproducible, and extensible practical guide for network analysis and visualization." />
-  <meta name="generator" content="bookdown 0.45 and GitBook 2.6.7" />
+  <title>Page not found | ggNetView user manual</title>
+  <meta name="description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
+  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="Page not found | ggNetView manual documentation" />
+  <meta property="og:title" content="Page not found | ggNetView user manual" />
   <meta property="og:type" content="book" />
-  
-  <meta property="og:description" content="This book serves as a systematic user guide for the R package ggNetView. It is built with bookdown and published in gitbook format, aiming to provide a clear, reproducible, and extensible practical guide for network analysis and visualization." />
+
+  <meta property="og:description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
   <meta name="github-repo" content="Jiawang1209/ggNetView-manual" />
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Page not found | ggNetView manual documentation" />
-  
-  <meta name="twitter:description" content="This book serves as a systematic user guide for the R package ggNetView. It is built with bookdown and published in gitbook format, aiming to provide a clear, reproducible, and extensible practical guide for network analysis and visualization." />
-  
+  <meta name="twitter:title" content="Page not found | ggNetView user manual" />
+
+  <meta name="twitter:description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
+
 
 <meta name="author" content="Yue Liu" />
 
 
-<meta name="date" content="2026-01-08" />
+<meta name="date" content="2026-12-28" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  
-  
+
+
 
 
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
@@ -121,7 +121,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </style>
 
 <style type="text/css">
-  
+
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
 
@@ -138,29 +138,39 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
       <nav role="navigation">
 
 <ul class="summary">
-<li><a href="./">ggNetView-manial</a></li>
+<li><a href="./">ggNetView user manual</a></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> ggNetView manual documentation</a>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Getting started with ggNetView</a>
 <ul>
-<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#introdution"><i class="fa fa-check"></i><b>1.1</b> Introdution</a></li>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#layout-preview"><i class="fa fa-check"></i><b>1.1</b> One network, two layouts</a></li>
 <li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#installation"><i class="fa fa-check"></i><b>1.2</b> Installation</a></li>
-<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#citation"><i class="fa fa-check"></i><b>1.3</b> Citation</a></li>
-<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#source-code"><i class="fa fa-check"></i><b>1.4</b> Source Code</a></li>
-<li class="chapter" data-level="1.5" data-path="index.html"><a href="index.html#contact"><i class="fa fa-check"></i><b>1.5</b> Contact</a></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#first-network"><i class="fa fa-check"></i><b>1.3</b> Your first network</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#citation"><i class="fa fa-check"></i><b>1.4</b> Citation</a></li>
+<li class="chapter" data-level="1.5" data-path="index.html"><a href="index.html#source-code"><i class="fa fa-check"></i><b>1.5</b> Source code and contact</a></li>
 </ul></li>
 <li class="chapter" data-level="2" data-path="build-graph-object.html"><a href="build-graph-object.html"><i class="fa fa-check"></i><b>2</b> Build graph object</a>
 <ul>
-<li class="chapter" data-level="2.1" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-matrix"><i class="fa fa-check"></i><b>2.1</b> Build graph from matrix</a></li>
-<li class="chapter" data-level="2.2" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame"><i class="fa fa-check"></i><b>2.2</b> Build graph from data frame</a></li>
-<li class="chapter" data-level="2.3" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix"><i class="fa fa-check"></i><b>2.3</b> Build graph from adjacency matrix</a></li>
-<li class="chapter" data-level="2.4" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-double-matrix"><i class="fa fa-check"></i><b>2.4</b> Build graph from double matrix</a></li>
-<li class="chapter" data-level="2.5" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix-with-module-information"><i class="fa fa-check"></i><b>2.5</b> Build graph from adjacency matrix with module Information</a></li>
-<li class="chapter" data-level="2.6" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-igraph"><i class="fa fa-check"></i><b>2.6</b> Build graph from igraph</a></li>
+<li class="chapter" data-level="2.1" data-path="build-graph-object.html"><a href="build-graph-object.html#builder-guide"><i class="fa fa-check"></i><b>2.1</b> Choose a graph builder</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="build-graph-object.html"><a href="build-graph-object.html#load-the-packages"><i class="fa fa-check"></i><b>2.1.1</b> Load the packages</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-matrix"><i class="fa fa-check"></i><b>2.2</b> Build graph from matrix</a></li>
+<li class="chapter" data-level="2.3" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame"><i class="fa fa-check"></i><b>2.3</b> Build graph from data frame</a></li>
+<li class="chapter" data-level="2.4" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame-with-module"><i class="fa fa-check"></i><b>2.4</b> Build graph from data frame with module</a></li>
+<li class="chapter" data-level="2.5" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix"><i class="fa fa-check"></i><b>2.5</b> Build graph from adjacency matrix</a></li>
+<li class="chapter" data-level="2.6" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix-with-module-information"><i class="fa fa-check"></i><b>2.6</b> Build graph from adjacency matrix with module information</a></li>
+<li class="chapter" data-level="2.7" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-double-matrix"><i class="fa fa-check"></i><b>2.7</b> Build graph from double matrix</a></li>
+<li class="chapter" data-level="2.8" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-igraph-object"><i class="fa fa-check"></i><b>2.8</b> Build graph from igraph object</a></li>
+<li class="chapter" data-level="2.9" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-wgcna"><i class="fa fa-check"></i><b>2.9</b> Build graph from WGCNA</a></li>
+<li class="chapter" data-level="2.10" data-path="build-graph-object.html"><a href="build-graph-object.html#build-a-consensus-graph"><i class="fa fa-check"></i><b>2.10</b> Build a consensus graph</a></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html"><i class="fa fa-check"></i><b>3</b> Random Matrix Theory (RMT)–based random network</a>
 <ul>
-<li class="chapter" data-level="3.1" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#rmt"><i class="fa fa-check"></i><b>3.1</b> RMT</a></li>
+<li class="chapter" data-level="3.1" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#random-matrix-theory-rmt"><i class="fa fa-check"></i><b>3.1</b> Random Matrix Theory (RMT)</a></li>
+<li class="chapter" data-level="3.2" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#example-data"><i class="fa fa-check"></i><b>3.2</b> Example data</a></li>
+<li class="chapter" data-level="3.3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#compute-rmt-threshold"><i class="fa fa-check"></i><b>3.3</b> Compute RMT threshold</a></li>
+<li class="chapter" data-level="3.4" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#build-graph-from-matrix-based-on-rmt-threshold"><i class="fa fa-check"></i><b>3.4</b> Build graph from matrix based on RMT-threshold</a></li>
 </ul></li>
 <li class="chapter" data-level="4" data-path="get-network-information.html"><a href="get-network-information.html"><i class="fa fa-check"></i><b>4</b> Get network information</a>
 <ul>
@@ -170,55 +180,131 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 <li class="chapter" data-level="5" data-path="extract-subgraph.html"><a href="extract-subgraph.html"><i class="fa fa-check"></i><b>5</b> Extract subgraph</a>
 <ul>
-<li class="chapter" data-level="5.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-module"><i class="fa fa-check"></i><b>5.1</b> Extract subgraph by module</a></li>
-<li class="chapter" data-level="5.2" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-sample"><i class="fa fa-check"></i><b>5.2</b> Extract subgraph by sample</a></li>
+<li class="chapter" data-level="5.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-module"><i class="fa fa-check"></i><b>5.1</b> Extract subgraph by module</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#select-subgraph-by-modularity"><i class="fa fa-check"></i><b>5.1.1</b> select subgraph by modularity</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="extract-subgraph.html"><a href="extract-subgraph.html#zoom-module"><i class="fa fa-check"></i><b>5.2</b> Magnify a module with ForceAtlas2</a></li>
+<li class="chapter" data-level="5.3" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-sample"><i class="fa fa-check"></i><b>5.3</b> Extract subgraph by sample</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#select-subgraph-by-sample-name"><i class="fa fa-check"></i><b>5.3.1</b> select subgraph by sample name</a></li>
+</ul></li>
 </ul></li>
 <li class="chapter" data-level="6" data-path="network-layout.html"><a href="network-layout.html"><i class="fa fa-check"></i><b>6</b> Network layout</a>
 <ul>
-<li class="chapter" data-level="6.1" data-path="network-layout.html"><a href="network-layout.html#gephi-layout"><i class="fa fa-check"></i><b>6.1</b> Gephi layout</a></li>
-<li class="chapter" data-level="6.2" data-path="network-layout.html"><a href="network-layout.html#fruchtermanreingold-force-directed-layout"><i class="fa fa-check"></i><b>6.2</b> Fruchterman–Reingold force-directed layout</a></li>
-<li class="chapter" data-level="6.3" data-path="network-layout.html"><a href="network-layout.html#diamond-layout"><i class="fa fa-check"></i><b>6.3</b> Diamond layout</a></li>
-<li class="chapter" data-level="6.4" data-path="network-layout.html"><a href="network-layout.html#kk-layout"><i class="fa fa-check"></i><b>6.4</b> Kk layout</a></li>
-<li class="chapter" data-level="6.5" data-path="network-layout.html"><a href="network-layout.html#nicley-layout"><i class="fa fa-check"></i><b>6.5</b> Nicley layout</a></li>
-<li class="chapter" data-level="6.6" data-path="network-layout.html"><a href="network-layout.html#multrings-layout"><i class="fa fa-check"></i><b>6.6</b> Multrings layout</a></li>
-<li class="chapter" data-level="6.7" data-path="network-layout.html"><a href="network-layout.html#petal-layout"><i class="fa fa-check"></i><b>6.7</b> Petal layout</a></li>
-<li class="chapter" data-level="6.8" data-path="network-layout.html"><a href="network-layout.html#circle-layout"><i class="fa fa-check"></i><b>6.8</b> Circle layout</a></li>
-<li class="chapter" data-level="6.9" data-path="network-layout.html"><a href="network-layout.html#circle-outline-layout"><i class="fa fa-check"></i><b>6.9</b> Circle outline layout</a></li>
-<li class="chapter" data-level="6.10" data-path="network-layout.html"><a href="network-layout.html#diamond-outline-layout"><i class="fa fa-check"></i><b>6.10</b> Diamond outline layout</a></li>
-<li class="chapter" data-level="6.11" data-path="network-layout.html"><a href="network-layout.html#grid-layout"><i class="fa fa-check"></i><b>6.11</b> Grid layout</a></li>
-<li class="chapter" data-level="6.12" data-path="network-layout.html"><a href="network-layout.html#heart_centered-layout"><i class="fa fa-check"></i><b>6.12</b> Heart_centered layout</a></li>
-<li class="chapter" data-level="6.13" data-path="network-layout.html"><a href="network-layout.html#lgl-layout"><i class="fa fa-check"></i><b>6.13</b> Lgl layout</a></li>
-<li class="chapter" data-level="6.14" data-path="network-layout.html"><a href="network-layout.html#randomly-layout"><i class="fa fa-check"></i><b>6.14</b> Randomly layout</a></li>
-<li class="chapter" data-level="6.15" data-path="network-layout.html"><a href="network-layout.html#rectangle-layout"><i class="fa fa-check"></i><b>6.15</b> Rectangle layout</a></li>
-<li class="chapter" data-level="6.16" data-path="network-layout.html"><a href="network-layout.html#rightiso-layout"><i class="fa fa-check"></i><b>6.16</b> Rightiso layout</a></li>
-<li class="chapter" data-level="6.17" data-path="network-layout.html"><a href="network-layout.html#square-layout"><i class="fa fa-check"></i><b>6.17</b> Square layout</a></li>
-<li class="chapter" data-level="6.18" data-path="network-layout.html"><a href="network-layout.html#square-outline-layout"><i class="fa fa-check"></i><b>6.18</b> Square outline layout</a></li>
-<li class="chapter" data-level="6.19" data-path="network-layout.html"><a href="network-layout.html#star-layout"><i class="fa fa-check"></i><b>6.19</b> Star layout</a></li>
-<li class="chapter" data-level="6.20" data-path="network-layout.html"><a href="network-layout.html#star_concentric-layout"><i class="fa fa-check"></i><b>6.20</b> Star_concentric layout</a></li>
-<li class="chapter" data-level="6.21" data-path="network-layout.html"><a href="network-layout.html#stress-layout"><i class="fa fa-check"></i><b>6.21</b> Stress layout</a></li>
+<li class="chapter" data-level="6.1" data-path="network-layout.html"><a href="network-layout.html#layout-data"><i class="fa fa-check"></i><b>6.1</b> Build the comparison graph</a>
+<ul>
+<li class="chapter" data-level="6.1.1" data-path="network-layout.html"><a href="network-layout.html#layout-palette"><i class="fa fa-check"></i><b>6.1.1</b> Keep colors comparable</a></li>
+</ul></li>
+<li class="chapter" data-level="6.2" data-path="network-layout.html"><a href="network-layout.html#forceatlas2"><i class="fa fa-check"></i><b>6.2</b> ForceAtlas2 and ordered WGCNA</a>
+<ul>
+<li class="chapter" data-level="6.2.1" data-path="network-layout.html"><a href="network-layout.html#forceatlas2-network"><i class="fa fa-check"></i><b>6.2.1</b> Follow edges with ForceAtlas2</a></li>
+<li class="chapter" data-level="6.2.2" data-path="network-layout.html"><a href="network-layout.html#ordered-wgcna"><i class="fa fa-check"></i><b>6.2.2</b> Compare module sizes with WGCNA</a></li>
+</ul></li>
+<li class="chapter" data-level="6.3" data-path="network-layout.html"><a href="network-layout.html#layout-controls"><i class="fa fa-check"></i><b>6.3</b> New layout arguments</a>
+<ul>
+<li class="chapter" data-level="6.3.1" data-path="network-layout.html"><a href="network-layout.html#grouping-and-spacing-across-layouts"><i class="fa fa-check"></i><b>6.3.1</b> Grouping and spacing across layouts</a></li>
+<li class="chapter" data-level="6.3.2" data-path="network-layout.html"><a href="network-layout.html#iterations-and-forceatlas2-settings"><i class="fa fa-check"></i><b>6.3.2</b> Iterations and ForceAtlas2 settings</a></li>
+<li class="chapter" data-level="6.3.3" data-path="network-layout.html"><a href="network-layout.html#how-the-controls-interact"><i class="fa fa-check"></i><b>6.3.3</b> How the controls interact</a></li>
+<li class="chapter" data-level="6.3.4" data-path="network-layout.html"><a href="network-layout.html#module-attraction"><i class="fa fa-check"></i><b>6.3.4</b> Compare module attraction and LinLog</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="network-layout.html"><a href="network-layout.html#node-spacing"><i class="fa fa-check"></i><b>6.4</b> Separate crowded nodes</a>
+<ul>
+<li class="chapter" data-level="6.4.1" data-path="network-layout.html"><a href="network-layout.html#export-sizes"><i class="fa fa-check"></i><b>6.4.1</b> Export the same plot at two sizes</a></li>
+<li class="chapter" data-level="6.4.2" data-path="network-layout.html"><a href="network-layout.html#fixed-coordinates"><i class="fa fa-check"></i><b>6.4.2</b> Retrieve fixed coordinates</a></li>
+</ul></li>
+<li class="chapter" data-level="6.5" data-path="network-layout.html"><a href="network-layout.html#full-graph-layout"><i class="fa fa-check"></i><b>6.5</b> Choose how to place modules</a>
+<ul>
+<li class="chapter" data-level="6.5.1" data-path="network-layout.html"><a href="network-layout.html#gephi-layout"><i class="fa fa-check"></i><b>6.5.1</b> Gephi and Pack</a>
+<ul>
+<li class="chapter" data-level="6.5.1.1" data-path="network-layout.html"><a href="network-layout.html#pack-layout"><i class="fa fa-check"></i><b>6.5.1.1</b> Compare rings and a disk</a></li>
+</ul></li>
+<li class="chapter" data-level="6.5.2" data-path="network-layout.html"><a href="network-layout.html#circular-and-consensus-modules"><i class="fa fa-check"></i><b>6.5.2</b> Circular and consensus modules</a></li>
+</ul></li>
+<li class="chapter" data-level="6.6" data-path="network-layout.html"><a href="network-layout.html#sub-graph-layout"><i class="fa fa-check"></i><b>6.6</b> Subgraph layouts</a></li>
+<li class="chapter" data-level="6.7" data-path="network-layout.html"><a href="network-layout.html#layout-index"><i class="fa fa-check"></i><b>6.7</b> Layout index</a></li>
 </ul></li>
 <li class="chapter" data-level="7" data-path="network-topology-information.html"><a href="network-topology-information.html"><i class="fa fa-check"></i><b>7</b> Network topology information</a>
 <ul>
 <li class="chapter" data-level="7.1" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information"><i class="fa fa-check"></i><b>7.1</b> Get network topology information</a></li>
 <li class="chapter" data-level="7.2" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-with-matrix"><i class="fa fa-check"></i><b>7.2</b> Get network topology information with matrix</a></li>
-<li class="chapter" data-level="7.3" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-by-parallel"><i class="fa fa-check"></i><b>7.3</b> Get network topology information by parallel</a></li>
-<li class="chapter" data-level="7.4" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-with-matrix-by-parallel"><i class="fa fa-check"></i><b>7.4</b> Get network topology information with matrix by parallel</a></li>
+<li class="chapter" data-level="7.3" data-path="network-topology-information.html"><a href="network-topology-information.html#sample-level-topology"><i class="fa fa-check"></i><b>7.3</b> Sample-level topology</a></li>
+<li class="chapter" data-level="7.4" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-without-an-abundance-matrix"><i class="fa fa-check"></i><b>7.4</b> Parallel analysis without an abundance matrix</a></li>
+<li class="chapter" data-level="7.5" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-with-an-abundance-matrix"><i class="fa fa-check"></i><b>7.5</b> Parallel analysis with an abundance matrix</a></li>
+<li class="chapter" data-level="7.6" data-path="network-topology-information.html"><a href="network-topology-information.html#integrated-value-of-influence-ivi"><i class="fa fa-check"></i><b>7.6</b> Integrated Value of Influence (IVI)</a></li>
 </ul></li>
-<li class="chapter" data-level="8" data-path="network-comparison.html"><a href="network-comparison.html"><i class="fa fa-check"></i><b>8</b> Network comparison</a>
+<li class="chapter" data-level="8" data-path="zi-pi.html"><a href="zi-pi.html"><i class="fa fa-check"></i><b>8</b> Zi-Pi</a>
 <ul>
-<li class="chapter" data-level="8.1" data-path="network-comparison.html"><a href="network-comparison.html#subgraph-comparisopn"><i class="fa fa-check"></i><b>8.1</b> Subgraph comparisopn</a></li>
-<li class="chapter" data-level="8.2" data-path="network-comparison.html"><a href="network-comparison.html#comparison-of-multi-sample-networks"><i class="fa fa-check"></i><b>8.2</b> Comparison of multi-sample networks</a></li>
+<li class="chapter" data-level="8.1" data-path="zi-pi.html"><a href="zi-pi.html#zi-pi-analysis-and-plot"><i class="fa fa-check"></i><b>8.1</b> Zi-Pi analysis and plot</a></li>
 </ul></li>
-<li class="chapter" data-level="9" data-path="network-environment.html"><a href="network-environment.html"><i class="fa fa-check"></i><b>9</b> Network &amp; Environment</a>
+<li class="chapter" data-level="9" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html"><i class="fa fa-check"></i><b>9</b> Multi-Network and comparison</a>
 <ul>
-<li class="chapter" data-level="9.1" data-path="network-environment.html"><a href="network-environment.html#network-environment-1"><i class="fa fa-check"></i><b>9.1</b> Network Environment</a></li>
+<li class="chapter" data-level="9.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#comparison-of-multi-sample-networks"><i class="fa fa-check"></i><b>9.1</b> Comparison of multi-sample networks</a>
+<ul>
+<li class="chapter" data-level="9.1.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-false"><i class="fa fa-check"></i><b>9.1.1</b> layout = “gephi”, scale_groups = FALSE</a></li>
+<li class="chapter" data-level="9.1.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-true"><i class="fa fa-check"></i><b>9.1.2</b> layout = “gephi”, scale_groups = TRUE</a>
+<ul>
+<li class="chapter" data-level="9.1.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#gephi-with-a-network-outline"><i class="fa fa-check"></i><b>9.1.2.1</b> Gephi with a network outline</a></li>
 </ul></li>
-<li class="chapter" data-level="10" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html"><i class="fa fa-check"></i><b>10</b> Multi-omics network analysis</a>
+<li class="chapter" data-level="9.1.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-pack"><i class="fa fa-check"></i><b>9.1.3</b> Pack with adjacent modules</a></li>
+<li class="chapter" data-level="9.1.4" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-forceatlas2"><i class="fa fa-check"></i><b>9.1.4</b> ForceAtlas2 for linked networks</a></li>
+<li class="chapter" data-level="9.1.5" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#circular-modules-with-node-links"><i class="fa fa-check"></i><b>9.1.5</b> Circular modules with node links</a></li>
+<li class="chapter" data-level="9.1.6" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#combine-node-and-module-links"><i class="fa fa-check"></i><b>9.1.6</b> Combine node and module links</a></li>
+<li class="chapter" data-level="9.1.7" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#select-pairs-of-groups-to-compare"><i class="fa fa-check"></i><b>9.1.7</b> Select pairs of groups to compare</a></li>
+</ul></li>
+<li class="chapter" data-level="9.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-4-groups"><i class="fa fa-check"></i><b>9.2</b> multi network (4 groups)</a>
 <ul>
-<li class="chapter" data-level="10.1" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#multi-omics"><i class="fa fa-check"></i><b>10.1</b> Multi-omics</a></li>
+<li class="chapter" data-level="9.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-row"><i class="fa fa-check"></i><b>9.2.1</b> group_layout = “row”</a></li>
+<li class="chapter" data-level="9.2.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-square"><i class="fa fa-check"></i><b>9.2.2</b> group_layout = “square”</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-8-groups"><i class="fa fa-check"></i><b>9.3</b> multi network (8 groups)</a>
+<ul>
+<li class="chapter" data-level="9.3.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-triangle_down"><i class="fa fa-check"></i><b>9.3.1</b> group_layout = “triangle_down”</a></li>
+<li class="chapter" data-level="9.3.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-snake_vertical"><i class="fa fa-check"></i><b>9.3.2</b> group_layout = “snake_vertical”</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="network-environment.html"><a href="network-environment.html"><i class="fa fa-check"></i><b>10</b> Network &amp; Environment</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="network-environment.html"><a href="network-environment.html#module-heatmap"><i class="fa fa-check"></i><b>10.1</b> Module associations with the environment</a></li>
+<li class="chapter" data-level="10.2" data-path="network-environment.html"><a href="network-environment.html#one-central-group-and-four-environmental-tables"><i class="fa fa-check"></i><b>10.2</b> One central group and four environmental tables</a></li>
+<li class="chapter" data-level="10.3" data-path="network-environment.html"><a href="network-environment.html#network-environment-one-core-with-3-environment-matrix"><i class="fa fa-check"></i><b>10.3</b> Network Environment (one core with 3 Environment matrix)</a></li>
+<li class="chapter" data-level="10.4" data-path="network-environment.html"><a href="network-environment.html#adjust-the-four-heatmaps"><i class="fa fa-check"></i><b>10.4</b> Adjust the four heatmaps</a></li>
+<li class="chapter" data-level="10.5" data-path="network-environment.html"><a href="network-environment.html#network-environment-two-core"><i class="fa fa-check"></i><b>10.5</b> Network Environment (two core)</a></li>
+<li class="chapter" data-level="10.6" data-path="network-environment.html"><a href="network-environment.html#network-environment-three-core"><i class="fa fa-check"></i><b>10.6</b> Network Environment (three core)</a></li>
+<li class="chapter" data-level="10.7" data-path="network-environment.html"><a href="network-environment.html#column-mantel"><i class="fa fa-check"></i><b>10.7</b> Mantel tests for individual columns</a></li>
+<li class="chapter" data-level="10.8" data-path="network-environment.html"><a href="network-environment.html#ten-networks"><i class="fa fa-check"></i><b>10.8</b> Show the ten networks</a></li>
+<li class="chapter" data-level="10.9" data-path="network-environment.html"><a href="network-environment.html#block-mantel"><i class="fa fa-check"></i><b>10.9</b> Mantel tests for whole blocks</a>
+<ul>
+<li class="chapter" data-level="10.9.1" data-path="network-environment.html"><a href="network-environment.html#change-group-angle"><i class="fa fa-check"></i><b>10.9.1</b> Rotate the groups into an arc</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html"><i class="fa fa-check"></i><b>11</b> Multi-omics network analysis</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#align-the-two-tables"><i class="fa fa-check"></i><b>11.1</b> Align the two tables</a></li>
+<li class="chapter" data-level="11.2" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-cross"><i class="fa fa-check"></i><b>11.2</b> Keep supplied groups</a></li>
+<li class="chapter" data-level="11.3" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-views"><i class="fa fa-check"></i><b>11.3</b> Compare the two views</a></li>
+<li class="chapter" data-level="11.4" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-multi"><i class="fa fa-check"></i><b>11.4</b> Add more matrices</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html"><i class="fa fa-check"></i><b>12</b> Gallery of Reproducible Examples</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-layouts"><i class="fa fa-check"></i><b>12.1</b> Five steps across 65 layouts</a>
+<ul>
+<li class="chapter" data-level="12.1.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#rebuild-atlas"><i class="fa fa-check"></i><b>12.1.1</b> Rebuild the examples</a></li>
+<li class="chapter" data-level="12.1.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#read-one-row-from-left-to-right"><i class="fa fa-check"></i><b>12.1.2</b> Read one row from left to right</a></li>
+<li class="chapter" data-level="12.1.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-changes-at-each-step"><i class="fa fa-check"></i><b>12.1.3</b> What changes at each step?</a></li>
+</ul></li>
+<li class="chapter" data-level="12.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-full"><i class="fa fa-check"></i><b>12.2</b> Six layouts on the full microbial network</a></li>
+<li class="chapter" data-level="12.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-fa"><i class="fa fa-check"></i><b>12.3</b> Four settings for ForceAtlas2</a></li>
+<li class="chapter" data-level="12.4" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-size"><i class="fa fa-check"></i><b>12.4</b> Point size, panel size and node separation</a>
+<ul>
+<li class="chapter" data-level="12.4.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-if-points-still-overlap"><i class="fa fa-check"></i><b>12.4.1</b> What if points still overlap?</a></li>
+</ul></li>
+<li class="chapter" data-level="12.5" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-two"><i class="fa fa-check"></i><b>12.5</b> Attraction and separation on five other layouts</a></li>
+<li class="chapter" data-level="12.6" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#microbial-community-network"><i class="fa fa-check"></i><b>12.6</b> Microbial Community Network</a></li>
+<li class="chapter" data-level="12.7" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#wgcna-network"><i class="fa fa-check"></i><b>12.7</b> WGCNA network</a></li>
 </ul></li>
 <li class="divider"></li>
-<li><a href="https://github.com/Jiawang1209/ggNetView" target="blank">Published with bookdown</a></li>
+<li><a href="https://github.com/Jiawang1209/ggNetView" target="_blank">ggNetView package</a></li>
 
 </ul>
 
@@ -229,7 +315,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
       <div class="body-inner">
         <div class="book-header" role="navigation">
           <h1>
-            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">ggNetView manual documentation</a>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">ggNetView user manual</a>
           </h1>
         </div>
 
@@ -280,7 +366,7 @@ gitbook.start({
     "size": 2
   },
   "edit": {
-    "link": "https://github.com/Jiawang1209/ggNetView/%s",
+    "link": "https://github.com/Jiawang1209/ggNetView-manual/edit/main/%s",
     "text": "Edit"
   },
   "history": {
@@ -297,7 +383,7 @@ gitbook.start({
     "options": null
   },
   "toc": {
-    "collapse": "subsection"
+    "collapse": "none"
   }
 });
 });

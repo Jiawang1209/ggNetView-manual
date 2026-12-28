@@ -18,9 +18,48 @@ data("Envdf_4st")
 data("Spedf")
 ```
 
-## Network Environment (one core with 4 Envrionment matrix)
+## Module associations with the environment {#module-heatmap}
 
-```{r fig.align='center', fig.width=8, fig.height=8}
+Use `ggnetview_modularity_heatmaps()` when the center represents modules of a network. Here the first principal component of each module's abundance data is correlated with environmental variables measured on the same samples. The sample IDs in the rows of `env` must match the columns of `otu_mat`.
+
+```{r module-environment-plot, message=FALSE, fig.width=15, fig.height=15, out.width='100%', dpi=72, dev='ragg_png', fig.alt="Four environmental heatmaps surround a microbial network with joint module outlines."}
+data("otu_rare_relative")
+data("Envdf_4st_2")
+data("tax_tab")
+stopifnot(setequal(rownames(Envdf_4st_2), colnames(otu_rare_relative)))
+env_graph <- build_graph_from_mat(
+  otu_rare_relative, method = "WGCNA", proc = "BH",
+  r.threshold = 0.75, p.threshold = 0.05,
+  node_annotation = tax_tab, seed = 1115
+)
+assoc <- ggnetview_modularity_heatmaps(
+  graph_obj = env_graph, env = Envdf_4st_2,
+  otu_mat = otu_rare_relative,
+  env_select = list(Env01 = 1:14, Env02 = 15:28,
+                    Env03 = 29:42, Env04 = 43:56),
+  module_index = "eigengene", relation_method = "correlation",
+  drop_nonsig = TRUE, r = 35, distance = 5,
+  HeatmapLabelOrient = 45, HeatmapLabelSize = 4, HeatmapScale = 1.5,
+  layout = "gephi", layout_module = "adjacent",
+  module_strength = 0.5, shrink = 0.65,
+  node_jitter = TRUE, node_jitter_sd = 0.1,
+  node_size = 2, node_stroke = 0.25,
+  module_outline = TRUE, module_outline_method = "mascarade",
+  module_outline_expand = 1, module_outline_width = 0.65,
+  network_outline = FALSE, module_label = FALSE
+)
+assoc[[1]]
+```
+
+`module_strength` brings members of each module closer and `"mascarade"` estimates the boundaries together. With `prevent_overlap = TRUE` the central network uses its share of the panel and links follow the adjusted centroids. For an edge-driven center use `layout = "forceatlas2"` and remove `layout_module`. These choices affect the drawing. The table at `assoc[[3]]` retains results before link filtering.
+
+```{r module-environment-table}
+head(assoc[[3]], 3)
+```
+
+## One central group and four environmental tables
+
+```{r fig.align='center', fig.width=15, fig.height=15}
 # ---- Plot: 1 central species block + 4 environmental heatmap quadrants ----
 # `relation_method = "correlation"` means spec-env links are based on
 # correlations (psych::corr.test) rather than community distance / mantel.
@@ -69,7 +108,7 @@ head(out1[[3]])
 
 ## Network Environment (one core with 3 Environment matrix)
 
-```{r fig.align='center', fig.width=8, fig.height=8}
+```{r fig.align='center', fig.width=15, fig.height=15}
 # ---- Plot: 1 central species block + 3 environmental heatmap quadrants ----
 # Like the 4-quadrant version, but with Env02 dropped and custom styling:
 #   - drop_nonsig = TRUE     : hide non-significant spec-env links
@@ -116,9 +155,9 @@ out2[[1]]   # NOTE: duplicate of the line above — same plot; can be removed
 head(out2[[3]])   # the 3rd ggplot variant (different style/annotation)
 ```
 
-## Network Environment (one core with 4 Envrionment matrix)
+## Adjust the four heatmaps
 
-```{r fig.align='center', fig.width=8, fig.height=8}
+```{r fig.align='center', fig.width=15, fig.height=15}
 # ---- Plot: 1 central species block + 4 environmental heatmap quadrants ----
 # `gglink_heatmaps()` puts a central species network in the middle, surrounds
 # it with one env-env heatmap per "quadrant", and draws spec-env correlation
@@ -173,7 +212,7 @@ p0[[1]]   # gglink_heatmaps() returns a list of ggplot variants; [[1]] = the def
 
 ## Network Environment (two core)
 
-```{r fig.align='center', fig.width=8, fig.height=8}
+```{r fig.align='center', fig.width=15, fig.height=15}
 # ---- Plot: 2 central species blocks, each with its own layout shape ----
 # `spec_select` now has 2 entries -> 2 central networks placed on the anchor frame.
 # `spec_layout` gives one shape per block: first block circular outline, second square.
@@ -228,7 +267,7 @@ p[[2]]   # take the 2nd element from the return list (different ggplot variant)
 
 ## Network Environment (three core)
 
-```{r fig.align='center', fig.width=8, fig.height=8}
+```{r fig.align='center', fig.width=15, fig.height=15}
 # ---- Plot 2: THREE central species blocks + restricted spec-env comparisons ----
 # - 3 spec blocks, each with a different layout shape.
 # - `comparisons_groups` restricts which (env_block, spec_block) pairs get linked
@@ -289,474 +328,89 @@ p2 <- gglink_heatmaps(
 p2[[1]]
 ```
 
-## Mantel test and drop_nonsig = T
+## Mantel tests for individual columns {#column-mantel}
 
-```{r fig.align='center', fig.width=8, fig.height=8}
-p2 <- gglink_heatmaps(
-  # ---- Data input ----
-  env  = Envdf_4st,                          # environmental data frame: one column per env variable
-  spec = Spedf,                              # species data frame: one column per species / taxonomic unit
+Use `spec_collapse = TRUE` to represent each species block by a single point. With `mantel_kind = "col_vs_col"`, each link still describes one species column and one environmental column. Links from the same block share their starting point. The example deliberately reuses columns in different blocks to show how the labels work.
 
-  # ---- Spec blocks (central networks) ----
-  # Each list element defines one central species network (column indices into `spec`).
-  # The block names (Spec01, Spec02 ...) are used later to match `comparisons_groups`.
-  # NOTE: spec_collapse = TRUE is enabled below, so these 10 blocks are NOT drawn as
-  #       networks — each one is collapsed into a single labelled point bearing the block name.
-  spec_select = list(Spec01 = 1:15,
-                     Spec02 = 1:15,
-                     Spec03 = 16:20,
-                     Spec04 = 16:20,
-                     Spec05 = 16:20,
-                     Spec06 = 16:20,
-                     Spec07 = 5:20,
-                     Spec08 = 21:25,
-                     Spec09 = 26:35,
-                     Spec10 = 36:44
+```{r fig.align='center', fig.width=15, fig.height=15, message=FALSE}
+env_settings <- list(
+  env = Envdf_4st, spec = Spedf,
+  env_select = list(Env01 = 1:14, Env02 = 15:28, Env03 = 29:42, Env04 = 43:56),
+  orientation = c("top_right", "bottom_right", "top_left", "bottom_left"),
+  cor.method = "pearson", cor.use = "pairwise", drop_nonsig = TRUE,
+  scale_networks = FALSE, HeatmapLabelSize = 4, HeatmapSigSize = 5,
+  HeatmapLabelOrient = 45, HeatmapColorBar = list(
+    c("#2166ac", "#b2182b"), c("#1b7837", "#762a83"),
+    c("#4393c3", "#d6604d"), c("#92c5de", "#f4a582")
   ),
-
-  # ---- Collapse each spec_block into a single point ----
-  # T = each spec_select element is rendered as ONE labelled point ("Spec01"..."Spec10").
-  # In this mode spec_layout / spec_relation / scale_networks have no effect (no network drawn).
-  # The point positions are decided by `group_layout` below.
-  spec_collapse = T,
-
-  # ---- Env blocks (the four heatmap quadrants) ----
-  # Each element defines one env block; each block becomes one heatmap quadrant.
-  env_select = list(Env01 = 1:14,
-                    Env02 = 15:28,
-                    Env03 = 29:42,
-                    Env04 = 43:56),
-
-  # ---- Orientation of the four heatmaps ----
-  # Order pairs with env_select: Env01 -> top_right, Env02 -> bottom_right, etc.
-  orientation = c("top_right",
-                  "bottom_right",
-                  "top_left",
-                  "bottom_left"),
-
-  # spec_layout = c("rectangle_outline", "square_outline", "circle_outline"),
-  # ^ Node-shape layout for the central species networks; ignored when spec_collapse = T,
-  #   so commenting it out makes no difference here.
-
-  # ---- Relation method (this run uses mantel) ----
-  relation_method = "mantel",                # use the mantel branch instead of correlation
-  mantel.method   = "mantel",                # legacy compatibility argument; unused by the current implementation, leave as-is
-  mantel_kind     = c("col_vs_col"),         # * mantel granularity:
-                                             #   "col_vs_col"   = legacy mode: spec single-column dist
-                                             #                    vs env single-column dist (close to rank correlation)
-                                             #   "block_vs_col" = recommended ecological mode (default):
-                                             #                    spec WHOLE-BLOCK dist vs single env column dist
-                                             # NOTE: under col_vs_col + spec_collapse = T, every link generated
-                                             #       by each spec column inside a block starts from the SAME
-                                             #       collapsed point — a console message will warn about this.
-  cor.method = "pearson",                    # correlation method; under mantel mode it falls through to mantel.method2; also used for env-env autocorrelation heatmaps
-  cor.use    = "pairwise",                   # NA handling: pairwise-complete observations
-  drop_nonsig = T,                           # T = hide non-significant links from the plot
-
-  # ---- Central-network geometry ----
-  r = 1,                                     # base radius of the central network; under spec_collapse = T only controls how tightly the points pack
-  scale_networks = F,                        # F = do NOT normalise all networks to a common size;
-                                             #     auto-disabled when spec_collapse = T
-
-  # ---- Overall arrangement of the (collapsed) spec points ----
-  group_layout = "circle",                   # ring layout: the 10 points are spread evenly around a circle
-  # nrow = 5,                                # only used by row/column/snake layouts; no effect for circle
-  anchor_dist = 8,                           # distance from each point to the centre (radius of the ring)
-  distance    = 4,                           # offset between the centre point group and the outer heatmaps
-
-  # ---- Heatmap text annotations ----
-  HeatmapLabelSize  = 4,                     # font size for heatmap row/col labels (ID/Type)
-  HeatmapSigSize    = 5,                     # font size for the significance marks (*, **, ***) inside heatmap tiles
-
-  # ---- Per-quadrant colour palettes (low -> high) ----
-  # Length must match `orientation` (4 quadrants); paired in order.
-  HeatmapColorBar = list(
-    c("#2166ac", "#b2182b"),                 # quadrant 1: top_right
-    c("#1b7837", "#762a83"),                 # quadrant 2: bottom_right
-    c("#4393c3", "#d6604d"),                 # quadrant 3: top_left
-    c("#92c5de", "#f4a582")                  # quadrant 4: bottom_left
-  ),
-  HeatmapLabelOrient = 45,                   # rotate heatmap labels 45 deg to avoid overlap
-
-  # ---- Spec-env link (segment) styling ----
-  SigLineWidth = c(1, 5),                    # min / max line width for significant links (mapped by -log10(p))
-  SigLineColor = c("#9ecae1", "#fc9272"),    # colour gradient endpoints for mantel r low / high
-
-  # ---- Restrict which (env_block, spec_block) pairs are drawn ----
-  # Under mantel mode, each (env_block, spec_block) pair triggers a set of mantel tests
-  # (col_vs_col: |spec cols| x |env cols| tests; block_vs_col: |env cols| tests).
-  comparisons = T,                           # enable the restriction (otherwise ALL possible pairs are drawn)
-  comparisons_groups = list(
-    c("Env01", "Spec01"),                    # Env01 paired only with Spec01
-    c("Env02", "Spec02"),                    # Env02 paired only with Spec02
-    c("Env03", "Spec03"),                    # Env03 paired only with Spec03
-    c("Env04", "Spec03")                     # Env04 also paired only with Spec03
-  ),
-
-  # ---- Point sizes ----
-  HeatmapPointSize = 4,                      # size of the anchor points on each heatmap's diagonal
-  CorePointSize    = 10,                     # size of the collapsed spec points (larger than non-collapse default for visibility)
-
-  # ---- Point fill colours (vectors are recycled in order) ----
-  # HeatmapPointFill: length = # of quadrants (4), paired with `orientation` in order.
+  SigLineWidth = c(1, 5), SigLineColor = c("#9ecae1", "#fc9272"),
   HeatmapPointFill = c("#2166ac", "#b2182b", "#1b7837", "#762a83"),
-
-  # CorePointFill: length = # of spec_select blocks (10), paired with names(spec_select) in order.
-  # With spec_collapse = T, each block is one point, so 1 colour = 1 point.
-  # First 5 points blue, last 5 points red — visually splits the 10 blocks into two groups.
-  CorePointFill = c("#2166ac", "#2166ac", "#2166ac", "#2166ac",
-                    "#2166ac", "#b2182b", "#b2182b", "#b2182b",
-                    "#b2182b", "#b2182b")
-)
-
-
-p2[[2]]   # curved-line connection version
-
-
-head(p2[[3]])
-```
-
-
-## Network Environment (multi-core)
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p2 <- gglink_heatmaps(
-  # ---- Data input ----
-  env                = Envdf_4st,            # environmental data frame: one column per env variable
-  spec               = Spedf,                # species data frame: one column per species / taxonomic unit
-
-  # ---- Spec blocks (central networks) ----
-  # Each list element defines one central species network (column indices into `spec`).
-  # The block names (Spec01, Spec02 ...) are used later to match `comparisons_groups`.
-  spec_select        = list(Spec01 = 1:15,
-                            Spec02 = 1:15,
-                            Spec03 = 16:20,
-                            Spec04 = 16:20,
-                            Spec05 = 16:20,
-                            Spec06 = 16:20,
-                            Spec07 = 5:20,
-                            Spec08 = 21:25,
-                            Spec09 = 26:35,
-                            Spec10 = 36:44),
-
-  # ---- Env blocks (the four heatmap quadrants) ----
-  # Each element defines one env block; each block becomes one heatmap quadrant.
-  env_select         = list(Env01 = 1:14,
-                            Env02 = 15:28,
-                            Env03 = 29:42,
-                            Env04 = 43:56),
-
-  # ---- Orientation of the four heatmaps ----
-  # Order pairs with env_select: Env01 -> top_right, Env02 -> bottom_right, etc.
-  orientation        = c("top_right",
-                         "bottom_right",
-                         "top_left",
-                         "bottom_left"),
-
-  # spec_layout      = c("rectangle_outline", "square_outline", "circle_outline"),
-  # ^ Node-shape layout for the central species networks; commented out here, so the default "circle_outline" is used.
-
-  # ---- Correlation parameters ----
-  cor.method         = "pearson",            # correlation method: pearson / kendall / spearman
-  cor.use            = "pairwise",           # NA handling: pairwise-complete observations
-  drop_nonsig        = T,                    # T = hide non-significant links from the plot
-
-  # ---- Central-network geometry ----
-  r                  = 1,                    # base radius of the central network
-  scale_networks     = F,                    # F = do NOT normalise all networks to a common size;
-                                             #     networks with more nodes will be scaled up proportionally
-
-  # ---- Overall arrangement of the multiple spec networks ----
-  group_layout       = "snake",              # snake layout (rows zig-zag back and forth)
-  nrow               = 5,                    # number of rows used by the snake layout (10 networks -> 5 rows x 2 cols)
-  anchor_dist        = 8,                    # spacing between adjacent central networks
-  distance           = 6,                    # offset between the central networks and the outer heatmaps
-
-  # ---- Heatmap text annotations ----
-  HeatmapLabelSize   = 4,                    # font size for heatmap row/col labels (ID/Type)
-  HeatmapSigSize     = 5,                    # font size for the significance marks (*, **, ***) inside heatmap tiles
-
-  # ---- Per-quadrant colour palettes (low -> high) ----
-  # Length must match `orientation` (4 quadrants); paired in order.
-  HeatmapColorBar    = list(
-    c("#2166ac", "#b2182b"),                 # quadrant 1: top_right
-    c("#1b7837", "#762a83"),                 # quadrant 2: bottom_right
-    c("#4393c3", "#d6604d"),                 # quadrant 3: top_left
-    c("#92c5de", "#f4a582")                  # quadrant 4: bottom_left
-  ),
-  HeatmapLabelOrient = 45,                   # rotate heatmap labels 45 deg to avoid overlap
-
-  # ---- Spec-env link (segment) styling ----
-  SigLineWidth       = c(1, 5),              # min / max line width for the links (mapped by -log10(p))
-  SigLineColor       = c("#9ecae1", "#fc9272"),  # colour gradient endpoints for correlation low / high
-
-  # ---- Restrict which (env_block, spec_block) pairs are drawn ----
-  comparisons        = T,                    # enable the restriction (otherwise ALL possible pairs are drawn)
+  comparisons = TRUE,
   comparisons_groups = list(
-    c("Env01", "Spec01"),                    # Env01 paired only with Spec01
-    c("Env02", "Spec02"),                    # Env02 paired only with Spec02
-    c("Env03", "Spec03"),                    # Env03 paired only with Spec03
-    c("Env04", "Spec03")                     # Env04 also paired only with Spec03
-  ),
-
-  # ---- Point sizes ----
-  HeatmapPointSize   = 5,                    # size of the anchor points on each heatmap's diagonal
-  CorePointSize      = 5,                    # size of the central-network nodes
-
-  # ---- Point fill colours (vectors are recycled in order) ----
-  # HeatmapPointFill: length = # of quadrants (4), paired with `orientation` in order.
-  HeatmapPointFill   = c("#2166ac", "#b2182b", "#1b7837", "#762a83"),
-
-  # CorePointFill: length = # of spec_select blocks (10), paired with names(spec_select) in order.
-  # First 5 networks coloured blue, last 5 coloured red — visually splits the 10 networks into two groups.
-  CorePointFill      = c("#2166ac", "#2166ac", "#2166ac", "#2166ac",
-                         "#2166ac", "#b2182b", "#b2182b", "#b2182b",
-                         "#b2182b", "#b2182b")
+    c("Env01", "Spec01"), c("Env02", "Spec02"),
+    c("Env03", "Spec03"), c("Env04", "Spec03")
+  )
 )
-
-p2[[1]]   # take the 1st element: the straight-line version of the plot
+ten_blocks <- list(
+  spec_select = list(
+    Spec01 = 1:15, Spec02 = 1:15, Spec03 = 16:20, Spec04 = 16:20,
+    Spec05 = 16:20, Spec06 = 16:20, Spec07 = 5:20, Spec08 = 21:25,
+    Spec09 = 26:35, Spec10 = 36:44
+  ),
+  CorePointFill = rep(c("#2166ac", "#b2182b"), each = 5),
+  r = 1, anchor_dist = 8
+)
+columns <- do.call(gglink_heatmaps, c(env_settings, ten_blocks, list(
+  relation_method = "mantel", mantel.method = "mantel",
+  mantel_kind = "col_vs_col", spec_collapse = TRUE,
+  group_layout = "circle", distance = 4,
+  HeatmapPointSize = 4, CorePointSize = 10
+)))
+columns[[2]]
+head(columns[[3]])
 ```
 
+`drop_nonsig = TRUE` hides non-significant links. Inspect the results table in `columns[[3]]` before interpreting the lines.
 
+## Show the ten networks {#ten-networks}
 
-## Network Environment (combine-core to one point)
+Keep the same block definitions. Switch to correlations and display the individual networks in five rows. The first plot uses straight links.
 
-```{r fig.align='center', fig.width=8, fig.height=8}
-p2 <- gglink_heatmaps(
-  # ---- Data input ----
-  env                = Envdf_4st,            # environmental data frame: one column per env variable
-  spec               = Spedf,                # species data frame: one column per species / taxonomic unit
-
-  # ---- Spec blocks (central networks) ----
-  # Each list element defines one central species network (column indices into `spec`).
-  # The block names (Spec01, Spec02 ...) are used later to match `comparisons_groups`.
-  # NOTE: spec_collapse = TRUE is enabled below, so these 6 blocks are NOT drawn as
-  #       networks — each one is collapsed into a single labelled point bearing the block name.
-  spec_select        = list(Spec01 = 1:10,
-                            Spec02 = 11:20,
-                            Spec03 = 5:21,
-                            Spec04 = 20:26,
-                            Spec05 = 30:40,
-                            Spec06 = 25:44),
-
-  # ---- Collapse each spec_block into a single point ----
-  # T = each spec_select element is rendered as ONE labelled point ("Spec01"..."Spec06").
-  # In this mode spec_layout / spec_relation / scale_networks have no effect (no network drawn).
-  # The point positions are decided by `group_layout` below.
-  spec_collapse      = T,
-
-  # ---- Env blocks (the four heatmap quadrants) ----
-  # Each element defines one env block; each block becomes one heatmap quadrant.
-  env_select         = list(Env01 = 1:14,
-                            Env02 = 15:28,
-                            Env03 = 29:42,
-                            Env04 = 43:56),
-
-  # ---- Orientation of the four heatmaps ----
-  # Order pairs with env_select: Env01 -> top_right, Env02 -> bottom_right, etc.
-  orientation        = c("top_right",
-                         "bottom_right",
-                         "top_left",
-                         "bottom_left"),
-
-  # spec_layout      = c("rectangle_outline", "square_outline", "circle_outline"),
-  # ^ Node-shape layout for the central species networks; ignored when spec_collapse = T,
-  #   so commenting it out makes no difference here.
-
-  # ---- Relation method (this run uses mantel) ----
-  relation_method    = "mantel",             # use the mantel branch instead of correlation
-  mantel.method      = "mantel",             # legacy compatibility argument; unused by the current implementation, leave as-is
-  mantel_kind        = c("col_vs_col"),      # * mantel granularity:
-                                             #   "col_vs_col"   = legacy mode: spec single-column dist
-                                             #                    vs env single-column dist (close to rank correlation)
-                                             #   "block_vs_col" = recommended ecological mode (default):
-                                             #                    spec WHOLE-BLOCK dist vs single env column dist
-                                             # NOTE: under col_vs_col + spec_collapse = T, every link generated
-                                             #       by each spec column inside a block starts from the SAME
-                                             #       collapsed point — a console message will warn about this.
-  cor.method         = "pearson",            # correlation method; under mantel mode it falls through to mantel.method2; also used for env-env autocorrelation heatmaps
-  cor.use            = "pairwise",           # NA handling: pairwise-complete observations
-  drop_nonsig        = T,                    # T = hide non-significant links from the plot
-
-  # ---- Central-network geometry ----
-  r                  = 0.1,                  # base radius of the central network; under spec_collapse = T only controls how tightly the points pack
-  scale_networks     = F,                    # F = do NOT normalise all networks to a common size;
-                                             #     auto-disabled when spec_collapse = T
-
-  # ---- Overall arrangement of the (collapsed) spec points ----
-  group_layout       = "row",                # row layout: points are placed along a horizontal row
-  group_angle        = 45,                   # rotate the whole point row by 45 deg around the centre
-  # nrow             = 5,                    # only used by row/column/snake when wrapping into multiple rows; not needed here
-  anchor_dist        = 4,                    # spacing between adjacent points along the row
-  distance           = -3,                   # offset between the centre point group and the outer heatmaps (negative -> pull heatmaps INWARD, toward the centre)
-
-  # ---- Heatmap text annotations ----
-  HeatmapLabelSize   = 4,                    # font size for heatmap row/col labels (ID/Type)
-  HeatmapSigSize     = 5,                    # font size for the significance marks (*, **, ***) inside heatmap tiles
-
-  # ---- Per-quadrant colour palettes (low -> high) ----
-  # Length must match `orientation` (4 quadrants); paired in order.
-  HeatmapColorBar    = list(
-    c("#2166ac", "#b2182b"),                 # quadrant 1: top_right
-    c("#1b7837", "#762a83"),                 # quadrant 2: bottom_right
-    c("#4393c3", "#d6604d"),                 # quadrant 3: top_left
-    c("#92c5de", "#f4a582")                  # quadrant 4: bottom_left
-  ),
-  HeatmapLabelOrient = 45,                   # rotate heatmap labels 45 deg to avoid overlap
-
-  # ---- Spec-env link (segment) styling ----
-  SigLineWidth       = c(1, 5),              # min / max line width for the links (mapped by -log10(p))
-  SigLineColor       = c("#9ecae1", "#fc9272"),  # colour gradient endpoints for mantel r low / high
-
-  # ---- Restrict which (env_block, spec_block) pairs are drawn ----
-  # Under mantel mode, each (env_block, spec_block) pair triggers a set of mantel tests
-  # (col_vs_col: |spec cols| x |env cols| tests; block_vs_col: |env cols| tests).
-  comparisons        = T,                    # enable the restriction (otherwise ALL possible pairs are drawn)
-  comparisons_groups = list(
-    c("Env01", "Spec01"),                    # Env01 paired only with Spec01
-    c("Env02", "Spec02"),                    # Env02 paired only with Spec02
-    c("Env03", "Spec03"),                    # Env03 paired only with Spec03
-    c("Env04", "Spec03")                     # Env04 also paired only with Spec03
-  ),
-
-  # ---- Point sizes ----
-  HeatmapPointSize   = 4,                    # size of the anchor points on each heatmap's diagonal
-  CorePointSize      = 10,                   # size of the collapsed spec points (larger than non-collapse default for visibility)
-
-  # ---- Point fill colours (vectors are recycled in order) ----
-  # HeatmapPointFill: length = # of quadrants (4), paired with `orientation` in order.
-  HeatmapPointFill   = c("#2166ac", "#b2182b", "#1b7837", "#762a83"),
-
-  # CorePointFill: length = # of spec_select blocks (6), paired with names(spec_select) in order.
-  # With spec_collapse = T, each block is one point, so 1 colour = 1 point.
-  # Six distinct colours here, one per Spec01..Spec06 — visually distinguishes every block.
-  CorePointFill      = c("#2166ac", "#b2182b", "#1b7837",
-                         "#762a83", "#9ecae1", "#fc9272")
-)
-
-
-p2[[1]]
+```{r fig.align='center', fig.width=15, fig.height=15}
+networks <- do.call(gglink_heatmaps, c(env_settings, ten_blocks, list(
+  group_layout = "snake", nrow = 5, distance = 6,
+  HeatmapPointSize = 5, CorePointSize = 5
+)))
+networks[[1]]
 ```
 
-## Change group angle
+## Mantel tests for whole blocks {#block-mantel}
 
-```{r fig.align='center', fig.width=8, fig.height=8}
-p3 <- gglink_heatmaps(
-  # ---- Data input ----
-  env                = Envdf_4st,            # environmental data frame: one column per env variable
-  spec               = Spedf,                # species data frame: one column per species / taxonomic unit
+For a test between a whole species block and one environmental variable, use `mantel_kind = "block_vs_col"`. Here we define six blocks. The four comparisons selected in `env_settings` use the first three, so the other points provide context. Set `distance` to a positive value to keep the heatmaps outside the center.
 
-  # ---- Spec blocks (central networks) ----
-  # Each list element defines one central species network (column indices into `spec`).
-  # The block names (Spec01, Spec02 ...) are used later to match `comparisons_groups`.
-  # NOTE: spec_collapse = TRUE is enabled below, so these 6 blocks are NOT drawn as
-  #       networks — each one is collapsed into a single labelled point bearing the block name.
-  spec_select        = list(Spec01 = 1:10,
-                            Spec02 = 11:20,
-                            Spec03 = 5:21,
-                            Spec04 = 20:26,
-                            Spec05 = 30:40,
-                            Spec06 = 25:44),
-
-  # ---- Collapse each spec_block into a single point ----
-  # T = each spec_select element is rendered as ONE labelled point ("Spec01"..."Spec06").
-  # In this mode spec_layout / spec_relation / scale_networks have no effect (no network drawn).
-  # The point positions are decided by `group_layout` below.
-  spec_collapse      = T,
-
-  # ---- Env blocks (the four heatmap quadrants) ----
-  # Each element defines one env block; each block becomes one heatmap quadrant.
-  env_select         = list(Env01 = 1:14,
-                            Env02 = 15:28,
-                            Env03 = 29:42,
-                            Env04 = 43:56),
-
-  # ---- Orientation of the four heatmaps ----
-  # Order pairs with env_select: Env01 -> top_right, Env02 -> bottom_right, etc.
-  orientation        = c("top_right",
-                         "bottom_right",
-                         "top_left",
-                         "bottom_left"),
-
-  # spec_layout      = c("rectangle_outline", "square_outline", "circle_outline"),
-  # ^ Node-shape layout for the central species networks; ignored when spec_collapse = T,
-  #   so commenting it out makes no difference here.
-
-  # ---- Relation method (this run uses mantel) ----
-  relation_method    = "mantel",             # use the mantel branch instead of correlation
-  mantel.method      = "mantel",             # legacy compatibility argument; unused by the current implementation, leave as-is
-  mantel_kind        = c("col_vs_col"),      # * mantel granularity:
-                                             #   "col_vs_col"   = legacy mode: spec single-column dist
-                                             #                    vs env single-column dist (close to rank correlation)
-                                             #   "block_vs_col" = recommended ecological mode (default):
-                                             #                    spec WHOLE-BLOCK dist vs single env column dist
-                                             # NOTE: under col_vs_col + spec_collapse = T, every link generated
-                                             #       by each spec column inside a block starts from the SAME
-                                             #       collapsed point — a console message will warn about this.
-  cor.method         = "pearson",            # correlation method; under mantel mode it falls through to mantel.method2; also used for env-env autocorrelation heatmaps
-  cor.use            = "pairwise",           # NA handling: pairwise-complete observations
-  drop_nonsig        = T,                    # T = hide non-significant links from the plot
-
-  # ---- Central-network geometry ----
-  r                  = 0.1,                  # base radius of the central network; under spec_collapse = T only controls how tightly the points pack
-  scale_networks     = F,                    # F = do NOT normalise all networks to a common size;
-                                             #     auto-disabled when spec_collapse = T
-
-  # ---- Overall arrangement of the (collapsed) spec points ----
-  group_layout       = "arc",                # arc layout: points are spread along an ARC (a partial circle, not a full ring)
-  group_angle        = 45,                   # rotate the whole arc by 45 deg around the centre (starting angle)
-  group_arc_angle    = 90,                   # angular span of the arc in degrees: 90 = quarter circle, 180 = half circle, 360 = full ring
-  # nrow             = 5,                    # only used by row/column/snake when wrapping into multiple rows; not needed here
-  anchor_dist        = 4,                    # distance from each point to the centre (radius of the arc)
-  distance           = -3,                   # offset between the centre point group and the outer heatmaps (negative -> pull heatmaps INWARD, toward the centre)
-
-  # ---- Heatmap text annotations ----
-  HeatmapLabelSize   = 4,                    # font size for heatmap row/col labels (ID/Type)
-  HeatmapSigSize     = 5,                    # font size for the significance marks (*, **, ***) inside heatmap tiles
-
-  # ---- Per-quadrant colour palettes (low -> high) ----
-  # Length must match `orientation` (4 quadrants); paired in order.
-  HeatmapColorBar    = list(
-    c("#2166ac", "#b2182b"),                 # quadrant 1: top_right
-    c("#1b7837", "#762a83"),                 # quadrant 2: bottom_right
-    c("#4393c3", "#d6604d"),                 # quadrant 3: top_left
-    c("#92c5de", "#f4a582")                  # quadrant 4: bottom_left
+```{r fig.align='center', fig.width=15, fig.height=15}
+blocks <- c(env_settings, list(
+  spec_select = list(
+    Spec01 = 1:10, Spec02 = 11:20, Spec03 = 5:21,
+    Spec04 = 20:26, Spec05 = 30:40, Spec06 = 25:44
   ),
-  HeatmapLabelOrient = 45,                   # rotate heatmap labels 45 deg to avoid overlap
-
-  # ---- Spec-env link (segment) styling ----
-  SigLineWidth       = c(1, 5),              # min / max line width for the links (mapped by -log10(p))
-  SigLineColor       = c("#9ecae1", "#fc9272"),  # colour gradient endpoints for mantel r low / high
-
-  # ---- Restrict which (env_block, spec_block) pairs are drawn ----
-  # Under mantel mode, each (env_block, spec_block) pair triggers a set of mantel tests
-  # (col_vs_col: |spec cols| x |env cols| tests; block_vs_col: |env cols| tests).
-  comparisons        = T,                    # enable the restriction (otherwise ALL possible pairs are drawn)
-  comparisons_groups = list(
-    c("Env01", "Spec01"),                    # Env01 paired only with Spec01
-    c("Env02", "Spec02"),                    # Env02 paired only with Spec02
-    c("Env03", "Spec03"),                    # Env03 paired only with Spec03
-    c("Env04", "Spec03")                     # Env04 also paired only with Spec03
-  ),
-
-  # ---- Point sizes ----
-  HeatmapPointSize   = 4,                    # size of the anchor points on each heatmap's diagonal
-  CorePointSize      = 10,                   # size of the collapsed spec points (larger than non-collapse default for visibility)
-
-  # ---- Point fill colours (vectors are recycled in order) ----
-  # HeatmapPointFill: length = # of quadrants (4), paired with `orientation` in order.
-  HeatmapPointFill   = c("#2166ac", "#b2182b", "#1b7837", "#762a83"),
-
-  # CorePointFill: length = # of spec_select blocks (6), paired with names(spec_select) in order.
-  # With spec_collapse = T, each block is one point, so 1 colour = 1 point.
-  # Six distinct colours, one per Spec01..Spec06 — visually distinguishes every block.
-  CorePointFill      = c("#2166ac", "#b2182b", "#1b7837",
-                         "#762a83", "#9ecae1", "#fc9272")
-)
-
-
-p3[[1]]
+  relation_method = "mantel", mantel_kind = "block_vs_col",
+  spec_collapse = TRUE, r = 0.1, anchor_dist = 4, distance = 1,
+  group_angle = 45, HeatmapPointSize = 4, CorePointSize = 10,
+  CorePointFill = c("#2166ac", "#b2182b", "#1b7837",
+                    "#762a83", "#9ecae1", "#fc9272")
+))
+row_view <- do.call(gglink_heatmaps, c(blocks, list(group_layout = "row")))
+row_view[[1]]
 ```
 
+### Rotate the groups into an arc {#change-group-angle}
 
+Keep the 45-degree rotation and all analysis settings. Change only the arrangement of the six points to a 90-degree arc.
 
+```{r fig.align='center', fig.width=15, fig.height=15}
+arc_view <- do.call(gglink_heatmaps, c(blocks, list(
+  group_layout = "arc", group_arc_angle = 90
+)))
+arc_view[[1]]
+```

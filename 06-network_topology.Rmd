@@ -119,12 +119,12 @@ topology_with_mat
 ```
 
 
-## Get network topology information from sample 
+## Sample-level topology
 
 ```{r}
 # ---- Per-sample subgraph topology -------------------------------------------
 # Step 1: split `graph_obj` into per-sample subgraphs by the abundance matrix
-#         (an OTU is "present" in a sample when its abundance > min_abundance).
+#         (the package selects OTUs with nonzero abundance in the sample).
 # Step 2: run the full `get_network_topology()` pipeline on EACH sample subgraph.
 # When `mat` is supplied, every topology field (including cohesion, robustness,
 # stability) is computed for each sample.
@@ -140,14 +140,17 @@ t3_group <- system.time(
   )
 )
 
-topology_from_sample   # one topology table per sample, plus per-sample robustness curves
+# Check all sample statuses before inspecting the results.
+topology_from_sample$sample_stat
+head(topology_from_sample$topology)
+head(topology_from_sample$Robustness)
 ```
 
 
 
 
 
-## Get network topology information by parallel
+## Parallel analysis without an abundance matrix
 
 ```{r}
 # ---- Same as get_network_topology(), but with parallel execution ------------
@@ -172,7 +175,7 @@ t4 <- system.time(
 topology_parallel
 ```
 
-## Get network topology information with matrix by parallel
+## Parallel analysis with an abundance matrix
 
 ```{r}
 # ---- Parallel + abundance matrix -> FULL topology panel ---------------------

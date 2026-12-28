@@ -1,855 +1,338 @@
 # Network layout
 
-> Load R Package
+Use **ForceAtlas2** to see how edges connect groups, **WGCNA** to compare the sizes of modules, **Gephi** for concentric rings or **Pack** for a filled disk. In ggNetView v0.4.0, all 65 layouts support module attraction and node separation. By default both are off.
 
+Start with the [comparison](#forceatlas2), jump to [all nine new arguments](#layout-controls) or use the [layout index](#layout-index) to find the exact spelling of a layout.
 
-```{r warning=F, message=F}
-library(tidyverse)   # data manipulation / piping utilities
-library(ggNetView)   # graph builders + layout/plotting frontend
-```
+## Build the comparison graph {#layout-data}
 
+Run these blocks in order. The opening figures and this chapter use the same microbial abundance table, thresholds and module assignments. The graph is built once. A layout changes its drawing coordinates, leaving the edges and group assignments intact.
 
->  Example data
-
-```{r}
-# ---- Built-in example datasets ----
-
-# Relative abundance table of rarefied ASVs/OTUs (rows = ASVs, cols = samples).
+```{r layout-graph, message=FALSE}
+library(tidyverse)
+library(ggNetView)
 data("otu_rare_relative")
-dim(otu_rare_relative)
-otu_rare_relative[1:5, 1:5]
-
-# Taxonomic annotation; first column must be the ASV/OTU ID.
 data("tax_tab")
-dim(tax_tab)
-tax_tab[1:5, 1:5]
-```
 
-> Build graph object
-
-```{r message=F}
-# ---- Build a co-occurrence network used by every layout demo below ----
 graph_obj <- build_graph_from_mat(
-  mat              = otu_rare_relative,  # variables x samples numeric matrix
-  transfrom.method = "none",             # already relative abundance, no extra transform
-  r.threshold      = 0.7,                # |r| cutoff for keeping an edge
-  p.threshold      = 0.05,               # adjusted p-value cutoff
-  method           = "WGCNA",            # correlation backend: WGCNA::corAndPvalue
-  cor.method       = "pearson",          # Pearson correlation
-  proc             = "BH",               # multiple-testing correction (Benjamini-Hochberg)
-  module.method    = "Fast_greedy",      # community detection algorithm
-  node_annotation  = tax_tab,            # taxonomy joined onto nodes by name
-  top_modules      = 15,                 # keep top-15 modules; rest -> "Others"
-  seed             = 1115                # fix RNG for reproducibility
+  mat = otu_rare_relative, transfrom.method = "none",
+  method = "WGCNA", cor.method = "pearson",
+  r.threshold = 0.7, p.threshold = 0.05, proc = "BH",
+  module.method = "Fast_greedy", top_modules = 15,
+  node_annotation = tax_tab, seed = 1115
 )
-
-graph_obj
+c(nodes = igraph::vcount(graph_obj), edges = igraph::ecount(graph_obj))
 ```
 
+Here `method = "WGCNA"` selects the correlation backend. The choice of drawing layout comes later. The argument `transfrom.method` follows the spelling in the package.
 
+### Keep colors comparable {#layout-palette}
 
-## Full graph layout
+Use a named palette for the 15 largest modules plus `Others`. Give each edge the color of its shared group, or gray-blue if its endpoints belong to different groups. The `Others` category pools smaller modules.
 
-
-### Gephi and pack layouts {#gephi-layout}
-
-With `layout = "gephi"`, ggNetView places nodes on concentric rings.
-The `layout_module` argument controls how nodes from each module occupy those positions.
-
-#### Gephi with random placement
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p <- ggNetView(
-  graph_obj = graph_obj,
-  layout = "gephi",
-  layout_module = "random",
-  center = FALSE,
-  shrink = 0.8,
-  group_by = "Modularity",
-  node_fill = "Modularity"
+```{r layout-colors}
+module_colors <- setNames(
+  c("#2367AB", "#EF8F20", "#009C8D", "#DB4662", "#785BB9",
+    "#28ACCE", "#BF509D", "#67A03D", "#F0693C", "#98664C",
+    "#464CA2", "#C49323", "#207764", "#8F458D", "#9EBF42", "#A3B3C3"),
+  c(1:15, "Others")
+)
+ends <- igraph::as_edgelist(graph_obj, names = FALSE)
+group <- as.character(igraph::V(graph_obj)$Modularity)
+left <- group[ends[, 1]]
+right <- group[ends[, 2]]
+module_graph <- igraph::set_edge_attr(
+  graph_obj, "link_group",
+  value = ifelse(left == right, left, "between")
 )
 
-p
+draw_network <- function(layout, ...) {
+  ggNetView(
+    module_graph, layout = layout, ...,
+    group_by = "Modularity", node_fill = "Modularity",
+    node_fill_values = module_colors, node_size_range = c(0.75, 2.15),
+    node_color = "white", node_stroke = 0.16,
+    edge_color = "link_group", edge_width = 0.16,
+    edge_color_values = c(module_colors, between = "#465F7B"),
+    prevent_overlap = TRUE
+  ) +
+    labs(title = NULL) +
+    theme(legend.position = "none", plot.margin = margin(0, 0, 0, 0))
+}
 ```
 
-#### Gephi and pack with adjacent modules {#pack-layout}
+## ForceAtlas2 and ordered WGCNA {#forceatlas2}
 
-Use `layout_module = "adjacent"` to place nodes from the same module near one another.
-Compare the concentric rings on the left with the compact disk on the right.
-The `pack` layout uses the centers of tightly packed circles as node positions.
-Both plots use the same graph, module colors, node sizes and seed.
+### Follow edges with ForceAtlas2 {#forceatlas2-network}
 
-```{r fig.align='center', fig.width=14, fig.height=7, out.width='100%', fig.alt="The same network with gephi on the left and pack on the right. Colors identify modules."}
-p_gephi <- ggNetView(
-  graph_obj = graph_obj,
-  layout = "gephi",
-  layout_module = "adjacent",
-  group_by = "Modularity",
-  node_fill = "Modularity",
-  node_size_range = c(1, 5),
-  center = FALSE,
-  shrink = 0.8,
-  seed = 1115
+Set `layout = "forceatlas2"`. Each edge attracts both endpoints using the absolute weight, so a negative correlation also pulls its endpoints together. Unweighted edges have weight one. Every pair of nodes repels, with mass equal to degree plus one. Edges between modules remain active. Pairwise repulsion makes each iteration more expensive as the square of the node count.
+
+```{r layout-forceatlas2, fig.width=6, fig.height=6, dpi=200, fig.align='center', out.width='90%', fig.alt="ForceAtlas2 network. Colored links run within groups and gray-blue links cross groups."}
+p_fa2 <- draw_network(
+  "forceatlas2", seed = 28, iterations = 800,
+  strong_gravity = TRUE, gravity = 0.125,
+  module_strength = 0.25, overlap_padding = 0.25, edge_alpha = 0.16
 )
+p_fa2
+```
 
-p_pack <- ggNetView(
-  graph_obj = graph_obj,
-  layout = "pack",
-  layout_module = "adjacent",
-  group_by = "Modularity",
-  node_fill = "Modularity",
-  node_size_range = c(1, 5),
-  center = FALSE,
-  shrink = 0.8,
-  seed = 1115
+The extra pull toward each group is a ggNetView option. Begin with `module_strength = 0` if you want to inspect the edge-driven arrangement first. A gap that grows after adding attraction reflects a drawing choice. It cannot independently confirm a community.
+
+ForceAtlas2 keeps coordinates attached to the vertices that generated them. `layout_module`, `center`, `idx`, `k_nn` and `push_others_delta` do not reassign these positions. The separate `"gephi"` layout still draws [concentric rings](#gephi-layout). See `?forceatlas2` for the algorithm and a small example.
+
+### Compare module sizes with WGCNA {#ordered-wgcna}
+
+Use the case-sensitive name `"WGCNA"` and `layout_module = "order"`. Each module gets a disk with area proportional to its node count. The largest modules come first and `Others` comes last. Within a disk, the layout uses local Fruchterman–Reingold coordinates when internal edges are available. Links between disks do not set the distance between their centers.
+
+```{r layout-wgcna-order, fig.width=6, fig.height=6, dpi=200, fig.align='center', out.width='90%', fig.alt="The same modules lie in separate packed disks. Disk area represents module size."}
+p_wgcna <- draw_network(
+  "WGCNA", layout_module = "order", seed = 1115,
+  inner_shrink = 0.95, angle = 38,
+  overlap_padding = 0.32, edge_alpha = 0.13
 )
+p_wgcna
+```
 
+The positive multiplier `inner_shrink` (default `1`) sets the initial fill inside WGCNA disks while leaving their radii and centers intact. For a network built from a saved WGCNA topological overlap matrix, see the [TOM example](#wgcna-network).
+
+## New layout arguments {#layout-controls}
+
+`ggNetView()` and `ggNetView_multi_link()` accept the same nine new arguments. The defaults preserve the earlier behavior of existing layouts. A numeric argument must be finite.
+
+### Grouping and spacing across layouts
+
+| Argument | Default | How to use it |
+|:----------------------|:---------|:--------------------------------------------|
+| `module_strength` | `0` | Non-negative. Try `0.5` to bring group members together. |
+| `prevent_overlap` | `FALSE` | Set `TRUE` to separate points after jitter. |
+| `overlap_padding` | `0.1` | Extra gap in mm between point boundaries. Zero allows contact. |
+| `overlap_span_mm` | `NULL` | Automatic at draw time. A positive number fixes the estimated longer axis in mm. |
+
+### Iterations and ForceAtlas2 settings
+
+| Argument | Default | How to use it |
+|:----------------------|:---------|:--------------------------------------------|
+| `iterations` | `NULL` | Positive integer limit. ForceAtlas2 uses 1,000 steps when omitted. |
+| `gravity` | `1` | Non-negative pull toward the origin. Zero disables gravity. |
+| `scaling_ratio` | `2` | Positive. Increase it to strengthen repulsion between nodes. |
+| `linlog` | `FALSE` | Set `TRUE` to weaken long-edge attraction with a logarithmic model. |
+| `strong_gravity` | `FALSE` | Set `TRUE` for gravity that grows with distance. Try `gravity = 0.025` first. |
+
+An explicit `iterations` limit works with `"forceatlas2"`, `"fr"`, `"fr1"`, `"fr2"`, `"kk"`, `"stress"` and the local runs in `"WGCNA"`. Leave it at `NULL` elsewhere. Only ForceAtlas2 accepts changes to the last four settings. The `group_by = "pie"` renderer does not support ForceAtlas2, module attraction, iteration limits or node separation.
+
+### How the controls interact
+
+1. **Choose a group.** `group_by = "Modularity"` is the default. Use a different node column to group by another attribute. Changing `node_fill` alone only changes the color. Missing values and `"Others"` receive no extra attraction.
+2. **Adjust attraction.** ForceAtlas2 pulls toward moving centers weighted by degree plus one. Other force layouts balance grouping with changes to the original edge vectors. Gephi, Pack and Grid try swaps of existing positions. An already well-grouped layout may stay unchanged.
+3. **Set the spread.** With ForceAtlas2 or positive attraction, `shrink` scales within-group offsets after attraction. Its default is `1`. Try `0.9` to contract by 10% or a value above `1` to expand. Separate disks and blocks contract within their regions. Multirings and sibling leaves in circular dendrograms contract along arcs.
+4. **Add jitter if needed.** `node_jitter = TRUE` adds random offsets in layout units. The default is off. `node_jitter_sd` defaults to `0.1` for a single graph and `0.01` for linked networks. On dendrograms, attraction or separation activates leaf shrink and jitter.
+5. **Separate points last.** This can move a point off its ring or grid. Keep `prevent_overlap = FALSE` if exact geometric positions matter most.
+
+### Compare module attraction and LinLog {#module-attraction}
+
+Keep `seed` fixed. With linear attraction, compare `module_strength = 0` and `0.5`. Then turn off the group pull and set `linlog = TRUE` to isolate its effect on long edges. The [four-panel experiment](#gallery-fa) shows these changes on the full network.
+
+## Separate crowded nodes {#node-spacing}
+
+Use the first 100 features to keep this comparison small. The example deliberately shrinks the groups on a packed disk. The right panel adds separation with a requested gap of 0.25 mm. Both panels use the same node sizes and jitter.
+
+```{r layout-spacing, message=FALSE, fig.width=9, fig.height=4.7, dpi=170, out.width='100%', fig.alt="Two packed networks show the effect of separating crowded nodes after shrink and jitter."}
+small <- build_graph_from_mat(
+  otu_rare_relative[1:100, ], method = "WGCNA", proc = "BH",
+  r.threshold = 0.7, p.threshold = 0.05, seed = 1115
+)
+packed <- function(separate, span = NULL) {
+  ggNetView(
+    small, layout = "pack", layout_module = "adjacent", k_nn = 52,
+    group_by = "Modularity", seed = 1115,
+    module_strength = 0.5, shrink = 0.45,
+    node_jitter = TRUE, node_jitter_sd = 0.02,
+    node_size_range = c(3, 7), node_stroke = 0.25,
+    prevent_overlap = separate, overlap_padding = 0.25,
+    overlap_span_mm = span, return_layout = TRUE
+  )
+}
+raw <- packed(FALSE)
+auto <- packed(TRUE)
 patchwork::wrap_plots(
-  p_gephi + ggtitle("Gephi"),
-  p_pack + ggtitle("Pack"),
+  raw$plot + labs(title = "Original positions"),
+  auto$plot + labs(title = "Automatic spacing"),
+  nrow = 1
+) & theme(legend.position = "none")
+```
+
+The algorithm estimates a circular footprint from each point's plotted size and stroke. Edges, labels and outlines follow their nodes but do not participate in collision detection. Non-circular symbols can still touch. If a panel is crowded, enlarge it or reduce `node_size_range` or `overlap_padding`. Padding must be non-negative.
+
+### Export the same plot at two sizes {#export-sizes}
+
+With `prevent_overlap = TRUE` and `overlap_span_mm = NULL`, ggNetView measures the Cartesian panel after titles, margins and legends on every redraw. Reuse the same plot object to recalculate spacing without rerunning the simulation. Scaling an existing image preserves its old positions.
+
+```{r layout-save, eval=FALSE}
+ggsave("network-12cm.pdf", plot = p_fa2, width = 12, height = 12,
+       units = "cm")
+ggsave("network-18cm.pdf", plot = p_fa2, width = 18, height = 18,
+       units = "cm")
+```
+
+### Retrieve fixed coordinates {#fixed-coordinates}
+
+`return_layout = TRUE` returns `$plot` and `$layout_data`. Automatic spacing keeps the stored coordinates **after jitter and before device-specific separation**. This check returns `TRUE` even when the two drawings above differ.
+
+```{r layout-positions}
+positions <- function(result) {
+  result$layout_data$graph_ly_final[, c("name", "x", "y")]
+}
+identical(positions(raw), positions(auto))
+```
+
+For a custom layer that must align with the returned points, request separation once using a fixed span. Here `180` represents an estimated 18 cm along the longer network axis. Set the output file dimensions separately with `ggsave()`.
+
+```{r layout-fixed}
+fixed <- packed(TRUE, span = 180)
+xy <- positions(fixed)
+head(xy)
+```
+
+```{r layout-write, eval=FALSE}
+write.csv(xy, "network-coordinates.csv", row.names = FALSE)
+ggsave("network-fixed.pdf", plot = fixed$plot, width = 18, height = 18,
+       units = "cm")
+```
+
+Match coordinates to annotations by `name`. Fixed positions stay the same when the figure is resized, so the physical gap can change. For linked networks, see [within-network and between-network spacing](#multi-forceatlas2).
+
+
+## Choose how to place modules {#full-graph-layout}
+
+### Gephi and Pack {#gephi-layout}
+
+Use `layout_module = "adjacent"` to place members of the same module close to one another. The default `"random"` changes their starting placement. Use `"order"` to assign positions by module order. For Gephi, `node_add` controls the increase in the number of positions on successive rings.
+
+#### Compare rings and a disk {#pack-layout}
+
+Only `layout` changes between these two calls. Gephi uses concentric rings. Pack uses the centers of tightly packed circles in a disk.
+
+```{r gephi-pack, fig.align='center', fig.width=14, fig.height=7, out.width='100%', fig.alt="Gephi rings on the left and the packed disk on the right with the same module colors."}
+place_modules <- function(layout, placement = "adjacent") {
+  ggNetView(
+    graph_obj, layout = layout, layout_module = placement,
+    group_by = "Modularity", node_fill = "Modularity",
+    node_size_range = c(1, 5), center = FALSE, shrink = 0.8,
+    seed = 1115
+  )
+}
+p_gephi <- place_modules("gephi")
+p_pack <- place_modules("pack")
+patchwork::wrap_plots(
+  p_gephi + ggtitle("Gephi"), p_pack + ggtitle("Pack"),
   nrow = 1, guides = "collect"
 )
 ```
 
-Print `p_gephi` or `p_pack` to view either network at full size.
+Use the same helper to explore alternative placements. Check the [layout index](#layout-index) for other names. For costly force layouts, try a smaller graph first.
 
-#### Gephi with ordered placement
+```{r placement-examples, eval=FALSE}
+place_modules("gephi", "random")
+place_modules("gephi", "order")
+place_modules("diamond")
+place_modules("fr2", "random")
+ggNetView(small, layout = "kk", iterations = 300, seed = 1115)
+```
 
-```{r fig.align='center', fig.width=8, fig.height=8}
-p <- ggNetView(
-  graph_obj = graph_obj,
-  layout = "gephi",
-  layout_module = "order",
-  group_by = "Modularity",
-  node_fill = "Modularity",
-  center = FALSE,
-  shrink = 1
+### Circular and consensus modules
+
+Compare a circular arrangement with a grid of modules. The equal-sized variants give small modules more room. For circular layouts, increase `anchor_dist` when adjacent groups touch. The outline and labels can be enabled independently.
+
+```{r module-placement, fig.width=11, fig.height=10, out.width='100%', fig.alt="Circular and consensus Gephi layouts with ordinary and equal-sized module regions."}
+regions <- function(layout, spacing, title) {
+  ggNetView(
+    graph_obj, layout = layout, layout_module = "order",
+    node_size_range = c(0.5, 2.5), edge_alpha = 0.15,
+    r = 1, node_add = 7, anchor_dist = spacing, seed = 1115
+  ) + labs(title = title) + theme(legend.position = "none")
+}
+patchwork::wrap_plots(
+  regions("circular_modules_gephi_layout", 60, "Circular"),
+  regions("circular_modules_equal_gephi_layout", 60, "Circular, equal"),
+  regions("consensus_module_gephi", 50, "Consensus"),
+  regions("consensus_module_equal_gephi", 50, "Consensus, equal"),
+  ncol = 2
 )
-
-p
 ```
 
-### Fruchterman–Reingold force-directed layout
+## Subgraph layouts {#sub-graph-layout}
 
-```{r fig.align='center', fig.width=8, fig.height=8}
-# FR2: a force-directed layout (springs pull connected nodes, repulsion pushes
-# all others apart). Classic choice; reveals dense vs. sparse regions clearly.
-p <- ggNetView(
-  graph_obj     = graph_obj,
-  layout        = "fr2",        # Fruchterman-Reingold variant
-  center        = F,
-  shrink        = 0.8,
-  layout_module = "random",     # modules placed independently from each other
-  group_by      = "Modularity",
-  node_fill     = "Modularity"
+Use one function to extract two to five modules, then choose a matching partition. This changes the displayed subset. Edges inside each module remain, so a two-block layout alone does not establish that the graph is bipartite.
+
+```{r partition-views, fig.width=11, fig.height=9.5, dpi=135, out.width='100%', fig.alt="Selected subnetworks with two, three, four and five module regions."}
+subset_view <- function(ids, layout, spacing, title) {
+  sub <- get_subgraph(graph_obj, select_module = ids)$sub_graph_select
+  ggNetView(
+    sub, layout = layout, layout_module = "order",
+    node_add = 14, anchor_dist = spacing, r = 1, scale = FALSE,
+    node_size_range = c(0.6, 2.6), edge_alpha = 0.2, seed = 1115
+  ) + labs(title = title) + theme(legend.position = "none")
+}
+ids <- c("1", "7", "6", "9", "4", "2", "11")
+patchwork::wrap_plots(
+  subset_view(ids[1:2], "bipartite_gephi_layout", 10, "Two modules"),
+  subset_view(ids[1:3], "tripartite_gephi_layout", 12, "Three modules"),
+  subset_view(ids[1:4], "quadripartite_gephi_layout", 12, "Four modules"),
+  subset_view(ids[1:5], "pentapartite_gephi_layout", 15, "Five modules"),
+  ncol = 2
 )
-
-p
 ```
 
+Use circular modules for six or seven groups. The same helper also accepts an equal-sized variant.
 
-### Diamond layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-# "diamond": modules arranged on a rhombic / diamond-shaped lattice.
-# Good for showing many modules side-by-side without overlap.
-p <- ggNetView(
-  graph_obj     = graph_obj,
-  layout        = "diamond",
-  center        = F,
-  shrink        = 0.8,
-  layout_module = "adjacent",   # keep nodes from each module together
-  group_by      = "Modularity",
-  node_fill     = "Modularity"
-)
-
-p
+```{r circular-subset, eval=FALSE}
+subset_view(ids[1:6], "circular_modules_gephi_layout", 15, "Six modules")
+subset_view(ids, "circular_modules_equal_gephi_layout", 15, "Seven modules")
 ```
 
+## Layout index {#layout-index}
 
+See the [five-step examples](#gallery-layouts) for the visual comparison. The following 65 strings are case-sensitive values of `layout`. Each group uses the same spelling in `ggNetView()` and `ggNetView_multi_link()`. Match the graph to the selected layout before adjusting its appearance.
 
-### KK layout
+**Force and automatic layouts (9)**
 
-```{r fig.align='center', fig.width=8, fig.height=8}
-# Kamada-Kawai force-directed layout: like FR but optimises a stress function;
-# tends to give smoother, more even spacing for medium-sized networks.
-p <- ggNetView(
-  graph_obj     = graph_obj,
-  layout        = "kk",
-  center        = F,
-  shrink        = 0.8,
-  layout_module = "adjacent",
-  group_by      = "Modularity",
-  node_fill     = "Modularity"
-)
+- `forceatlas2`, `fr`, `fr1`, `fr2`, `kk`, `stress`
+- `nicely`, `nicely1`, `lgl`
 
-p
-```
+**Geometric and random layouts (19)**
 
+- `gephi`, `pack`, `grid`, `circle`, `circle_outline`
+- `diamond`, `diamond_outline`, `heart_centered`, `petal`, `petal2`
+- `square`, `square2`, `square_outline`, `rectangle`, `rectangle_outline`
+- `star`, `star_concentric`, `rightiso_layers`, `randomly`
 
-### Nicely layout
+**Modules, trees and rings (6)**
 
-```{r fig.align='center', fig.width=8, fig.height=8}
-# "nicely": igraph's auto-pick layout — chooses a reasonable algorithm based on
-# graph size and structure. Safe default when you don't want to pick yourself.
-p <- ggNetView(
-  graph_obj     = graph_obj,
-  layout        = "nicely",
-  center        = F,
-  shrink        = 0.8,
-  layout_module = "adjacent",
-  group_by      = "Modularity",
-  node_fill     = "Modularity"
-)
+- `WGCNA` and `circlepack` pack modules into separate disks. `circlepack` keeps its own vertex positions. Use `layout_module = "order"` with `WGCNA` and `multirings`.
+- `multirings` places modules on rings. `dendrogram` expects a tree. GO trees can use `type` when `Modularity` is absent.
+- `consensus_module_gephi`, `consensus_module_equal_gephi`
 
-p
-```
+**Two to five groups (11)**
 
+Use `layout_module = "order"` with the required number of groups in `Modularity`. [Filter to the desired modules](#sub-graph-layout) first.
 
+- `bipartite_layout`, `bipartite_gephi_layout`
+- `tripartite_layout`, `tripartite_gephi_layout`, `tripartite_equal_gephi_layout`
+- `quadripartite_gephi_layout`, `quadripartite_equal_gephi_layout`
+- `cross_quadripartite_gephi_layout`, `cross_quadripartite_equal_gephi_layout`
+- `pentapartite_gephi_layout`, `pentapartite_equal_gephi_layout`
 
-### Petal layout
+**Modules around a circle (20)**
 
-```{r fig.align='center', fig.width=8, fig.height=8}
-# "petal": each module is laid out as a circular petal radiating from the
-# global centre. Visually emphasises modular structure.
-p <- ggNetView(
-  graph_obj     = graph_obj,
-  layout        = "petal",
-  center        = F,
-  shrink        = 0.8,
-  layout_module = "adjacent",
-  group_by      = "Modularity",
-  node_fill     = "Modularity"
-)
+Each pair gives a shape and its equal-sized variant. Keep the `_layout` suffix when copying a name.
 
-p
-```
-
-
-### Circle layout
-
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-# "circle": all nodes placed on a single ring. Useful for small networks or for
-# emphasising edges over node positions.
-p <- ggNetView(
-  graph_obj     = graph_obj,
-  layout        = "circle",
-  center        = F,
-  shrink        = 0.8,
-  layout_module = "adjacent",
-  group_by      = "Modularity",
-  node_fill     = "Modularity"
-)
-
-p
-```
-
-
-
-
-### Diamond outline layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-# "diamond_outline": diamond layout but nodes pushed toward the module border —
-# hollow-looking modules, easier to read edge connections inside each module.
-p <- ggNetView(
-  graph_obj     = graph_obj,
-  layout        = "diamond_outline",
-  center        = F,
-  shrink        = 0.8,
-  layout_module = "adjacent",
-  group_by      = "Modularity",
-  node_fill     = "Modularity"
-)
-
-p
-```
-
-### Grid layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-# "grid": nodes snapped to a regular rectangular grid.
-# Edges may cross a lot, but useful for systematic comparison plots.
-p <- ggNetView(
-  graph_obj     = graph_obj,
-  layout        = "grid",
-  center        = F,
-  shrink        = 0.8,
-  layout_module = "adjacent",
-  group_by      = "Modularity",
-  node_fill     = "Modularity"
-)
-
-p
-```
-
-### Heart_centered layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-# "heart_centered": stylised heart-shaped frame with nodes pulled toward the
-# centre. Mostly cosmetic — handy for talks / decorative figures.
-p <- ggNetView(
-  graph_obj     = graph_obj,
-  layout        = "heart_centered",
-  center        = F,
-  shrink        = 0.8,
-  layout_module = "adjacent",
-  group_by      = "Modularity",
-  node_fill     = "Modularity"
-)
-
-p
-```
-
-
-### Lgl layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-# "lgl" (Large Graph Layout): force-directed layout designed for large graphs;
-# spreads nodes radially around dense cores. Scales better than FR/KK.
-p <- ggNetView(
-  graph_obj     = graph_obj,
-  layout        = "lgl",
-  center        = F,
-  shrink        = 0.8,
-  layout_module = "adjacent",
-  group_by      = "Modularity",
-  node_fill     = "Modularity"
-)
-
-p
-```
-
-### Randomly layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-# "randomly": nodes placed at uniformly random positions inside the canvas.
-# Baseline / sanity-check layout — not informative on its own.
-p <- ggNetView(
-  graph_obj     = graph_obj,
-  layout        = "randomly",
-  center        = F,
-  shrink        = 0.8,
-  layout_module = "adjacent",
-  group_by      = "Modularity",
-  node_fill     = "Modularity"
-)
-
-p
-```
-
-
-### Rectangle layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-# "rectangle": nodes laid out along a rectangular frame.
-# Good when you want to free up the centre for annotations / edge bundles.
-p <- ggNetView(
-  graph_obj     = graph_obj,
-  layout        = "rectangle",
-  center        = F,
-  shrink        = 0.8,
-  layout_module = "adjacent",
-  group_by      = "Modularity",
-  node_fill     = "Modularity"
-)
-
-p
-```
-
-
-### Square layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-# "square": like rectangle but constrained to a square aspect ratio.
-p <- ggNetView(
-  graph_obj     = graph_obj,
-  layout        = "square",
-  center        = F,
-  shrink        = 0.8,
-  layout_module = "adjacent",
-  group_by      = "Modularity",
-  node_fill     = "Modularity"
-)
-
-p
-```
-
-
-
-### Star layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-# "star": one central node + others arranged as rays radiating outward.
-# Best when there is a clear hub node; less useful for community-rich graphs.
-p <- ggNetView(
-  graph_obj     = graph_obj,
-  layout        = "star",
-  center        = F,
-  shrink        = 0.8,
-  layout_module = "adjacent",
-  group_by      = "Modularity",
-  node_fill     = "Modularity"
-)
-
-p
-```
-
-
-### Star_concentric layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-# "star_concentric": star layout with multiple concentric rings — nodes ranked
-# by some centrality measure end up closer to the centre.
-p <- ggNetView(
-  graph_obj     = graph_obj,
-  layout        = "star_concentric",
-  center        = F,
-  shrink        = 0.8,
-  layout_module = "adjacent",
-  group_by      = "Modularity",
-  node_fill     = "Modularity"
-)
-
-p
-```
-
-
-### Stress layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-# "stress": stress-majorisation layout (from graphlayouts). Generally produces
-# the cleanest "FR/KK-like" results and is reproducible across runs — a strong
-# default for publication figures.
-p <- ggNetView(
-  graph_obj     = graph_obj,
-  layout        = "stress",
-  center        = F,
-  shrink        = 0.8,
-  layout_module = "adjacent",
-  group_by      = "Modularity",
-  node_fill     = "Modularity"
-)
-
-p
-```
-
-
-
-### circular_modules_gephi_layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p_modules_gephi <- ggNetView(
-  graph_obj = graph_obj,
-  layout = "circular_modules_gephi_layout",
-  center = F,
-  shrink = 0.9,
-  node_size_range = c(1, 5),
-  layout_module = "order",
-  group_by = "Modularity",
-  node_fill = "Modularity",
-  anchor_dist = 60,
-  edge_color = "corr_direction",
-  r = 1
-)
-
-p_modules_gephi
-```
-
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p_modules_equal_gephi <- ggNetView(
-  graph_obj = graph_obj,
-  layout = "circular_modules_equal_gephi_layout",
-  center = F,
-  shrink = 0.9,
-  node_size_range = c(1, 5),
-  layout_module = "order",
-  group_by = "Modularity",
-  node_fill = "Modularity",
-  anchor_dist = 60,
-  edge_color = "corr_direction",
-  r = 1
-)
-
-p_modules_equal_gephi
-```
-
-
-### consensus_module_gephi
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p_consensus_module <- ggNetView(
-  graph_obj = graph_obj,
-  layout = "consensus_module_gephi",
-  center = F,
-  r = 2,
-  node_add = 7,
-  anchor_dist = 50,
-  node_size_range = c(1,3),
-  layout_module = "order"
-)
-
-p_consensus_module
-
-
-p_consensus_module2 <- ggNetView(
-  graph_obj = graph_obj,
-  layout = "consensus_module_gephi",
-  center = F,
-  r = 2,
-  node_add = 7,
-  anchor_dist = 50,
-  node_size_range = c(1,3),
-  module_outline = T,
-  module_outline_expand = 1.3,
-  module_label = T,
-  layout_module = "order"
-)
-
-p_consensus_module2
-```
-
-
-### consensus_module_equal_gephi
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p_consensus_module3 <- ggNetView(
-  graph_obj = graph_obj,
-  layout = "consensus_module_equal_gephi",
-  center = F,
-  r = 2,
-  node_add = 7,
-  anchor_dist = 50,
-  node_size_range = c(1,3),
-  layout_module = "order"
-)
-
-p_consensus_module3
-
-
-
-p_consensus_module4 <- ggNetView(
-  graph_obj = graph_obj,
-  layout = "consensus_module_equal_gephi",
-  node_fill = "Phylum",
-  center = F,
-  r = 2,
-  node_add = 7,
-  anchor_dist = 50,
-  node_size_range = c(1,3),
-  layout_module = "order"
-)
-
-p_consensus_module4
-
-
-
-p_consensus_module5 <- ggNetView(
-  graph_obj = graph_obj,
-  layout = "consensus_module_equal_gephi",
-  node_fill = "Phylum",
-  center = F,
-  r = 2,
-  node_add = 7,
-  anchor_dist = 50,
-  node_size_range = c(1,3),
-  module_outline = T,
-  module_outline_expand = 1.3,
-  module_label = T,
-  layout_module = "order"
-)
-
-p_consensus_module5
-```
-
-## Sub graph layout
-
-
-### bipartite network
-
-```{r}
-# Extract the subgraph corresponding to module "1" and "7".
-# Internally, get_subgraph():
-#   1) splits all nodes by the `Modularity` attribute,
-#   2) builds one subgraph per module and stores them in `sub_graph_all`,
-#   3) if `select_module` is provided, also returns `sub_graph_select`
-#      (the graph filtered to those modules via tidygraph::filter),
-#   4) returns `stat_module`: a table of node counts per module across the full graph.
-graph_sub <- get_subgraph(graph_obj = graph_obj,
-                          select_module = c("1", "7")
-                          )
-
-graph_sub$sub_graph_select
-```
-
-
-#### bipartite_layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p1 <- ggNetView(
-  graph_obj = graph_sub$sub_graph_select,
-  layout = "bipartite_layout",
-  layout_module = "order",
-  center = F,
-  scale = T
-)
-
-p1
-```
-
-
-#### bipartite_gephi_layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p2 <- ggNetView(
-  graph_obj = graph_sub$sub_graph_select,
-  layout = "bipartite_gephi_layout",
-  layout_module = "order",
-  node_add = 12,
-  anchor_dist = 8,
-  node_size_range = c(1, 5),
-  center = F,
-  scale = F
-)
-
-p2
-```
-
-### tripartite network
-
-```{r}
-graph_sub <- get_subgraph(graph_obj = graph_obj,
-                          select_module = c("1", "7", "6")
-                          )
-
-graph_sub$sub_graph_select
-```
-
-
-#### tripartite_layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p3 <- ggNetView(
-  graph_obj = graph_sub$sub_graph_select,
-  layout = "tripartite_gephi_layout",
-  layout_module = "order",
-  node_add = 20,
-  r = 10,
-  node_size_range = c(1, 5),
-  anchor_dist = 75,
-  center = F,
-  scale = F
-)
-
-p3
-```
-
-
-#### tripartite_gephi_layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p4 <- ggNetView(
-  graph_obj = graph_sub$sub_graph_select,
-  layout = "tripartite_equal_gephi_layout",
-  layout_module = "order",
-  node_add = 20,
-  r = 10,
-  node_size_range = c(1, 5),
-  anchor_dist = 100,
-  center = F,
-  scale = F
-)
-
-p4
-```
-
-### quadripartite network
-
-```{r}
-graph_sub <- get_subgraph(graph_obj = graph_obj,
-                          select_module = c("1", "7", "6", "9")
-                          )
-
-graph_sub$sub_graph_select
-```
-
-#### quadripartite_layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p5 <- ggNetView(
-  graph_obj = graph_sub$sub_graph_select,
-  layout = "quadripartite_gephi_layout",
-  layout_module = "order",
-  node_add = 15,
-  anchor_dist = 8,
-  r = 1,
-  node_size_range = c(1, 5),
-  center = F,
-  scale = F
-)
-
-p5
-```
-
-
-#### quadripartite_gephi_layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p6 <- ggNetView(
-  graph_obj = graph_sub$sub_graph_select,
-  layout = "quadripartite_equal_gephi_layout",
-  layout_module = "order",
-  node_add = 15,
-  anchor_dist = 8,
-  r = 1,
-  node_size_range = c(1, 5),
-  center = F,
-  scale = F
-)
-
-p6
-```
-
-
-
-### pentapartite network
-
-```{r}
-graph_sub <- get_subgraph(graph_obj = graph_obj,
-                          select_module = c("1", "7", "6", "9", "4")
-                          )
-
-graph_sub$sub_graph_select
-```
-
-
-#### pentapartite_layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p7 <- ggNetView(
-  graph_obj = graph_sub$sub_graph_select,
-  layout = "pentapartite_gephi_layout",
-  layout_module = "order",
-  node_add = 14,
-  anchor_dist = 12,
-  r = 1,
-  node_size_range = c(1, 5),
-  center = F,
-  scale = F
-)
-
-p7
-```
-
-
-#### pentapartite_gephi_layout
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p8 <- ggNetView(
-  graph_obj = graph_sub$sub_graph_select,
-  layout = "pentapartite_equal_gephi_layout",
-  layout_module = "order",
-  node_add = 14,
-  anchor_dist = 15,
-  r = 1,
-  node_size_range = c(1, 5),
-  center = F,
-  scale = F
-)
-
-p8
-```
-
-
-### circular network
-
-```{r}
-graph_sub <- get_subgraph(graph_obj = graph_obj,
-                          select_module = c("1", "7", "6", "9", "4", "2")
-                          )
-
-graph_sub$sub_graph_select
-```
-
-
-#### circular_modules_gephi_layout (six group)
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p9 <- ggNetView(
-  graph_obj = graph_sub$sub_graph_select,
-  layout = "circular_modules_gephi_layout",
-  layout_module = "order",
-  node_add = 14,
-  anchor_dist = 15,
-  r = 1,
-  node_size_range = c(1, 5),
-  center = F,
-  scale = F
-)
-
-p9
-```
-#### circular_modules_equal_gephi_layout  (six group)
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p10 <- ggNetView(
-  graph_obj = graph_sub$sub_graph_select,
-  layout = "circular_modules_equal_gephi_layout",
-  layout_module = "order",
-  node_add = 14,
-  anchor_dist = 15,
-  r = 1,
-  node_size_range = c(1, 5),
-  center = F,
-  scale = F
-)
-
-p10
-```
-
-
-```{r}
-graph_sub <- get_subgraph(graph_obj = graph_obj,
-                          select_module = c("1", "7", "6", "9", "4", "2", "11")
-                          )
-
-graph_sub$sub_graph_select
-```
-
-#### circular_modules_gephi_layout  (seven group)
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p10 <- ggNetView(
-  graph_obj = graph_sub$sub_graph_select,
-  layout = "circular_modules_gephi_layout",
-  layout_module = "order",
-  node_add = 14,
-  anchor_dist = 15,
-  r = 1,
-  node_size_range = c(1, 5),
-  center = F,
-  scale = F
-)
-
-p10
-```
-
-#### circular_modules_equal_gephi_layout (seven group)
-
-```{r fig.align='center', fig.width=8, fig.height=8}
-p11 <- ggNetView(
-  graph_obj = graph_sub$sub_graph_select,
-  layout = "circular_modules_equal_gephi_layout",
-  layout_module = "order",
-  node_add = 14,
-  anchor_dist = 15,
-  r = 1,
-  node_size_range = c(1, 5),
-  center = F,
-  scale = F
-)
-
-p11
-```
+- `circular_modules_gephi_layout`, `circular_modules_equal_gephi_layout`
+- `circular_modules_grid_layout`, `circular_modules_equal_grid_layout`
+- `circular_modules_diamond_layout`, `circular_modules_equal_diamond_layout`
+- `circular_modules_heart_centered_layout`, `circular_modules_equal_heart_centered_layout`
+- `circular_modules_petal_layout`, `circular_modules_equal_petal_layout`
+- `circular_modules_petal2_layout`, `circular_modules_equal_petal2_layout`
+- `circular_modules_square_layout`, `circular_modules_equal_square_layout`
+- `circular_modules_square2_layout`, `circular_modules_equal_square2_layout`
+- `circular_modules_star_layout`, `circular_modules_equal_star_layout`
+- `circular_modules_star_concentric_layout`, `circular_modules_equal_star_concentric_layout`

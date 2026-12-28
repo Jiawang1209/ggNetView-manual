@@ -4,21 +4,21 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Chapter 10 Network &amp; Environment | ggNetView manual documentation</title>
+<title>Chapter 10 Network &amp; Environment | ggNetView user manual</title>
 <meta name="author" content="Yue Liu">
 <meta name="description" content="Load R Package library(tidyverse)  # data manipulation / piping utilities library(ggNetView)  # graph builders + info-extraction helpers Example data # Built-in example datasets shipped with...">
 <meta name="generator" content="bookdown 0.47 with bs4_book()">
-<meta property="og:title" content="Chapter 10 Network &amp; Environment | ggNetView manual documentation">
+<meta property="og:title" content="Chapter 10 Network &amp; Environment | ggNetView user manual">
 <meta property="og:type" content="book">
 <meta property="og:description" content="Load R Package library(tidyverse)  # data manipulation / piping utilities library(ggNetView)  # graph builders + info-extraction helpers Example data # Built-in example datasets shipped with...">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Chapter 10 Network &amp; Environment | ggNetView manual documentation">
+<meta name="twitter:title" content="Chapter 10 Network &amp; Environment | ggNetView user manual">
 <meta name="twitter:description" content="Load R Package library(tidyverse)  # data manipulation / piping utilities library(ggNetView)  # graph builders + info-extraction helpers Example data # Built-in example datasets shipped with...">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
 <script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
-    
+
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
 <link rel="stylesheet" href="style.css">
@@ -31,7 +31,7 @@
 
     <div class="d-flex align-items-start justify-content-between">
       <h1>
-        <a href="index.html" title="">ggNetView manual documentation</a>
+        <a href="index.html" title="">ggNetView user manual</a>
       </h1>
       <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
     </div>
@@ -43,7 +43,7 @@
 
       <nav aria-label="Table of contents"><h2>Table of contents</h2>
         <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html"><span class="header-section-number">1</span> ggNetView manual documentation</a></li>
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Getting started with ggNetView</a></li>
 <li><a class="" href="build-graph-object.html"><span class="header-section-number">2</span> Build graph object</a></li>
 <li><a class="" href="random-matrix-theory-rmtbased-random-network.html"><span class="header-section-number">3</span> Random Matrix Theory (RMT)–based random network</a></li>
 <li><a class="" href="get-network-information.html"><span class="header-section-number">4</span> Get network information</a></li>
@@ -58,7 +58,7 @@
 </ul>
 
         <div class="book-extra">
-          <p><a id="book-repo" href="https://github.com/Jiawang1209/ggNetView">View book source <i class="fab fa-github"></i></a></p>
+          <p><a id="book-repo" href="https://github.com/Jiawang1209/ggNetView-manual">View book source <i class="fab fa-github"></i></a></p>
         </div>
       </nav>
 </div>
@@ -69,24 +69,65 @@
 <blockquote>
 <p>Load R Package</p>
 </blockquote>
-<div class="sourceCode" id="cb596"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb320"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span>   <span class="co"># data manipulation / piping utilities</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span>   <span class="co"># graph builders + info-extraction helpers</span></span></code></pre></div>
 <blockquote>
 <p>Example data</p>
 </blockquote>
-<div class="sourceCode" id="cb597"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb321"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Built-in example datasets shipped with ggNetView:</span></span>
 <span><span class="co">#   `Envdf_4st` - environmental table (samples x env variables)</span></span>
 <span><span class="co">#   `Spedf`     - species/feature table (samples x species)</span></span>
 <span><span class="co"># Row order MUST match between the two tables.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"Envdf_4st"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"Spedf"</span><span class="op">)</span></span></code></pre></div>
-<div id="network-environment-one-core-with-4-envrionment-matrix" class="section level2" number="10.1">
+<div id="module-heatmap" class="section level2" number="10.1">
 <h2>
-<span class="header-section-number">10.1</span> Network Environment (one core with 4 Envrionment matrix)<a class="anchor" aria-label="anchor" href="#network-environment-one-core-with-4-envrionment-matrix"><i class="fas fa-link"></i></a>
+<span class="header-section-number">10.1</span> Module associations with the environment<a class="anchor" aria-label="anchor" href="#module-heatmap"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb598"><pre class="downlit sourceCode r">
+<p>Use <code><a href="https://jiawang1209.github.io/ggNetView/reference/ggnetview_modularity_heatmaps.html">ggnetview_modularity_heatmaps()</a></code> when the center represents modules of a network. Here the first principal component of each module’s abundance data is correlated with environmental variables measured on the same samples. The sample IDs in the rows of <code>env</code> must match the columns of <code>otu_mat</code>.</p>
+<div class="sourceCode" id="cb322"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_rare_relative"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"Envdf_4st_2"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"tax_tab"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://generics.r-lib.org/reference/setops.html">setequal</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">Envdf_4st_2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">otu_rare_relative</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">env_graph</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_mat.html">build_graph_from_mat</a></span><span class="op">(</span></span>
+<span>  <span class="va">otu_rare_relative</span>, method <span class="op">=</span> <span class="st">"WGCNA"</span>, proc <span class="op">=</span> <span class="st">"BH"</span>,</span>
+<span>  r.threshold <span class="op">=</span> <span class="fl">0.75</span>, p.threshold <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>  node_annotation <span class="op">=</span> <span class="va">tax_tab</span>, seed <span class="op">=</span> <span class="fl">1115</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">assoc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggnetview_modularity_heatmaps.html">ggnetview_modularity_heatmaps</a></span><span class="op">(</span></span>
+<span>  graph_obj <span class="op">=</span> <span class="va">env_graph</span>, env <span class="op">=</span> <span class="va">Envdf_4st_2</span>,</span>
+<span>  otu_mat <span class="op">=</span> <span class="va">otu_rare_relative</span>,</span>
+<span>  env_select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Env01 <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">14</span>, Env02 <span class="op">=</span> <span class="fl">15</span><span class="op">:</span><span class="fl">28</span>,</span>
+<span>                    Env03 <span class="op">=</span> <span class="fl">29</span><span class="op">:</span><span class="fl">42</span>, Env04 <span class="op">=</span> <span class="fl">43</span><span class="op">:</span><span class="fl">56</span><span class="op">)</span>,</span>
+<span>  module_index <span class="op">=</span> <span class="st">"eigengene"</span>, relation_method <span class="op">=</span> <span class="st">"correlation"</span>,</span>
+<span>  drop_nonsig <span class="op">=</span> <span class="cn">TRUE</span>, r <span class="op">=</span> <span class="fl">35</span>, distance <span class="op">=</span> <span class="fl">5</span>,</span>
+<span>  HeatmapLabelOrient <span class="op">=</span> <span class="fl">45</span>, HeatmapLabelSize <span class="op">=</span> <span class="fl">4</span>, HeatmapScale <span class="op">=</span> <span class="fl">1.5</span>,</span>
+<span>  layout <span class="op">=</span> <span class="st">"gephi"</span>, layout_module <span class="op">=</span> <span class="st">"adjacent"</span>,</span>
+<span>  module_strength <span class="op">=</span> <span class="fl">0.5</span>, shrink <span class="op">=</span> <span class="fl">0.65</span>,</span>
+<span>  node_jitter <span class="op">=</span> <span class="cn">TRUE</span>, node_jitter_sd <span class="op">=</span> <span class="fl">0.1</span>,</span>
+<span>  node_size <span class="op">=</span> <span class="fl">2</span>, node_stroke <span class="op">=</span> <span class="fl">0.25</span>,</span>
+<span>  module_outline <span class="op">=</span> <span class="cn">TRUE</span>, module_outline_method <span class="op">=</span> <span class="st">"mascarade"</span>,</span>
+<span>  module_outline_expand <span class="op">=</span> <span class="fl">1</span>, module_outline_width <span class="op">=</span> <span class="fl">0.65</span>,</span>
+<span>  network_outline <span class="op">=</span> <span class="cn">FALSE</span>, module_label <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">assoc</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/module-environment-plot-1.png" alt="Four environmental heatmaps surround a microbial network with joint module outlines." width="100%"></div>
+<p><code>module_strength</code> brings members of each module closer and <code>"mascarade"</code> estimates the boundaries together. With <code>prevent_overlap = TRUE</code> the central network uses its share of the panel and links follow the adjusted centroids. For an edge-driven center use <code>layout = "forceatlas2"</code> and remove <code>layout_module</code>. These choices affect the drawing. The table at <code>assoc[[3]]</code> retains results before link filtering.</p>
+<div class="sourceCode" id="cb323"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">assoc</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##   ID Type Correlation    Pvalue p_signif spec_block env_block      method
+## 1  1  N_1  0.22374473 0.3721191             Modules     Env01 correlation
+## 2  1  P_1 -0.03501062 0.8903074             Modules     Env01 correlation
+## 3  1  K_1  0.10669128 0.6734904             Modules     Env01 correlation</code></pre>
+</div>
+<div id="one-central-group-and-four-environmental-tables" class="section level2" number="10.2">
+<h2>
+<span class="header-section-number">10.2</span> One central group and four environmental tables<a class="anchor" aria-label="anchor" href="#one-central-group-and-four-environmental-tables"><i class="fas fa-link"></i></a>
+</h2>
+<div class="sourceCode" id="cb325"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Plot: 1 central species block + 4 environmental heatmap quadrants ----</span></span>
 <span><span class="co"># `relation_method = "correlation"` means spec-env links are based on</span></span>
 <span><span class="co"># correlations (psych::corr.test) rather than community distance / mantel.</span></span>
@@ -118,40 +159,33 @@
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## The max module in network is 2 we use the 2  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb600"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb327"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">out1</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "list"</code></pre>
-<div class="sourceCode" id="cb602"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb329"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">out1</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 3</code></pre>
-<div class="sourceCode" id="cb604"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb331"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out1</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>   <span class="co"># gglink_heatmaps() returns a list of ggplot variants; [[1]] = the default view</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-124-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb605"><pre class="downlit sourceCode r">
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-76-1.png" alt="" width="1440" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb332"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out1</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span>   <span class="co"># the 2nd ggplot variant (different style — legend / annotation layer)</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-124-2.png" alt="" width="768" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb606"><pre class="downlit sourceCode r">
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-76-2.png" alt="" width="1440" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb333"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">out1</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
-<pre><code>##         ID Type  Correlation     Pvalue p_signif spec_block env_block
-## 1 Callvulg  N_1  0.194775914 0.36174639              Spec01     Env01
-## 2 Callvulg  P_1 -0.089825004 0.67638229              Spec01     Env01
-## 3 Callvulg  K_1  0.508915172 0.01109495        *     Spec01     Env01
-## 4 Callvulg Ca_1  0.004323521 0.98400337              Spec01     Env01
-## 5 Callvulg Mg_1  0.114475972 0.59428736              Spec01     Env01
-## 6 Callvulg  S_1  0.401157542 0.05203489              Spec01     Env01
-##        method
-## 1 correlation
-## 2 correlation
-## 3 correlation
-## 4 correlation
-## 5 correlation
-## 6 correlation</code></pre>
+<pre><code>##         ID Type  Correlation     Pvalue p_signif spec_block env_block      method
+## 1 Callvulg  N_1  0.194775914 0.36174639              Spec01     Env01 correlation
+## 2 Callvulg  P_1 -0.089825004 0.67638229              Spec01     Env01 correlation
+## 3 Callvulg  K_1  0.508915172 0.01109495        *     Spec01     Env01 correlation
+## 4 Callvulg Ca_1  0.004323521 0.98400337              Spec01     Env01 correlation
+## 5 Callvulg Mg_1  0.114475972 0.59428736              Spec01     Env01 correlation
+## 6 Callvulg  S_1  0.401157542 0.05203489              Spec01     Env01 correlation</code></pre>
 </div>
-<div id="network-environment-one-core-with-3-environment-matrix" class="section level2" number="10.2">
+<div id="network-environment-one-core-with-3-environment-matrix" class="section level2" number="10.3">
 <h2>
-<span class="header-section-number">10.2</span> Network Environment (one core with 3 Environment matrix)<a class="anchor" aria-label="anchor" href="#network-environment-one-core-with-3-environment-matrix"><i class="fas fa-link"></i></a>
+<span class="header-section-number">10.3</span> Network Environment (one core with 3 Environment matrix)<a class="anchor" aria-label="anchor" href="#network-environment-one-core-with-3-environment-matrix"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb608"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb335"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Plot: 1 central species block + 3 environmental heatmap quadrants ----</span></span>
 <span><span class="co"># Like the 4-quadrant version, but with Env02 dropped and custom styling:</span></span>
 <span><span class="co">#   - drop_nonsig = TRUE     : hide non-significant spec-env links</span></span>
@@ -189,34 +223,27 @@
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## The max module in network is 2 we use the 2  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb610"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb337"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>   <span class="co"># default view (1st ggplot variant from the returned list)</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-125-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb611"><pre class="downlit sourceCode r">
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-77-1.png" alt="" width="1440" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb338"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>   <span class="co"># NOTE: duplicate of the line above — same plot; can be removed</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-125-2.png" alt="" width="768" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb612"><pre class="downlit sourceCode r">
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-77-2.png" alt="" width="1440" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb339"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">out2</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>   <span class="co"># the 3rd ggplot variant (different style/annotation)</span></span></code></pre></div>
-<pre><code>##         ID Type  Correlation     Pvalue p_signif spec_block env_block
-## 1 Callvulg  N_1  0.194775914 0.36174639              Spec01     Env01
-## 2 Callvulg  P_1 -0.089825004 0.67638229              Spec01     Env01
-## 3 Callvulg  K_1  0.508915172 0.01109495        *     Spec01     Env01
-## 4 Callvulg Ca_1  0.004323521 0.98400337              Spec01     Env01
-## 5 Callvulg Mg_1  0.114475972 0.59428736              Spec01     Env01
-## 6 Callvulg  S_1  0.401157542 0.05203489              Spec01     Env01
-##        method
-## 1 correlation
-## 2 correlation
-## 3 correlation
-## 4 correlation
-## 5 correlation
-## 6 correlation</code></pre>
+<pre><code>##         ID Type  Correlation     Pvalue p_signif spec_block env_block      method
+## 1 Callvulg  N_1  0.194775914 0.36174639              Spec01     Env01 correlation
+## 2 Callvulg  P_1 -0.089825004 0.67638229              Spec01     Env01 correlation
+## 3 Callvulg  K_1  0.508915172 0.01109495        *     Spec01     Env01 correlation
+## 4 Callvulg Ca_1  0.004323521 0.98400337              Spec01     Env01 correlation
+## 5 Callvulg Mg_1  0.114475972 0.59428736              Spec01     Env01 correlation
+## 6 Callvulg  S_1  0.401157542 0.05203489              Spec01     Env01 correlation</code></pre>
 </div>
-<div id="network-environment-one-core-with-4-envrionment-matrix-1" class="section level2" number="10.3">
+<div id="adjust-the-four-heatmaps" class="section level2" number="10.4">
 <h2>
-<span class="header-section-number">10.3</span> Network Environment (one core with 4 Envrionment matrix)<a class="anchor" aria-label="anchor" href="#network-environment-one-core-with-4-envrionment-matrix-1"><i class="fas fa-link"></i></a>
+<span class="header-section-number">10.4</span> Adjust the four heatmaps<a class="anchor" aria-label="anchor" href="#adjust-the-four-heatmaps"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb614"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb341"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Plot: 1 central species block + 4 environmental heatmap quadrants ----</span></span>
 <span><span class="co"># `gglink_heatmaps()` puts a central species network in the middle, surrounds</span></span>
 <span><span class="co"># it with one env-env heatmap per "quadrant", and draws spec-env correlation</span></span>
@@ -265,15 +292,15 @@
 <span>  CorePointFill      <span class="op">=</span> <span class="st">"#e7298a"</span>         <span class="co"># fill colour of the central species nodes</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## The max module in network is 3 we use the 3  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb616"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb343"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p0</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>   <span class="co"># gglink_heatmaps() returns a list of ggplot variants; [[1]] = the default view</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-126-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-78-1.png" alt="" width="1440" style="display: block; margin: auto;"></div>
 </div>
-<div id="network-environment-two-core" class="section level2" number="10.4">
+<div id="network-environment-two-core" class="section level2" number="10.5">
 <h2>
-<span class="header-section-number">10.4</span> Network Environment (two core)<a class="anchor" aria-label="anchor" href="#network-environment-two-core"><i class="fas fa-link"></i></a>
+<span class="header-section-number">10.5</span> Network Environment (two core)<a class="anchor" aria-label="anchor" href="#network-environment-two-core"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb617"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb344"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Plot: 2 central species blocks, each with its own layout shape ----</span></span>
 <span><span class="co"># `spec_select` now has 2 entries -&gt; 2 central networks placed on the anchor frame.</span></span>
 <span><span class="co"># `spec_layout` gives one shape per block: first block circular outline, second square.</span></span>
@@ -323,15 +350,15 @@
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>## The max module in network is 3 we use the 3  modules for next analysis
 ## The max module in network is 3 we use the 3  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb619"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb346"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span>   <span class="co"># take the 2nd element from the return list (different ggplot variant)</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-127-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-79-1.png" alt="" width="1440" style="display: block; margin: auto;"></div>
 </div>
-<div id="network-environment-three-core" class="section level2" number="10.5">
+<div id="network-environment-three-core" class="section level2" number="10.6">
 <h2>
-<span class="header-section-number">10.5</span> Network Environment (three core)<a class="anchor" aria-label="anchor" href="#network-environment-three-core"><i class="fas fa-link"></i></a>
+<span class="header-section-number">10.6</span> Network Environment (three core)<a class="anchor" aria-label="anchor" href="#network-environment-three-core"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb620"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb347"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Plot 2: THREE central species blocks + restricted spec-env comparisons ----</span></span>
 <span><span class="co"># - 3 spec blocks, each with a different layout shape.</span></span>
 <span><span class="co"># - `comparisons_groups` restricts which (env_block, spec_block) pairs get linked</span></span>
@@ -391,137 +418,53 @@
 <pre><code>## The max module in network is 3 we use the 3  modules for next analysis
 ## The max module in network is 3 we use the 3  modules for next analysis</code></pre>
 <pre><code>## The max module in network is 2 we use the 2  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb623"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb350"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-128-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-80-1.png" alt="" width="1440" style="display: block; margin: auto;"></div>
 </div>
-<div id="mantel-test-and-drop_nonsig-t" class="section level2" number="10.6">
+<div id="column-mantel" class="section level2" number="10.7">
 <h2>
-<span class="header-section-number">10.6</span> Mantel test and drop_nonsig = T<a class="anchor" aria-label="anchor" href="#mantel-test-and-drop_nonsig-t"><i class="fas fa-link"></i></a>
+<span class="header-section-number">10.7</span> Mantel tests for individual columns<a class="anchor" aria-label="anchor" href="#column-mantel"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb624"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/gglink_heatmaps.html">gglink_heatmaps</a></span><span class="op">(</span></span>
-<span>  <span class="co"># ---- Data input ----</span></span>
-<span>  env  <span class="op">=</span> <span class="va">Envdf_4st</span>,                          <span class="co"># environmental data frame: one column per env variable</span></span>
-<span>  spec <span class="op">=</span> <span class="va">Spedf</span>,                              <span class="co"># species data frame: one column per species / taxonomic unit</span></span>
-<span></span>
-<span>  <span class="co"># ---- Spec blocks (central networks) ----</span></span>
-<span>  <span class="co"># Each list element defines one central species network (column indices into `spec`).</span></span>
-<span>  <span class="co"># The block names (Spec01, Spec02 ...) are used later to match `comparisons_groups`.</span></span>
-<span>  <span class="co"># NOTE: spec_collapse = TRUE is enabled below, so these 10 blocks are NOT drawn as</span></span>
-<span>  <span class="co">#       networks — each one is collapsed into a single labelled point bearing the block name.</span></span>
-<span>  spec_select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Spec01 <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">15</span>,</span>
-<span>                     Spec02 <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">15</span>,</span>
-<span>                     Spec03 <span class="op">=</span> <span class="fl">16</span><span class="op">:</span><span class="fl">20</span>,</span>
-<span>                     Spec04 <span class="op">=</span> <span class="fl">16</span><span class="op">:</span><span class="fl">20</span>,</span>
-<span>                     Spec05 <span class="op">=</span> <span class="fl">16</span><span class="op">:</span><span class="fl">20</span>,</span>
-<span>                     Spec06 <span class="op">=</span> <span class="fl">16</span><span class="op">:</span><span class="fl">20</span>,</span>
-<span>                     Spec07 <span class="op">=</span> <span class="fl">5</span><span class="op">:</span><span class="fl">20</span>,</span>
-<span>                     Spec08 <span class="op">=</span> <span class="fl">21</span><span class="op">:</span><span class="fl">25</span>,</span>
-<span>                     Spec09 <span class="op">=</span> <span class="fl">26</span><span class="op">:</span><span class="fl">35</span>,</span>
-<span>                     Spec10 <span class="op">=</span> <span class="fl">36</span><span class="op">:</span><span class="fl">44</span></span>
+<p>Use <code>spec_collapse = TRUE</code> to represent each species block by a single point. With <code>mantel_kind = "col_vs_col"</code>, each link still describes one species column and one environmental column. Links from the same block share their starting point. The example deliberately reuses columns in different blocks to show how the labels work.</p>
+<div class="sourceCode" id="cb351"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">env_settings</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>  env <span class="op">=</span> <span class="va">Envdf_4st</span>, spec <span class="op">=</span> <span class="va">Spedf</span>,</span>
+<span>  env_select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Env01 <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">14</span>, Env02 <span class="op">=</span> <span class="fl">15</span><span class="op">:</span><span class="fl">28</span>, Env03 <span class="op">=</span> <span class="fl">29</span><span class="op">:</span><span class="fl">42</span>, Env04 <span class="op">=</span> <span class="fl">43</span><span class="op">:</span><span class="fl">56</span><span class="op">)</span>,</span>
+<span>  orientation <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"top_right"</span>, <span class="st">"bottom_right"</span>, <span class="st">"top_left"</span>, <span class="st">"bottom_left"</span><span class="op">)</span>,</span>
+<span>  cor.method <span class="op">=</span> <span class="st">"pearson"</span>, cor.use <span class="op">=</span> <span class="st">"pairwise"</span>, drop_nonsig <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  scale_networks <span class="op">=</span> <span class="cn">FALSE</span>, HeatmapLabelSize <span class="op">=</span> <span class="fl">4</span>, HeatmapSigSize <span class="op">=</span> <span class="fl">5</span>,</span>
+<span>  HeatmapLabelOrient <span class="op">=</span> <span class="fl">45</span>, HeatmapColorBar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2166ac"</span>, <span class="st">"#b2182b"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#1b7837"</span>, <span class="st">"#762a83"</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#4393c3"</span>, <span class="st">"#d6604d"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#92c5de"</span>, <span class="st">"#f4a582"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># ---- Collapse each spec_block into a single point ----</span></span>
-<span>  <span class="co"># T = each spec_select element is rendered as ONE labelled point ("Spec01"..."Spec10").</span></span>
-<span>  <span class="co"># In this mode spec_layout / spec_relation / scale_networks have no effect (no network drawn).</span></span>
-<span>  <span class="co"># The point positions are decided by `group_layout` below.</span></span>
-<span>  spec_collapse <span class="op">=</span> <span class="cn">T</span>,</span>
-<span></span>
-<span>  <span class="co"># ---- Env blocks (the four heatmap quadrants) ----</span></span>
-<span>  <span class="co"># Each element defines one env block; each block becomes one heatmap quadrant.</span></span>
-<span>  env_select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Env01 <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">14</span>,</span>
-<span>                    Env02 <span class="op">=</span> <span class="fl">15</span><span class="op">:</span><span class="fl">28</span>,</span>
-<span>                    Env03 <span class="op">=</span> <span class="fl">29</span><span class="op">:</span><span class="fl">42</span>,</span>
-<span>                    Env04 <span class="op">=</span> <span class="fl">43</span><span class="op">:</span><span class="fl">56</span><span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># ---- Orientation of the four heatmaps ----</span></span>
-<span>  <span class="co"># Order pairs with env_select: Env01 -&gt; top_right, Env02 -&gt; bottom_right, etc.</span></span>
-<span>  orientation <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"top_right"</span>,</span>
-<span>                  <span class="st">"bottom_right"</span>,</span>
-<span>                  <span class="st">"top_left"</span>,</span>
-<span>                  <span class="st">"bottom_left"</span><span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># spec_layout = c("rectangle_outline", "square_outline", "circle_outline"),</span></span>
-<span>  <span class="co"># ^ Node-shape layout for the central species networks; ignored when spec_collapse = T,</span></span>
-<span>  <span class="co">#   so commenting it out makes no difference here.</span></span>
-<span></span>
-<span>  <span class="co"># ---- Relation method (this run uses mantel) ----</span></span>
-<span>  relation_method <span class="op">=</span> <span class="st">"mantel"</span>,                <span class="co"># use the mantel branch instead of correlation</span></span>
-<span>  mantel.method   <span class="op">=</span> <span class="st">"mantel"</span>,                <span class="co"># legacy compatibility argument; unused by the current implementation, leave as-is</span></span>
-<span>  mantel_kind     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"col_vs_col"</span><span class="op">)</span>,         <span class="co"># * mantel granularity:</span></span>
-<span>                                             <span class="co">#   "col_vs_col"   = legacy mode: spec single-column dist</span></span>
-<span>                                             <span class="co">#                    vs env single-column dist (close to rank correlation)</span></span>
-<span>                                             <span class="co">#   "block_vs_col" = recommended ecological mode (default):</span></span>
-<span>                                             <span class="co">#                    spec WHOLE-BLOCK dist vs single env column dist</span></span>
-<span>                                             <span class="co"># NOTE: under col_vs_col + spec_collapse = T, every link generated</span></span>
-<span>                                             <span class="co">#       by each spec column inside a block starts from the SAME</span></span>
-<span>                                             <span class="co">#       collapsed point — a console message will warn about this.</span></span>
-<span>  cor.method <span class="op">=</span> <span class="st">"pearson"</span>,                    <span class="co"># correlation method; under mantel mode it falls through to mantel.method2; also used for env-env autocorrelation heatmaps</span></span>
-<span>  cor.use    <span class="op">=</span> <span class="st">"pairwise"</span>,                   <span class="co"># NA handling: pairwise-complete observations</span></span>
-<span>  drop_nonsig <span class="op">=</span> <span class="cn">T</span>,                           <span class="co"># T = hide non-significant links from the plot</span></span>
-<span></span>
-<span>  <span class="co"># ---- Central-network geometry ----</span></span>
-<span>  r <span class="op">=</span> <span class="fl">1</span>,                                     <span class="co"># base radius of the central network; under spec_collapse = T only controls how tightly the points pack</span></span>
-<span>  scale_networks <span class="op">=</span> <span class="cn">F</span>,                        <span class="co"># F = do NOT normalise all networks to a common size;</span></span>
-<span>                                             <span class="co">#     auto-disabled when spec_collapse = T</span></span>
-<span></span>
-<span>  <span class="co"># ---- Overall arrangement of the (collapsed) spec points ----</span></span>
-<span>  group_layout <span class="op">=</span> <span class="st">"circle"</span>,                   <span class="co"># ring layout: the 10 points are spread evenly around a circle</span></span>
-<span>  <span class="co"># nrow = 5,                                # only used by row/column/snake layouts; no effect for circle</span></span>
-<span>  anchor_dist <span class="op">=</span> <span class="fl">8</span>,                           <span class="co"># distance from each point to the centre (radius of the ring)</span></span>
-<span>  distance    <span class="op">=</span> <span class="fl">4</span>,                           <span class="co"># offset between the centre point group and the outer heatmaps</span></span>
-<span></span>
-<span>  <span class="co"># ---- Heatmap text annotations ----</span></span>
-<span>  HeatmapLabelSize  <span class="op">=</span> <span class="fl">4</span>,                     <span class="co"># font size for heatmap row/col labels (ID/Type)</span></span>
-<span>  HeatmapSigSize    <span class="op">=</span> <span class="fl">5</span>,                     <span class="co"># font size for the significance marks (*, **, ***) inside heatmap tiles</span></span>
-<span></span>
-<span>  <span class="co"># ---- Per-quadrant colour palettes (low -&gt; high) ----</span></span>
-<span>  <span class="co"># Length must match `orientation` (4 quadrants); paired in order.</span></span>
-<span>  HeatmapColorBar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2166ac"</span>, <span class="st">"#b2182b"</span><span class="op">)</span>,                 <span class="co"># quadrant 1: top_right</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#1b7837"</span>, <span class="st">"#762a83"</span><span class="op">)</span>,                 <span class="co"># quadrant 2: bottom_right</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#4393c3"</span>, <span class="st">"#d6604d"</span><span class="op">)</span>,                 <span class="co"># quadrant 3: top_left</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#92c5de"</span>, <span class="st">"#f4a582"</span><span class="op">)</span>                  <span class="co"># quadrant 4: bottom_left</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  HeatmapLabelOrient <span class="op">=</span> <span class="fl">45</span>,                   <span class="co"># rotate heatmap labels 45 deg to avoid overlap</span></span>
-<span></span>
-<span>  <span class="co"># ---- Spec-env link (segment) styling ----</span></span>
-<span>  SigLineWidth <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span>,                    <span class="co"># min / max line width for significant links (mapped by -log10(p))</span></span>
-<span>  SigLineColor <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#9ecae1"</span>, <span class="st">"#fc9272"</span><span class="op">)</span>,    <span class="co"># colour gradient endpoints for mantel r low / high</span></span>
-<span></span>
-<span>  <span class="co"># ---- Restrict which (env_block, spec_block) pairs are drawn ----</span></span>
-<span>  <span class="co"># Under mantel mode, each (env_block, spec_block) pair triggers a set of mantel tests</span></span>
-<span>  <span class="co"># (col_vs_col: |spec cols| x |env cols| tests; block_vs_col: |env cols| tests).</span></span>
-<span>  comparisons <span class="op">=</span> <span class="cn">T</span>,                           <span class="co"># enable the restriction (otherwise ALL possible pairs are drawn)</span></span>
-<span>  comparisons_groups <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env01"</span>, <span class="st">"Spec01"</span><span class="op">)</span>,                    <span class="co"># Env01 paired only with Spec01</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env02"</span>, <span class="st">"Spec02"</span><span class="op">)</span>,                    <span class="co"># Env02 paired only with Spec02</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env03"</span>, <span class="st">"Spec03"</span><span class="op">)</span>,                    <span class="co"># Env03 paired only with Spec03</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env04"</span>, <span class="st">"Spec03"</span><span class="op">)</span>                     <span class="co"># Env04 also paired only with Spec03</span></span>
-<span>  <span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># ---- Point sizes ----</span></span>
-<span>  HeatmapPointSize <span class="op">=</span> <span class="fl">4</span>,                      <span class="co"># size of the anchor points on each heatmap's diagonal</span></span>
-<span>  CorePointSize    <span class="op">=</span> <span class="fl">10</span>,                     <span class="co"># size of the collapsed spec points (larger than non-collapse default for visibility)</span></span>
-<span></span>
-<span>  <span class="co"># ---- Point fill colours (vectors are recycled in order) ----</span></span>
-<span>  <span class="co"># HeatmapPointFill: length = # of quadrants (4), paired with `orientation` in order.</span></span>
+<span>  SigLineWidth <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span>, SigLineColor <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#9ecae1"</span>, <span class="st">"#fc9272"</span><span class="op">)</span>,</span>
 <span>  HeatmapPointFill <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2166ac"</span>, <span class="st">"#b2182b"</span>, <span class="st">"#1b7837"</span>, <span class="st">"#762a83"</span><span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># CorePointFill: length = # of spec_select blocks (10), paired with names(spec_select) in order.</span></span>
-<span>  <span class="co"># With spec_collapse = T, each block is one point, so 1 colour = 1 point.</span></span>
-<span>  <span class="co"># First 5 points blue, last 5 points red — visually splits the 10 blocks into two groups.</span></span>
-<span>  CorePointFill <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2166ac"</span>, <span class="st">"#2166ac"</span>, <span class="st">"#2166ac"</span>, <span class="st">"#2166ac"</span>,</span>
-<span>                    <span class="st">"#2166ac"</span>, <span class="st">"#b2182b"</span>, <span class="st">"#b2182b"</span>, <span class="st">"#b2182b"</span>,</span>
-<span>                    <span class="st">"#b2182b"</span>, <span class="st">"#b2182b"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<pre><code>## `spec_collapse = TRUE` collapses each spec block into one point; in the current mode (relation_method = 'mantel', mantel_kind = 'col_vs_col') link sources are per spec column, so all column-level links from a block will originate from the same collapsed point. Consider `relation_method = 'mantel'` + `mantel_kind = 'block_vs_col'` for a one-line-per-block visualisation.</code></pre>
-<div class="sourceCode" id="cb626"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">p2</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span>   <span class="co"># curved-line connection version</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-129-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
-<div class="sourceCode" id="cb627"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">p2</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<span>  comparisons <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  comparisons_groups <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env01"</span>, <span class="st">"Spec01"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env02"</span>, <span class="st">"Spec02"</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env03"</span>, <span class="st">"Spec03"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env04"</span>, <span class="st">"Spec03"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">ten_blocks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>  spec_select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>    Spec01 <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">15</span>, Spec02 <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">15</span>, Spec03 <span class="op">=</span> <span class="fl">16</span><span class="op">:</span><span class="fl">20</span>, Spec04 <span class="op">=</span> <span class="fl">16</span><span class="op">:</span><span class="fl">20</span>,</span>
+<span>    Spec05 <span class="op">=</span> <span class="fl">16</span><span class="op">:</span><span class="fl">20</span>, Spec06 <span class="op">=</span> <span class="fl">16</span><span class="op">:</span><span class="fl">20</span>, Spec07 <span class="op">=</span> <span class="fl">5</span><span class="op">:</span><span class="fl">20</span>, Spec08 <span class="op">=</span> <span class="fl">21</span><span class="op">:</span><span class="fl">25</span>,</span>
+<span>    Spec09 <span class="op">=</span> <span class="fl">26</span><span class="op">:</span><span class="fl">35</span>, Spec10 <span class="op">=</span> <span class="fl">36</span><span class="op">:</span><span class="fl">44</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  CorePointFill <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2166ac"</span>, <span class="st">"#b2182b"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">5</span><span class="op">)</span>,</span>
+<span>  r <span class="op">=</span> <span class="fl">1</span>, anchor_dist <span class="op">=</span> <span class="fl">8</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">columns</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html">do.call</a></span><span class="op">(</span><span class="va">gglink_heatmaps</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">env_settings</span>, <span class="va">ten_blocks</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>  relation_method <span class="op">=</span> <span class="st">"mantel"</span>, mantel.method <span class="op">=</span> <span class="st">"mantel"</span>,</span>
+<span>  mantel_kind <span class="op">=</span> <span class="st">"col_vs_col"</span>, spec_collapse <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  group_layout <span class="op">=</span> <span class="st">"circle"</span>, distance <span class="op">=</span> <span class="fl">4</span>,</span>
+<span>  HeatmapPointSize <span class="op">=</span> <span class="fl">4</span>, CorePointSize <span class="op">=</span> <span class="fl">10</span></span>
+<span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">columns</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-81-1.png" alt="" width="1440" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb352"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">columns</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##         ID Type Correlation Pvalue spec_block env_block p_signif method
 ## 1 Callvulg  N_1  0.01289455  0.951     Spec01     Env01          mantel
 ## 2 Empenigr  N_1  0.01959886  0.817     Spec01     Env01          mantel
@@ -529,105 +472,18 @@
 ## 4 Vaccmyrt  N_1 -0.02514002  0.854     Spec01     Env01          mantel
 ## 5 Vaccviti  N_1  0.07366673  0.449     Spec01     Env01          mantel
 ## 6 Pinusylv  N_1  0.12714109  0.336     Spec01     Env01          mantel</code></pre>
+<p><code>drop_nonsig = TRUE</code> hides non-significant links. Inspect the results table in <code>columns[[3]]</code> before interpreting the lines.</p>
 </div>
-<div id="network-environment-multi-core" class="section level2" number="10.7">
+<div id="ten-networks" class="section level2" number="10.8">
 <h2>
-<span class="header-section-number">10.7</span> Network Environment (multi-core)<a class="anchor" aria-label="anchor" href="#network-environment-multi-core"><i class="fas fa-link"></i></a>
+<span class="header-section-number">10.8</span> Show the ten networks<a class="anchor" aria-label="anchor" href="#ten-networks"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb629"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/gglink_heatmaps.html">gglink_heatmaps</a></span><span class="op">(</span></span>
-<span>  <span class="co"># ---- Data input ----</span></span>
-<span>  env                <span class="op">=</span> <span class="va">Envdf_4st</span>,            <span class="co"># environmental data frame: one column per env variable</span></span>
-<span>  spec               <span class="op">=</span> <span class="va">Spedf</span>,                <span class="co"># species data frame: one column per species / taxonomic unit</span></span>
-<span></span>
-<span>  <span class="co"># ---- Spec blocks (central networks) ----</span></span>
-<span>  <span class="co"># Each list element defines one central species network (column indices into `spec`).</span></span>
-<span>  <span class="co"># The block names (Spec01, Spec02 ...) are used later to match `comparisons_groups`.</span></span>
-<span>  spec_select        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Spec01 <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">15</span>,</span>
-<span>                            Spec02 <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">15</span>,</span>
-<span>                            Spec03 <span class="op">=</span> <span class="fl">16</span><span class="op">:</span><span class="fl">20</span>,</span>
-<span>                            Spec04 <span class="op">=</span> <span class="fl">16</span><span class="op">:</span><span class="fl">20</span>,</span>
-<span>                            Spec05 <span class="op">=</span> <span class="fl">16</span><span class="op">:</span><span class="fl">20</span>,</span>
-<span>                            Spec06 <span class="op">=</span> <span class="fl">16</span><span class="op">:</span><span class="fl">20</span>,</span>
-<span>                            Spec07 <span class="op">=</span> <span class="fl">5</span><span class="op">:</span><span class="fl">20</span>,</span>
-<span>                            Spec08 <span class="op">=</span> <span class="fl">21</span><span class="op">:</span><span class="fl">25</span>,</span>
-<span>                            Spec09 <span class="op">=</span> <span class="fl">26</span><span class="op">:</span><span class="fl">35</span>,</span>
-<span>                            Spec10 <span class="op">=</span> <span class="fl">36</span><span class="op">:</span><span class="fl">44</span><span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># ---- Env blocks (the four heatmap quadrants) ----</span></span>
-<span>  <span class="co"># Each element defines one env block; each block becomes one heatmap quadrant.</span></span>
-<span>  env_select         <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Env01 <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">14</span>,</span>
-<span>                            Env02 <span class="op">=</span> <span class="fl">15</span><span class="op">:</span><span class="fl">28</span>,</span>
-<span>                            Env03 <span class="op">=</span> <span class="fl">29</span><span class="op">:</span><span class="fl">42</span>,</span>
-<span>                            Env04 <span class="op">=</span> <span class="fl">43</span><span class="op">:</span><span class="fl">56</span><span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># ---- Orientation of the four heatmaps ----</span></span>
-<span>  <span class="co"># Order pairs with env_select: Env01 -&gt; top_right, Env02 -&gt; bottom_right, etc.</span></span>
-<span>  orientation        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"top_right"</span>,</span>
-<span>                         <span class="st">"bottom_right"</span>,</span>
-<span>                         <span class="st">"top_left"</span>,</span>
-<span>                         <span class="st">"bottom_left"</span><span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># spec_layout      = c("rectangle_outline", "square_outline", "circle_outline"),</span></span>
-<span>  <span class="co"># ^ Node-shape layout for the central species networks; commented out here, so the default "circle_outline" is used.</span></span>
-<span></span>
-<span>  <span class="co"># ---- Correlation parameters ----</span></span>
-<span>  cor.method         <span class="op">=</span> <span class="st">"pearson"</span>,            <span class="co"># correlation method: pearson / kendall / spearman</span></span>
-<span>  cor.use            <span class="op">=</span> <span class="st">"pairwise"</span>,           <span class="co"># NA handling: pairwise-complete observations</span></span>
-<span>  drop_nonsig        <span class="op">=</span> <span class="cn">T</span>,                    <span class="co"># T = hide non-significant links from the plot</span></span>
-<span></span>
-<span>  <span class="co"># ---- Central-network geometry ----</span></span>
-<span>  r                  <span class="op">=</span> <span class="fl">1</span>,                    <span class="co"># base radius of the central network</span></span>
-<span>  scale_networks     <span class="op">=</span> <span class="cn">F</span>,                    <span class="co"># F = do NOT normalise all networks to a common size;</span></span>
-<span>                                             <span class="co">#     networks with more nodes will be scaled up proportionally</span></span>
-<span></span>
-<span>  <span class="co"># ---- Overall arrangement of the multiple spec networks ----</span></span>
-<span>  group_layout       <span class="op">=</span> <span class="st">"snake"</span>,              <span class="co"># snake layout (rows zig-zag back and forth)</span></span>
-<span>  nrow               <span class="op">=</span> <span class="fl">5</span>,                    <span class="co"># number of rows used by the snake layout (10 networks -&gt; 5 rows x 2 cols)</span></span>
-<span>  anchor_dist        <span class="op">=</span> <span class="fl">8</span>,                    <span class="co"># spacing between adjacent central networks</span></span>
-<span>  distance           <span class="op">=</span> <span class="fl">6</span>,                    <span class="co"># offset between the central networks and the outer heatmaps</span></span>
-<span></span>
-<span>  <span class="co"># ---- Heatmap text annotations ----</span></span>
-<span>  HeatmapLabelSize   <span class="op">=</span> <span class="fl">4</span>,                    <span class="co"># font size for heatmap row/col labels (ID/Type)</span></span>
-<span>  HeatmapSigSize     <span class="op">=</span> <span class="fl">5</span>,                    <span class="co"># font size for the significance marks (*, **, ***) inside heatmap tiles</span></span>
-<span></span>
-<span>  <span class="co"># ---- Per-quadrant colour palettes (low -&gt; high) ----</span></span>
-<span>  <span class="co"># Length must match `orientation` (4 quadrants); paired in order.</span></span>
-<span>  HeatmapColorBar    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2166ac"</span>, <span class="st">"#b2182b"</span><span class="op">)</span>,                 <span class="co"># quadrant 1: top_right</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#1b7837"</span>, <span class="st">"#762a83"</span><span class="op">)</span>,                 <span class="co"># quadrant 2: bottom_right</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#4393c3"</span>, <span class="st">"#d6604d"</span><span class="op">)</span>,                 <span class="co"># quadrant 3: top_left</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#92c5de"</span>, <span class="st">"#f4a582"</span><span class="op">)</span>                  <span class="co"># quadrant 4: bottom_left</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  HeatmapLabelOrient <span class="op">=</span> <span class="fl">45</span>,                   <span class="co"># rotate heatmap labels 45 deg to avoid overlap</span></span>
-<span></span>
-<span>  <span class="co"># ---- Spec-env link (segment) styling ----</span></span>
-<span>  SigLineWidth       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span>,              <span class="co"># min / max line width for the links (mapped by -log10(p))</span></span>
-<span>  SigLineColor       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#9ecae1"</span>, <span class="st">"#fc9272"</span><span class="op">)</span>,  <span class="co"># colour gradient endpoints for correlation low / high</span></span>
-<span></span>
-<span>  <span class="co"># ---- Restrict which (env_block, spec_block) pairs are drawn ----</span></span>
-<span>  comparisons        <span class="op">=</span> <span class="cn">T</span>,                    <span class="co"># enable the restriction (otherwise ALL possible pairs are drawn)</span></span>
-<span>  comparisons_groups <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env01"</span>, <span class="st">"Spec01"</span><span class="op">)</span>,                    <span class="co"># Env01 paired only with Spec01</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env02"</span>, <span class="st">"Spec02"</span><span class="op">)</span>,                    <span class="co"># Env02 paired only with Spec02</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env03"</span>, <span class="st">"Spec03"</span><span class="op">)</span>,                    <span class="co"># Env03 paired only with Spec03</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env04"</span>, <span class="st">"Spec03"</span><span class="op">)</span>                     <span class="co"># Env04 also paired only with Spec03</span></span>
-<span>  <span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># ---- Point sizes ----</span></span>
-<span>  HeatmapPointSize   <span class="op">=</span> <span class="fl">5</span>,                    <span class="co"># size of the anchor points on each heatmap's diagonal</span></span>
-<span>  CorePointSize      <span class="op">=</span> <span class="fl">5</span>,                    <span class="co"># size of the central-network nodes</span></span>
-<span></span>
-<span>  <span class="co"># ---- Point fill colours (vectors are recycled in order) ----</span></span>
-<span>  <span class="co"># HeatmapPointFill: length = # of quadrants (4), paired with `orientation` in order.</span></span>
-<span>  HeatmapPointFill   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2166ac"</span>, <span class="st">"#b2182b"</span>, <span class="st">"#1b7837"</span>, <span class="st">"#762a83"</span><span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># CorePointFill: length = # of spec_select blocks (10), paired with names(spec_select) in order.</span></span>
-<span>  <span class="co"># First 5 networks coloured blue, last 5 coloured red — visually splits the 10 networks into two groups.</span></span>
-<span>  CorePointFill      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2166ac"</span>, <span class="st">"#2166ac"</span>, <span class="st">"#2166ac"</span>, <span class="st">"#2166ac"</span>,</span>
-<span>                         <span class="st">"#2166ac"</span>, <span class="st">"#b2182b"</span>, <span class="st">"#b2182b"</span>, <span class="st">"#b2182b"</span>,</span>
-<span>                         <span class="st">"#b2182b"</span>, <span class="st">"#b2182b"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<p>Keep the same block definitions. Switch to correlations and display the individual networks in five rows. The first plot uses straight links.</p>
+<div class="sourceCode" id="cb354"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">networks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html">do.call</a></span><span class="op">(</span><span class="va">gglink_heatmaps</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">env_settings</span>, <span class="va">ten_blocks</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>  group_layout <span class="op">=</span> <span class="st">"snake"</span>, nrow <span class="op">=</span> <span class="fl">5</span>, distance <span class="op">=</span> <span class="fl">6</span>,</span>
+<span>  HeatmapPointSize <span class="op">=</span> <span class="fl">5</span>, CorePointSize <span class="op">=</span> <span class="fl">5</span></span>
+<span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## The max module in network is 3 we use the 3  modules for next analysis
 ## The max module in network is 3 we use the 3  modules for next analysis</code></pre>
 <pre><code>## The max module in network is 2 we use the 2  modules for next analysis
@@ -638,259 +494,43 @@
 <pre><code>## The max module in network is 2 we use the 2  modules for next analysis
 ## The max module in network is 2 we use the 2  modules for next analysis</code></pre>
 <pre><code>## The max module in network is 3 we use the 3  modules for next analysis</code></pre>
-<div class="sourceCode" id="cb635"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">p2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>   <span class="co"># take the 1st element: the straight-line version of the plot</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-130-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb360"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">networks</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-82-1.png" alt="" width="1440" style="display: block; margin: auto;"></div>
 </div>
-<div id="network-environment-combine-core-to-one-point" class="section level2" number="10.8">
+<div id="block-mantel" class="section level2" number="10.9">
 <h2>
-<span class="header-section-number">10.8</span> Network Environment (combine-core to one point)<a class="anchor" aria-label="anchor" href="#network-environment-combine-core-to-one-point"><i class="fas fa-link"></i></a>
+<span class="header-section-number">10.9</span> Mantel tests for whole blocks<a class="anchor" aria-label="anchor" href="#block-mantel"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb636"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/gglink_heatmaps.html">gglink_heatmaps</a></span><span class="op">(</span></span>
-<span>  <span class="co"># ---- Data input ----</span></span>
-<span>  env                <span class="op">=</span> <span class="va">Envdf_4st</span>,            <span class="co"># environmental data frame: one column per env variable</span></span>
-<span>  spec               <span class="op">=</span> <span class="va">Spedf</span>,                <span class="co"># species data frame: one column per species / taxonomic unit</span></span>
-<span></span>
-<span>  <span class="co"># ---- Spec blocks (central networks) ----</span></span>
-<span>  <span class="co"># Each list element defines one central species network (column indices into `spec`).</span></span>
-<span>  <span class="co"># The block names (Spec01, Spec02 ...) are used later to match `comparisons_groups`.</span></span>
-<span>  <span class="co"># NOTE: spec_collapse = TRUE is enabled below, so these 6 blocks are NOT drawn as</span></span>
-<span>  <span class="co">#       networks — each one is collapsed into a single labelled point bearing the block name.</span></span>
-<span>  spec_select        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Spec01 <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">10</span>,</span>
-<span>                            Spec02 <span class="op">=</span> <span class="fl">11</span><span class="op">:</span><span class="fl">20</span>,</span>
-<span>                            Spec03 <span class="op">=</span> <span class="fl">5</span><span class="op">:</span><span class="fl">21</span>,</span>
-<span>                            Spec04 <span class="op">=</span> <span class="fl">20</span><span class="op">:</span><span class="fl">26</span>,</span>
-<span>                            Spec05 <span class="op">=</span> <span class="fl">30</span><span class="op">:</span><span class="fl">40</span>,</span>
-<span>                            Spec06 <span class="op">=</span> <span class="fl">25</span><span class="op">:</span><span class="fl">44</span><span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># ---- Collapse each spec_block into a single point ----</span></span>
-<span>  <span class="co"># T = each spec_select element is rendered as ONE labelled point ("Spec01"..."Spec06").</span></span>
-<span>  <span class="co"># In this mode spec_layout / spec_relation / scale_networks have no effect (no network drawn).</span></span>
-<span>  <span class="co"># The point positions are decided by `group_layout` below.</span></span>
-<span>  spec_collapse      <span class="op">=</span> <span class="cn">T</span>,</span>
-<span></span>
-<span>  <span class="co"># ---- Env blocks (the four heatmap quadrants) ----</span></span>
-<span>  <span class="co"># Each element defines one env block; each block becomes one heatmap quadrant.</span></span>
-<span>  env_select         <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Env01 <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">14</span>,</span>
-<span>                            Env02 <span class="op">=</span> <span class="fl">15</span><span class="op">:</span><span class="fl">28</span>,</span>
-<span>                            Env03 <span class="op">=</span> <span class="fl">29</span><span class="op">:</span><span class="fl">42</span>,</span>
-<span>                            Env04 <span class="op">=</span> <span class="fl">43</span><span class="op">:</span><span class="fl">56</span><span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># ---- Orientation of the four heatmaps ----</span></span>
-<span>  <span class="co"># Order pairs with env_select: Env01 -&gt; top_right, Env02 -&gt; bottom_right, etc.</span></span>
-<span>  orientation        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"top_right"</span>,</span>
-<span>                         <span class="st">"bottom_right"</span>,</span>
-<span>                         <span class="st">"top_left"</span>,</span>
-<span>                         <span class="st">"bottom_left"</span><span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># spec_layout      = c("rectangle_outline", "square_outline", "circle_outline"),</span></span>
-<span>  <span class="co"># ^ Node-shape layout for the central species networks; ignored when spec_collapse = T,</span></span>
-<span>  <span class="co">#   so commenting it out makes no difference here.</span></span>
-<span></span>
-<span>  <span class="co"># ---- Relation method (this run uses mantel) ----</span></span>
-<span>  relation_method    <span class="op">=</span> <span class="st">"mantel"</span>,             <span class="co"># use the mantel branch instead of correlation</span></span>
-<span>  mantel.method      <span class="op">=</span> <span class="st">"mantel"</span>,             <span class="co"># legacy compatibility argument; unused by the current implementation, leave as-is</span></span>
-<span>  mantel_kind        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"col_vs_col"</span><span class="op">)</span>,      <span class="co"># * mantel granularity:</span></span>
-<span>                                             <span class="co">#   "col_vs_col"   = legacy mode: spec single-column dist</span></span>
-<span>                                             <span class="co">#                    vs env single-column dist (close to rank correlation)</span></span>
-<span>                                             <span class="co">#   "block_vs_col" = recommended ecological mode (default):</span></span>
-<span>                                             <span class="co">#                    spec WHOLE-BLOCK dist vs single env column dist</span></span>
-<span>                                             <span class="co"># NOTE: under col_vs_col + spec_collapse = T, every link generated</span></span>
-<span>                                             <span class="co">#       by each spec column inside a block starts from the SAME</span></span>
-<span>                                             <span class="co">#       collapsed point — a console message will warn about this.</span></span>
-<span>  cor.method         <span class="op">=</span> <span class="st">"pearson"</span>,            <span class="co"># correlation method; under mantel mode it falls through to mantel.method2; also used for env-env autocorrelation heatmaps</span></span>
-<span>  cor.use            <span class="op">=</span> <span class="st">"pairwise"</span>,           <span class="co"># NA handling: pairwise-complete observations</span></span>
-<span>  drop_nonsig        <span class="op">=</span> <span class="cn">T</span>,                    <span class="co"># T = hide non-significant links from the plot</span></span>
-<span></span>
-<span>  <span class="co"># ---- Central-network geometry ----</span></span>
-<span>  r                  <span class="op">=</span> <span class="fl">0.1</span>,                  <span class="co"># base radius of the central network; under spec_collapse = T only controls how tightly the points pack</span></span>
-<span>  scale_networks     <span class="op">=</span> <span class="cn">F</span>,                    <span class="co"># F = do NOT normalise all networks to a common size;</span></span>
-<span>                                             <span class="co">#     auto-disabled when spec_collapse = T</span></span>
-<span></span>
-<span>  <span class="co"># ---- Overall arrangement of the (collapsed) spec points ----</span></span>
-<span>  group_layout       <span class="op">=</span> <span class="st">"row"</span>,                <span class="co"># row layout: points are placed along a horizontal row</span></span>
-<span>  group_angle        <span class="op">=</span> <span class="fl">45</span>,                   <span class="co"># rotate the whole point row by 45 deg around the centre</span></span>
-<span>  <span class="co"># nrow             = 5,                    # only used by row/column/snake when wrapping into multiple rows; not needed here</span></span>
-<span>  anchor_dist        <span class="op">=</span> <span class="fl">4</span>,                    <span class="co"># spacing between adjacent points along the row</span></span>
-<span>  distance           <span class="op">=</span> <span class="op">-</span><span class="fl">3</span>,                   <span class="co"># offset between the centre point group and the outer heatmaps (negative -&gt; pull heatmaps INWARD, toward the centre)</span></span>
-<span></span>
-<span>  <span class="co"># ---- Heatmap text annotations ----</span></span>
-<span>  HeatmapLabelSize   <span class="op">=</span> <span class="fl">4</span>,                    <span class="co"># font size for heatmap row/col labels (ID/Type)</span></span>
-<span>  HeatmapSigSize     <span class="op">=</span> <span class="fl">5</span>,                    <span class="co"># font size for the significance marks (*, **, ***) inside heatmap tiles</span></span>
-<span></span>
-<span>  <span class="co"># ---- Per-quadrant colour palettes (low -&gt; high) ----</span></span>
-<span>  <span class="co"># Length must match `orientation` (4 quadrants); paired in order.</span></span>
-<span>  HeatmapColorBar    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2166ac"</span>, <span class="st">"#b2182b"</span><span class="op">)</span>,                 <span class="co"># quadrant 1: top_right</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#1b7837"</span>, <span class="st">"#762a83"</span><span class="op">)</span>,                 <span class="co"># quadrant 2: bottom_right</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#4393c3"</span>, <span class="st">"#d6604d"</span><span class="op">)</span>,                 <span class="co"># quadrant 3: top_left</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#92c5de"</span>, <span class="st">"#f4a582"</span><span class="op">)</span>                  <span class="co"># quadrant 4: bottom_left</span></span>
+<p>For a test between a whole species block and one environmental variable, use <code>mantel_kind = "block_vs_col"</code>. Here we define six blocks. The four comparisons selected in <code>env_settings</code> use the first three, so the other points provide context. Set <code>distance</code> to a positive value to keep the heatmaps outside the center.</p>
+<div class="sourceCode" id="cb361"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">blocks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">env_settings</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>  spec_select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>    Spec01 <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">10</span>, Spec02 <span class="op">=</span> <span class="fl">11</span><span class="op">:</span><span class="fl">20</span>, Spec03 <span class="op">=</span> <span class="fl">5</span><span class="op">:</span><span class="fl">21</span>,</span>
+<span>    Spec04 <span class="op">=</span> <span class="fl">20</span><span class="op">:</span><span class="fl">26</span>, Spec05 <span class="op">=</span> <span class="fl">30</span><span class="op">:</span><span class="fl">40</span>, Spec06 <span class="op">=</span> <span class="fl">25</span><span class="op">:</span><span class="fl">44</span></span>
 <span>  <span class="op">)</span>,</span>
-<span>  HeatmapLabelOrient <span class="op">=</span> <span class="fl">45</span>,                   <span class="co"># rotate heatmap labels 45 deg to avoid overlap</span></span>
-<span></span>
-<span>  <span class="co"># ---- Spec-env link (segment) styling ----</span></span>
-<span>  SigLineWidth       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span>,              <span class="co"># min / max line width for the links (mapped by -log10(p))</span></span>
-<span>  SigLineColor       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#9ecae1"</span>, <span class="st">"#fc9272"</span><span class="op">)</span>,  <span class="co"># colour gradient endpoints for mantel r low / high</span></span>
-<span></span>
-<span>  <span class="co"># ---- Restrict which (env_block, spec_block) pairs are drawn ----</span></span>
-<span>  <span class="co"># Under mantel mode, each (env_block, spec_block) pair triggers a set of mantel tests</span></span>
-<span>  <span class="co"># (col_vs_col: |spec cols| x |env cols| tests; block_vs_col: |env cols| tests).</span></span>
-<span>  comparisons        <span class="op">=</span> <span class="cn">T</span>,                    <span class="co"># enable the restriction (otherwise ALL possible pairs are drawn)</span></span>
-<span>  comparisons_groups <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env01"</span>, <span class="st">"Spec01"</span><span class="op">)</span>,                    <span class="co"># Env01 paired only with Spec01</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env02"</span>, <span class="st">"Spec02"</span><span class="op">)</span>,                    <span class="co"># Env02 paired only with Spec02</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env03"</span>, <span class="st">"Spec03"</span><span class="op">)</span>,                    <span class="co"># Env03 paired only with Spec03</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env04"</span>, <span class="st">"Spec03"</span><span class="op">)</span>                     <span class="co"># Env04 also paired only with Spec03</span></span>
-<span>  <span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># ---- Point sizes ----</span></span>
-<span>  HeatmapPointSize   <span class="op">=</span> <span class="fl">4</span>,                    <span class="co"># size of the anchor points on each heatmap's diagonal</span></span>
-<span>  CorePointSize      <span class="op">=</span> <span class="fl">10</span>,                   <span class="co"># size of the collapsed spec points (larger than non-collapse default for visibility)</span></span>
-<span></span>
-<span>  <span class="co"># ---- Point fill colours (vectors are recycled in order) ----</span></span>
-<span>  <span class="co"># HeatmapPointFill: length = # of quadrants (4), paired with `orientation` in order.</span></span>
-<span>  HeatmapPointFill   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2166ac"</span>, <span class="st">"#b2182b"</span>, <span class="st">"#1b7837"</span>, <span class="st">"#762a83"</span><span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># CorePointFill: length = # of spec_select blocks (6), paired with names(spec_select) in order.</span></span>
-<span>  <span class="co"># With spec_collapse = T, each block is one point, so 1 colour = 1 point.</span></span>
-<span>  <span class="co"># Six distinct colours here, one per Spec01..Spec06 — visually distinguishes every block.</span></span>
-<span>  CorePointFill      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2166ac"</span>, <span class="st">"#b2182b"</span>, <span class="st">"#1b7837"</span>,</span>
-<span>                         <span class="st">"#762a83"</span>, <span class="st">"#9ecae1"</span>, <span class="st">"#fc9272"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<pre><code>## `spec_collapse = TRUE` collapses each spec block into one point; in the current mode (relation_method = 'mantel', mantel_kind = 'col_vs_col') link sources are per spec column, so all column-level links from a block will originate from the same collapsed point. Consider `relation_method = 'mantel'` + `mantel_kind = 'block_vs_col'` for a one-line-per-block visualisation.</code></pre>
-<pre><code>## `distance = -3` is negative; the env heatmaps will be pulled inward and may overlap the central point group. If a heatmap anchor becomes &lt;= 0 you will get a warning and the corresponding heatmap may flip to the opposite side -- use a less negative value if that happens.</code></pre>
-<div class="sourceCode" id="cb639"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">p2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-131-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
-</div>
-<div id="change-group-angle" class="section level2" number="10.9">
-<h2>
-<span class="header-section-number">10.9</span> Change group angle<a class="anchor" aria-label="anchor" href="#change-group-angle"><i class="fas fa-link"></i></a>
-</h2>
-<div class="sourceCode" id="cb640"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">p3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/gglink_heatmaps.html">gglink_heatmaps</a></span><span class="op">(</span></span>
-<span>  <span class="co"># ---- Data input ----</span></span>
-<span>  env                <span class="op">=</span> <span class="va">Envdf_4st</span>,            <span class="co"># environmental data frame: one column per env variable</span></span>
-<span>  spec               <span class="op">=</span> <span class="va">Spedf</span>,                <span class="co"># species data frame: one column per species / taxonomic unit</span></span>
-<span></span>
-<span>  <span class="co"># ---- Spec blocks (central networks) ----</span></span>
-<span>  <span class="co"># Each list element defines one central species network (column indices into `spec`).</span></span>
-<span>  <span class="co"># The block names (Spec01, Spec02 ...) are used later to match `comparisons_groups`.</span></span>
-<span>  <span class="co"># NOTE: spec_collapse = TRUE is enabled below, so these 6 blocks are NOT drawn as</span></span>
-<span>  <span class="co">#       networks — each one is collapsed into a single labelled point bearing the block name.</span></span>
-<span>  spec_select        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Spec01 <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">10</span>,</span>
-<span>                            Spec02 <span class="op">=</span> <span class="fl">11</span><span class="op">:</span><span class="fl">20</span>,</span>
-<span>                            Spec03 <span class="op">=</span> <span class="fl">5</span><span class="op">:</span><span class="fl">21</span>,</span>
-<span>                            Spec04 <span class="op">=</span> <span class="fl">20</span><span class="op">:</span><span class="fl">26</span>,</span>
-<span>                            Spec05 <span class="op">=</span> <span class="fl">30</span><span class="op">:</span><span class="fl">40</span>,</span>
-<span>                            Spec06 <span class="op">=</span> <span class="fl">25</span><span class="op">:</span><span class="fl">44</span><span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># ---- Collapse each spec_block into a single point ----</span></span>
-<span>  <span class="co"># T = each spec_select element is rendered as ONE labelled point ("Spec01"..."Spec06").</span></span>
-<span>  <span class="co"># In this mode spec_layout / spec_relation / scale_networks have no effect (no network drawn).</span></span>
-<span>  <span class="co"># The point positions are decided by `group_layout` below.</span></span>
-<span>  spec_collapse      <span class="op">=</span> <span class="cn">T</span>,</span>
-<span></span>
-<span>  <span class="co"># ---- Env blocks (the four heatmap quadrants) ----</span></span>
-<span>  <span class="co"># Each element defines one env block; each block becomes one heatmap quadrant.</span></span>
-<span>  env_select         <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Env01 <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">14</span>,</span>
-<span>                            Env02 <span class="op">=</span> <span class="fl">15</span><span class="op">:</span><span class="fl">28</span>,</span>
-<span>                            Env03 <span class="op">=</span> <span class="fl">29</span><span class="op">:</span><span class="fl">42</span>,</span>
-<span>                            Env04 <span class="op">=</span> <span class="fl">43</span><span class="op">:</span><span class="fl">56</span><span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># ---- Orientation of the four heatmaps ----</span></span>
-<span>  <span class="co"># Order pairs with env_select: Env01 -&gt; top_right, Env02 -&gt; bottom_right, etc.</span></span>
-<span>  orientation        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"top_right"</span>,</span>
-<span>                         <span class="st">"bottom_right"</span>,</span>
-<span>                         <span class="st">"top_left"</span>,</span>
-<span>                         <span class="st">"bottom_left"</span><span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># spec_layout      = c("rectangle_outline", "square_outline", "circle_outline"),</span></span>
-<span>  <span class="co"># ^ Node-shape layout for the central species networks; ignored when spec_collapse = T,</span></span>
-<span>  <span class="co">#   so commenting it out makes no difference here.</span></span>
-<span></span>
-<span>  <span class="co"># ---- Relation method (this run uses mantel) ----</span></span>
-<span>  relation_method    <span class="op">=</span> <span class="st">"mantel"</span>,             <span class="co"># use the mantel branch instead of correlation</span></span>
-<span>  mantel.method      <span class="op">=</span> <span class="st">"mantel"</span>,             <span class="co"># legacy compatibility argument; unused by the current implementation, leave as-is</span></span>
-<span>  mantel_kind        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"col_vs_col"</span><span class="op">)</span>,      <span class="co"># * mantel granularity:</span></span>
-<span>                                             <span class="co">#   "col_vs_col"   = legacy mode: spec single-column dist</span></span>
-<span>                                             <span class="co">#                    vs env single-column dist (close to rank correlation)</span></span>
-<span>                                             <span class="co">#   "block_vs_col" = recommended ecological mode (default):</span></span>
-<span>                                             <span class="co">#                    spec WHOLE-BLOCK dist vs single env column dist</span></span>
-<span>                                             <span class="co"># NOTE: under col_vs_col + spec_collapse = T, every link generated</span></span>
-<span>                                             <span class="co">#       by each spec column inside a block starts from the SAME</span></span>
-<span>                                             <span class="co">#       collapsed point — a console message will warn about this.</span></span>
-<span>  cor.method         <span class="op">=</span> <span class="st">"pearson"</span>,            <span class="co"># correlation method; under mantel mode it falls through to mantel.method2; also used for env-env autocorrelation heatmaps</span></span>
-<span>  cor.use            <span class="op">=</span> <span class="st">"pairwise"</span>,           <span class="co"># NA handling: pairwise-complete observations</span></span>
-<span>  drop_nonsig        <span class="op">=</span> <span class="cn">T</span>,                    <span class="co"># T = hide non-significant links from the plot</span></span>
-<span></span>
-<span>  <span class="co"># ---- Central-network geometry ----</span></span>
-<span>  r                  <span class="op">=</span> <span class="fl">0.1</span>,                  <span class="co"># base radius of the central network; under spec_collapse = T only controls how tightly the points pack</span></span>
-<span>  scale_networks     <span class="op">=</span> <span class="cn">F</span>,                    <span class="co"># F = do NOT normalise all networks to a common size;</span></span>
-<span>                                             <span class="co">#     auto-disabled when spec_collapse = T</span></span>
-<span></span>
-<span>  <span class="co"># ---- Overall arrangement of the (collapsed) spec points ----</span></span>
-<span>  group_layout       <span class="op">=</span> <span class="st">"arc"</span>,                <span class="co"># arc layout: points are spread along an ARC (a partial circle, not a full ring)</span></span>
-<span>  group_angle        <span class="op">=</span> <span class="fl">45</span>,                   <span class="co"># rotate the whole arc by 45 deg around the centre (starting angle)</span></span>
-<span>  group_arc_angle    <span class="op">=</span> <span class="fl">90</span>,                   <span class="co"># angular span of the arc in degrees: 90 = quarter circle, 180 = half circle, 360 = full ring</span></span>
-<span>  <span class="co"># nrow             = 5,                    # only used by row/column/snake when wrapping into multiple rows; not needed here</span></span>
-<span>  anchor_dist        <span class="op">=</span> <span class="fl">4</span>,                    <span class="co"># distance from each point to the centre (radius of the arc)</span></span>
-<span>  distance           <span class="op">=</span> <span class="op">-</span><span class="fl">3</span>,                   <span class="co"># offset between the centre point group and the outer heatmaps (negative -&gt; pull heatmaps INWARD, toward the centre)</span></span>
-<span></span>
-<span>  <span class="co"># ---- Heatmap text annotations ----</span></span>
-<span>  HeatmapLabelSize   <span class="op">=</span> <span class="fl">4</span>,                    <span class="co"># font size for heatmap row/col labels (ID/Type)</span></span>
-<span>  HeatmapSigSize     <span class="op">=</span> <span class="fl">5</span>,                    <span class="co"># font size for the significance marks (*, **, ***) inside heatmap tiles</span></span>
-<span></span>
-<span>  <span class="co"># ---- Per-quadrant colour palettes (low -&gt; high) ----</span></span>
-<span>  <span class="co"># Length must match `orientation` (4 quadrants); paired in order.</span></span>
-<span>  HeatmapColorBar    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2166ac"</span>, <span class="st">"#b2182b"</span><span class="op">)</span>,                 <span class="co"># quadrant 1: top_right</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#1b7837"</span>, <span class="st">"#762a83"</span><span class="op">)</span>,                 <span class="co"># quadrant 2: bottom_right</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#4393c3"</span>, <span class="st">"#d6604d"</span><span class="op">)</span>,                 <span class="co"># quadrant 3: top_left</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#92c5de"</span>, <span class="st">"#f4a582"</span><span class="op">)</span>                  <span class="co"># quadrant 4: bottom_left</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  HeatmapLabelOrient <span class="op">=</span> <span class="fl">45</span>,                   <span class="co"># rotate heatmap labels 45 deg to avoid overlap</span></span>
-<span></span>
-<span>  <span class="co"># ---- Spec-env link (segment) styling ----</span></span>
-<span>  SigLineWidth       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span>,              <span class="co"># min / max line width for the links (mapped by -log10(p))</span></span>
-<span>  SigLineColor       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#9ecae1"</span>, <span class="st">"#fc9272"</span><span class="op">)</span>,  <span class="co"># colour gradient endpoints for mantel r low / high</span></span>
-<span></span>
-<span>  <span class="co"># ---- Restrict which (env_block, spec_block) pairs are drawn ----</span></span>
-<span>  <span class="co"># Under mantel mode, each (env_block, spec_block) pair triggers a set of mantel tests</span></span>
-<span>  <span class="co"># (col_vs_col: |spec cols| x |env cols| tests; block_vs_col: |env cols| tests).</span></span>
-<span>  comparisons        <span class="op">=</span> <span class="cn">T</span>,                    <span class="co"># enable the restriction (otherwise ALL possible pairs are drawn)</span></span>
-<span>  comparisons_groups <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env01"</span>, <span class="st">"Spec01"</span><span class="op">)</span>,                    <span class="co"># Env01 paired only with Spec01</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env02"</span>, <span class="st">"Spec02"</span><span class="op">)</span>,                    <span class="co"># Env02 paired only with Spec02</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env03"</span>, <span class="st">"Spec03"</span><span class="op">)</span>,                    <span class="co"># Env03 paired only with Spec03</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Env04"</span>, <span class="st">"Spec03"</span><span class="op">)</span>                     <span class="co"># Env04 also paired only with Spec03</span></span>
-<span>  <span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># ---- Point sizes ----</span></span>
-<span>  HeatmapPointSize   <span class="op">=</span> <span class="fl">4</span>,                    <span class="co"># size of the anchor points on each heatmap's diagonal</span></span>
-<span>  CorePointSize      <span class="op">=</span> <span class="fl">10</span>,                   <span class="co"># size of the collapsed spec points (larger than non-collapse default for visibility)</span></span>
-<span></span>
-<span>  <span class="co"># ---- Point fill colours (vectors are recycled in order) ----</span></span>
-<span>  <span class="co"># HeatmapPointFill: length = # of quadrants (4), paired with `orientation` in order.</span></span>
-<span>  HeatmapPointFill   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2166ac"</span>, <span class="st">"#b2182b"</span>, <span class="st">"#1b7837"</span>, <span class="st">"#762a83"</span><span class="op">)</span>,</span>
-<span></span>
-<span>  <span class="co"># CorePointFill: length = # of spec_select blocks (6), paired with names(spec_select) in order.</span></span>
-<span>  <span class="co"># With spec_collapse = T, each block is one point, so 1 colour = 1 point.</span></span>
-<span>  <span class="co"># Six distinct colours, one per Spec01..Spec06 — visually distinguishes every block.</span></span>
-<span>  CorePointFill      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2166ac"</span>, <span class="st">"#b2182b"</span>, <span class="st">"#1b7837"</span>,</span>
-<span>                         <span class="st">"#762a83"</span>, <span class="st">"#9ecae1"</span>, <span class="st">"#fc9272"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<pre><code>## `spec_collapse = TRUE` collapses each spec block into one point; in the current mode (relation_method = 'mantel', mantel_kind = 'col_vs_col') link sources are per spec column, so all column-level links from a block will originate from the same collapsed point. Consider `relation_method = 'mantel'` + `mantel_kind = 'block_vs_col'` for a one-line-per-block visualisation.</code></pre>
-<pre><code>## `distance = -3` is negative; the env heatmaps will be pulled inward and may overlap the central point group. If a heatmap anchor becomes &lt;= 0 you will get a warning and the corresponding heatmap may flip to the opposite side -- use a less negative value if that happens.</code></pre>
-<pre><code>## Warning: `distance = -3` is too negative for the current central layout -- at
-## least one heatmap anchor became &lt;= 0. The corresponding heatmap will flip to
-## the opposite side or collapse onto the origin. Try a larger (less negative)
-## `distance`.</code></pre>
-<div class="sourceCode" id="cb644"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">p3</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
-<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-132-1.png" alt="" width="768" style="display: block; margin: auto;"></div>
+<span>  relation_method <span class="op">=</span> <span class="st">"mantel"</span>, mantel_kind <span class="op">=</span> <span class="st">"block_vs_col"</span>,</span>
+<span>  spec_collapse <span class="op">=</span> <span class="cn">TRUE</span>, r <span class="op">=</span> <span class="fl">0.1</span>, anchor_dist <span class="op">=</span> <span class="fl">4</span>, distance <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  group_angle <span class="op">=</span> <span class="fl">45</span>, HeatmapPointSize <span class="op">=</span> <span class="fl">4</span>, CorePointSize <span class="op">=</span> <span class="fl">10</span>,</span>
+<span>  CorePointFill <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2166ac"</span>, <span class="st">"#b2182b"</span>, <span class="st">"#1b7837"</span>,</span>
+<span>                    <span class="st">"#762a83"</span>, <span class="st">"#9ecae1"</span>, <span class="st">"#fc9272"</span><span class="op">)</span></span>
+<span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">row_view</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html">do.call</a></span><span class="op">(</span><span class="va">gglink_heatmaps</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">blocks</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>group_layout <span class="op">=</span> <span class="st">"row"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">row_view</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-83-1.png" alt="" width="1440" style="display: block; margin: auto;"></div>
+<div id="change-group-angle" class="section level3" number="10.9.1">
+<h3>
+<span class="header-section-number">10.9.1</span> Rotate the groups into an arc<a class="anchor" aria-label="anchor" href="#change-group-angle"><i class="fas fa-link"></i></a>
+</h3>
+<p>Keep the 45-degree rotation and all analysis settings. Change only the arrangement of the six points to a 90-degree arc.</p>
+<div class="sourceCode" id="cb362"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">arc_view</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html">do.call</a></span><span class="op">(</span><span class="va">gglink_heatmaps</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">blocks</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>  group_layout <span class="op">=</span> <span class="st">"arc"</span>, group_arc_angle <span class="op">=</span> <span class="fl">90</span></span>
+<span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">arc_view</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/unnamed-chunk-84-1.png" alt="" width="1440" style="display: block; margin: auto;"></div>
 
+</div>
 </div>
 </div>
   <div class="chapter-nav">
@@ -900,21 +540,23 @@
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#network-environment"><span class="header-section-number">10</span> Network &amp; Environment</a></li>
-<li><a class="nav-link" href="#network-environment-one-core-with-4-envrionment-matrix"><span class="header-section-number">10.1</span> Network Environment (one core with 4 Envrionment matrix)</a></li>
-<li><a class="nav-link" href="#network-environment-one-core-with-3-environment-matrix"><span class="header-section-number">10.2</span> Network Environment (one core with 3 Environment matrix)</a></li>
-<li><a class="nav-link" href="#network-environment-one-core-with-4-envrionment-matrix-1"><span class="header-section-number">10.3</span> Network Environment (one core with 4 Envrionment matrix)</a></li>
-<li><a class="nav-link" href="#network-environment-two-core"><span class="header-section-number">10.4</span> Network Environment (two core)</a></li>
-<li><a class="nav-link" href="#network-environment-three-core"><span class="header-section-number">10.5</span> Network Environment (three core)</a></li>
-<li><a class="nav-link" href="#mantel-test-and-drop_nonsig-t"><span class="header-section-number">10.6</span> Mantel test and drop_nonsig = T</a></li>
-<li><a class="nav-link" href="#network-environment-multi-core"><span class="header-section-number">10.7</span> Network Environment (multi-core)</a></li>
-<li><a class="nav-link" href="#network-environment-combine-core-to-one-point"><span class="header-section-number">10.8</span> Network Environment (combine-core to one point)</a></li>
-<li><a class="nav-link" href="#change-group-angle"><span class="header-section-number">10.9</span> Change group angle</a></li>
+<li><a class="nav-link" href="#module-heatmap"><span class="header-section-number">10.1</span> Module associations with the environment</a></li>
+<li><a class="nav-link" href="#one-central-group-and-four-environmental-tables"><span class="header-section-number">10.2</span> One central group and four environmental tables</a></li>
+<li><a class="nav-link" href="#network-environment-one-core-with-3-environment-matrix"><span class="header-section-number">10.3</span> Network Environment (one core with 3 Environment matrix)</a></li>
+<li><a class="nav-link" href="#adjust-the-four-heatmaps"><span class="header-section-number">10.4</span> Adjust the four heatmaps</a></li>
+<li><a class="nav-link" href="#network-environment-two-core"><span class="header-section-number">10.5</span> Network Environment (two core)</a></li>
+<li><a class="nav-link" href="#network-environment-three-core"><span class="header-section-number">10.6</span> Network Environment (three core)</a></li>
+<li><a class="nav-link" href="#column-mantel"><span class="header-section-number">10.7</span> Mantel tests for individual columns</a></li>
+<li><a class="nav-link" href="#ten-networks"><span class="header-section-number">10.8</span> Show the ten networks</a></li>
+<li>
+<a class="nav-link" href="#block-mantel"><span class="header-section-number">10.9</span> Mantel tests for whole blocks</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#change-group-angle"><span class="header-section-number">10.9.1</span> Rotate the groups into an arc</a></li></ul>
+</li>
 </ul>
 
       <div class="book-extra">
         <ul class="list-unstyled">
-<li><a id="book-source" href="https://github.com/Jiawang1209/ggNetView/blob/master/09-network_environment.Rmd">View source <i class="fab fa-github"></i></a></li>
-          <li><a id="book-edit" href="https://github.com/Jiawang1209/ggNetView/edit/master/09-network_environment.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+<li><a id="book-source" href="https://github.com/Jiawang1209/ggNetView-manual/blob/main/09-network_environment.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/Jiawang1209/ggNetView-manual/edit/main/09-network_environment.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
         </ul>
 </div>
     </nav>
@@ -926,7 +568,7 @@
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-12-26.</p>
+    <p>"<strong>ggNetView user manual</strong>" was written by Yue Liu. It was last built on 2026-12-28.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

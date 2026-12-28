@@ -1,19 +1,30 @@
 # Build graph object
 
-----
+## Choose a graph builder {#builder-guide}
 
-Basic workflow of **ggNetView**：
+Select one of the 15 `build_graph_from_*()` functions by the data you have. When a table of module assignments is available, choose a builder that reads it. Otherwise the package can detect communities during construction.
 
-1. Build a **graph object**
-2. Understand and manipulate the **graph object**
-3. Visualize the network using **layout algorithms**
-4. Retrieve **topology** of network
+| Input | Function |
+|:--------------------------------------|:--------------------------------------------|
+| One feature matrix | `build_graph_from_mat()` |
+| Two feature matrices | `build_graph_from_double_mat()` |
+| Two matrices and known modules | `build_graph_from_double_mat_with_module()` |
+| Two or more matrices with shared samples | `build_graph_from_multi_mat()` |
+| Adjacency matrix | `build_graph_from_adj_mat()` |
+| Adjacency and module labels | `build_graph_from_adj_mat_module()` |
+| Several adjacency matrices on the same features | `build_graph_from_consensus()` |
+| Edge list | `build_graph_from_df()` |
+| Edge list and module labels | `build_graph_from_module()` |
+| Node and edge tables, including isolates | `build_graph_from_node_edge()` |
+| Existing igraph network | `build_graph_from_igraph()` |
+| WGCNA TOM edges and a module table | `build_graph_from_wgcna()` |
+| STRING scores | `build_graph_from_stringdb()` |
+| GO enrichment terms | `build_graph_from_enrichGO()` |
+| Edge list and node compositions | `build_graph_from_pie()` |
 
-----
+For abundance matrices, use **features in rows and samples in columns**. Put matching feature IDs in the first column of `node_annotation`. The [multi-omics walkthrough](#multi-omics-network-analysis) shows how to align samples and keep cross-matrix edges. The [layout chapter](#layout-data) shows how to draw the resulting graph.
 
-
-> Load R Package
-
+### Load the packages
 
 ```{r warning=F, message=F}
 library(tidyverse)   # data manipulation / piping utilities
@@ -261,12 +272,12 @@ head(double_mat_node_df)
 ```
 
 
-> Build graph object
+By default this builder keeps all finite cross-matrix Pearson correlations. Set either threshold explicitly to filter. See [the two-table example](#omics-cross) for a filtered graph.
 
 ```{r}
 # ---- Cross-domain (bipartite-style) network ----
 # Correlations are computed BETWEEN features in mat1 and features in mat2
-# (no within-mat1 / within-mat2 edges), then thresholded, modularised,
+# (no within-mat1 / within-mat2 edges), then grouped into modules
 # and joined with the node-annotation table.
 graph_obj_double_mat <- build_graph_from_double_mat(
   mat1            = BASV_tab,            # set A (e.g. bacteria), variables x samples
@@ -359,7 +370,7 @@ obj
 
 ----
 
-## Build graph from multi-graph 
+## Build a consensus graph
 
 ```{r}
 # ---- Consensus-network workflow ----
@@ -404,7 +415,7 @@ g_hmisc <- build_graph_from_mat(
   method        = "Hmisc",          # correlation backend: Hmisc::rcorr
   cor.method    = "spearman",       # Spearman correlation
   r.threshold   = 0.4,              # |r| cutoff
-  p.threshold   = 0.05,             # raw p-value cutoff (no `proc` here)
+  p.threshold   = 0.05,             # adjusted p-value cutoff (default Holm)
   module.method = "Fast_greedy",    # community detection algorithm
   seed          = 1                 # fix RNG for reproducibility
 )

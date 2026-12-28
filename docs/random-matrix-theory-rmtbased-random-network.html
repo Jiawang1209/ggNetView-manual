@@ -4,21 +4,21 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Chapter 3 Random Matrix Theory (RMT)–based random network | ggNetView manual documentation</title>
+<title>Chapter 3 Random Matrix Theory (RMT)–based random network | ggNetView user manual</title>
 <meta name="author" content="Yue Liu">
-<meta name="description" content="When a numerical matrix is used as input, it is necessary to filter and screen the resulting correlation matrix. Empirical thresholds are commonly adopted, usually between 0.6 to 0.85; however,...">
+<meta name="description" content="Random matrix theory (RMT) provides a data-driven candidate for the absolute correlation threshold. The scan scores the eigenvalue spacing distribution and the effective matrix size. Inspect the...">
 <meta name="generator" content="bookdown 0.47 with bs4_book()">
-<meta property="og:title" content="Chapter 3 Random Matrix Theory (RMT)–based random network | ggNetView manual documentation">
+<meta property="og:title" content="Chapter 3 Random Matrix Theory (RMT)–based random network | ggNetView user manual">
 <meta property="og:type" content="book">
-<meta property="og:description" content="When a numerical matrix is used as input, it is necessary to filter and screen the resulting correlation matrix. Empirical thresholds are commonly adopted, usually between 0.6 to 0.85; however,...">
+<meta property="og:description" content="Random matrix theory (RMT) provides a data-driven candidate for the absolute correlation threshold. The scan scores the eigenvalue spacing distribution and the effective matrix size. Inspect the...">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Chapter 3 Random Matrix Theory (RMT)–based random network | ggNetView manual documentation">
-<meta name="twitter:description" content="When a numerical matrix is used as input, it is necessary to filter and screen the resulting correlation matrix. Empirical thresholds are commonly adopted, usually between 0.6 to 0.85; however,...">
+<meta name="twitter:title" content="Chapter 3 Random Matrix Theory (RMT)–based random network | ggNetView user manual">
+<meta name="twitter:description" content="Random matrix theory (RMT) provides a data-driven candidate for the absolute correlation threshold. The scan scores the eigenvalue spacing distribution and the effective matrix size. Inspect the...">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
 <script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
-    
+
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
 <link rel="stylesheet" href="style.css">
@@ -31,7 +31,7 @@
 
     <div class="d-flex align-items-start justify-content-between">
       <h1>
-        <a href="index.html" title="">ggNetView manual documentation</a>
+        <a href="index.html" title="">ggNetView user manual</a>
       </h1>
       <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
     </div>
@@ -43,7 +43,7 @@
 
       <nav aria-label="Table of contents"><h2>Table of contents</h2>
         <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html"><span class="header-section-number">1</span> ggNetView manual documentation</a></li>
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Getting started with ggNetView</a></li>
 <li><a class="" href="build-graph-object.html"><span class="header-section-number">2</span> Build graph object</a></li>
 <li><a class="active" href="random-matrix-theory-rmtbased-random-network.html"><span class="header-section-number">3</span> Random Matrix Theory (RMT)–based random network</a></li>
 <li><a class="" href="get-network-information.html"><span class="header-section-number">4</span> Get network information</a></li>
@@ -58,7 +58,7 @@
 </ul>
 
         <div class="book-extra">
-          <p><a id="book-repo" href="https://github.com/Jiawang1209/ggNetView">View book source <i class="fab fa-github"></i></a></p>
+          <p><a id="book-repo" href="https://github.com/Jiawang1209/ggNetView-manual">View book source <i class="fab fa-github"></i></a></p>
         </div>
       </nav>
 </div>
@@ -66,12 +66,7 @@
 <h1>
 <span class="header-section-number">3</span> Random Matrix Theory (RMT)–based random network<a class="anchor" aria-label="anchor" href="#random-matrix-theory-rmtbased-random-network"><i class="fas fa-link"></i></a>
 </h1>
-<blockquote>
-<p>When a numerical matrix is used as input, it is necessary to filter and screen the resulting correlation matrix. Empirical thresholds are commonly adopted, usually between 0.6 to 0.85; however, these thresholds are largely subjective.</p>
-</blockquote>
-<blockquote>
-<p>Compared with empirical thresholding, random matrix theory (RMT) provides a data-driven and objective approach for determining correlation thresholds, effectively separating true biological signals from random noise and improving the robustness and comparability of ecological networks.</p>
-</blockquote>
+<p>Random matrix theory (RMT) provides a data-driven candidate for the absolute correlation threshold. The scan scores the eigenvalue spacing distribution and the effective matrix size. Inspect the score table and check sensitivity to nearby cutoffs before interpreting the network. A selected cutoff alone cannot establish biological interactions.</p>
 <div id="random-matrix-theory-rmt" class="section level2" number="3.1">
 <h2>
 <span class="header-section-number">3.1</span> Random Matrix Theory (RMT)<a class="anchor" aria-label="anchor" href="#random-matrix-theory-rmt"><i class="fas fa-link"></i></a>
@@ -79,7 +74,7 @@
 <blockquote>
 <p>Load R Package</p>
 </blockquote>
-<div class="sourceCode" id="cb83"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb85"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span>   <span class="co"># data manipulation / piping utilities</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span>   <span class="co"># graph builders + info-extraction helpers</span></span></code></pre></div>
 <hr>
@@ -91,14 +86,14 @@
 <blockquote>
 <p>Example data</p>
 </blockquote>
-<div class="sourceCode" id="cb84"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb86"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Access built-in example datasets in ggNetView</span></span>
 <span></span>
 <span><span class="co"># Relative abundance table of rarefied ASVs or OTUs</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_rare_relative"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">otu_rare_relative</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 2859   18</code></pre>
-<div class="sourceCode" id="cb86"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb88"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">otu_rare_relative</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>##              KO1        KO2        KO3        KO4        KO5
 ## ASV_1 0.03306667 0.05453333 0.02013333 0.03613333 0.02686667
@@ -106,19 +101,19 @@
 ## ASV_3 0.01733333 0.01296667 0.02290000 0.02336667 0.03106667
 ## ASV_4 0.04266667 0.01093333 0.01416667 0.01933333 0.03346667
 ## ASV_6 0.02646667 0.01856667 0.02110000 0.02353333 0.03806667</code></pre>
-<div class="sourceCode" id="cb88"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb90"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Taxonomic annotation table of ASVs or OTUs</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"tax_tab"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">tax_tab</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 2859    8</code></pre>
-<div class="sourceCode" id="cb90"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb92"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tax_tab</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>## # A tibble: 5 × 5
-##   OTUID  Kingdom  Phylum          Class          Order            
-##   &lt;chr&gt;  &lt;chr&gt;    &lt;chr&gt;           &lt;chr&gt;          &lt;chr&gt;            
+##   OTUID  Kingdom  Phylum          Class          Order
+##   &lt;chr&gt;  &lt;chr&gt;    &lt;chr&gt;           &lt;chr&gt;          &lt;chr&gt;
 ## 1 ASV_2  Archaea  Thaumarchaeota  Unassigned     Nitrososphaerales
-## 2 ASV_3  Bacteria Verrucomicrobia Spartobacteria Unassigned       
-## 3 ASV_31 Bacteria Actinobacteria  Actinobacteria Actinomycetales  
+## 2 ASV_3  Bacteria Verrucomicrobia Spartobacteria Unassigned
+## 3 ASV_31 Bacteria Actinobacteria  Actinobacteria Actinomycetales
 ## 4 ASV_27 Archaea  Thaumarchaeota  Unassigned     Nitrososphaerales
 ## 5 ASV_9  Bacteria Unassigned      Unassigned     Unassigned</code></pre>
 </div>
@@ -126,13 +121,11 @@
 <h2>
 <span class="header-section-number">3.3</span> Compute RMT threshold<a class="anchor" aria-label="anchor" href="#compute-rmt-threshold"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb92"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb94"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- RMT threshold scan #1: WGCNA correlation backend ----</span></span>
 <span><span class="co"># `ggNetView_RMT()` scans a series of candidate |r| thresholds, builds the</span></span>
 <span><span class="co"># thresholded correlation matrix at each, computes its eigenvalue spacing</span></span>
-<span><span class="co"># distribution (NNSD), and picks the threshold at which the NNSD transitions</span></span>
-<span><span class="co"># from Gaussian Orthogonal Ensemble (signal + noise) to Poisson (noise-free,</span></span>
-<span><span class="co"># modular network) — this is the RMT-recommended cutoff.</span></span>
+<span><span class="co"># distribution (NNSD), and selects the highest composite score.</span></span>
 <span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView_RMT.html">ggNetView_RMT</a></span><span class="op">(</span></span>
 <span>  mat              <span class="op">=</span> <span class="va">otu_rare_relative</span>, <span class="co"># input matrix (variables x samples)</span></span>
 <span>  transfrom.method <span class="op">=</span> <span class="st">"none"</span>,            <span class="co"># already relative-abundance, no extra transform</span></span>
@@ -149,117 +142,12 @@
 <span>  out_dir          <span class="op">=</span> <span class="st">"RMT_plots"</span>,       <span class="co"># (only used when save_plots = TRUE)</span></span>
 <span>  verbose          <span class="op">=</span> <span class="cn">TRUE</span>,              <span class="co"># print scan progress to console</span></span>
 <span>  seed             <span class="op">=</span> <span class="fl">1115</span>               <span class="co"># fix RNG for reproducibility</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<pre><code>## [Info] Matrix dimension: 2859 x 2859</code></pre>
-<pre><code>## [Info] #non-zeros: 8173751 | Sparseness: 0.0000</code></pre>
-<pre><code>##   [Scan]   1/51 | threshold = 0</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]   2/51 | threshold = 0.02</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]   3/51 | threshold = 0.04</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]   4/51 | threshold = 0.06</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]   5/51 | threshold = 0.08</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]   6/51 | threshold = 0.1</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]   7/51 | threshold = 0.12</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]   8/51 | threshold = 0.14</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]   9/51 | threshold = 0.16</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  10/51 | threshold = 0.18</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  11/51 | threshold = 0.2</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  12/51 | threshold = 0.22</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  13/51 | threshold = 0.24</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  14/51 | threshold = 0.26</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  15/51 | threshold = 0.28</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  16/51 | threshold = 0.3</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  17/51 | threshold = 0.32</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  18/51 | threshold = 0.34</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  19/51 | threshold = 0.36</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  20/51 | threshold = 0.38</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  21/51 | threshold = 0.4</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  22/51 | threshold = 0.42</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  23/51 | threshold = 0.44</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  24/51 | threshold = 0.46</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  25/51 | threshold = 0.48</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  26/51 | threshold = 0.5</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  27/51 | threshold = 0.52</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  28/51 | threshold = 0.54</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  29/51 | threshold = 0.56</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  30/51 | threshold = 0.58</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  31/51 | threshold = 0.6</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  32/51 | threshold = 0.62</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  33/51 | threshold = 0.64</code></pre>
-<pre><code>##          Effective dimension: 2857</code></pre>
-<pre><code>##   [Scan]  34/51 | threshold = 0.66</code></pre>
-<pre><code>##          Effective dimension: 2855</code></pre>
-<pre><code>##   [Scan]  35/51 | threshold = 0.68</code></pre>
-<pre><code>##          Effective dimension: 2842</code></pre>
-<pre><code>##   [Scan]  36/51 | threshold = 0.7</code></pre>
-<pre><code>##          Effective dimension: 2800</code></pre>
-<pre><code>##   [Scan]  37/51 | threshold = 0.72</code></pre>
-<pre><code>##          Effective dimension: 2705</code></pre>
-<pre><code>##   [Scan]  38/51 | threshold = 0.74</code></pre>
-<pre><code>##          Effective dimension: 2546</code></pre>
-<pre><code>##   [Scan]  39/51 | threshold = 0.76</code></pre>
-<pre><code>##          Effective dimension: 2333</code></pre>
-<pre><code>##   [Scan]  40/51 | threshold = 0.78</code></pre>
-<pre><code>##          Effective dimension: 2049</code></pre>
-<pre><code>##   [Scan]  41/51 | threshold = 0.8</code></pre>
-<pre><code>##          Effective dimension: 1735</code></pre>
-<pre><code>##   [Scan]  42/51 | threshold = 0.82</code></pre>
-<pre><code>##          Effective dimension: 1396</code></pre>
-<pre><code>##   [Scan]  43/51 | threshold = 0.84</code></pre>
-<pre><code>##          Effective dimension: 1082</code></pre>
-<pre><code>##   [Scan]  44/51 | threshold = 0.86</code></pre>
-<pre><code>##          Effective dimension: 825</code></pre>
-<pre><code>##   [Scan]  45/51 | threshold = 0.88</code></pre>
-<pre><code>##          Effective dimension: 600</code></pre>
-<pre><code>##   [Scan]  46/51 | threshold = 0.9</code></pre>
-<pre><code>##          Effective dimension: 454</code></pre>
-<pre><code>##   [Scan]  47/51 | threshold = 0.92</code></pre>
-<pre><code>##          Effective dimension: 324</code></pre>
-<pre><code>##   [Scan]  48/51 | threshold = 0.94</code></pre>
-<pre><code>##          Effective dimension: 215</code></pre>
-<pre><code>##   [Scan]  49/51 | threshold = 0.96</code></pre>
-<pre><code>##          Effective dimension: 157</code></pre>
-<pre><code>##   [Scan]  50/51 | threshold = 0.98</code></pre>
-<pre><code>##          Effective dimension: 79</code></pre>
-<pre><code>##   [Scan]  51/51 | threshold = 1</code></pre>
-<pre><code>##          Effective dimension: 2</code></pre>
-<pre><code>##          Too small. Stop scanning.</code></pre>
-<div class="sourceCode" id="cb198"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># The chosen threshold to feed downstream into build_graph_from_mat(r.threshold = ...)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># The chosen threshold to feed downstream into build_graph_from_mat(r.threshold = ...)</span></span>
 <span><span class="va">out</span><span class="op">$</span><span class="va">chosen_threshold</span></span></code></pre></div>
 <pre><code>## [1] 0.82</code></pre>
-<div class="sourceCode" id="cb200"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb96"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- RMT threshold scan #2: plain `cor()` backend for comparison ----</span></span>
 <span><span class="co"># Same parameters as `out` above, but with `method = "cor"` (base stats::cor /</span></span>
 <span><span class="co"># psych::corr.test) instead of WGCNA. Useful as a sanity check — the chosen</span></span>
@@ -280,114 +168,9 @@
 <span>  out_dir          <span class="op">=</span> <span class="st">"RMT_plots"</span>,</span>
 <span>  verbose          <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  seed             <span class="op">=</span> <span class="fl">1115</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<pre><code>## [Info] Matrix dimension: 2859 x 2859</code></pre>
-<pre><code>## [Info] #non-zeros: 8173761 | Sparseness: 0.0000</code></pre>
-<pre><code>##   [Scan]   1/51 | threshold = 0</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]   2/51 | threshold = 0.02</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]   3/51 | threshold = 0.04</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]   4/51 | threshold = 0.06</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]   5/51 | threshold = 0.08</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]   6/51 | threshold = 0.1</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]   7/51 | threshold = 0.12</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]   8/51 | threshold = 0.14</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]   9/51 | threshold = 0.16</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  10/51 | threshold = 0.18</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  11/51 | threshold = 0.2</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  12/51 | threshold = 0.22</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  13/51 | threshold = 0.24</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  14/51 | threshold = 0.26</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  15/51 | threshold = 0.28</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  16/51 | threshold = 0.3</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  17/51 | threshold = 0.32</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  18/51 | threshold = 0.34</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  19/51 | threshold = 0.36</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  20/51 | threshold = 0.38</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  21/51 | threshold = 0.4</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  22/51 | threshold = 0.42</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  23/51 | threshold = 0.44</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  24/51 | threshold = 0.46</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  25/51 | threshold = 0.48</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  26/51 | threshold = 0.5</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  27/51 | threshold = 0.52</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  28/51 | threshold = 0.54</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  29/51 | threshold = 0.56</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  30/51 | threshold = 0.58</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  31/51 | threshold = 0.6</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  32/51 | threshold = 0.62</code></pre>
-<pre><code>##          Effective dimension: 2859</code></pre>
-<pre><code>##   [Scan]  33/51 | threshold = 0.64</code></pre>
-<pre><code>##          Effective dimension: 2857</code></pre>
-<pre><code>##   [Scan]  34/51 | threshold = 0.66</code></pre>
-<pre><code>##          Effective dimension: 2855</code></pre>
-<pre><code>##   [Scan]  35/51 | threshold = 0.68</code></pre>
-<pre><code>##          Effective dimension: 2842</code></pre>
-<pre><code>##   [Scan]  36/51 | threshold = 0.7</code></pre>
-<pre><code>##          Effective dimension: 2800</code></pre>
-<pre><code>##   [Scan]  37/51 | threshold = 0.72</code></pre>
-<pre><code>##          Effective dimension: 2705</code></pre>
-<pre><code>##   [Scan]  38/51 | threshold = 0.74</code></pre>
-<pre><code>##          Effective dimension: 2546</code></pre>
-<pre><code>##   [Scan]  39/51 | threshold = 0.76</code></pre>
-<pre><code>##          Effective dimension: 2333</code></pre>
-<pre><code>##   [Scan]  40/51 | threshold = 0.78</code></pre>
-<pre><code>##          Effective dimension: 2049</code></pre>
-<pre><code>##   [Scan]  41/51 | threshold = 0.8</code></pre>
-<pre><code>##          Effective dimension: 1735</code></pre>
-<pre><code>##   [Scan]  42/51 | threshold = 0.82</code></pre>
-<pre><code>##          Effective dimension: 1396</code></pre>
-<pre><code>##   [Scan]  43/51 | threshold = 0.84</code></pre>
-<pre><code>##          Effective dimension: 1082</code></pre>
-<pre><code>##   [Scan]  44/51 | threshold = 0.86</code></pre>
-<pre><code>##          Effective dimension: 825</code></pre>
-<pre><code>##   [Scan]  45/51 | threshold = 0.88</code></pre>
-<pre><code>##          Effective dimension: 600</code></pre>
-<pre><code>##   [Scan]  46/51 | threshold = 0.9</code></pre>
-<pre><code>##          Effective dimension: 454</code></pre>
-<pre><code>##   [Scan]  47/51 | threshold = 0.92</code></pre>
-<pre><code>##          Effective dimension: 324</code></pre>
-<pre><code>##   [Scan]  48/51 | threshold = 0.94</code></pre>
-<pre><code>##          Effective dimension: 215</code></pre>
-<pre><code>##   [Scan]  49/51 | threshold = 0.96</code></pre>
-<pre><code>##          Effective dimension: 157</code></pre>
-<pre><code>##   [Scan]  50/51 | threshold = 0.98</code></pre>
-<pre><code>##          Effective dimension: 79</code></pre>
-<pre><code>##   [Scan]  51/51 | threshold = 1</code></pre>
-<pre><code>##          Effective dimension: 10</code></pre>
-<pre><code>##          Too small. Stop scanning.</code></pre>
-<div class="sourceCode" id="cb306"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Compare with out$chosen_threshold — they should be in the same neighborhood.</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Compare with out$chosen_threshold — they should be in the same neighborhood.</span></span>
 <span><span class="va">out2</span><span class="op">$</span><span class="va">chosen_threshold</span></span></code></pre></div>
 <pre><code>## [1] 0.82</code></pre>
 </div>
@@ -398,14 +181,14 @@
 <blockquote>
 <p>Build graph object</p>
 </blockquote>
-<div class="sourceCode" id="cb308"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb98"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Construct the tidygraph network using the RMT-selected r threshold ----</span></span>
 <span><span class="co"># Replaces the usual subjective r-cutoff (e.g. 0.6–0.85) with the data-driven</span></span>
 <span><span class="co"># value `out$chosen_threshold` returned above.</span></span>
 <span><span class="va">graph_obj</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_mat.html">build_graph_from_mat</a></span><span class="op">(</span></span>
 <span>  mat              <span class="op">=</span> <span class="va">otu_rare_relative</span>,      <span class="co"># variable x sample matrix</span></span>
 <span>  transfrom.method <span class="op">=</span> <span class="st">"none"</span>,                 <span class="co"># match the transform used for RMT scan</span></span>
-<span>  r.threshold      <span class="op">=</span> <span class="va">out</span><span class="op">$</span><span class="va">chosen_threshold</span>,   <span class="co"># RMT-derived |r| cutoff (objective)</span></span>
+<span>  r.threshold      <span class="op">=</span> <span class="va">out</span><span class="op">$</span><span class="va">chosen_threshold</span>,   <span class="co"># RMT-derived |r| cutoff</span></span>
 <span>  p.threshold      <span class="op">=</span> <span class="fl">0.05</span>,                   <span class="co"># significance cutoff on adjusted p-values</span></span>
 <span>  method           <span class="op">=</span> <span class="st">"WGCNA"</span>,                <span class="co"># correlation backend (must match RMT scan)</span></span>
 <span>  cor.method       <span class="op">=</span> <span class="st">"pearson"</span>,              <span class="co"># correlation type</span></span>
@@ -420,34 +203,34 @@
 <span><span class="co"># Print to inspect node/edge counts and the columns now available on nodes</span></span>
 <span><span class="co"># (modularity, modularity2, modularity3, Modularity, Degree, Strength + taxonomy)</span></span>
 <span><span class="va">graph_obj</span></span></code></pre></div>
-<pre><code>## # A tbl_graph: 213 nodes and 844 edges
+<pre><code>## # A tbl_graph: 236 nodes and 924 edges
 ## #
-## # An undirected simple graph with 29 components
+## # An undirected simple graph with 33 components
 ## #
-## # Node Data: 213 × 14 (active)
-##    name    modularity modularity2 modularity3 Modularity Degree Strength Kingdom
-##    &lt;chr&gt;   &lt;fct&gt;      &lt;ord&gt;       &lt;chr&gt;       &lt;ord&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;  
-##  1 ASV_649 5          5           5           5              27     26.5 Bacter…
-##  2 ASV_705 5          5           5           5              27     26.5 Bacter…
-##  3 ASV_12… 5          5           5           5              27     26.5 Bacter…
-##  4 ASV_13… 5          5           5           5              27     26.5 Bacter…
-##  5 ASV_14… 5          5           5           5              27     26.5 Bacter…
-##  6 ASV_14… 5          5           5           5              27     26.5 Bacter…
-##  7 ASV_24… 5          5           5           5              27     26.5 Bacter…
-##  8 ASV_25… 5          5           5           5              27     26.4 Bacter…
-##  9 ASV_28… 5          5           5           5              27     26.5 Bacter…
-## 10 ASV_28… 5          5           5           5              27     26.5 Bacter…
-## # ℹ 203 more rows
+## # Node Data: 236 × 14 (active)
+##    name     modularity modularity2 modularity3 Modularity Degree Strength Kingdom
+##    &lt;chr&gt;    &lt;fct&gt;      &lt;ord&gt;       &lt;chr&gt;       &lt;ord&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;
+##  1 ASV_1234 6          6           6           6              29     28.3 Bacteria
+##  2 ASV_1479 6          6           6           6              28     27.4 Bacteria
+##  3 ASV_649  6          6           6           6              27     26.5 Bacteria
+##  4 ASV_705  6          6           6           6              27     26.5 Bacteria
+##  5 ASV_913  6          6           6           6              27     26.2 Bacteria
+##  6 ASV_1373 6          6           6           6              27     26.5 Bacteria
+##  7 ASV_1481 6          6           6           6              27     26.5 Bacteria
+##  8 ASV_1725 6          6           6           6              27     26.3 Bacteria
+##  9 ASV_2453 6          6           6           6              27     26.5 Bacteria
+## 10 ASV_2562 6          6           6           6              27     26.4 Bacteria
+## # ℹ 226 more rows
 ## # ℹ 6 more variables: Phylum &lt;chr&gt;, Class &lt;chr&gt;, Order &lt;chr&gt;, Family &lt;chr&gt;,
 ## #   Genus &lt;chr&gt;, Species &lt;chr&gt;
 ## #
-## # Edge Data: 844 × 5
+## # Edge Data: 924 × 5
 ##    from    to weight correlation corr_direction
-##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;         
-## 1   194   195  0.959       0.959 Positive      
-## 2   185   208  0.954       0.954 Positive      
-## 3   185   213  0.957       0.957 Positive      
-## # ℹ 841 more rows</code></pre>
+##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;
+## 1   182   183  0.959       0.959 Positive
+## 2   182   184  0.941       0.941 Positive
+## 3   182   185  0.940       0.940 Positive
+## # ℹ 921 more rows</code></pre>
 
 </div>
 </div>
@@ -466,8 +249,8 @@
 
       <div class="book-extra">
         <ul class="list-unstyled">
-<li><a id="book-source" href="https://github.com/Jiawang1209/ggNetView/blob/master/02-RMT.Rmd">View source <i class="fab fa-github"></i></a></li>
-          <li><a id="book-edit" href="https://github.com/Jiawang1209/ggNetView/edit/master/02-RMT.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+<li><a id="book-source" href="https://github.com/Jiawang1209/ggNetView-manual/blob/main/02-RMT.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/Jiawang1209/ggNetView-manual/edit/main/02-RMT.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
         </ul>
 </div>
     </nav>
@@ -479,7 +262,7 @@
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>ggNetView manual documentation</strong>" was written by Yue Liu. It was last built on 2026-12-26.</p>
+    <p>"<strong>ggNetView user manual</strong>" was written by Yue Liu. It was last built on 2026-12-28.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

@@ -4,32 +4,32 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Chapter 3 Random Matrix Theory (RMT)–based random network | ggNetView manual documentation</title>
-  <meta name="description" content="This book serves as a systematic user guide for the R package ggNetView. It is built with bookdown and published in gitbook format, aiming to provide a clear, reproducible, and extensible practical guide for network analysis and visualization." />
-  <meta name="generator" content="bookdown 0.45 and GitBook 2.6.7" />
+  <title>Chapter 3 Random Matrix Theory (RMT)–based random network | ggNetView user manual</title>
+  <meta name="description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
+  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="Chapter 3 Random Matrix Theory (RMT)–based random network | ggNetView manual documentation" />
+  <meta property="og:title" content="Chapter 3 Random Matrix Theory (RMT)–based random network | ggNetView user manual" />
   <meta property="og:type" content="book" />
-  
-  <meta property="og:description" content="This book serves as a systematic user guide for the R package ggNetView. It is built with bookdown and published in gitbook format, aiming to provide a clear, reproducible, and extensible practical guide for network analysis and visualization." />
+
+  <meta property="og:description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
   <meta name="github-repo" content="Jiawang1209/ggNetView-manual" />
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Chapter 3 Random Matrix Theory (RMT)–based random network | ggNetView manual documentation" />
-  
-  <meta name="twitter:description" content="This book serves as a systematic user guide for the R package ggNetView. It is built with bookdown and published in gitbook format, aiming to provide a clear, reproducible, and extensible practical guide for network analysis and visualization." />
-  
+  <meta name="twitter:title" content="Chapter 3 Random Matrix Theory (RMT)–based random network | ggNetView user manual" />
+
+  <meta name="twitter:description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
+
 
 <meta name="author" content="Yue Liu" />
 
 
-<meta name="date" content="2026-01-08" />
+<meta name="date" content="2026-12-28" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  
-  
+
+
 <link rel="prev" href="build-graph-object.html"/>
 <link rel="next" href="get-network-information.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
@@ -54,9 +54,74 @@
 <script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
 
 
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
 
 <style type="text/css">
-  
+
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
 
@@ -73,85 +138,173 @@
       <nav role="navigation">
 
 <ul class="summary">
-<li><a href="./">ggNetView-manial</a></li>
+<li><a href="./">ggNetView user manual</a></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> ggNetView manual documentation</a>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Getting started with ggNetView</a>
 <ul>
-<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#introdution"><i class="fa fa-check"></i><b>1.1</b> Introdution</a></li>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#layout-preview"><i class="fa fa-check"></i><b>1.1</b> One network, two layouts</a></li>
 <li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#installation"><i class="fa fa-check"></i><b>1.2</b> Installation</a></li>
-<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#citation"><i class="fa fa-check"></i><b>1.3</b> Citation</a></li>
-<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#source-code"><i class="fa fa-check"></i><b>1.4</b> Source Code</a></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#first-network"><i class="fa fa-check"></i><b>1.3</b> Your first network</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#citation"><i class="fa fa-check"></i><b>1.4</b> Citation</a></li>
+<li class="chapter" data-level="1.5" data-path="index.html"><a href="index.html#source-code"><i class="fa fa-check"></i><b>1.5</b> Source code and contact</a></li>
 </ul></li>
 <li class="chapter" data-level="2" data-path="build-graph-object.html"><a href="build-graph-object.html"><i class="fa fa-check"></i><b>2</b> Build graph object</a>
 <ul>
-<li class="chapter" data-level="2.1" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-matrix"><i class="fa fa-check"></i><b>2.1</b> Build graph from matrix</a></li>
-<li class="chapter" data-level="2.2" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame"><i class="fa fa-check"></i><b>2.2</b> Build graph from data frame</a></li>
-<li class="chapter" data-level="2.3" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-igraph"><i class="fa fa-check"></i><b>2.3</b> Build graph from igraph</a></li>
-<li class="chapter" data-level="2.4" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-double-matrix"><i class="fa fa-check"></i><b>2.4</b> Build graph from double matrix</a></li>
+<li class="chapter" data-level="2.1" data-path="build-graph-object.html"><a href="build-graph-object.html#builder-guide"><i class="fa fa-check"></i><b>2.1</b> Choose a graph builder</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="build-graph-object.html"><a href="build-graph-object.html#load-the-packages"><i class="fa fa-check"></i><b>2.1.1</b> Load the packages</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-matrix"><i class="fa fa-check"></i><b>2.2</b> Build graph from matrix</a></li>
+<li class="chapter" data-level="2.3" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame"><i class="fa fa-check"></i><b>2.3</b> Build graph from data frame</a></li>
+<li class="chapter" data-level="2.4" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame-with-module"><i class="fa fa-check"></i><b>2.4</b> Build graph from data frame with module</a></li>
 <li class="chapter" data-level="2.5" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix"><i class="fa fa-check"></i><b>2.5</b> Build graph from adjacency matrix</a></li>
-<li class="chapter" data-level="2.6" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix-with-module-information"><i class="fa fa-check"></i><b>2.6</b> Build graph from adjacency matrix with module Information</a></li>
+<li class="chapter" data-level="2.6" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix-with-module-information"><i class="fa fa-check"></i><b>2.6</b> Build graph from adjacency matrix with module information</a></li>
+<li class="chapter" data-level="2.7" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-double-matrix"><i class="fa fa-check"></i><b>2.7</b> Build graph from double matrix</a></li>
+<li class="chapter" data-level="2.8" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-igraph-object"><i class="fa fa-check"></i><b>2.8</b> Build graph from igraph object</a></li>
+<li class="chapter" data-level="2.9" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-wgcna"><i class="fa fa-check"></i><b>2.9</b> Build graph from WGCNA</a></li>
+<li class="chapter" data-level="2.10" data-path="build-graph-object.html"><a href="build-graph-object.html#build-a-consensus-graph"><i class="fa fa-check"></i><b>2.10</b> Build a consensus graph</a></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html"><i class="fa fa-check"></i><b>3</b> Random Matrix Theory (RMT)–based random network</a>
 <ul>
-<li class="chapter" data-level="3.1" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#rmt"><i class="fa fa-check"></i><b>3.1</b> RMT</a></li>
+<li class="chapter" data-level="3.1" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#random-matrix-theory-rmt"><i class="fa fa-check"></i><b>3.1</b> Random Matrix Theory (RMT)</a></li>
+<li class="chapter" data-level="3.2" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#example-data"><i class="fa fa-check"></i><b>3.2</b> Example data</a></li>
+<li class="chapter" data-level="3.3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#compute-rmt-threshold"><i class="fa fa-check"></i><b>3.3</b> Compute RMT threshold</a></li>
+<li class="chapter" data-level="3.4" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#build-graph-from-matrix-based-on-rmt-threshold"><i class="fa fa-check"></i><b>3.4</b> Build graph from matrix based on RMT-threshold</a></li>
 </ul></li>
 <li class="chapter" data-level="4" data-path="get-network-information.html"><a href="get-network-information.html"><i class="fa fa-check"></i><b>4</b> Get network information</a>
 <ul>
-<li class="chapter" data-level="4.1" data-path="get-network-information.html"><a href="get-network-information.html#full-network"><i class="fa fa-check"></i><b>4.1</b> Full-network</a></li>
-<li class="chapter" data-level="4.2" data-path="get-network-information.html"><a href="get-network-information.html#sub-network"><i class="fa fa-check"></i><b>4.2</b> Sub-network</a></li>
+<li class="chapter" data-level="4.1" data-path="get-network-information.html"><a href="get-network-information.html#full-network-information"><i class="fa fa-check"></i><b>4.1</b> Full-network information</a></li>
+<li class="chapter" data-level="4.2" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-modularity-information"><i class="fa fa-check"></i><b>4.2</b> Sub-network (modularity) information</a></li>
+<li class="chapter" data-level="4.3" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-sample-information"><i class="fa fa-check"></i><b>4.3</b> Sub-network (sample) information</a></li>
 </ul></li>
 <li class="chapter" data-level="5" data-path="extract-subgraph.html"><a href="extract-subgraph.html"><i class="fa fa-check"></i><b>5</b> Extract subgraph</a>
 <ul>
-<li class="chapter" data-level="5.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-module"><i class="fa fa-check"></i><b>5.1</b> Extract subgraph by module</a></li>
-<li class="chapter" data-level="5.2" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-sample"><i class="fa fa-check"></i><b>5.2</b> Extract subgraph by sample</a></li>
+<li class="chapter" data-level="5.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-module"><i class="fa fa-check"></i><b>5.1</b> Extract subgraph by module</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#select-subgraph-by-modularity"><i class="fa fa-check"></i><b>5.1.1</b> select subgraph by modularity</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="extract-subgraph.html"><a href="extract-subgraph.html#zoom-module"><i class="fa fa-check"></i><b>5.2</b> Magnify a module with ForceAtlas2</a></li>
+<li class="chapter" data-level="5.3" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-sample"><i class="fa fa-check"></i><b>5.3</b> Extract subgraph by sample</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#select-subgraph-by-sample-name"><i class="fa fa-check"></i><b>5.3.1</b> select subgraph by sample name</a></li>
+</ul></li>
 </ul></li>
 <li class="chapter" data-level="6" data-path="network-layout.html"><a href="network-layout.html"><i class="fa fa-check"></i><b>6</b> Network layout</a>
 <ul>
-<li class="chapter" data-level="6.1" data-path="network-layout.html"><a href="network-layout.html#gephi-layout"><i class="fa fa-check"></i><b>6.1</b> Gephi layout</a></li>
-<li class="chapter" data-level="6.2" data-path="network-layout.html"><a href="network-layout.html#fruchtermanreingold-force-directed-layout"><i class="fa fa-check"></i><b>6.2</b> Fruchterman–Reingold force-directed layout</a></li>
-<li class="chapter" data-level="6.3" data-path="network-layout.html"><a href="network-layout.html#diamond-layout"><i class="fa fa-check"></i><b>6.3</b> Diamond layout</a></li>
-<li class="chapter" data-level="6.4" data-path="network-layout.html"><a href="network-layout.html#kk-layout"><i class="fa fa-check"></i><b>6.4</b> Kk layout</a></li>
-<li class="chapter" data-level="6.5" data-path="network-layout.html"><a href="network-layout.html#nicley-layout"><i class="fa fa-check"></i><b>6.5</b> Nicley layout</a></li>
-<li class="chapter" data-level="6.6" data-path="network-layout.html"><a href="network-layout.html#multrings-layout"><i class="fa fa-check"></i><b>6.6</b> Multrings layout</a></li>
-<li class="chapter" data-level="6.7" data-path="network-layout.html"><a href="network-layout.html#petal-layout"><i class="fa fa-check"></i><b>6.7</b> Petal layout</a></li>
-<li class="chapter" data-level="6.8" data-path="network-layout.html"><a href="network-layout.html#circle-layout"><i class="fa fa-check"></i><b>6.8</b> Circle layout</a></li>
-<li class="chapter" data-level="6.9" data-path="network-layout.html"><a href="network-layout.html#circle-outline-layout"><i class="fa fa-check"></i><b>6.9</b> Circle outline layout</a></li>
-<li class="chapter" data-level="6.10" data-path="network-layout.html"><a href="network-layout.html#diamond-outline-layout"><i class="fa fa-check"></i><b>6.10</b> Diamond outline layout</a></li>
-<li class="chapter" data-level="6.11" data-path="network-layout.html"><a href="network-layout.html#grid-layout"><i class="fa fa-check"></i><b>6.11</b> Grid layout</a></li>
-<li class="chapter" data-level="6.12" data-path="network-layout.html"><a href="network-layout.html#heart_centered-layout"><i class="fa fa-check"></i><b>6.12</b> Heart_centered layout</a></li>
-<li class="chapter" data-level="6.13" data-path="network-layout.html"><a href="network-layout.html#lgl-layout"><i class="fa fa-check"></i><b>6.13</b> Lgl layout</a></li>
-<li class="chapter" data-level="6.14" data-path="network-layout.html"><a href="network-layout.html#randomly-layout"><i class="fa fa-check"></i><b>6.14</b> Randomly layout</a></li>
-<li class="chapter" data-level="6.15" data-path="network-layout.html"><a href="network-layout.html#rectangle-layout"><i class="fa fa-check"></i><b>6.15</b> Rectangle layout</a></li>
-<li class="chapter" data-level="6.16" data-path="network-layout.html"><a href="network-layout.html#rightiso-layout"><i class="fa fa-check"></i><b>6.16</b> Rightiso layout</a></li>
-<li class="chapter" data-level="6.17" data-path="network-layout.html"><a href="network-layout.html#square-layout"><i class="fa fa-check"></i><b>6.17</b> Square layout</a></li>
-<li class="chapter" data-level="6.18" data-path="network-layout.html"><a href="network-layout.html#square-outline-layout"><i class="fa fa-check"></i><b>6.18</b> Square outline layout</a></li>
-<li class="chapter" data-level="6.19" data-path="network-layout.html"><a href="network-layout.html#star-layout"><i class="fa fa-check"></i><b>6.19</b> Star layout</a></li>
-<li class="chapter" data-level="6.20" data-path="network-layout.html"><a href="network-layout.html#star_concentric-layout"><i class="fa fa-check"></i><b>6.20</b> Star_concentric layout</a></li>
-<li class="chapter" data-level="6.21" data-path="network-layout.html"><a href="network-layout.html#stress-layout"><i class="fa fa-check"></i><b>6.21</b> Stress layout</a></li>
+<li class="chapter" data-level="6.1" data-path="network-layout.html"><a href="network-layout.html#layout-data"><i class="fa fa-check"></i><b>6.1</b> Build the comparison graph</a>
+<ul>
+<li class="chapter" data-level="6.1.1" data-path="network-layout.html"><a href="network-layout.html#layout-palette"><i class="fa fa-check"></i><b>6.1.1</b> Keep colors comparable</a></li>
+</ul></li>
+<li class="chapter" data-level="6.2" data-path="network-layout.html"><a href="network-layout.html#forceatlas2"><i class="fa fa-check"></i><b>6.2</b> ForceAtlas2 and ordered WGCNA</a>
+<ul>
+<li class="chapter" data-level="6.2.1" data-path="network-layout.html"><a href="network-layout.html#forceatlas2-network"><i class="fa fa-check"></i><b>6.2.1</b> Follow edges with ForceAtlas2</a></li>
+<li class="chapter" data-level="6.2.2" data-path="network-layout.html"><a href="network-layout.html#ordered-wgcna"><i class="fa fa-check"></i><b>6.2.2</b> Compare module sizes with WGCNA</a></li>
+</ul></li>
+<li class="chapter" data-level="6.3" data-path="network-layout.html"><a href="network-layout.html#layout-controls"><i class="fa fa-check"></i><b>6.3</b> New layout arguments</a>
+<ul>
+<li class="chapter" data-level="6.3.1" data-path="network-layout.html"><a href="network-layout.html#grouping-and-spacing-across-layouts"><i class="fa fa-check"></i><b>6.3.1</b> Grouping and spacing across layouts</a></li>
+<li class="chapter" data-level="6.3.2" data-path="network-layout.html"><a href="network-layout.html#iterations-and-forceatlas2-settings"><i class="fa fa-check"></i><b>6.3.2</b> Iterations and ForceAtlas2 settings</a></li>
+<li class="chapter" data-level="6.3.3" data-path="network-layout.html"><a href="network-layout.html#how-the-controls-interact"><i class="fa fa-check"></i><b>6.3.3</b> How the controls interact</a></li>
+<li class="chapter" data-level="6.3.4" data-path="network-layout.html"><a href="network-layout.html#module-attraction"><i class="fa fa-check"></i><b>6.3.4</b> Compare module attraction and LinLog</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="network-layout.html"><a href="network-layout.html#node-spacing"><i class="fa fa-check"></i><b>6.4</b> Separate crowded nodes</a>
+<ul>
+<li class="chapter" data-level="6.4.1" data-path="network-layout.html"><a href="network-layout.html#export-sizes"><i class="fa fa-check"></i><b>6.4.1</b> Export the same plot at two sizes</a></li>
+<li class="chapter" data-level="6.4.2" data-path="network-layout.html"><a href="network-layout.html#fixed-coordinates"><i class="fa fa-check"></i><b>6.4.2</b> Retrieve fixed coordinates</a></li>
+</ul></li>
+<li class="chapter" data-level="6.5" data-path="network-layout.html"><a href="network-layout.html#full-graph-layout"><i class="fa fa-check"></i><b>6.5</b> Choose how to place modules</a>
+<ul>
+<li class="chapter" data-level="6.5.1" data-path="network-layout.html"><a href="network-layout.html#gephi-layout"><i class="fa fa-check"></i><b>6.5.1</b> Gephi and Pack</a>
+<ul>
+<li class="chapter" data-level="6.5.1.1" data-path="network-layout.html"><a href="network-layout.html#pack-layout"><i class="fa fa-check"></i><b>6.5.1.1</b> Compare rings and a disk</a></li>
+</ul></li>
+<li class="chapter" data-level="6.5.2" data-path="network-layout.html"><a href="network-layout.html#circular-and-consensus-modules"><i class="fa fa-check"></i><b>6.5.2</b> Circular and consensus modules</a></li>
+</ul></li>
+<li class="chapter" data-level="6.6" data-path="network-layout.html"><a href="network-layout.html#sub-graph-layout"><i class="fa fa-check"></i><b>6.6</b> Subgraph layouts</a></li>
+<li class="chapter" data-level="6.7" data-path="network-layout.html"><a href="network-layout.html#layout-index"><i class="fa fa-check"></i><b>6.7</b> Layout index</a></li>
 </ul></li>
 <li class="chapter" data-level="7" data-path="network-topology-information.html"><a href="network-topology-information.html"><i class="fa fa-check"></i><b>7</b> Network topology information</a>
 <ul>
 <li class="chapter" data-level="7.1" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information"><i class="fa fa-check"></i><b>7.1</b> Get network topology information</a></li>
 <li class="chapter" data-level="7.2" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-with-matrix"><i class="fa fa-check"></i><b>7.2</b> Get network topology information with matrix</a></li>
-<li class="chapter" data-level="7.3" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-by-parallel"><i class="fa fa-check"></i><b>7.3</b> Get network topology information by parallel</a></li>
-<li class="chapter" data-level="7.4" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-with-matrix-by-parallel"><i class="fa fa-check"></i><b>7.4</b> Get network topology information with matrix by parallel</a></li>
+<li class="chapter" data-level="7.3" data-path="network-topology-information.html"><a href="network-topology-information.html#sample-level-topology"><i class="fa fa-check"></i><b>7.3</b> Sample-level topology</a></li>
+<li class="chapter" data-level="7.4" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-without-an-abundance-matrix"><i class="fa fa-check"></i><b>7.4</b> Parallel analysis without an abundance matrix</a></li>
+<li class="chapter" data-level="7.5" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-with-an-abundance-matrix"><i class="fa fa-check"></i><b>7.5</b> Parallel analysis with an abundance matrix</a></li>
+<li class="chapter" data-level="7.6" data-path="network-topology-information.html"><a href="network-topology-information.html#integrated-value-of-influence-ivi"><i class="fa fa-check"></i><b>7.6</b> Integrated Value of Influence (IVI)</a></li>
 </ul></li>
-<li class="chapter" data-level="8" data-path="network-comparison.html"><a href="network-comparison.html"><i class="fa fa-check"></i><b>8</b> Network comparison</a>
+<li class="chapter" data-level="8" data-path="zi-pi.html"><a href="zi-pi.html"><i class="fa fa-check"></i><b>8</b> Zi-Pi</a>
 <ul>
-<li class="chapter" data-level="8.1" data-path="network-comparison.html"><a href="network-comparison.html#subgraph-comparisopn"><i class="fa fa-check"></i><b>8.1</b> Subgraph comparisopn</a></li>
-<li class="chapter" data-level="8.2" data-path="network-comparison.html"><a href="network-comparison.html#comparison-of-multi-sample-networks"><i class="fa fa-check"></i><b>8.2</b> Comparison of multi-sample networks</a></li>
+<li class="chapter" data-level="8.1" data-path="zi-pi.html"><a href="zi-pi.html#zi-pi-analysis-and-plot"><i class="fa fa-check"></i><b>8.1</b> Zi-Pi analysis and plot</a></li>
 </ul></li>
-<li class="chapter" data-level="9" data-path="network-environment.html"><a href="network-environment.html"><i class="fa fa-check"></i><b>9</b> Network &amp; Environment</a>
+<li class="chapter" data-level="9" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html"><i class="fa fa-check"></i><b>9</b> Multi-Network and comparison</a>
 <ul>
-<li class="chapter" data-level="9.1" data-path="network-environment.html"><a href="network-environment.html#network-environment-1"><i class="fa fa-check"></i><b>9.1</b> Network Environment</a></li>
+<li class="chapter" data-level="9.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#comparison-of-multi-sample-networks"><i class="fa fa-check"></i><b>9.1</b> Comparison of multi-sample networks</a>
+<ul>
+<li class="chapter" data-level="9.1.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-false"><i class="fa fa-check"></i><b>9.1.1</b> layout = “gephi”, scale_groups = FALSE</a></li>
+<li class="chapter" data-level="9.1.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-true"><i class="fa fa-check"></i><b>9.1.2</b> layout = “gephi”, scale_groups = TRUE</a>
+<ul>
+<li class="chapter" data-level="9.1.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#gephi-with-a-network-outline"><i class="fa fa-check"></i><b>9.1.2.1</b> Gephi with a network outline</a></li>
 </ul></li>
-<li class="chapter" data-level="10" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html"><i class="fa fa-check"></i><b>10</b> Multi-omics network analysis</a>
+<li class="chapter" data-level="9.1.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-pack"><i class="fa fa-check"></i><b>9.1.3</b> Pack with adjacent modules</a></li>
+<li class="chapter" data-level="9.1.4" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-forceatlas2"><i class="fa fa-check"></i><b>9.1.4</b> ForceAtlas2 for linked networks</a></li>
+<li class="chapter" data-level="9.1.5" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#circular-modules-with-node-links"><i class="fa fa-check"></i><b>9.1.5</b> Circular modules with node links</a></li>
+<li class="chapter" data-level="9.1.6" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#combine-node-and-module-links"><i class="fa fa-check"></i><b>9.1.6</b> Combine node and module links</a></li>
+<li class="chapter" data-level="9.1.7" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#select-pairs-of-groups-to-compare"><i class="fa fa-check"></i><b>9.1.7</b> Select pairs of groups to compare</a></li>
+</ul></li>
+<li class="chapter" data-level="9.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-4-groups"><i class="fa fa-check"></i><b>9.2</b> multi network (4 groups)</a>
 <ul>
-<li class="chapter" data-level="10.1" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#multi-omics"><i class="fa fa-check"></i><b>10.1</b> Multi-omics</a></li>
+<li class="chapter" data-level="9.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-row"><i class="fa fa-check"></i><b>9.2.1</b> group_layout = “row”</a></li>
+<li class="chapter" data-level="9.2.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-square"><i class="fa fa-check"></i><b>9.2.2</b> group_layout = “square”</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-8-groups"><i class="fa fa-check"></i><b>9.3</b> multi network (8 groups)</a>
+<ul>
+<li class="chapter" data-level="9.3.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-triangle_down"><i class="fa fa-check"></i><b>9.3.1</b> group_layout = “triangle_down”</a></li>
+<li class="chapter" data-level="9.3.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-snake_vertical"><i class="fa fa-check"></i><b>9.3.2</b> group_layout = “snake_vertical”</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="network-environment.html"><a href="network-environment.html"><i class="fa fa-check"></i><b>10</b> Network &amp; Environment</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="network-environment.html"><a href="network-environment.html#module-heatmap"><i class="fa fa-check"></i><b>10.1</b> Module associations with the environment</a></li>
+<li class="chapter" data-level="10.2" data-path="network-environment.html"><a href="network-environment.html#one-central-group-and-four-environmental-tables"><i class="fa fa-check"></i><b>10.2</b> One central group and four environmental tables</a></li>
+<li class="chapter" data-level="10.3" data-path="network-environment.html"><a href="network-environment.html#network-environment-one-core-with-3-environment-matrix"><i class="fa fa-check"></i><b>10.3</b> Network Environment (one core with 3 Environment matrix)</a></li>
+<li class="chapter" data-level="10.4" data-path="network-environment.html"><a href="network-environment.html#adjust-the-four-heatmaps"><i class="fa fa-check"></i><b>10.4</b> Adjust the four heatmaps</a></li>
+<li class="chapter" data-level="10.5" data-path="network-environment.html"><a href="network-environment.html#network-environment-two-core"><i class="fa fa-check"></i><b>10.5</b> Network Environment (two core)</a></li>
+<li class="chapter" data-level="10.6" data-path="network-environment.html"><a href="network-environment.html#network-environment-three-core"><i class="fa fa-check"></i><b>10.6</b> Network Environment (three core)</a></li>
+<li class="chapter" data-level="10.7" data-path="network-environment.html"><a href="network-environment.html#column-mantel"><i class="fa fa-check"></i><b>10.7</b> Mantel tests for individual columns</a></li>
+<li class="chapter" data-level="10.8" data-path="network-environment.html"><a href="network-environment.html#ten-networks"><i class="fa fa-check"></i><b>10.8</b> Show the ten networks</a></li>
+<li class="chapter" data-level="10.9" data-path="network-environment.html"><a href="network-environment.html#block-mantel"><i class="fa fa-check"></i><b>10.9</b> Mantel tests for whole blocks</a>
+<ul>
+<li class="chapter" data-level="10.9.1" data-path="network-environment.html"><a href="network-environment.html#change-group-angle"><i class="fa fa-check"></i><b>10.9.1</b> Rotate the groups into an arc</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html"><i class="fa fa-check"></i><b>11</b> Multi-omics network analysis</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#align-the-two-tables"><i class="fa fa-check"></i><b>11.1</b> Align the two tables</a></li>
+<li class="chapter" data-level="11.2" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-cross"><i class="fa fa-check"></i><b>11.2</b> Keep supplied groups</a></li>
+<li class="chapter" data-level="11.3" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-views"><i class="fa fa-check"></i><b>11.3</b> Compare the two views</a></li>
+<li class="chapter" data-level="11.4" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-multi"><i class="fa fa-check"></i><b>11.4</b> Add more matrices</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html"><i class="fa fa-check"></i><b>12</b> Gallery of Reproducible Examples</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-layouts"><i class="fa fa-check"></i><b>12.1</b> Five steps across 65 layouts</a>
+<ul>
+<li class="chapter" data-level="12.1.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#rebuild-atlas"><i class="fa fa-check"></i><b>12.1.1</b> Rebuild the examples</a></li>
+<li class="chapter" data-level="12.1.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#read-one-row-from-left-to-right"><i class="fa fa-check"></i><b>12.1.2</b> Read one row from left to right</a></li>
+<li class="chapter" data-level="12.1.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-changes-at-each-step"><i class="fa fa-check"></i><b>12.1.3</b> What changes at each step?</a></li>
+</ul></li>
+<li class="chapter" data-level="12.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-full"><i class="fa fa-check"></i><b>12.2</b> Six layouts on the full microbial network</a></li>
+<li class="chapter" data-level="12.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-fa"><i class="fa fa-check"></i><b>12.3</b> Four settings for ForceAtlas2</a></li>
+<li class="chapter" data-level="12.4" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-size"><i class="fa fa-check"></i><b>12.4</b> Point size, panel size and node separation</a>
+<ul>
+<li class="chapter" data-level="12.4.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-if-points-still-overlap"><i class="fa fa-check"></i><b>12.4.1</b> What if points still overlap?</a></li>
+</ul></li>
+<li class="chapter" data-level="12.5" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-two"><i class="fa fa-check"></i><b>12.5</b> Attraction and separation on five other layouts</a></li>
+<li class="chapter" data-level="12.6" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#microbial-community-network"><i class="fa fa-check"></i><b>12.6</b> Microbial Community Network</a></li>
+<li class="chapter" data-level="12.7" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#wgcna-network"><i class="fa fa-check"></i><b>12.7</b> WGCNA network</a></li>
 </ul></li>
 <li class="divider"></li>
-<li><a href="https://github.com/Jiawang1209/ggNetView" target="blank">Published with bookdown</a></li>
+<li><a href="https://github.com/Jiawang1209/ggNetView" target="_blank">ggNetView package</a></li>
 
 </ul>
 
@@ -162,7 +315,7 @@
       <div class="body-inner">
         <div class="book-header" role="navigation">
           <h1>
-            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">ggNetView manual documentation</a>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">ggNetView user manual</a>
           </h1>
         </div>
 
@@ -172,8 +325,155 @@
             <section class="normal" id="section-">
 <div id="random-matrix-theory-rmtbased-random-network" class="section level1 hasAnchor" number="3">
 <h1><span class="header-section-number">Chapter 3</span> Random Matrix Theory (RMT)–based random network<a href="random-matrix-theory-rmtbased-random-network.html#random-matrix-theory-rmtbased-random-network" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<div id="rmt" class="section level2 hasAnchor" number="3.1">
-<h2><span class="header-section-number">3.1</span> RMT<a href="random-matrix-theory-rmtbased-random-network.html#rmt" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Random matrix theory (RMT) provides a data-driven candidate for the absolute correlation threshold. The scan scores the eigenvalue spacing distribution and the effective matrix size. Inspect the score table and check sensitivity to nearby cutoffs before interpreting the network. A selected cutoff alone cannot establish biological interactions.</p>
+<div id="random-matrix-theory-rmt" class="section level2 hasAnchor" number="3.1">
+<h2><span class="header-section-number">3.1</span> Random Matrix Theory (RMT)<a href="random-matrix-theory-rmtbased-random-network.html#random-matrix-theory-rmt" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<blockquote>
+<p>Load R Package</p>
+</blockquote>
+<div class="sourceCode" id="cb85"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb85-1"><a href="random-matrix-theory-rmtbased-random-network.html#cb85-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)   <span class="co"># data manipulation / piping utilities</span></span>
+<span id="cb85-2"><a href="random-matrix-theory-rmtbased-random-network.html#cb85-2" tabindex="-1"></a><span class="fu">library</span>(ggNetView)   <span class="co"># graph builders + info-extraction helpers</span></span></code></pre></div>
+<hr />
+</div>
+<div id="example-data" class="section level2 hasAnchor" number="3.2">
+<h2><span class="header-section-number">3.2</span> Example data<a href="random-matrix-theory-rmtbased-random-network.html#example-data" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<blockquote>
+<p>Example data</p>
+</blockquote>
+<div class="sourceCode" id="cb86"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb86-1"><a href="random-matrix-theory-rmtbased-random-network.html#cb86-1" tabindex="-1"></a><span class="co"># Access built-in example datasets in ggNetView</span></span>
+<span id="cb86-2"><a href="random-matrix-theory-rmtbased-random-network.html#cb86-2" tabindex="-1"></a></span>
+<span id="cb86-3"><a href="random-matrix-theory-rmtbased-random-network.html#cb86-3" tabindex="-1"></a><span class="co"># Relative abundance table of rarefied ASVs or OTUs</span></span>
+<span id="cb86-4"><a href="random-matrix-theory-rmtbased-random-network.html#cb86-4" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;otu_rare_relative&quot;</span>)</span>
+<span id="cb86-5"><a href="random-matrix-theory-rmtbased-random-network.html#cb86-5" tabindex="-1"></a><span class="fu">dim</span>(otu_rare_relative)</span></code></pre></div>
+<pre><code>## [1] 2859   18</code></pre>
+<div class="sourceCode" id="cb88"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb88-1"><a href="random-matrix-theory-rmtbased-random-network.html#cb88-1" tabindex="-1"></a>otu_rare_relative[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div>
+<pre><code>##              KO1        KO2        KO3        KO4        KO5
+## ASV_1 0.03306667 0.05453333 0.02013333 0.03613333 0.02686667
+## ASV_2 0.05750000 0.03393333 0.06046667 0.05810000 0.07320000
+## ASV_3 0.01733333 0.01296667 0.02290000 0.02336667 0.03106667
+## ASV_4 0.04266667 0.01093333 0.01416667 0.01933333 0.03346667
+## ASV_6 0.02646667 0.01856667 0.02110000 0.02353333 0.03806667</code></pre>
+<div class="sourceCode" id="cb90"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb90-1"><a href="random-matrix-theory-rmtbased-random-network.html#cb90-1" tabindex="-1"></a><span class="co"># Taxonomic annotation table of ASVs or OTUs</span></span>
+<span id="cb90-2"><a href="random-matrix-theory-rmtbased-random-network.html#cb90-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;tax_tab&quot;</span>)</span>
+<span id="cb90-3"><a href="random-matrix-theory-rmtbased-random-network.html#cb90-3" tabindex="-1"></a><span class="fu">dim</span>(tax_tab)</span></code></pre></div>
+<pre><code>## [1] 2859    8</code></pre>
+<div class="sourceCode" id="cb92"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb92-1"><a href="random-matrix-theory-rmtbased-random-network.html#cb92-1" tabindex="-1"></a>tax_tab[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div>
+<pre><code>## # A tibble: 5 × 5
+##   OTUID  Kingdom  Phylum          Class          Order
+##   &lt;chr&gt;  &lt;chr&gt;    &lt;chr&gt;           &lt;chr&gt;          &lt;chr&gt;
+## 1 ASV_2  Archaea  Thaumarchaeota  Unassigned     Nitrososphaerales
+## 2 ASV_3  Bacteria Verrucomicrobia Spartobacteria Unassigned
+## 3 ASV_31 Bacteria Actinobacteria  Actinobacteria Actinomycetales
+## 4 ASV_27 Archaea  Thaumarchaeota  Unassigned     Nitrososphaerales
+## 5 ASV_9  Bacteria Unassigned      Unassigned     Unassigned</code></pre>
+</div>
+<div id="compute-rmt-threshold" class="section level2 hasAnchor" number="3.3">
+<h2><span class="header-section-number">3.3</span> Compute RMT threshold<a href="random-matrix-theory-rmtbased-random-network.html#compute-rmt-threshold" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb94"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb94-1"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-1" tabindex="-1"></a><span class="co"># ---- RMT threshold scan #1: WGCNA correlation backend ----</span></span>
+<span id="cb94-2"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-2" tabindex="-1"></a><span class="co"># `ggNetView_RMT()` scans a series of candidate |r| thresholds, builds the</span></span>
+<span id="cb94-3"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-3" tabindex="-1"></a><span class="co"># thresholded correlation matrix at each, computes its eigenvalue spacing</span></span>
+<span id="cb94-4"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-4" tabindex="-1"></a><span class="co"># distribution (NNSD), and selects the highest composite score.</span></span>
+<span id="cb94-5"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-5" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">ggNetView_RMT</span>(</span>
+<span id="cb94-6"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-6" tabindex="-1"></a>  <span class="at">mat              =</span> otu_rare_relative, <span class="co"># input matrix (variables x samples)</span></span>
+<span id="cb94-7"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-7" tabindex="-1"></a>  <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,            <span class="co"># already relative-abundance, no extra transform</span></span>
+<span id="cb94-8"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-8" tabindex="-1"></a>  <span class="at">method           =</span> <span class="st">&quot;WGCNA&quot;</span>,           <span class="co"># use WGCNA::corAndPvalue for correlation</span></span>
+<span id="cb94-9"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-9" tabindex="-1"></a>  <span class="at">cor.method       =</span> <span class="st">&quot;pearson&quot;</span>,         <span class="co"># Pearson correlation</span></span>
+<span id="cb94-10"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-10" tabindex="-1"></a>  <span class="at">unfold.method    =</span> <span class="st">&quot;gaussian&quot;</span>,        <span class="co"># Gaussian KDE unfolding of eigenvalues</span></span>
+<span id="cb94-11"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-11" tabindex="-1"></a>  <span class="at">bandwidth        =</span> <span class="st">&quot;nrd0&quot;</span>,            <span class="co"># KDE bandwidth rule (stats::density default)</span></span>
+<span id="cb94-12"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-12" tabindex="-1"></a>  <span class="at">nr.fit.points    =</span> <span class="dv">20</span>,                <span class="co"># support points (only used if unfold.method = &quot;spline&quot;)</span></span>
+<span id="cb94-13"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-13" tabindex="-1"></a>  <span class="at">discard.outliers =</span> <span class="cn">TRUE</span>,              <span class="co"># IQR-trim extreme eigenvalues before unfolding</span></span>
+<span id="cb94-14"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-14" tabindex="-1"></a>  <span class="at">discard.zeros    =</span> <span class="cn">TRUE</span>,              <span class="co"># drop all-zero rows/cols after thresholding</span></span>
+<span id="cb94-15"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-15" tabindex="-1"></a>  <span class="at">min.mat.dim      =</span> <span class="dv">40</span>,                <span class="co"># early-stop if effective dim drops below 40</span></span>
+<span id="cb94-16"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-16" tabindex="-1"></a>  <span class="at">max.ev.spacing   =</span> <span class="dv">3</span>,                 <span class="co"># truncate NNSD tail at spacing = 3</span></span>
+<span id="cb94-17"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-17" tabindex="-1"></a>  <span class="at">save_plots       =</span> <span class="cn">FALSE</span>,             <span class="co"># don&#39;t write diagnostic PNGs to disk</span></span>
+<span id="cb94-18"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-18" tabindex="-1"></a>  <span class="at">out_dir          =</span> <span class="st">&quot;RMT_plots&quot;</span>,       <span class="co"># (only used when save_plots = TRUE)</span></span>
+<span id="cb94-19"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-19" tabindex="-1"></a>  <span class="at">verbose          =</span> <span class="cn">TRUE</span>,              <span class="co"># print scan progress to console</span></span>
+<span id="cb94-20"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-20" tabindex="-1"></a>  <span class="at">seed             =</span> <span class="dv">1115</span>               <span class="co"># fix RNG for reproducibility</span></span>
+<span id="cb94-21"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-21" tabindex="-1"></a>)</span>
+<span id="cb94-22"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-22" tabindex="-1"></a></span>
+<span id="cb94-23"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-23" tabindex="-1"></a><span class="co"># The chosen threshold to feed downstream into build_graph_from_mat(r.threshold = ...)</span></span>
+<span id="cb94-24"><a href="random-matrix-theory-rmtbased-random-network.html#cb94-24" tabindex="-1"></a>out<span class="sc">$</span>chosen_threshold</span></code></pre></div>
+<pre><code>## [1] 0.82</code></pre>
+<div class="sourceCode" id="cb96"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb96-1"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-1" tabindex="-1"></a><span class="co"># ---- RMT threshold scan #2: plain `cor()` backend for comparison ----</span></span>
+<span id="cb96-2"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-2" tabindex="-1"></a><span class="co"># Same parameters as `out` above, but with `method = &quot;cor&quot;` (base stats::cor /</span></span>
+<span id="cb96-3"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-3" tabindex="-1"></a><span class="co"># psych::corr.test) instead of WGCNA. Useful as a sanity check — the chosen</span></span>
+<span id="cb96-4"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-4" tabindex="-1"></a><span class="co"># threshold should be very close across the two backends</span></span>
+<span id="cb96-5"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-5" tabindex="-1"></a>out2 <span class="ot">&lt;-</span> <span class="fu">ggNetView_RMT</span>(</span>
+<span id="cb96-6"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-6" tabindex="-1"></a>  <span class="at">mat              =</span> otu_rare_relative,</span>
+<span id="cb96-7"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-7" tabindex="-1"></a>  <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,</span>
+<span id="cb96-8"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-8" tabindex="-1"></a>  <span class="at">method           =</span> <span class="st">&quot;cor&quot;</span>,             <span class="co"># &lt;-- only difference vs. `out`</span></span>
+<span id="cb96-9"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-9" tabindex="-1"></a>  <span class="at">cor.method       =</span> <span class="st">&quot;pearson&quot;</span>,</span>
+<span id="cb96-10"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-10" tabindex="-1"></a>  <span class="at">unfold.method    =</span> <span class="st">&quot;gaussian&quot;</span>,</span>
+<span id="cb96-11"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-11" tabindex="-1"></a>  <span class="at">bandwidth        =</span> <span class="st">&quot;nrd0&quot;</span>,</span>
+<span id="cb96-12"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-12" tabindex="-1"></a>  <span class="at">nr.fit.points    =</span> <span class="dv">20</span>,</span>
+<span id="cb96-13"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-13" tabindex="-1"></a>  <span class="at">discard.outliers =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb96-14"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-14" tabindex="-1"></a>  <span class="at">discard.zeros    =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb96-15"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-15" tabindex="-1"></a>  <span class="at">min.mat.dim      =</span> <span class="dv">40</span>,</span>
+<span id="cb96-16"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-16" tabindex="-1"></a>  <span class="at">max.ev.spacing   =</span> <span class="dv">3</span>,</span>
+<span id="cb96-17"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-17" tabindex="-1"></a>  <span class="at">save_plots       =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb96-18"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-18" tabindex="-1"></a>  <span class="at">out_dir          =</span> <span class="st">&quot;RMT_plots&quot;</span>,</span>
+<span id="cb96-19"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-19" tabindex="-1"></a>  <span class="at">verbose          =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb96-20"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-20" tabindex="-1"></a>  <span class="at">seed             =</span> <span class="dv">1115</span></span>
+<span id="cb96-21"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-21" tabindex="-1"></a>)</span>
+<span id="cb96-22"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-22" tabindex="-1"></a></span>
+<span id="cb96-23"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-23" tabindex="-1"></a><span class="co"># Compare with out$chosen_threshold — they should be in the same neighborhood.</span></span>
+<span id="cb96-24"><a href="random-matrix-theory-rmtbased-random-network.html#cb96-24" tabindex="-1"></a>out2<span class="sc">$</span>chosen_threshold</span></code></pre></div>
+<pre><code>## [1] 0.82</code></pre>
+</div>
+<div id="build-graph-from-matrix-based-on-rmt-threshold" class="section level2 hasAnchor" number="3.4">
+<h2><span class="header-section-number">3.4</span> Build graph from matrix based on RMT-threshold<a href="random-matrix-theory-rmtbased-random-network.html#build-graph-from-matrix-based-on-rmt-threshold" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<blockquote>
+<p>Build graph object</p>
+</blockquote>
+<div class="sourceCode" id="cb98"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb98-1"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-1" tabindex="-1"></a><span class="co"># ---- Construct the tidygraph network using the RMT-selected r threshold ----</span></span>
+<span id="cb98-2"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-2" tabindex="-1"></a><span class="co"># Replaces the usual subjective r-cutoff (e.g. 0.6–0.85) with the data-driven</span></span>
+<span id="cb98-3"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-3" tabindex="-1"></a><span class="co"># value `out$chosen_threshold` returned above.</span></span>
+<span id="cb98-4"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-4" tabindex="-1"></a>graph_obj <span class="ot">&lt;-</span> <span class="fu">build_graph_from_mat</span>(</span>
+<span id="cb98-5"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-5" tabindex="-1"></a>  <span class="at">mat              =</span> otu_rare_relative,      <span class="co"># variable x sample matrix</span></span>
+<span id="cb98-6"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-6" tabindex="-1"></a>  <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,                 <span class="co"># match the transform used for RMT scan</span></span>
+<span id="cb98-7"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-7" tabindex="-1"></a>  <span class="at">r.threshold      =</span> out<span class="sc">$</span>chosen_threshold,   <span class="co"># RMT-derived |r| cutoff</span></span>
+<span id="cb98-8"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-8" tabindex="-1"></a>  <span class="at">p.threshold      =</span> <span class="fl">0.05</span>,                   <span class="co"># significance cutoff on adjusted p-values</span></span>
+<span id="cb98-9"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-9" tabindex="-1"></a>  <span class="at">method           =</span> <span class="st">&quot;WGCNA&quot;</span>,                <span class="co"># correlation backend (must match RMT scan)</span></span>
+<span id="cb98-10"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-10" tabindex="-1"></a>  <span class="at">cor.method       =</span> <span class="st">&quot;pearson&quot;</span>,              <span class="co"># correlation type</span></span>
+<span id="cb98-11"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-11" tabindex="-1"></a>  <span class="at">proc             =</span> <span class="st">&quot;bonferroni&quot;</span>,           <span class="co"># multiple-testing correction for p-values</span></span>
+<span id="cb98-12"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-12" tabindex="-1"></a>  <span class="at">module.method    =</span> <span class="st">&quot;Fast_greedy&quot;</span>,          <span class="co"># community detection algorithm</span></span>
+<span id="cb98-13"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-13" tabindex="-1"></a>  <span class="at">node_annotation  =</span> tax_tab,                <span class="co"># taxonomy joined onto each node (by name)</span></span>
+<span id="cb98-14"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-14" tabindex="-1"></a>  <span class="at">top_modules      =</span> <span class="dv">15</span>,                     <span class="co"># keep top-15 modules; smaller ones -&gt; &quot;Others&quot;</span></span>
+<span id="cb98-15"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-15" tabindex="-1"></a>  <span class="at">seed             =</span> <span class="dv">1115</span>                    <span class="co"># reproducibility</span></span>
+<span id="cb98-16"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-16" tabindex="-1"></a>)</span>
+<span id="cb98-17"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-17" tabindex="-1"></a></span>
+<span id="cb98-18"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-18" tabindex="-1"></a></span>
+<span id="cb98-19"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-19" tabindex="-1"></a><span class="co"># Print to inspect node/edge counts and the columns now available on nodes</span></span>
+<span id="cb98-20"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-20" tabindex="-1"></a><span class="co"># (modularity, modularity2, modularity3, Modularity, Degree, Strength + taxonomy)</span></span>
+<span id="cb98-21"><a href="random-matrix-theory-rmtbased-random-network.html#cb98-21" tabindex="-1"></a>graph_obj</span></code></pre></div>
+<pre><code>## # A tbl_graph: 236 nodes and 924 edges
+## #
+## # An undirected simple graph with 33 components
+## #
+## # Node Data: 236 × 14 (active)
+##    name     modularity modularity2 modularity3 Modularity Degree Strength Kingdom
+##    &lt;chr&gt;    &lt;fct&gt;      &lt;ord&gt;       &lt;chr&gt;       &lt;ord&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;
+##  1 ASV_1234 6          6           6           6              29     28.3 Bacteria
+##  2 ASV_1479 6          6           6           6              28     27.4 Bacteria
+##  3 ASV_649  6          6           6           6              27     26.5 Bacteria
+##  4 ASV_705  6          6           6           6              27     26.5 Bacteria
+##  5 ASV_913  6          6           6           6              27     26.2 Bacteria
+##  6 ASV_1373 6          6           6           6              27     26.5 Bacteria
+##  7 ASV_1481 6          6           6           6              27     26.5 Bacteria
+##  8 ASV_1725 6          6           6           6              27     26.3 Bacteria
+##  9 ASV_2453 6          6           6           6              27     26.5 Bacteria
+## 10 ASV_2562 6          6           6           6              27     26.4 Bacteria
+## # ℹ 226 more rows
+## # ℹ 6 more variables: Phylum &lt;chr&gt;, Class &lt;chr&gt;, Order &lt;chr&gt;, Family &lt;chr&gt;,
+## #   Genus &lt;chr&gt;, Species &lt;chr&gt;
+## #
+## # Edge Data: 924 × 5
+##    from    to weight correlation corr_direction
+##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;
+## 1   182   183  0.959       0.959 Positive
+## 2   182   184  0.941       0.941 Positive
+## 3   182   185  0.940       0.940 Positive
+## # ℹ 921 more rows</code></pre>
 
 </div>
 </div>
@@ -214,7 +514,7 @@ gitbook.start({
     "size": 2
   },
   "edit": {
-    "link": "https://github.com/Jiawang1209/ggNetView/02-RMT.Rmd",
+    "link": "https://github.com/Jiawang1209/ggNetView-manual/edit/main/02-RMT.Rmd",
     "text": "Edit"
   },
   "history": {
@@ -231,7 +531,7 @@ gitbook.start({
     "options": null
   },
   "toc": {
-    "collapse": "subsection"
+    "collapse": "none"
   }
 });
 });
