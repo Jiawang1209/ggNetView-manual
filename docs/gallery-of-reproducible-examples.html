@@ -86,7 +86,7 @@
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">graphs</span>, <span class="fu">igraph</span><span class="fu">::</span><span class="va"><a href="https://r.igraph.org/reference/gsize.html">ecount</a></span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##    2    3    4    5 tree full
 ##  331  453  587  716   37 8732</code></pre>
-<p>The five-module sample contains 210 nodes and 716 edges. Starting in the largest connected component of modules 1, 4, 6, 3 and 2, the script adds neighbors until it has 56, 49, 42, 35 and 28 nodes from those modules. It keeps the observed edges between selected nodes and recalculates degree. Two-, three- and four-part layouts use the corresponding connected subsets. The dendrogram uses a simulated hierarchy of 34 GO terms in three categories.</p>
+<p>The five-module sample contains 210 nodes and 716 edges. Starting in the largest connected component of modules 1, 4, 6, 3 and 2, the script adds neighbors until it has 56, 49, 42, 35 and 28 nodes from those modules. It keeps the observed edges between selected nodes and recalculates degree. Two-, three- and four-part layouts use the corresponding connected subsets. The dendrogram uses a simulated hierarchy of 34 GO terms in three categories. For a microbial example, <a href="network-layout.html#module-tree">build a tree from ASV module assignments</a>.</p>
 </div>
 <div id="read-one-row-from-left-to-right" class="section level3" number="12.1.2">
 <h3>

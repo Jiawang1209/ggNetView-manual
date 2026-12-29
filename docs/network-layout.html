@@ -67,12 +67,12 @@
 <span class="header-section-number">6</span> Network layout<a class="anchor" aria-label="anchor" href="#network-layout"><i class="fas fa-link"></i></a>
 </h1>
 <p>Use <strong>ForceAtlas2</strong> to see how edges connect groups, <strong>WGCNA</strong> to compare the sizes of modules, <strong>Gephi</strong> for concentric rings or <strong>Pack</strong> for a filled disk. In ggNetView v0.4.0, all 65 layouts support module attraction and node separation. By default both are off.</p>
-<p>Start with the <a href="network-layout.html#forceatlas2">comparison</a>, jump to <a href="network-layout.html#layout-controls">all nine new arguments</a> or use the <a href="network-layout.html#layout-index">layout index</a> to find the exact spelling of a layout.</p>
+<p>Start with the <a href="network-layout.html#forceatlas2">comparison</a>, explore <a href="network-layout.html#layout-controls">all nine new arguments</a>, <a href="network-layout.html#dendrogram">draw a dendrogram</a> or use the <a href="network-layout.html#layout-index">layout index</a> to find the exact spelling of a layout.</p>
 <div id="layout-data" class="section level2" number="6.1">
 <h2>
 <span class="header-section-number">6.1</span> Build the comparison graph<a class="anchor" aria-label="anchor" href="#layout-data"><i class="fas fa-link"></i></a>
 </h2>
-<p>Run these blocks in order. The opening figures and this chapter use the same microbial abundance table, thresholds and module assignments. The graph is built once. A layout changes its drawing coordinates, leaving the edges and group assignments intact.</p>
+<p>Run these blocks in order. The comparisons below use the same microbial abundance table, thresholds and module assignments as the opening figures. The dendrogram example uses a separate tree. A layout changes its drawing coordinates, leaving the edges and group assignments intact.</p>
 <div class="sourceCode" id="cb190"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span></span>
@@ -504,9 +504,95 @@
 <code class="sourceCode R"><span><span class="fu">subset_view</span><span class="op">(</span><span class="va">ids</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span>, <span class="st">"circular_modules_gephi_layout"</span>, <span class="fl">15</span>, <span class="st">"Six modules"</span><span class="op">)</span></span>
 <span><span class="fu">subset_view</span><span class="op">(</span><span class="va">ids</span>, <span class="st">"circular_modules_equal_gephi_layout"</span>, <span class="fl">15</span>, <span class="st">"Seven modules"</span><span class="op">)</span></span></code></pre></div>
 </div>
-<div id="layout-index" class="section level2" number="6.7">
+<div id="dendrogram" class="section level2" number="6.7">
 <h2>
-<span class="header-section-number">6.7</span> Layout index<a class="anchor" aria-label="anchor" href="#layout-index"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.7</span> Draw a circular dendrogram<a class="anchor" aria-label="anchor" href="#dendrogram"><i class="fas fa-link"></i></a>
+</h2>
+<p>Use <code>ggNetView(tree, layout = "dendrogram")</code> to show a hierarchy. Start with a directed tree if you already have one. To show which ASVs belong to each module of a correlation network, <a href="network-layout.html#module-tree">build a separate membership tree</a> first.</p>
+<div id="tree-input" class="section level3" number="6.7.1">
+<h3>
+<span class="header-section-number">6.7.1</span> Start with a parent–child table<a class="anchor" aria-label="anchor" href="#tree-input"><i class="fas fa-link"></i></a>
+</h3>
+<p>Each row gives a parent in <code>from</code> and a child in <code>to</code>. The root has no parent. Every other node has exactly one parent and can be reached from that root. Use distinct IDs for the root, modules and ASVs.</p>
+<div class="sourceCode" id="cb208"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">links</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  from <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Root"</span>, <span class="st">"Root"</span>, <span class="st">"M1"</span>, <span class="st">"M1"</span>, <span class="st">"M2"</span>, <span class="st">"M2"</span><span class="op">)</span>,</span>
+<span>  to   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"M1"</span>, <span class="st">"M2"</span>, <span class="st">"ASV1"</span>, <span class="st">"ASV2"</span>, <span class="st">"ASV3"</span>, <span class="st">"ASV4"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">tree</span> <span class="op">&lt;-</span> <span class="fu">tidygraph</span><span class="fu">::</span><span class="fu"><a href="https://tidygraph.data-imaginist.com/reference/tbl_graph.html">as_tbl_graph</a></span><span class="op">(</span><span class="va">links</span>, directed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu">igraph</span><span class="fu">::</span><span class="fu"><a href="https://r.igraph.org/reference/is_tree.html">is_tree</a></span><span class="op">(</span><span class="va">tree</span>, mode <span class="op">=</span> <span class="st">"out"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
+<span>  <span class="va">tree</span>, layout <span class="op">=</span> <span class="st">"dendrogram"</span>, node_alpha <span class="op">=</span> <span class="fl">0.16</span>, edge_alpha <span class="op">=</span> <span class="fl">0.7</span>,</span>
+<span>  node_color_values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#0F5470"</span>, <span class="st">"#C0663C"</span>, <span class="st">"#2D7C76"</span><span class="op">)</span></span>
+<span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span>,</span>
+<span>                   plot.margin <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">margin</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">15</span>, <span class="fl">15</span>, <span class="fl">15</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/layout-tree-small-1.png" alt="One root branches into modules M1 and M2, each with two ASV leaves." width="60%" style="display: block; margin: auto;"></div>
+<p>Read the tree from the center outward. For example, the path <code>Root</code> to <code>M1</code> to <code>ASV2</code> places ASV2 in module M1. The two edge columns are enough to draw this example. A low <code>node_alpha</code> keeps labels visible over the points. If the check fails, look for reversed edges, a child with multiple parents, cycles or disconnected groups.</p>
+</div>
+<div id="module-tree" class="section level3" number="6.7.2">
+<h3>
+<span class="header-section-number">6.7.2</span> Turn network modules into a tree<a class="anchor" aria-label="anchor" href="#module-tree"><i class="fas fa-link"></i></a>
+</h3>
+<p>This example runs independently with the Nature Water data shipped with ggNetView. Divide each sample by its total before selecting the 100 ASVs with the highest mean relative abundance. The correlation thresholds below are for illustration.</p>
+<div class="sourceCode" id="cb209"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_NatureWater"</span>, package <span class="op">=</span> <span class="st">"ggNetView"</span><span class="op">)</span></span>
+<span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">otu_NatureWater</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.html">all</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html">colSums</a></span><span class="op">(</span><span class="va">counts</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">relative</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sweep.html">sweep</a></span><span class="op">(</span><span class="va">counts</span>, <span class="fl">2</span>, <span class="fu"><a href="https://rdrr.io/r/base/colSums.html">colSums</a></span><span class="op">(</span><span class="va">counts</span><span class="op">)</span>, <span class="st">"/"</span><span class="op">)</span></span>
+<span><span class="va">top</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html">rowMeans</a></span><span class="op">(</span><span class="va">relative</span><span class="op">)</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">100</span><span class="op">]</span></span>
+<span></span>
+<span><span class="va">water</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_mat.html">build_graph_from_mat</a></span><span class="op">(</span></span>
+<span>  mat <span class="op">=</span> <span class="va">relative</span><span class="op">[</span><span class="va">top</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span>, transfrom.method <span class="op">=</span> <span class="st">"none"</span>,</span>
+<span>  method <span class="op">=</span> <span class="st">"WGCNA"</span>, cor.method <span class="op">=</span> <span class="st">"spearman"</span>, proc <span class="op">=</span> <span class="st">"BH"</span>,</span>
+<span>  r.threshold <span class="op">=</span> <span class="fl">0.35</span>, p.threshold <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>  module.method <span class="op">=</span> <span class="st">"Fast_greedy"</span>, seed <span class="op">=</span> <span class="fl">1115</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>nodes <span class="op">=</span> <span class="fu">igraph</span><span class="fu">::</span><span class="fu"><a href="https://r.igraph.org/reference/gorder.html">vcount</a></span><span class="op">(</span><span class="va">water</span><span class="op">)</span>, edges <span class="op">=</span> <span class="fu">igraph</span><span class="fu">::</span><span class="fu"><a href="https://r.igraph.org/reference/gsize.html">ecount</a></span><span class="op">(</span><span class="va">water</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## nodes edges
+##    91   309</code></pre>
+<p>The network has 91 ASVs and 309 undirected correlations. Nine ASVs have no edges after filtering. If you already have a ggNetView network with a <code>Modularity</code> column, substitute it for <code>water</code> below. The new edges connect the root to each module and each module to its members.</p>
+<div class="sourceCode" id="cb211"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">members</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_graph_nodes.html">get_graph_nodes</a></span><span class="op">(</span><span class="va">water</span><span class="op">)</span></span>
+<span><span class="va">parent</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"M"</span>, <span class="va">members</span><span class="op">$</span><span class="va">Modularity</span><span class="op">)</span></span>
+<span><span class="va">modules</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">parent</span><span class="op">)</span></span>
+<span><span class="va">branches</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>from <span class="op">=</span> <span class="st">"Root"</span>, to <span class="op">=</span> <span class="va">modules</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>from <span class="op">=</span> <span class="va">parent</span>, to <span class="op">=</span> <span class="va">members</span><span class="op">$</span><span class="va">name</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">vertices</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  name <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Root"</span>, <span class="va">modules</span>, <span class="va">members</span><span class="op">$</span><span class="va">name</span><span class="op">)</span>,</span>
+<span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Root"</span>, <span class="va">modules</span>, <span class="va">parent</span><span class="op">)</span>,</span>
+<span>  node_size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">members</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">parent</span><span class="op">)</span><span class="op">[</span><span class="va">modules</span><span class="op">]</span><span class="op">)</span>, <span class="va">members</span><span class="op">$</span><span class="va">Degree</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">module_tree</span> <span class="op">&lt;-</span> <span class="fu">tidygraph</span><span class="fu">::</span><span class="fu"><a href="https://tidygraph.data-imaginist.com/reference/tbl_graph.html">tbl_graph</a></span><span class="op">(</span></span>
+<span>  nodes <span class="op">=</span> <span class="va">vertices</span>, edges <span class="op">=</span> <span class="va">branches</span>, node_key <span class="op">=</span> <span class="st">"name"</span>, directed <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu">igraph</span><span class="fu">::</span><span class="fu"><a href="https://r.igraph.org/reference/is_tree.html">is_tree</a></span><span class="op">(</span><span class="va">module_tree</span>, mode <span class="op">=</span> <span class="st">"out"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>nodes <span class="op">=</span> <span class="fu">igraph</span><span class="fu">::</span><span class="fu"><a href="https://r.igraph.org/reference/gorder.html">vcount</a></span><span class="op">(</span><span class="va">module_tree</span><span class="op">)</span>, edges <span class="op">=</span> <span class="fu">igraph</span><span class="fu">::</span><span class="fu"><a href="https://r.igraph.org/reference/gsize.html">ecount</a></span><span class="op">(</span><span class="va">module_tree</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## nodes edges
+##    97    96</code></pre>
+<p>Here <code>type</code> assigns each ASV its module color. The root and module sizes reflect how many ASVs they contain. Leaf sizes use the ASV degrees in the original network. The named palette below matches the five modules in this example.</p>
+<div class="sourceCode" id="cb213"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tree_colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>  Root <span class="op">=</span> <span class="st">"#304358"</span>, M1 <span class="op">=</span> <span class="st">"#E05B67"</span>, M2 <span class="op">=</span> <span class="st">"#18A383"</span>,</span>
+<span>  M3 <span class="op">=</span> <span class="st">"#EF8832"</span>, M4 <span class="op">=</span> <span class="st">"#147BBC"</span>, M5 <span class="op">=</span> <span class="st">"#8666C9"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
+<span>  <span class="va">module_tree</span>, layout <span class="op">=</span> <span class="st">"dendrogram"</span>,</span>
+<span>  node_color_values <span class="op">=</span> <span class="va">tree_colors</span>, node_alpha <span class="op">=</span> <span class="fl">0.17</span>, edge_alpha <span class="op">=</span> <span class="fl">0.44</span></span>
+<span><span class="op">)</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/layout-water-dendrogram-1.png" alt="Circular membership tree with one central root, five colored modules and 91 ASV leaves." width="100%" style="display: block; margin: auto;"></div>
+<p>The tree contains 97 nodes and 96 membership edges. It preserves module assignments but omits the 309 correlations. Neighboring leaves need not be correlated. To inspect those connections, plot <code>ggNetView(water, layout = "forceatlas2")</code> instead.</p>
+<p>If you see the error “<code>graph</code> must be directed”, check which object you passed. Giving correlations arbitrary directions would change their meaning. Build the hierarchy from known parent–child relationships as above.</p>
+</div>
+</div>
+<div id="layout-index" class="section level2" number="6.8">
+<h2>
+<span class="header-section-number">6.8</span> Layout index<a class="anchor" aria-label="anchor" href="#layout-index"><i class="fas fa-link"></i></a>
 </h2>
 <p>See the <a href="gallery-of-reproducible-examples.html#gallery-layouts">five-step examples</a> for the visual comparison. The following 65 strings are case-sensitive values of <code>layout</code>. Each group uses the same spelling in <code><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView()</a></code> and <code><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView_multi_link.html">ggNetView_multi_link()</a></code>. Match the graph to the selected layout before adjusting its appearance.</p>
 <p><strong>Force and automatic layouts (9)</strong></p>
@@ -538,7 +624,7 @@
 <li>
 <a href="layout-atlas.html?layout=WGCNA" title="View the five steps for WGCNA"><code>WGCNA</code></a> and <a href="layout-atlas.html?layout=circlepack" title="View the five steps for circlepack"><code>circlepack</code></a> pack modules into separate disks. <code>circlepack</code> keeps its own vertex positions. Use <code>layout_module = "order"</code> with <code>WGCNA</code> and <a href="layout-atlas.html?layout=multirings" title="View the five steps for multirings"><code>multirings</code></a>.</li>
 <li>
-<code>multirings</code> places modules on rings. <a href="layout-atlas.html?layout=dendrogram" title="View the five steps for dendrogram"><code>dendrogram</code></a> expects a tree. GO trees can use <code>type</code> when <code>Modularity</code> is absent.</li>
+<code>multirings</code> places modules on rings. <a href="layout-atlas.html?layout=dendrogram" title="View the five steps for dendrogram"><code>dendrogram</code></a> uses a <a href="network-layout.html#tree-input">directed tree</a>. GO trees can use <code>type</code> when <code>Modularity</code> is absent.</li>
 <li>
 <a href="layout-atlas.html?layout=consensus_module_gephi" title="View the five steps for consensus_module_gephi"><code>consensus_module_gephi</code></a>, <a href="layout-atlas.html?layout=consensus_module_equal_gephi" title="View the five steps for consensus_module_equal_gephi"><code>consensus_module_equal_gephi</code></a>
 </li>
@@ -635,7 +721,13 @@
 </ul>
 </li>
 <li><a class="nav-link" href="#sub-graph-layout"><span class="header-section-number">6.6</span> Subgraph layouts</a></li>
-<li><a class="nav-link" href="#layout-index"><span class="header-section-number">6.7</span> Layout index</a></li>
+<li>
+<a class="nav-link" href="#dendrogram"><span class="header-section-number">6.7</span> Draw a circular dendrogram</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#tree-input"><span class="header-section-number">6.7.1</span> Start with a parent–child table</a></li>
+<li><a class="nav-link" href="#module-tree"><span class="header-section-number">6.7.2</span> Turn network modules into a tree</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#layout-index"><span class="header-section-number">6.8</span> Layout index</a></li>
 </ul>
 
       <div class="book-extra">
@@ -653,7 +745,7 @@
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>ggNetView user manual</strong>" was written by Yue Liu. It was last built on 2026-12-28.</p>
+    <p>"<strong>ggNetView user manual</strong>" was written by Yue Liu. It was last built on 2026-12-29.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

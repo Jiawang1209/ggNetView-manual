@@ -22,7 +22,7 @@ vapply(graphs, igraph::vcount, numeric(1))
 vapply(graphs, igraph::ecount, numeric(1))
 ```
 
-The five-module sample contains 210 nodes and 716 edges. Starting in the largest connected component of modules 1, 4, 6, 3 and 2, the script adds neighbors until it has 56, 49, 42, 35 and 28 nodes from those modules. It keeps the observed edges between selected nodes and recalculates degree. Two-, three- and four-part layouts use the corresponding connected subsets. The dendrogram uses a simulated hierarchy of 34 GO terms in three categories.
+The five-module sample contains 210 nodes and 716 edges. Starting in the largest connected component of modules 1, 4, 6, 3 and 2, the script adds neighbors until it has 56, 49, 42, 35 and 28 nodes from those modules. It keeps the observed edges between selected nodes and recalculates degree. Two-, three- and four-part layouts use the corresponding connected subsets. The dendrogram uses a simulated hierarchy of 34 GO terms in three categories. For a microbial example, [build a tree from ASV module assignments](#module-tree).
 
 ### Read one row from left to right
 

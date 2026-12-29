@@ -56,6 +56,7 @@ if (knitr::is_html_output() && !knitr::pandoc_to(c("epub", "epub2", "epub3"))) {
 - **New to ggNetView?** [Install the package](#installation), [draw your first network](#first-network) or [choose a graph builder](#builder-guide).
 - **Upgrading from 0.3?** Look up the [nine new arguments](#layout-controls), [compare module attraction](#module-attraction) or [browse all 65 layouts](#layout-index).
 - **Reproducing the layout experiments?** Start with [the five steps](#gallery-layouts), [the full network](#gallery-full) or [the size test](#gallery-size).
+- **Drawing a dendrogram?** Start with a [parent–child table](#tree-input) or [build a tree from network modules](#module-tree).
 - **Preparing a figure?** [Separate crowded nodes](#node-spacing), [export coordinates](#fixed-coordinates) or [magnify a module](#zoom-module).
 - **Working with multiple datasets?** [Compare networks](#multi-forceatlas2), [link modules to the environment](#module-heatmap) or [combine feature tables](#multi-omics-network-analysis).
 

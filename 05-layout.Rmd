@@ -2,11 +2,11 @@
 
 Use **ForceAtlas2** to see how edges connect groups, **WGCNA** to compare the sizes of modules, **Gephi** for concentric rings or **Pack** for a filled disk. In ggNetView v0.4.0, all 65 layouts support module attraction and node separation. By default both are off.
 
-Start with the [comparison](#forceatlas2), jump to [all nine new arguments](#layout-controls) or use the [layout index](#layout-index) to find the exact spelling of a layout.
+Start with the [comparison](#forceatlas2), explore [all nine new arguments](#layout-controls), [draw a dendrogram](#dendrogram) or use the [layout index](#layout-index) to find the exact spelling of a layout.
 
 ## Build the comparison graph {#layout-data}
 
-Run these blocks in order. The opening figures and this chapter use the same microbial abundance table, thresholds and module assignments. The graph is built once. A layout changes its drawing coordinates, leaving the edges and group assignments intact.
+Run these blocks in order. The comparisons below use the same microbial abundance table, thresholds and module assignments as the opening figures. The dendrogram example uses a separate tree. A layout changes its drawing coordinates, leaving the edges and group assignments intact.
 
 ```{r layout-graph, message=FALSE}
 library(tidyverse)
@@ -290,6 +290,93 @@ subset_view(ids[1:6], "circular_modules_gephi_layout", 15, "Six modules")
 subset_view(ids, "circular_modules_equal_gephi_layout", 15, "Seven modules")
 ```
 
+## Draw a circular dendrogram {#dendrogram}
+
+Use `ggNetView(tree, layout = "dendrogram")` to show a hierarchy. Start with a directed tree if you already have one. To show which ASVs belong to each module of a correlation network, [build a separate membership tree](#module-tree) first.
+
+### Start with a parent–child table {#tree-input}
+
+Each row gives a parent in `from` and a child in `to`. The root has no parent. Every other node has exactly one parent and can be reached from that root. Use distinct IDs for the root, modules and ASVs.
+
+```{r layout-tree-small, message=FALSE, fig.width=4.5, fig.height=4.5, dpi=180, fig.align='center', out.width='60%', fig.alt="One root branches into modules M1 and M2, each with two ASV leaves."}
+library(ggNetView)
+
+links <- data.frame(
+  from = c("Root", "Root", "M1", "M1", "M2", "M2"),
+  to   = c("M1", "M2", "ASV1", "ASV2", "ASV3", "ASV4")
+)
+tree <- tidygraph::as_tbl_graph(links, directed = TRUE)
+stopifnot(igraph::is_tree(tree, mode = "out"))
+ggNetView(
+  tree, layout = "dendrogram", node_alpha = 0.16, edge_alpha = 0.7,
+  node_color_values = c("#0F5470", "#C0663C", "#2D7C76")
+) + ggplot2::theme(legend.position = "none",
+                   plot.margin = ggplot2::margin(15, 15, 15, 15))
+```
+
+Read the tree from the center outward. For example, the path `Root` to `M1` to `ASV2` places ASV2 in module M1. The two edge columns are enough to draw this example. A low `node_alpha` keeps labels visible over the points. If the check fails, look for reversed edges, a child with multiple parents, cycles or disconnected groups.
+
+### Turn network modules into a tree {#module-tree}
+
+This example runs independently with the Nature Water data shipped with ggNetView. Divide each sample by its total before selecting the 100 ASVs with the highest mean relative abundance. The correlation thresholds below are for illustration.
+
+```{r layout-water-graph, message=FALSE}
+library(ggNetView)
+data("otu_NatureWater", package = "ggNetView")
+counts <- as.matrix(otu_NatureWater)
+stopifnot(all(colSums(counts) > 0))
+relative <- sweep(counts, 2, colSums(counts), "/")
+top <- order(rowMeans(relative), decreasing = TRUE)[1:100]
+
+water <- build_graph_from_mat(
+  mat = relative[top, , drop = FALSE], transfrom.method = "none",
+  method = "WGCNA", cor.method = "spearman", proc = "BH",
+  r.threshold = 0.35, p.threshold = 0.05,
+  module.method = "Fast_greedy", seed = 1115
+)
+c(nodes = igraph::vcount(water), edges = igraph::ecount(water))
+```
+
+The network has 91 ASVs and 309 undirected correlations. Nine ASVs have no edges after filtering. If you already have a ggNetView network with a `Modularity` column, substitute it for `water` below. The new edges connect the root to each module and each module to its members.
+
+```{r layout-water-tree}
+members <- get_graph_nodes(water)
+parent <- paste0("M", members$Modularity)
+modules <- unique(parent)
+branches <- rbind(
+  data.frame(from = "Root", to = modules),
+  data.frame(from = parent, to = members$name)
+)
+
+vertices <- data.frame(
+  name = c("Root", modules, members$name),
+  type = c("Root", modules, parent),
+  node_size = c(nrow(members), as.numeric(table(parent)[modules]), members$Degree)
+)
+module_tree <- tidygraph::tbl_graph(
+  nodes = vertices, edges = branches, node_key = "name", directed = TRUE
+)
+stopifnot(igraph::is_tree(module_tree, mode = "out"))
+c(nodes = igraph::vcount(module_tree), edges = igraph::ecount(module_tree))
+```
+
+Here `type` assigns each ASV its module color. The root and module sizes reflect how many ASVs they contain. Leaf sizes use the ASV degrees in the original network. The named palette below matches the five modules in this example.
+
+```{r layout-water-dendrogram, fig.width=8, fig.height=8, dpi=200, fig.align='center', out.width='100%', fig.alt="Circular membership tree with one central root, five colored modules and 91 ASV leaves."}
+tree_colors <- c(
+  Root = "#304358", M1 = "#E05B67", M2 = "#18A383",
+  M3 = "#EF8832", M4 = "#147BBC", M5 = "#8666C9"
+)
+ggNetView(
+  module_tree, layout = "dendrogram",
+  node_color_values = tree_colors, node_alpha = 0.17, edge_alpha = 0.44
+) + ggplot2::theme(legend.position = "none")
+```
+
+The tree contains 97 nodes and 96 membership edges. It preserves module assignments but omits the 309 correlations. Neighboring leaves need not be correlated. To inspect those connections, plot `ggNetView(water, layout = "forceatlas2")` instead.
+
+If you see the error “`graph` must be directed”, check which object you passed. Giving correlations arbitrary directions would change their meaning. Build the hierarchy from known parent–child relationships as above.
+
 ## Layout index {#layout-index}
 
 See the [five-step examples](#gallery-layouts) for the visual comparison. The following 65 strings are case-sensitive values of `layout`. Each group uses the same spelling in `ggNetView()` and `ggNetView_multi_link()`. Match the graph to the selected layout before adjusting its appearance.
@@ -309,7 +396,7 @@ See the [five-step examples](#gallery-layouts) for the visual comparison. The fo
 **Modules, trees and rings (6)**
 
 - `WGCNA` and `circlepack` pack modules into separate disks. `circlepack` keeps its own vertex positions. Use `layout_module = "order"` with `WGCNA` and `multirings`.
-- `multirings` places modules on rings. `dendrogram` expects a tree. GO trees can use `type` when `Modularity` is absent.
+- `multirings` places modules on rings. `dendrogram` uses a [directed tree](#tree-input). GO trees can use `type` when `Modularity` is absent.
 - `consensus_module_gephi`, `consensus_module_equal_gephi`
 
 **Two to five groups (11)**
