@@ -2,8 +2,8 @@
 work <- commandArgs(TRUE)[1]
 suppressPackageStartupMessages(source("examples/layout-examples.R"))
 ids <- readLines(file.path(work, "rows.txt"))
-stopifnot(packageVersion("ggNetView") == "0.4.0", length(ids) == 89,
-          setequal(ids[1:65], sub("^create_layout_", "", ls(asNamespace("ggNetView"),
+stopifnot(packageVersion("ggNetView") == "0.5.0", length(ids) == 92,
+          setequal(ids[1:68], sub("^create_layout_", "", ls(asNamespace("ggNetView"),
                                                         pattern = "^create_layout_"))))
 # Keep the arguments of the reader's plot function and inspect the returned data.
 atlas_plot <- function(p, full) {

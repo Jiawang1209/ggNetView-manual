@@ -5,7 +5,7 @@ rows <- setNames(lapply(ids, function(id) readRDS(file.path(work, paste0(id, ".r
 measurements <- do.call(rbind, lapply(ids, function(id) {
   do.call(rbind, lapply(rows[[id]], function(item) data.frame(example = id, item$stats)))
 }))
-stopifnot(length(ids) == 89, nrow(measurements) == 355,
+stopifnot(length(ids) == 92, nrow(measurements) == 370,
           all(measurements$overlaps[measurements$stage == 4] == 0),
           identical(measurements$example[nzchar(measurements$warning)], "test-crowded"))
 write.csv(measurements, "examples/layout-metrics.csv", row.names = FALSE, na = "")

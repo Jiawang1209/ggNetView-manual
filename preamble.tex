@@ -6,6 +6,8 @@
 % Keep the layout comparison and its R code together at the page width.
 \usepackage[margin=0.9in]{geometry}
 \raggedbottom
+% Keep inline function names readable within the text margins.
+\DeclareTextFontCommand{\texttt}{\ttfamily\small}
 \fvset{fontsize=\footnotesize,numbersep=9pt}
 % Exclude the line numbers from copied text in XeLaTeX PDFs.
 \renewcommand{\theFancyVerbLine}{%

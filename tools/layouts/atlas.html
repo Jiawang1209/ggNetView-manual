@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Layout atlas · ggNetView 0.4.0</title>
+<title>Layout atlas · ggNetView 0.5.0</title>
 <style>
 *{box-sizing:border-box}
 :root{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#163349;--teal:#00756c;--muted:#50687a;--rule:#c7d6de;--pale:#edf6f5}
@@ -74,7 +74,7 @@ pre{background:#f4f7f8;padding:14px;font-size:14px;overflow:auto;line-height:1.5
 </head>
 <body>
 <main class="five" id="top">
-<nav><strong>ggNetView &nbsp;/&nbsp; v0.4.0</strong><a id="back" href="gallery-of-reproducible-examples.html#gallery-layouts"></a><button id="lang"></button></nav>
+<nav><strong>ggNetView &nbsp;/&nbsp; v0.5.0</strong><a id="back" href="gallery-of-reproducible-examples.html#gallery-layouts"></a><button id="lang"></button></nav>
 <div class="heading"><h1 id="title"></h1><div class="tools"><button class="link" id="download"></button><button class="link" id="csv"></button><a href="#notes" id="method"></a></div></div>
 <p id="intro"></p>
 <div id="toolbar">
@@ -104,12 +104,13 @@ pre{background:#f4f7f8;padding:14px;font-size:14px;overflow:auto;line-height:1.5
 <script>
 'use strict';
 const el=id=>document.getElementById(id), data=JSON.parse(el('data').textContent);
-const layouts=data.rows.slice(0,65), byId=new Map(data.rows.map(x=>[x.id,x]));
-const families={all:['All families','所有类别'],force:['Force and automatic','力导向与自动'],geometry:['Geometric and random','几何与随机'],disks:['Module disks and grids','独立模块'],tree:['Trees and rings','树状图与同心环'],blocks:['Multipartite','多分区'],circular:['Circular modules','环形模块'],equal:['Equal circular modules','等大环形模块']};
+const layouts=data.rows.filter(r=>r.id===r.layout), byId=new Map(data.rows.map(x=>[x.id,x]));
+const added=new Set(['multipartite_linear','circular_modules_centered','core_periphery']);
+const families={all:['All families','所有类别'],recent:['New in 0.5.0','0.5.0 新布局'],force:['Force and automatic','力导向与自动'],geometry:['Geometric and random','几何与随机'],disks:['Module disks and grids','独立模块'],tree:['Trees and radial layouts','树状图与径向布局'],blocks:['Multipartite','多分区'],circular:['Circular modules','环形模块'],equal:['Equal circular modules','等大环形模块']};
 const views={five:['Five steps','五步对照'],two:['Before / after','首尾对比'],final:['Final layouts','全部最终图'],large:['1,951 nodes','大网络实验']};
 const stages=[['Original','原布局'],['Attraction','模块聚集'],['Shrink','模块收缩'],['Jitter','节点扰动'],['Separation','节点避让']];
 const specs=['seed = 1115','module_strength = 0.5','shrink = 0.9','node_jitter = TRUE','prevent_overlap = TRUE'];
-const requested=new URLSearchParams(location.search).get('layout');
+const params=new URLSearchParams(location.search), requested=params.get('layout');
 let exact=layouts.find(r=>r.id===requested);
 let lang=0,view='five',row,index;
 const t=(a,b)=>lang?b:a;
@@ -133,7 +134,7 @@ function download(name,text){
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 function largeRows(){
-  const full=data.rows.slice(65,71).map(r=>({...r,titles:[t('Original','原布局'),t('Four controls','四项调整')]}));
+  const full=data.rows.filter(r=>r.id.startsWith('full-')).map(r=>({...r,titles:[t('Original','原布局'),t('Four controls','四项调整')]}));
   function test(id,keys,titles,caption){
     const cases=keys.map(k=>byId.get('test-'+k));
     return {...cases[0],id,steps:cases.map(x=>x.steps[0]),titles,caption};
@@ -155,7 +156,8 @@ function extra(s){
 }
 function render(){
   const large=view==='large',q=el('search').value.trim().toLowerCase(),f=el('family').value;
-  const rows=(large?largeRows():layouts).filter(r=>(f==='all'||f===r.family)&&(exact?r.layout===exact.id:(r.layout+' '+r.id).toLowerCase().includes(q)));
+  const matchesFamily=r=>f==='all'||f===r.family||(f==='recent'&&added.has(r.layout));
+  const rows=(large?largeRows():layouts).filter(r=>matchesFamily(r)&&(exact?r.layout===exact.id:(r.layout+' '+r.id).toLowerCase().includes(q)));
   el('top').className=view;
   el('intro').textContent=view==='final'?
     t('All four controls are enabled. Select a layout to inspect its earlier stages or get the R code.',
@@ -171,7 +173,10 @@ function render(){
   el('list').replaceChildren();
   el('views').replaceChildren();
   for(const [id,name] of Object.entries(views)){
-    const b=btn(name[lang],()=>{view=id;render();window.scrollTo(0,0)});
+    const b=btn(name[lang],()=>{
+      if(id==='large'&&f==='recent')el('family').value='all';
+      view=id;render();window.scrollTo(0,0);
+    });
     b.setAttribute('aria-pressed',id===view);
     el('views').append(b);
   }
@@ -243,7 +248,11 @@ el('copy').onclick=async()=>{
 el('download').onclick=()=>download('layout-examples.R',data.source);
 el('csv').onclick=()=>download('layout-metrics.csv',data.csv);
 el('search').oninput=()=>{exact=null;render();window.scrollTo(0,0)};
-el('family').onchange=()=>{render();window.scrollTo(0,0)};
+el('family').onchange=()=>{
+  if(el('family').value==='recent'&&view==='large')view='five';
+  if(exact){exact=null;el('search').value=''}
+  render();window.scrollTo(0,0);
+};
 el('reset').onclick=()=>{exact=null;el('family').value='all';el('search').value='';view='five';render();window.scrollTo(0,0)};
 function init(){
   document.documentElement.lang=lang?'zh-CN':'en';
@@ -264,7 +273,7 @@ function init(){
     save:['Download full R script','下载完整 R 脚本']
   };
   for(const [id,txt] of Object.entries(labels))el(id).textContent=txt[lang];
-  const family=el('family').value||'all';
+  const family=el('family').value||(!exact&&params.get('family')==='recent'?'recent':'all');
   el('family').replaceChildren();
   for(const [id,txt] of Object.entries(families))el('family').add(new Option(txt[lang],id));
   el('family').value=family;el('family').setAttribute('aria-label',t('Layout family','布局类别'));

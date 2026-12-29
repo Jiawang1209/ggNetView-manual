@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Chapter 9 Perturbation and node removal | ggNetView user manual</title>
+<meta name="author" content="Yue Liu">
+<meta name="description" content="Two nodes can have the same number of neighbours and play very different roles. Removing one may leave every other node connected. Removing the other may split the network in half. We will check...">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
+<meta property="og:title" content="Chapter 9 Perturbation and node removal | ggNetView user manual">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Two nodes can have the same number of neighbours and play very different roles. Removing one may leave every other node connected. Removing the other may split the network in half. We will check...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chapter 9 Perturbation and node removal | ggNetView user manual">
+<meta name="twitter:description" content="Two nodes can have the same number of neighbours and play very different roles. Removing one may leave every other node connected. Removing the other may split the network in half. We will check...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">ggNetView user manual</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Getting started with ggNetView</a></li>
+<li><a class="" href="build-graph-object.html"><span class="header-section-number">2</span> Build graph object</a></li>
+<li><a class="" href="random-matrix-theory-rmtbased-random-network.html"><span class="header-section-number">3</span> Random Matrix Theory (RMT)–based random network</a></li>
+<li><a class="" href="get-network-information.html"><span class="header-section-number">4</span> Get network information</a></li>
+<li><a class="" href="extract-subgraph.html"><span class="header-section-number">5</span> Extract subgraph</a></li>
+<li><a class="" href="network-layout.html"><span class="header-section-number">6</span> Network layout</a></li>
+<li><a class="" href="network-topology-information.html"><span class="header-section-number">7</span> Network topology information</a></li>
+<li><a class="" href="network-stability.html"><span class="header-section-number">8</span> Network stability</a></li>
+<li><a class="active" href="network-perturbation.html"><span class="header-section-number">9</span> Perturbation and node removal</a></li>
+<li><a class="" href="zi-pi.html"><span class="header-section-number">10</span> Zi-Pi</a></li>
+<li><a class="" href="multi-network-and-comparison.html"><span class="header-section-number">11</span> Multi-Network and comparison</a></li>
+<li><a class="" href="network-turnover.html"><span class="header-section-number">12</span> Network overlap and rewiring</a></li>
+<li><a class="" href="differential-analysis.html"><span class="header-section-number">13</span> Differential networks and topology</a></li>
+<li><a class="" href="network-environment.html"><span class="header-section-number">14</span> Network &amp; Environment</a></li>
+<li><a class="" href="multi-omics-network-analysis.html"><span class="header-section-number">15</span> Multi-omics network analysis</a></li>
+<li><a class="" href="gallery-of-reproducible-examples.html"><span class="header-section-number">16</span> Gallery of Reproducible Examples</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/Jiawang1209/ggNetView-manual">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="network-perturbation" class="section level1" number="9">
+<h1>
+<span class="header-section-number">9</span> Perturbation and node removal<a class="anchor" aria-label="anchor" href="#network-perturbation"><i class="fas fa-link"></i></a>
+</h1>
+<p>Two nodes can have the same number of neighbours and play very different roles. Removing one may leave every other node connected. Removing the other may split the network in half. We will check that difference by hand, follow a sequence of deletions and then remove whole taxonomic families from three microbial networks.</p>
+<p>These experiments hold the inferred edges fixed. Deleting a node also deletes its incident edges. No correlations are re-estimated and no new edges can appear. To study which edges recur when the sample columns change, see <a href="network-stability.html#sample-stability">network stability</a>. To model a sustained input to a node that stays in the graph, see <a href="network-perturbation.html#press-response">press responses</a>.</p>
+<div id="node-removal" class="section level2" number="9.1">
+<h2>
+<span class="header-section-number">9.1</span> Which node holds the graph together?<a class="anchor" aria-label="anchor" href="#node-removal"><i class="fas fa-link"></i></a>
+</h2>
+<p><a href="topology-lab.html"><strong>Try removing a node</strong></a> · Compare the eight metrics for each of the nine possible deletions.</p>
+<p>Start with two triangles joined by a path. Nodes <code>a</code> and <code>e</code> both have degree two. The path between the triangles passes through <code>e</code>. Node <code>a</code> sits inside the left triangle.</p>
+<div class="sourceCode" id="cb291"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">vertices9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  name <span class="op">=</span> <span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">9</span><span class="op">]</span>,</span>
+<span>  guild <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Rim"</span>, <span class="st">"Rim"</span>, <span class="st">"Gate"</span>, <span class="st">"Span"</span>, <span class="st">"Center"</span>,</span>
+<span>            <span class="st">"Span"</span>, <span class="st">"Gate"</span>, <span class="st">"Rim"</span>, <span class="st">"Rim"</span><span class="op">)</span>,</span>
+<span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">6</span>, <span class="fl">6</span><span class="op">)</span>,</span>
+<span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">links9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  from <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>, <span class="st">"d"</span>, <span class="st">"e"</span>, <span class="st">"f"</span>, <span class="st">"g"</span>, <span class="st">"g"</span>, <span class="st">"h"</span><span class="op">)</span>,</span>
+<span>  to   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"b"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"d"</span>, <span class="st">"e"</span>, <span class="st">"f"</span>, <span class="st">"g"</span>, <span class="st">"h"</span>, <span class="st">"i"</span>, <span class="st">"i"</span><span class="op">)</span>,</span>
+<span>  weight <span class="op">=</span> <span class="fl">1</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">g9</span> <span class="op">&lt;-</span> <span class="fu">tidygraph</span><span class="fu">::</span><span class="fu"><a href="https://tidygraph.data-imaginist.com/reference/tbl_graph.html">tbl_graph</a></span><span class="op">(</span><span class="va">vertices9</span>, <span class="va">links9</span>, directed <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb292"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">start9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/match.html">match</a></span><span class="op">(</span><span class="va">links9</span><span class="op">$</span><span class="va">from</span>, <span class="va">vertices9</span><span class="op">$</span><span class="va">name</span><span class="op">)</span></span>
+<span><span class="va">end9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/match.html">match</a></span><span class="op">(</span><span class="va">links9</span><span class="op">$</span><span class="va">to</span>, <span class="va">vertices9</span><span class="op">$</span><span class="va">name</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">vertices9</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="va">links9</span>, colour <span class="op">=</span> <span class="st">"#556B7E"</span>,</span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">vertices9</span><span class="op">$</span><span class="va">x</span><span class="op">[</span><span class="va">start9</span><span class="op">]</span>, y <span class="op">=</span> <span class="va">vertices9</span><span class="op">$</span><span class="va">y</span><span class="op">[</span><span class="va">start9</span><span class="op">]</span>,</span>
+<span>        xend <span class="op">=</span> <span class="va">vertices9</span><span class="op">$</span><span class="va">x</span><span class="op">[</span><span class="va">end9</span><span class="op">]</span>, yend <span class="op">=</span> <span class="va">vertices9</span><span class="op">$</span><span class="va">y</span><span class="op">[</span><span class="va">end9</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">9</span>, colour <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">vertices9</span><span class="op">$</span><span class="va">name</span> <span class="op">==</span> <span class="st">"e"</span>,</span>
+<span>                                       <span class="st">"#C54C1F"</span>, <span class="st">"#245574"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html">geom_text</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="va">name</span><span class="op">)</span>, colour <span class="op">=</span> <span class="st">"white"</span>, size <span class="op">=</span> <span class="fl">4.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html">coord_equal</a></span><span class="op">(</span>clip <span class="op">=</span> <span class="st">"off"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_void</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/removal-diagram-1.png" alt="Triangles abc and ghi are joined by the path c-d-e-f-g. Vertex e is highlighted." width="92%" style="display: block; margin: auto;"></div>
+<p><code><a href="https://jiawang1209.github.io/ggNetView/reference/get_node_robustness.html">get_node_robustness()</a></code> starts from the intact graph for <strong>each</strong> node. Omit <code>target</code> to test all nodes. On a large network, start with a shortlist because each deletion requires shortest paths and a dense eigenvalue decomposition.</p>
+<div class="sourceCode" id="cb293"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">single9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_node_robustness.html">get_node_robustness</a></span><span class="op">(</span><span class="va">g9</span>, target <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"c"</span>, <span class="st">"e"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">single9</span><span class="op">$</span><span class="va">node_info</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"name"</span>, <span class="st">"delta_lcc"</span>, <span class="st">"delta_components"</span>,</span>
+<span>                      <span class="st">"delta_connectivity"</span>, <span class="st">"delta_efficiency"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<pre><code>##   name delta_lcc delta_components delta_connectivity delta_efficiency
+## 1    a 0.1111111                0         0.12189445      -0.01541005
+## 3    c 0.3333333               -1         0.19899571       0.13101852
+## 5    e 0.5555556               -1         0.04495715       0.14887566</code></pre>
+<p>The largest connected component (LCC) is measured against the <strong>original</strong> nine nodes. After removing <code>a</code>, all eight survivors are connected. Removing <code>e</code> leaves two components of four nodes each. The losses are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>8</mn><mi>/</mi><mn>9</mn><mo>=</mo><mn>1</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">1-8/9=1/9</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>4</mn><mi>/</mi><mn>9</mn><mo>=</mo><mn>5</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">1-4/9=5/9</annotation></semantics></math>. The component count goes from one to two in the second case, so <code>delta_components</code> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">1-2=-1</annotation></semantics></math>. A negative value here signals <strong>more</strong> fragmentation.</p>
+<p>Inspect <code>single9$topology</code> for all eight before and after values. The original graph in <code>single9$graph</code> carries the eight <code>delta_*</code> attributes, with missing values for untested nodes. A separate manual deletion reproduces the same losses and lets us inspect the survivors.</p>
+<div class="sourceCode" id="cb295"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cut9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_network_perturbation.html">get_network_perturbation</a></span><span class="op">(</span></span>
+<span>  <span class="va">g9</span>, strategy <span class="op">=</span> <span class="st">"manual"</span>, target <span class="op">=</span> <span class="st">"e"</span>, return_graph <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Logic.html">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html">all.equal</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">single9</span><span class="op">$</span><span class="va">topology</span>, <span class="va">name</span> <span class="op">==</span> <span class="st">"e"</span><span class="op">)</span><span class="op">$</span><span class="va">loss</span>,</span>
+<span>                   <span class="va">cut9</span><span class="op">$</span><span class="va">topology</span><span class="op">$</span><span class="va">loss</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Logic.html">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html">all.equal</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sort.html">sort</a></span><span class="op">(</span><span class="fu">igraph</span><span class="fu">::</span><span class="fu"><a href="https://r.igraph.org/reference/components.html">components</a></span><span class="op">(</span><span class="va">cut9</span><span class="op">$</span><span class="va">graph</span><span class="op">)</span><span class="op">$</span><span class="va">csize</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">cut9</span><span class="op">$</span><span class="va">removed_edges</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"from"</span>, <span class="st">"to"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<pre><code>##   from to
+## 1    d  e
+## 2    e  f</code></pre>
+</div>
+<div id="removal-metrics" class="section level2" number="9.2">
+<h2>
+<span class="header-section-number">9.2</span> What changes after deletion?<a class="anchor" aria-label="anchor" href="#removal-metrics"><i class="fas fa-link"></i></a>
+</h2>
+<p>For a metric <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> on the original graph <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> and the surviving graph <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>, ggNetView reports</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>M</mi></msub><mo>=</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>L</mi><mrow><mi>M</mi><mo>,</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><mo>=</mo><mfrac><msub><mi>L</mi><mi>M</mi></msub><mrow><mo stretchy="false" form="prefix">|</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L_M=M(G)-M(H), \qquad L_{M,\mathrm{rel}}=\frac{L_M}{|M(G)|}.
+</annotation></semantics></math></p>
+<p><code>loss</code> is positive when the metric falls. <code>relative_loss</code> is missing when the baseline is zero. Different metrics can rank the same nodes differently. In the example, deleting <code>c</code> has a larger effect on natural connectivity than deleting <code>e</code>, even though deleting <code>e</code> causes a larger LCC loss.</p>
+<p><code><a href="https://jiawang1209.github.io/ggNetView/reference/get_network_perturbation.html">get_network_perturbation()</a></code> always returns <code>curve</code>, <code>robustness_index</code> and <code>plot</code>. The long <code>topology</code> table with losses and the <code>settings</code> list appear for group scans, graph lists, matched references, adaptive attacks, isolate filtering or <code>return_graph = TRUE</code>. The last option also saves the survivors.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> be the original node count, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> the number of survivors and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> the number of surviving edges. For a simple undirected graph, the eight <code>metric</code> names have the following meanings.</p>
+<ul>
+<li>
+<strong><code>LCC_fraction</code> and <code>N_components</code></strong> give the largest component size divided by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> and the count of components, including retained isolates. A disconnected input starts below one on the LCC curve.</li>
+<li>
+<strong><code>Mean_degree</code> and <code>Density</code></strong> are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>q</mi><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">2q/m</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>q</mi><mi>/</mi><mo stretchy="false" form="prefix">[</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">2q/[m(m-1)]</annotation></semantics></math>. Fewer edges can still yield a denser graph when the number of possible pairs falls faster.</li>
+<li>
+<strong><code>Transitivity_global</code></strong> is three times the triangle count divided by the number of connected triples. The code replaces an undefined <code>NaN</code> here with zero.</li>
+<li>
+<strong><code>Modularity</code></strong> uses a fresh fast-greedy partition and measures its modularity, using edge weights when present. A fitting error gives a missing value. Saved node labels can still describe the original modules.</li>
+<li>
+<strong><code>Efficiency</code></strong> averages reciprocal unweighted path lengths over distinct ordered pairs of survivors. Unreachable pairs contribute zero.</li>
+</ul>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>≠</mo><mi>j</mi></mrow></munder><mfrac><mn>1</mn><mrow><msub><mi>d</mi><mi>H</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E(H)=\frac{1}{m(m-1)}\sum_{i\ne j}\frac{1}{d_H(i,j)}.
+</annotation></semantics></math></p>
+<ul>
+<li>
+<strong><code>Natural_connectivity</code></strong> uses the eigenvalues <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\lambda_i</annotation></semantics></math> of the unweighted adjacency matrix. The implementation subtracts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mo>*</mo></msub><mo>=</mo><msub><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mi>i</mi></msub><msub><mi>λ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_*=\max_i\lambda_i</annotation></semantics></math> before exponentiation to avoid overflow.</li>
+</ul>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>η</mi><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msup><mi>e</mi><msub><mi>λ</mi><mi>i</mi></msub></msup><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>λ</mi><mo>*</mo></msub><mo>+</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msup><mi>e</mi><mrow><msub><mi>λ</mi><mi>i</mi></msub><mo>−</mo><msub><mi>λ</mi><mo>*</mo></msub></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\eta(H)&amp;=\log\left(\frac{1}{m}\sum_i e^{\lambda_i}\right)\\
+       &amp;=\lambda_*+\log\left(\frac{1}{m}\sum_i e^{\lambda_i-\lambda_*}\right).
+\end{aligned}
+</annotation></semantics></math></p>
+<p>For directed input, components are weak and distances ignore arrow direction. Natural connectivity uses the undirected union of arcs. The modularity fit on that projection sums reciprocal edge weights. Mean degree counts incoming and outgoing edges, and density uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">m(m-1)</annotation></semantics></math> possible directed edges.</p>
+<p>If no vertices remain, the implementation returns zero for all eight metrics. With a single survivor some statistics, including efficiency, can be undefined. Check non-finite values before ranking losses.</p>
+</div>
+<div id="attack-curves" class="section level2" number="9.3">
+<h2>
+<span class="header-section-number">9.3</span> Random and targeted attack curves<a class="anchor" aria-label="anchor" href="#attack-curves"><i class="fas fa-link"></i></a>
+</h2>
+<p>Use <code>strategy = "random"</code> for failures sampled without replacement at each fraction. The draws at one fraction need not contain the nodes removed at the previous fraction. For <code>strategy = "targeted"</code>, the removal sets are successive prefixes of a ranked list.</p>
+<ul>
+<li>
+<strong>Fixed ranking</strong> sorts the original graph once. The highest scores go first unless <code>decreasing = FALSE</code>.</li>
+<li>
+<strong>Adaptive ranking</strong> uses <code>adaptive = TRUE</code> to recompute scores after every deliberate deletion. Ties retain vertex order.</li>
+</ul>
+<p><code>centrality</code> accepts <code>"degree"</code>, <code>"strength"</code>, <code>"betweenness"</code>, <code>"closeness"</code>, <code>"eigenvector"</code> and <code>"ivi"</code>. Degree and strength use total degree and total edge weight. Betweenness and closeness use unweighted paths. Eigenvector centrality uses edge weights when available. IVI requires the <code>influential</code> package.</p>
+<p>Each requested fraction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(0,1]</annotation></semantics></math> selects <code>round(n * f)</code> nodes. The curve keeps the requested <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> even if the rounded count is zero. Choose fractions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>n</mi><mo>,</mo><mn>2</mn><mi>/</mi><mi>n</mi><mo>,</mo><mi>…</mi><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1/n,2/n,\ldots,1</annotation></semantics></math> to see every deletion exactly once. The function adds the intact graph at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f=0</annotation></semantics></math>.</p>
+<div class="sourceCode" id="cb297"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">attack9</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">strategy</span>, <span class="va">adaptive</span> <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_network_perturbation.html">get_network_perturbation</a></span><span class="op">(</span></span>
+<span>    <span class="va">g9</span>, strategy <span class="op">=</span> <span class="va">strategy</span>, fractions <span class="op">=</span> <span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">9</span><span class="op">)</span> <span class="op">/</span> <span class="fl">9</span>,</span>
+<span>    centrality <span class="op">=</span> <span class="st">"degree"</span>, adaptive <span class="op">=</span> <span class="va">adaptive</span>,</span>
+<span>    bootstrap <span class="op">=</span> <span class="fl">39</span>, seed <span class="op">=</span> <span class="fl">1115</span>, return_graph <span class="op">=</span> <span class="cn">TRUE</span>, plot <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">random9</span> <span class="op">&lt;-</span> <span class="fu">attack9</span><span class="op">(</span><span class="st">"random"</span><span class="op">)</span></span>
+<span><span class="va">fixed9</span> <span class="op">&lt;-</span> <span class="fu">attack9</span><span class="op">(</span><span class="st">"targeted"</span><span class="op">)</span></span>
+<span><span class="va">adaptive9</span> <span class="op">&lt;-</span> <span class="fu">attack9</span><span class="op">(</span><span class="st">"targeted"</span>, adaptive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">fixed9</span><span class="op">$</span><span class="va">removed_nodes</span>, <span class="va">n_removed</span> <span class="op">==</span> <span class="fl">3</span><span class="op">)</span><span class="op">$</span><span class="va">name</span></span></code></pre></div>
+<pre><code>## [1] "c" "g" "a"</code></pre>
+<div class="sourceCode" id="cb299"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">adaptive9</span><span class="op">$</span><span class="va">removed_nodes</span>, <span class="va">n_removed</span> <span class="op">==</span> <span class="fl">3</span><span class="op">)</span><span class="op">$</span><span class="va">name</span></span></code></pre></div>
+<pre><code>## [1] "c" "g" "e"</code></pre>
+<p>Both degree attacks first select <code>c</code> and <code>g</code>. Fixed ranking then selects <code>a</code>, the first node among the original degree-two ties. Reranking selects <code>e</code>, the only remaining degree-two node. The largest component after three deletions has three nodes under fixed ranking and two under adaptive ranking.</p>
+<div class="sourceCode" id="cb301"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Label the two targeted series separately in the plotting copy.</span></span>
+<span><span class="va">curves9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/transform.html">transform</a></span><span class="op">(</span><span class="va">random9</span><span class="op">$</span><span class="va">curve</span>, strategy <span class="op">=</span> <span class="st">"Random"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/transform.html">transform</a></span><span class="op">(</span><span class="va">fixed9</span><span class="op">$</span><span class="va">curve</span>, strategy <span class="op">=</span> <span class="st">"Fixed degree"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/transform.html">transform</a></span><span class="op">(</span><span class="va">adaptive9</span><span class="op">$</span><span class="va">curve</span>, strategy <span class="op">=</span> <span class="st">"Adaptive degree"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co"># Draw a ribbon only for the simulated series.</span></span>
+<span><span class="va">curves9</span><span class="op">$</span><span class="va">value_se</span><span class="op">[</span><span class="va">curves9</span><span class="op">$</span><span class="va">strategy</span> <span class="op">!=</span> <span class="st">"Random"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">0</span></span>
+<span><span class="va">cols9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Random <span class="op">=</span> <span class="st">"#127E74"</span>, <span class="st">"Fixed degree"</span> <span class="op">=</span> <span class="st">"#315EAA"</span>,</span>
+<span>           <span class="st">"Adaptive degree"</span> <span class="op">=</span> <span class="st">"#C54C1F"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggnetview_perturbation_curve.html">ggnetview_perturbation_curve</a></span><span class="op">(</span><span class="va">curves9</span>, metric <span class="op">=</span> <span class="st">"LCC_fraction"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="va">cols9</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_fill_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="va">cols9</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="fl">9</span><span class="op">)</span> <span class="op">/</span> <span class="fl">9</span>, labels <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">9</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Number of nodes selected for removal"</span>,</span>
+<span>       y <span class="op">=</span> <span class="st">"Largest component / 9"</span>, colour <span class="op">=</span> <span class="cn">NULL</span>, fill <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>aspect.ratio <span class="op">=</span> <span class="fl">0.52</span>, legend.position <span class="op">=</span> <span class="st">"top"</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/removal-curve-1.png" alt="The fixed and adaptive degree attacks diverge after the third removal. The random mean has a narrow standard error band." width="94%" style="display: block; margin: auto;"></div>
+<p>The band shows the random mean plus or minus one simulation standard error, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>/</mi><msqrt><mi>B</mi></msqrt></mrow><annotation encoding="application/x-tex">s/\sqrt{B}</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> draws. The graph returned for each random fraction is the <strong>first draw</strong>. Its metrics can differ from the plotted mean. Increase <code>bootstrap</code> for more precise simulation averages.</p>
+<div id="attack-area" class="section level3" number="9.3.1">
+<h3>
+<span class="header-section-number">9.3.1</span> Area under the curve<a class="anchor" aria-label="anchor" href="#attack-area"><i class="fas fa-link"></i></a>
+</h3>
+<p>For increasing sampled fractions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>=</mo><msub><mi>f</mi><mn>0</mn></msub><mo>&lt;</mo><mi>⋯</mi><mo>&lt;</mo><msub><mi>f</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">0=f_0&lt;\cdots&lt;f_k</annotation></semantics></math> with LCC values <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>j</mi></msub><annotation encoding="application/x-tex">y_j</annotation></semantics></math>, <code>robustness_index$R_index</code> is the trapezoidal area</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>f</mi><mi>j</mi></msub><mo>−</mo><msub><mi>f</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mfrac><mrow><msub><mi>y</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>y</mi><mi>j</mi></msub></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R=\sum_{j=1}^{k}(f_j-f_{j-1})\,\frac{y_{j-1}+y_j}{2}.
+</annotation></semantics></math></p>
+<div class="sourceCode" id="cb302"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">lcc9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">adaptive9</span><span class="op">$</span><span class="va">curve</span>, <span class="va">metric</span> <span class="op">==</span> <span class="st">"LCC_fraction"</span><span class="op">)</span></span>
+<span><span class="va">area9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/diff.html">diff</a></span><span class="op">(</span><span class="va">lcc9</span><span class="op">$</span><span class="va">fraction</span><span class="op">)</span> <span class="op">*</span></span>
+<span>             <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">lcc9</span><span class="op">$</span><span class="va">value</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">tail</a></span><span class="op">(</span><span class="va">lcc9</span><span class="op">$</span><span class="va">value</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html">all.equal</a></span><span class="op">(</span><span class="va">area9</span>, <span class="va">adaptive9</span><span class="op">$</span><span class="va">robustness_index</span><span class="op">$</span><span class="va">R_index</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>fixed <span class="op">=</span> <span class="va">fixed9</span><span class="op">$</span><span class="va">robustness_index</span><span class="op">$</span><span class="va">R_index</span>, adaptive <span class="op">=</span> <span class="va">area9</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##     fixed  adaptive
+## 0.3271605 0.2654321</code></pre>
+<p>A higher area means the graph retained a larger connected component over the sampled range. Here the area falls from 0.327 to 0.265 with adaptive ranking. Compare runs on the same grid and report the initial LCC. The calculation stops at the last requested fraction and does not rescale the area. For a single knockout, area depends directly on how many nodes were selected. Compare losses and counts for those experiments.</p>
+</div>
+<div id="attack-critical" class="section level3" number="9.3.2">
+<h3>
+<span class="header-section-number">9.3.2</span> Locate a change along the curve<a class="anchor" aria-label="anchor" href="#attack-critical"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb304"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">points9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_network_critical_point.html">get_network_critical_point</a></span><span class="op">(</span></span>
+<span>  <span class="va">adaptive9</span>, metric <span class="op">=</span> <span class="st">"LCC_fraction"</span>, method <span class="op">=</span> <span class="st">"all"</span>, threshold <span class="op">=</span> <span class="fl">0.5</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">points9</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"method"</span>, <span class="st">"previous_fraction"</span>, <span class="st">"fraction"</span>, <span class="st">"value"</span>, <span class="st">"status"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<pre><code>##       method previous_fraction  fraction     value status
+## 1  threshold         0.1111111 0.2222222 0.3333333     ok
+## 2   steepest         0.0000000 0.1111111 0.6666667     ok
+## 3 breakpoint         0.1111111 0.2222222 0.3333333     ok</code></pre>
+<p><code><a href="https://jiawang1209.github.io/ggNetView/reference/get_network_critical_point.html">get_network_critical_point()</a></code> works within each network, strategy and target. It drops non-finite pairs, averages duplicate fractions and uses only observed fractions.</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Threshold</strong> finds the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>j</mi></msub><annotation encoding="application/x-tex">f_j</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>j</mi></msub><mo>≤</mo><mi>t</mi><mspace width="0.167em"></mspace><msub><mi>y</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">y_j \le t\,y_0</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> is the proportion <strong>remaining</strong>. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">t=0.5</annotation></semantics></math> the example first crosses the cutoff at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">2/9</annotation></semantics></math>. The preceding point at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">1/9</annotation></semantics></math> was above it. No interpolation is performed.</li>
+<li>
+<strong>Steepest</strong> returns the right endpoint of the interval with the most negative slope <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>j</mi></msub><mo>−</mo><msub><mi>y</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>f</mi><mi>j</mi></msub><mo>−</mo><msub><mi>f</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(y_j-y_{j-1})/(f_j-f_{j-1})</annotation></semantics></math>. A flat or rising curve gives <code>no_decline</code>.</li>
+<li>
+<strong>Breakpoint</strong> fits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>f</mi><mo>+</mo><mi>c</mi><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>−</mo><mi>h</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y=a+bf+c\max(f-h,0)</annotation></semantics></math> by least squares at each observed knot <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> with at least two observations on either side. It selects the smallest residual sum of squares only if the improvement over a line exceeds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mspace width="0.167em"></mspace><mi>ϵ</mi><msub><mo>∑</mo><mi>j</mi></msub><msubsup><mi>y</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">100\,\epsilon\sum_j y_j^2</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math> is machine precision. Otherwise the status is <code>no_break</code>.</li>
+</ol>
+<p>Check <code>status</code> before reading a fraction. A threshold needs a positive baseline and can be <code>not_reached</code>. A two-point knockout has <code>insufficient_data</code> for a breakpoint. These estimates describe the sampled curve. They provide no significance test for a phase transition.</p>
+</div>
+</div>
+<div id="family-removal" class="section level2" number="9.4">
+<h2>
+<span class="header-section-number">9.4</span> Remove one family at a time<a class="anchor" aria-label="anchor" href="#family-removal"><i class="fas fa-link"></i></a>
+</h2>
+<p>Use <code>"manual"</code> for a set of node names, <code>"module"</code> for the union of labels in <code>module_col</code> (default <code>"Modularity"</code>), and <code>"group"</code> to test <strong>each</strong> level of <code>group_by</code> separately. For example, <code>target = c("Gate", "Span")</code> on <code>guild</code> gives two separate deletions under <code>"group"</code> and a single four-node deletion under <code>"module"</code>.</p>
+<div class="sourceCode" id="cb306"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">joint9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_network_perturbation.html">get_network_perturbation</a></span><span class="op">(</span></span>
+<span>  <span class="va">g9</span>, strategy <span class="op">=</span> <span class="st">"module"</span>, module_col <span class="op">=</span> <span class="st">"guild"</span>,</span>
+<span>  target <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Gate"</span>, <span class="st">"Span"</span><span class="op">)</span>, return_graph <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">joint9</span><span class="op">$</span><span class="va">removed_nodes</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"name"</span>, <span class="st">"guild"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<pre><code>##   name guild
+## 1    c  Gate
+## 2    d  Span
+## 3    f  Span
+## 4    g  Gate</code></pre>
+<p>Now select the 80 most abundant ASVs across all 18 samples and fit WT, KO and OE separately. The six samples per group and unadjusted edge filter make this an exploratory exercise.</p>
+<div class="sourceCode" id="cb308"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_rare_relative"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_sample"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"tax_tab"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">family_mat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">otu_rare_relative</span><span class="op">)</span></span>
+<span><span class="va">top80</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html">rowSums</a></span><span class="op">(</span><span class="va">family_mat</span><span class="op">)</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">80</span><span class="op">]</span></span>
+<span><span class="va">family_mat</span> <span class="op">&lt;-</span> <span class="va">family_mat</span><span class="op">[</span><span class="va">top80</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
+<span><span class="va">family_tax</span> <span class="op">&lt;-</span> <span class="va">tax_tab</span><span class="op">[</span><span class="va">tax_tab</span><span class="op">$</span><span class="va">OTUID</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">family_mat</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="va">family_groups</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"WT"</span>, <span class="st">"KO"</span>, <span class="st">"OE"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">family_graphs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html">setNames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="va">family_groups</span>, <span class="kw">function</span><span class="op">(</span><span class="va">group</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">ids</span> <span class="op">&lt;-</span> <span class="va">otu_sample</span><span class="op">$</span><span class="va">Sample</span><span class="op">[</span><span class="va">otu_sample</span><span class="op">$</span><span class="va">Group</span> <span class="op">==</span> <span class="va">group</span><span class="op">]</span></span>
+<span>  <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_mat.html">build_graph_from_mat</a></span><span class="op">(</span></span>
+<span>    mat <span class="op">=</span> <span class="va">family_mat</span><span class="op">[</span>, <span class="va">ids</span>, drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span>,</span>
+<span>    method <span class="op">=</span> <span class="st">"cor"</span>, cor.method <span class="op">=</span> <span class="st">"spearman"</span>,</span>
+<span>    r.threshold <span class="op">=</span> <span class="fl">0.6</span>, p.threshold <span class="op">=</span> <span class="fl">0.05</span>, proc <span class="op">=</span> <span class="st">"none"</span>,</span>
+<span>    node_annotation <span class="op">=</span> <span class="va">family_tax</span>, module.method <span class="op">=</span> <span class="st">"Fast_greedy"</span>,</span>
+<span>    seed <span class="op">=</span> <span class="fl">1115</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span>, <span class="va">family_groups</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">families</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_network_perturbation.html">get_network_perturbation</a></span><span class="op">(</span></span>
+<span>  graph_obj_list <span class="op">=</span> <span class="va">family_graphs</span>, strategy <span class="op">=</span> <span class="st">"group"</span>,</span>
+<span>  group_by <span class="op">=</span> <span class="st">"Family"</span>, target <span class="op">=</span> <span class="st">"all"</span>, return_graph <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">family_graphs</span>, <span class="fu">igraph</span><span class="fu">::</span><span class="va"><a href="https://r.igraph.org/reference/gorder.html">vcount</a></span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## WT KO OE
+## 79 80 80</code></pre>
+<p>The fitted graphs contain 79, 80 and 80 nodes. Each deletion starts from its group’s intact graph. Automatic scans use the union of labels in the named list, skipping missing or blank labels and, by default, Unassigned, Unclassified, Unknown and Others. Use <code>exclude</code> to change these defaults or name specific targets. A family absent from a graph has <code>status = "absent"</code> and missing outcomes.</p>
+<div class="sourceCode" id="cb310"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggnetview_perturbation_heatmap.html">ggnetview_perturbation_heatmap</a></span><span class="op">(</span></span>
+<span>  <span class="va">families</span>, metric <span class="op">=</span> <span class="st">"Natural_connectivity"</span>,</span>
+<span>  value <span class="op">=</span> <span class="st">"relative_loss"</span>, digits <span class="op">=</span> <span class="fl">3</span></span>
+<span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Natural connectivity after family removal"</span>,</span>
+<span>         fill <span class="op">=</span> <span class="st">"Relative loss"</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/removal-heatmap-1.png" alt="Relative losses of natural connectivity by family across WT, KO and OE. Removing Nitrososphaeraceae gives the largest losses in WT and OE." width="98%" style="display: block; margin: auto;"></div>
+<div class="sourceCode" id="cb311"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">families</span><span class="op">$</span><span class="va">topology</span>,</span>
+<span>       <span class="va">metric</span> <span class="op">==</span> <span class="st">"Natural_connectivity"</span> <span class="op">&amp;</span> <span class="va">network</span> <span class="op">==</span> <span class="st">"KO"</span> <span class="op">&amp;</span></span>
+<span>         <span class="va">target</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Gaiellaceae"</span>, <span class="st">"Cryptosporangiaceae"</span><span class="op">)</span>,</span>
+<span>       select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">target</span>, <span class="va">n_removed</span>, <span class="va">before</span>, <span class="va">after</span>, <span class="va">relative_loss</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##                  target n_removed   before    after relative_loss
+## 67          Gaiellaceae         9 8.404275 7.061776     0.1597400
+## 123 Cryptosporangiaceae         1 8.404275 7.092938     0.1560322</code></pre>
+<p>In KO, removing nine Gaiellaceae reduces natural connectivity by 16.0%. Removing one Cryptosporangiaceae reduces it by 15.6%. Comparable losses can come from very different deletion sizes. The heatmap also accepts <code>"before"</code>, <code>"after"</code>, <code>"loss"</code> and, with a null model, <code>"SES"</code>. Grey tiles mark missing results. For a progressive attack with multiple rows per target, select one <code>fraction</code>.</p>
+<div id="removal-survivors" class="section level3" number="9.4.1">
+<h3>
+<span class="header-section-number">9.4.1</span> Inspect the survivors<a class="anchor" aria-label="anchor" href="#removal-survivors"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb313"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ko_after</span> <span class="op">&lt;-</span> <span class="va">families</span><span class="op">$</span><span class="va">graph</span><span class="op">$</span><span class="va">KO</span><span class="op">$</span><span class="va">Gaiellaceae</span></span>
+<span><span class="fu">igraph</span><span class="fu">::</span><span class="fu"><a href="https://r.igraph.org/reference/gorder.html">vcount</a></span><span class="op">(</span><span class="va">ko_after</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 71</code></pre>
+<div class="sourceCode" id="cb315"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">families</span><span class="op">$</span><span class="va">removed_nodes</span>,</span>
+<span>            <span class="va">network</span> <span class="op">==</span> <span class="st">"KO"</span> <span class="op">&amp;</span> <span class="va">target</span> <span class="op">==</span> <span class="st">"Gaiellaceae"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">reason</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## reason
+## selected
+##        9</code></pre>
+<p>With <code>return_graph = TRUE</code>, a single snapshot is a <code>tbl_graph</code>. Multiple snapshots are named by target or fraction and nested by network for list input. <code>removed_nodes</code> and <code>removed_edges</code> retain original IDs and annotations. Returned graphs refresh <code>Degree</code> and <code>Strength</code> by default, using outgoing edges for directed graphs. Set <code>recompute_modules = TRUE</code> to replace the saved partition with a new fast-greedy fit.</p>
+<p><code>keep_isolates = TRUE</code> counts isolated survivors as components. With <code>FALSE</code>, a nonempty deletion also drops all isolates, including any present at the start. <code>reason</code> distinguishes <code>"selected"</code> from <code>"isolated"</code>. Only deliberate deletions count towards <code>n_removed</code> and the removal fraction. Adaptive ordering also follows deliberate deletions alone.</p>
+</div>
+</div>
+<div id="matched-removal" class="section level2" number="9.5">
+<h2>
+<span class="header-section-number">9.5</span> Is the observed loss unusual?<a class="anchor" aria-label="anchor" href="#matched-removal"><i class="fas fa-link"></i></a>
+</h2>
+<p>Compare a chosen deletion with random sets drawn from <strong>the same graph</strong>. Choose the reference according to the question.</p>
+<ul>
+<li>
+<code>null_model = "random"</code> preserves only the number of selected nodes.</li>
+<li>
+<code>"degree"</code> preserves the number selected at each exact original total degree.</li>
+<li>
+<code>"abundance"</code> preserves counts within empirical quantile bins of a finite, nonnegative numeric node attribute named by <code>abundance_col</code>. <code>match_bins</code> defaults to five. Tied values stay together and repeated boundaries collapse.</li>
+</ul>
+<p>Within each stratum the function samples without replacement from all nodes, including the observed targets. Equal stratum counts within a graph reuse the same draws. Use a non-random strategy for this comparison.</p>
+<div class="sourceCode" id="cb317"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">matched9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_network_perturbation.html">get_network_perturbation</a></span><span class="op">(</span></span>
+<span>  <span class="va">g9</span>, strategy <span class="op">=</span> <span class="st">"group"</span>, group_by <span class="op">=</span> <span class="st">"guild"</span>,</span>
+<span>  null_model <span class="op">=</span> <span class="st">"degree"</span>, bootstrap <span class="op">=</span> <span class="fl">99</span>, seed <span class="op">=</span> <span class="fl">1115</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">matched9</span><span class="op">$</span><span class="va">topology</span>, <span class="va">metric</span> <span class="op">==</span> <span class="st">"LCC_fraction"</span>,</span>
+<span>       select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">target</span>, <span class="va">loss</span>, <span class="va">null_mean</span>, <span class="va">null_sd</span>, <span class="va">SES</span>, <span class="va">p_value</span>, <span class="va">FDR</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##    target      loss null_mean    null_sd       SES p_value  FDR
+## 1     Rim 0.4444444 0.6475870 0.07782701 -2.610180    0.14 0.64
+## 9    Gate 0.6666667 0.6666667 0.00000000        NA    1.00 1.00
+## 17   Span 0.6666667 0.4354658 0.14606346  1.582880    0.06 0.48
+## 25 Center 0.5555556 0.2783389 0.19529212  1.419497    0.42 1.00</code></pre>
+<p>The Gate and Span deletions both reduce the LCC fraction by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math>. The only degree-three nodes are <code>c</code> and <code>g</code>. Every degree-matched Gate draw must select both, giving zero null standard deviation, missing <code>SES</code> and a two-sided P value of one. Span selects <code>d</code> and <code>f</code> from seven eligible degree-two nodes, so its reference can vary.</p>
+<p>For observed loss <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> finite null losses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>b</mi></msub><annotation encoding="application/x-tex">L_b</annotation></semantics></math> (<code>n_null</code>), the standardized effect and two-sided Monte Carlo P value are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow><mo>=</mo><mfrac><mrow><mi>L</mi><mo>−</mo><msub><mover><mi>L</mi><mo accent="true">¯</mo></mover><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msub></mrow><msub><mi>s</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msub></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mfrac><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mo>+</mo></msub><mo>,</mo><msub><mi>N</mi><mo>−</mo></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>B</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathrm{SES}=\frac{L-\overline L_{\mathrm{null}}}{s_{\mathrm{null}}},
+\qquad
+P=\min\left(1,\frac{2(1+\min(N_+,N_-))}{B+1}\right).
+</annotation></semantics></math></p>
+<p>The inclusive counts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mo>+</mo></msub><annotation encoding="application/x-tex">N_+</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mo>−</mo></msub><annotation encoding="application/x-tex">N_-</annotation></semantics></math> use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>b</mi></msub><mo>≥</mo><mi>L</mi><mo>−</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">L_b\ge L-\tau</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>b</mi></msub><mo>≤</mo><mi>L</mi><mo>+</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">L_b\le L+\tau</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mo stretchy="false" form="prefix">|</mo><mi>L</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tau=10^{-12}\max(1,|L|)</annotation></semantics></math>. The code treats null standard deviations at or below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><msub><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mi>b</mi></msub><mo stretchy="false" form="prefix">|</mo><msub><mi>L</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">10^{-12}\max(1,\max_b |L_b|)</annotation></semantics></math> as zero. Check <code>n_null</code> for each metric. The small demonstration run has limited P value resolution.</p>
+<p><code>FDR</code> uses Benjamini–Hochberg adjustment across the P values in the <strong>entire call</strong>, including all metrics, targets, fractions and networks. Filtering the resulting table leaves this adjustment unchanged. These P values address a within-graph question. For a test of differences between groups using the sample labels, see <a href="differential-analysis.html#differential-topology">differential topology</a>.</p>
+</div>
+<div id="press-response" class="section level2" number="9.6">
+<h2>
+<span class="header-section-number">9.6</span> Influence and sustained pressure<a class="anchor" aria-label="anchor" href="#press-response"><i class="fas fa-link"></i></a>
+</h2>
+<p>Two other functions keep all nodes in place. They use responding nodes in rows and source nodes in columns, transposing directed graph adjacency to match this convention. For signed calculations, check that the edge attribute <code>correlation</code> contains the intended signs. The fallback is <code>weight</code>, which may store only magnitudes.</p>
+<p><strong>Propagation.</strong> <code><a href="https://jiawang1209.github.io/ggNetView/reference/get_node_influence.html">get_node_influence()</a></code> places <code>delta</code> at each source in a vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>. It divides each nonzero column of the weight matrix by its sum of absolute values to form <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>. The result solves</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>a</mi><mi>W</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>s</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi></mrow><mo>,</mo><mn>0.95</mn><mi>/</mi><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+u=(I-aW)^{-1}s,\qquad
+a=\min(\mathrm{alpha},0.95/\rho(W)),
+</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\rho(W)</annotation></semantics></math> is the spectral radius. When it is zero, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> equals <code>alpha</code>. Set <code>signed = FALSE</code> for absolute weights. The default <code>drop_source = TRUE</code> sets source entries to zero <strong>after</strong> solving.</p>
+<p><strong>Sustained pressure.</strong> <code><a href="https://jiawang1209.github.io/ggNetView/reference/press_perturbation.html">press_perturbation()</a></code> takes a graph or an explicit <code>cor_mat</code> with matching row and column names. It sets the diagonal of the input <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> to zero and constructs</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>C</mi><mo>+</mo><mi>d</mi><mi>I</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>N</mi><mo>=</mo><mi>−</mi><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>d</mi><mo>=</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><munder><mi mathvariant="normal">max</mi><mi>i</mi></munder><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><mspace width="0.167em"></mspace><msub><mi>λ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+A=C+dI,\quad N=-A^{-1},\quad
+d=-\left(1+\max_i\mathrm{Re}\,\lambda_i(C)\right)
+</annotation></semantics></math></p>
+<p>for the default <code>self_regulation = NULL</code>. Entry <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">N_{ij}</annotation></semantics></math> is the modelled response of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> to a unit input at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>. Multiple sources sum their columns. The default diagonal shifts the largest real part to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> by construction.</p>
+<div class="sourceCode" id="cb319"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">spread9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_node_influence.html">get_node_influence</a></span><span class="op">(</span><span class="va">g9</span>, source <span class="op">=</span> <span class="st">"e"</span>, alpha <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
+<span><span class="va">press9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/press_perturbation.html">press_perturbation</a></span><span class="op">(</span><span class="va">g9</span>, source <span class="op">=</span> <span class="st">"e"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="va">press9</span><span class="op">$</span><span class="va">stable</span>, <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">press9</span><span class="op">$</span><span class="va">eigen_real_max</span> <span class="op">+</span> <span class="fl">1</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">1e-8</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/merge.html">merge</a></span><span class="op">(</span><span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_graph_nodes.html">get_graph_nodes</a></span><span class="op">(</span><span class="va">spread9</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"name"</span>, <span class="st">"Influence"</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>      <span class="va">press9</span><span class="op">$</span><span class="va">response</span>, by <span class="op">=</span> <span class="st">"name"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##   name  Influence net_response
+## 1    a 0.01886792   0.02476578
+## 2    b 0.01886792   0.02476578
+## 3    c 0.08490566   0.05642669
+## 4    d 0.30188679   0.13545846
+## 5    e 0.00000000   0.38766216
+## 6    f 0.30188679   0.13545846
+## 7    g 0.08490566   0.05642669
+## 8    h 0.01886792   0.02476578
+## 9    i 0.01886792   0.02476578</code></pre>
+<p>The source <code>e</code> has a zero displayed influence and a nonzero press response. The two columns use different scales. With a user-supplied diagonal, check <code>stable</code> and <code>eigen_real_max</code> before interpreting the inverse. An unstable fit generates a warning and a singular matrix cannot be inverted. In a correlation network, signs and magnitudes are proxies for interactions. The automatic stability check describes the chosen matrix and cannot establish that the observed community is dynamically stable.</p>
+<p><strong>Implementation guide.</strong> In ggNetView 0.5.0, <code>R/perturbation_metrics.R</code> defines the deletion order and survivor metrics. <code>R/perturbation_steps.R</code> builds snapshots and integrates each curve. <code>R/perturbation_null.R</code> handles matched draws and tail counts. The three curve estimators are in <code>R/get_network_critical_point.R</code>.</p>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="network-stability.html"><span class="header-section-number">8</span> Network stability</a></div>
+<div class="next"><a href="zi-pi.html"><span class="header-section-number">10</span> Zi-Pi</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#network-perturbation"><span class="header-section-number">9</span> Perturbation and node removal</a></li>
+<li><a class="nav-link" href="#node-removal"><span class="header-section-number">9.1</span> Which node holds the graph together?</a></li>
+<li><a class="nav-link" href="#removal-metrics"><span class="header-section-number">9.2</span> What changes after deletion?</a></li>
+<li>
+<a class="nav-link" href="#attack-curves"><span class="header-section-number">9.3</span> Random and targeted attack curves</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#attack-area"><span class="header-section-number">9.3.1</span> Area under the curve</a></li>
+<li><a class="nav-link" href="#attack-critical"><span class="header-section-number">9.3.2</span> Locate a change along the curve</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#family-removal"><span class="header-section-number">9.4</span> Remove one family at a time</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#removal-survivors"><span class="header-section-number">9.4.1</span> Inspect the survivors</a></li></ul>
+</li>
+<li><a class="nav-link" href="#matched-removal"><span class="header-section-number">9.5</span> Is the observed loss unusual?</a></li>
+<li><a class="nav-link" href="#press-response"><span class="header-section-number">9.6</span> Influence and sustained pressure</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/Jiawang1209/ggNetView-manual/blob/main/06c-perturbation.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/Jiawang1209/ggNetView-manual/edit/main/06c-perturbation.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>ggNetView user manual</strong>" was written by Yue Liu. It was last built on 2026-12-29.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
+</body>
+</html>

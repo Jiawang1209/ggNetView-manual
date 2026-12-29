@@ -9,14 +9,14 @@ bibliography: [book.bib, packages.bib]
 biblio-style: apalike
 link-citations: yes
 github-repo: Jiawang1209/ggNetView-manual
-description: "Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures."
+description: "Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts."
 ---
 
 # Getting started with ggNetView {#getting-started}
 
 ```{r code-line-numbers, include=FALSE}
-if (packageVersion("ggNetView") != "0.4.0") {
-  stop("This edition requires ggNetView 0.4.0. Check .libPaths() and find.package('ggNetView').")
+if (packageVersion("ggNetView") != "0.5.0") {
+  stop("This edition requires ggNetView 0.5.0. Check .libPaths() and find.package('ggNetView').")
 }
 knitr::opts_chunk$set(error = FALSE)
 options(width = 82)
@@ -38,11 +38,33 @@ if (knitr::pandoc_to(c("latex", "epub", "epub2", "epub3"))) {
 }
 ```
 
-**ggNetView v0.4.0** brings ForceAtlas2 to R and adds controls for grouping and spacing nodes. Start with a feature table, an edge list or a graph. You can use the same network to compare layouts, measure topology and explore environmental associations.
+**ggNetView v0.5.0** lets you ask how much a biological network changes when you vary a cutoff, resample the observations, remove a taxon or compare experimental groups. This edition works through each question with runnable R examples and checks the calculations against the underlying data.
 
 ```{r downloads, echo=FALSE, results='asis'}
 if (knitr::is_html_output() && !knitr::pandoc_to(c("epub", "epub2", "epub3"))) {
-  cat("[Download PDF](ggNetView-manual.pdf) · [Download EPUB](ggNetView-manual.epub) · [Interactive layout atlas](layout-atlas.html) · [Example code and data](https://github.com/Jiawang1209/ggNetView-manual)\n\n")
+  cat("[Download PDF](ggNetView-manual.pdf) · [Download EPUB](ggNetView-manual.epub) · [Try node removal](topology-lab.html) · [Interactive layout atlas](layout-atlas.html) · [Example code and data](https://github.com/Jiawang1209/ggNetView-manual)\n\n")
+}
+```
+
+## Choose an analysis {#analysis-guide}
+
+| Your question | Start here |
+|:--------------------------------------|:------------------------------------|
+| Why did this edge pass the filters? | [Recover p-values and counts](#edge-statistics) and [scan cutoffs](#threshold-sensitivity) |
+| How are the 24 topology rows calculated? | [Read the formulas](#topology-formulas) and [reproduce each value](#topology-check) |
+| Does an edge or a hub return in new samples? | [Refit networks](#network-stability) and [summarize topology](#topology-ranges) |
+| What happens if a node or family disappears? | [Compare removals](#network-perturbation), [matched nulls](#matched-removal) and [critical points](#attack-critical) |
+| Which connections or roles changed? | [Separate rewiring and turnover](#network-turnover), [match modules](#module-preservation) and [track roles](#role-transition) |
+| Do groups differ beyond sampling variation? | [Test correlations](#differential-edges) or [whole networks](#differential-topology), including [blocked and paired designs](#differential-multigroup) |
+| How do I keep figures comparable? | [Try three new layouts](#grouped-layouts), [reuse positions](#layout-reference) and [map density](#network-density) |
+
+A graph list is enough to count changes. Keep the original feature matrix and sample metadata for resampling or permutation tests. A change in which edges pass a filter is a reason to investigate a pair. Test the difference directly before drawing conclusions.
+
+```{r analysis-downloads, echo=FALSE, results="asis"}
+if (knitr::is_html_output() && !knitr::pandoc_to(c("epub", "epub2", "epub3"))) {
+  cat("**Download the R scripts** · [Topology](examples/topology-check.R) · [Stability](examples/stability.R) · [Removal](examples/perturbation.R) · [Overlap and rewiring](examples/turnover.R) · [Differential tests](examples/differential.R)\n\n")
+} else {
+  cat("[Download the five analysis scripts](https://github.com/Jiawang1209/ggNetView-manual/tree/main/examples) to run these examples in a fresh R session.\n\n")
 }
 ```
 
@@ -54,7 +76,7 @@ if (knitr::is_html_output() && !knitr::pandoc_to(c("epub", "epub2", "epub3"))) {
 **[ForceAtlas2](#forceatlas2)** (left) uses edges and a gentle pull toward existing groups. **[Ordered WGCNA](#ordered-wgcna)** (right) gives each module its own disk. Both show the same 1,951 nodes and 8,732 edges. Colors identify modules, and gray-blue lines connect groups.
 
 - **New to ggNetView?** [Install the package](#installation), [draw your first network](#first-network) or [choose a graph builder](#builder-guide).
-- **Upgrading from 0.3?** Look up the [nine new arguments](#layout-controls), [compare module attraction](#module-attraction) or [browse all 65 layouts](#layout-index).
+- **Choosing a layout?** Check [shared controls](#layout-controls), [compare module attraction](#module-attraction) or [browse all 68 layouts](#layout-index).
 - **Reproducing the layout experiments?** Start with [the five steps](#gallery-layouts), [the full network](#gallery-full) or [the size test](#gallery-size).
 - **Drawing a dendrogram?** Start with a [parent–child table](#tree-input) or [build a tree from network modules](#module-tree).
 - **Preparing a figure?** [Separate crowded nodes](#node-spacing), [export coordinates](#fixed-coordinates) or [magnify a module](#zoom-module).
@@ -62,7 +84,7 @@ if (knitr::is_html_output() && !knitr::pandoc_to(c("epub", "epub2", "epub3"))) {
 
 ## Installation
 
-Use **R 4.2 or later** and a C++ toolchain for installation from source. The examples use ggNetView **0.4.0**. The GitHub development branch may change.
+Use **R 4.2 or later** and a C++ toolchain for installation from source. The examples use ggNetView **0.5.0**. For exact reproduction, install the 0.5.0 package source. The GitHub command below follows the development branch, whose version can differ.
 
 ```{r install-package, eval=FALSE}
 install.packages(c("remotes", "tidyverse"))
@@ -71,7 +93,7 @@ remotes::install_github("Jiawang1209/ggNetView", upgrade = "never")
 
 With a local copy, run `R CMD INSTALL .` in the ggNetView **package** directory containing `DESCRIPTION`. Install any missing [package dependencies](https://github.com/Jiawang1209/ggNetView/blob/main/DESCRIPTION) first, including `mascarade` 0.3.2 or later. If WGCNA needs `impute` or `preprocessCore`, install them with BiocManager. The IVI example requires `influential`.
 
-Restart R after an upgrade. If a call reports an unused argument such as `prevent_overlap`, check which copy the session loads.
+Restart R after an upgrade. If a call reports an unused argument such as `keep_stats`, check which copy the session loads.
 
 ```{r version-check}
 packageVersion("ggNetView")

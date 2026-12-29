@@ -1,0 +1,213 @@
+# Network overlap and rewiring {#network-turnover}
+
+A network can keep the same size while its neighbours, modules and node roles change. We will track those changes in two small graphs, then repeat the analysis for WT, KO and OE. These comparisons describe the supplied graphs. To test whether the underlying correlations differ, return to the [sample measurements](#differential-analysis).
+
+## Align the graphs by node name {#graph-alignment}
+
+Supply a named list of at least two simple `igraph` or `tbl_graph` objects. Use unique, nonempty graph names and unique vertex `name` values within each graph. Check that each name refers to the same entity in all groups. All graphs must have the same directedness, with no loops or parallel edges. Isolates are allowed. Vertex order can differ.
+
+Here `"ab"` is shorthand for the undirected edge between `a` and `b`. The example helper uses single letters only. For real data keep complete IDs in separate endpoint columns. Each graph has seven nodes and seven edges. The node `x` disappears, `y` appears, and `ab` changes from positive to negative.
+
+```{r turnover-setup, message=FALSE}
+library(ggNetView)
+make_example <- function(edges, signs, ids, modules) {
+  vertices <- data.frame(name = ids, Modularity = modules)
+  igraph::graph_from_data_frame(
+    data.frame(from = substr(edges, 1, 1), to = substr(edges, 2, 2),
+               correlation = 0.8 * signs),
+    directed = FALSE, vertices = vertices
+  )
+}
+before <- make_example(c("ab", "bc", "cd", "ad", "ef", "ex", "be"),
+                       rep(1, 7), c(letters[1:6], "x"),
+                       rep(c("North", "South"), c(4, 3)))
+after <- make_example(c("ab", "ac", "cd", "bd", "ef", "ey", "be"),
+                      c(-1, rep(1, 6)), c(letters[1:6], "y"),
+                      rep(c("I", "II", "III"), c(2, 2, 3)))
+pair <- list(Before = before, After = after)
+overlap <- get_network_overlap(pair)
+rw <- get_network_rewiring(pair)
+```
+
+```{r turnover-diagram, echo=FALSE, fig.width=7, fig.height=2.65, out.width="100%", fig.alt="Before and after networks with the same positions. Edge ab reverses sign. At node e the edge to x is replaced by one to y."}
+xy_t <- data.frame(name = c(letters[1:6], "x", "y"),
+                   x = c(0, 1.5, 1.5, 0, 3, 4.5, 3, 3),
+                   y = c(1.5, 1.5, 0, 0, 1.5, 1.5, 0, 0))
+draw_t <- function(k) {
+  p <- xy_t[xy_t$name %in% igraph::V(pair[[k]])$name, ]
+  d <- rw$edge_info[overlap$edge_presence[, k], ]
+  d$kind <- ifelse(d$sign_flip %in% TRUE, "Sign reversal", d$change)
+  d$x <- p$x[match(d$from, p$name)]
+  d$y <- p$y[match(d$from, p$name)]
+  d$u <- p$x[match(d$to, p$name)]
+  d$v <- p$y[match(d$to, p$name)]
+  ggplot2::ggplot(p, ggplot2::aes(x, y)) +
+    ggplot2::geom_segment(data = d, linewidth = 1.3,
+      ggplot2::aes(xend = u, yend = v, colour = kind)) +
+    ggplot2::geom_point(size = 8.2, colour = "#1C3448") +
+    ggplot2::geom_text(ggplot2::aes(label = name), colour = "white",
+                       size = 4.2, fontface = "bold") +
+    ggplot2::scale_colour_manual(NULL, values = c(retained = "#8698A8",
+      rewiring = "#008575", turnover = "#CA6E19", "Sign reversal" = "#A13E70"),
+      breaks = c("retained", "Sign reversal", "rewiring", "turnover"),
+      labels = c("Same sign", "Sign reversal", "Rewiring", "Turnover")) +
+    ggplot2::coord_equal(xlim = c(-0.25, 4.75), ylim = c(-0.3, 1.8)) +
+    ggplot2::ggtitle(names(pair)[k]) + ggplot2::theme_void() +
+    ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5, face = "bold"))
+}
+patchwork::wrap_plots(draw_t(1), draw_t(2), guides = "collect") &
+  ggplot2::theme(legend.position = "bottom")
+```
+
+## Core, exclusive edges and sign reversals {#network-overlap}
+
+For item $u$ (a node or edge), `frequency` is the number of input graphs containing $u$ divided by the number of graphs. `core` means present in **every** graph. `unique_to` identifies an item present in exactly one. For two graphs A and B, the node and edge Jaccard indices are
+
+$$
+J_V=\frac{|V_A\cap V_B|}{|V_A\cup V_B|},\qquad
+J_E=\frac{|E_A\cap E_B|}{|E_A\cup E_B|}.
+$$
+
+An empty union gives `NA`. An undirected edge is identified by its two endpoints. A directed arc also depends on orientation. Reversing an arc loses one connection and gains another. Reversing only its sign preserves the connection.
+
+```{r turnover-overlap}
+overlap$similarity
+overlap$edge_info[, c("from", "to", "core", "unique_to", "sign_changed")]
+stopifnot(overlap$similarity$node_jaccard == 6/8,
+          overlap$similarity$edge_jaccard == 4/10,
+          overlap$similarity$sign_flips == 1)
+igraph::V(overlap$unique_graph$Before)$name
+```
+
+Both `a` and `d` appear in both graphs, yet `ad` belongs only to Before. An exclusive graph includes exclusive nodes **and** the endpoints of exclusive edges. `core_graph` keeps shared nodes even if they become isolated. The first graph (or `reference`) supplies core annotations and edge attributes. The function updates degree and strength, using outgoing edges for directed graphs, and retains the supplied modules. It sums absolute numeric `weight` values for strength. With only `correlation`, as here, strength defaults to degree.
+
+Use `node_presence` and `edge_presence` to check membership and `edge_sign` to inspect signs. Recognized `corr_direction` labels take precedence over the numeric `correlation`. A zero or nonfinite numeric correlation makes the sign unknown. If both attributes are absent the function interprets numeric `weight` as signed. Avoid relying on that fallback if your weights are unsigned magnitudes. A missing sign contributes to overlap but cannot establish a flip. `signed_shared` counts retained edges with two known signs. Across a list, `sign_changed` is missing with fewer than two known signs.
+
+## Separate rewiring from node turnover {#network-rewiring}
+
+Read a comparison from `group_a` to `group_b`. Let $L=E_A\setminus E_B$ and $G=E_B\setminus E_A$ denote lost and gained edges. Partition $L\cup G$ into $W$, the changes **between two shared nodes**, and $T$, changes involving a node present on only one side. The three reported contributions share a denominator $D=|E_A|+|E_B|$.
+
+$$
+\beta_{\mathrm{total}}=\frac{|L|+|G|}{D}
+=\underbrace{\frac{|W|}{D}}_{\beta_{\mathrm{rewiring}}}
++\underbrace{\frac{|T|}{D}}_{\beta_{\mathrm{turnover}}}.
+$$
+
+This is a decomposition of Sørensen dissimilarity. If both graphs are edgeless, all three values are `NA`. Here `ad` and `bc` are lost and `ac` and `bd` are gained among the six shared nodes. The change from `ex` to `ey` contributes two turnover edges. The total is $6/14=4/14+2/14$.
+
+```{r turnover-decomposition}
+rw$edge_info[, c("from", "to", "status", "change", "sign_flip")]
+with(rw$summary, stopifnot(beta_total == 6/14, beta_rewiring == 4/14,
+                           beta_turnover == 2/14))
+subset(rw$node_info, name %in% c("b", "e"),
+       select = c(name, retained, gained, lost, neighbor_jaccard, rewiring))
+```
+
+For a shared node $i$, count incident retained, lost, gained and rewired connections as $h_i,l_i,g_i,w_i$. Incoming and outgoing arcs are distinct. The two local ratios are
+
+$$
+J_i=\frac{h_i}{h_i+l_i+g_i},\qquad
+\mathrm{rewiring}_i=\frac{w_i}{h_i+w_i}.
+$$
+
+Both `b` and `e` keep two connections out of four in the union. Node `b` exchanges one shared neighbour for another, giving local rewiring $2/4$. Node `e` only exchanges an absent neighbour for a newly present one, giving zero. A missing node or a zero denominator gives `NA`. Always report whether a rewiring statistic is for a node or the whole graph.
+
+## Match modules by membership {#module-preservation}
+
+Matching module numbers or colours across graphs can be misleading. `get_module_preservation()` aligns members by name. Use `module_col` to choose a node attribute with complete labels. In the two graphs, North contains `a,b,c,d` and splits into I and II. South contains `e,f,x` and matches III containing `e,f,y`.
+
+```{r turnover-modules}
+mp <- get_module_preservation(pair, min_shared = 2, min_overlap = 0.5)
+mp$module_info[, c("side", "module", "n_nodes", "n_shared",
+                   "n_matches", "event_id", "status")]
+subset(mp$overlap, matched,
+       select = c(modA, modB, overlap, overlap_coef, retention_a,
+                  retention_b, FDR))
+```
+
+The overlap test uses the shared universe $U=V_A\cap V_B$. Write $N=|U|$, $a=|A_i\cap U|$, $b=|B_j\cap U|$, and $k=|A_i\cap B_j|$ for modules $A_i,B_j$. Only modules represented in $U$ enter the test. The overlap coefficient and the one-sided hypergeometric probability are
+
+$$
+O_{ij}=\frac{k}{\min(a,b)},\qquad
+p_{ij}=\sum_{t=k}^{\min(a,b)}
+\frac{\binom{a}{t}\binom{N-a}{b-t}}{\binom{N}{b}}.
+$$
+
+The BH adjustment includes **all tested module pairs within that graph pair**, including zero overlaps and `"Others"` before it is hidden. A match needs $k\ge$ `min_shared` (default 1) and $O_{ij}\ge$ `min_overlap` (default 0.5). With `alpha = NULL`, FDR does not filter matches. Supply `alpha` to require `FDR <= alpha` as well.
+
+```{r turnover-hypergeometric}
+south <- subset(mp$overlap, modA == "South" & modB == "III")
+p_south <- phyper(2 - 1, 2, 6 - 2, 2, lower.tail = FALSE)
+stopifnot(abs(south$pvalue - p_south) < 1e-12,
+          isTRUE(all.equal(mp$overlap$FDR, p.adjust(mp$overlap$pvalue, "BH"))))
+c(p = p_south, adjusted = south$FDR, hub_retention = south$hub_retention)
+get_module_preservation(pair, min_shared = 2, alpha = 0.05)$summary
+```
+
+South and III have $O=1$ but each retains only $2/3$ of its **full** membership. The probability is $1/15$ and the adjusted value is 0.4. Requiring `alpha = 0.05` leaves no matches here. Even an accepted membership match does not establish conservation of internal edges.
+
+Each connected component of the bipartite graph of accepted module pairs defines one event. `summary` counts events. `module_info` lists the modules involved. Use `event_id` within a graph pair only.
+
+| Modules on the two sides | Event |
+|:--------------------------------|:---------------------------------------|
+| One to one | `preserved` |
+| One to many or many to one | `split` or `merged` |
+| Many to many | `reorganized` |
+| No shared members | `disappeared` in A or `emerged` in B |
+| Shared members without an accepted match | `unmatched` |
+
+Density uses the full module's internal edge count divided by $\binom{s}{2}$ for $s$ undirected members or $s(s-1)$ for directed members. A singleton has undefined density. `delta_density` is B minus A. The default hubs are **all** nodes tied for the highest positive internal degree, counting both directions. Pass a logical `hub_col` to use a predefined set. `hub_retention` divides the number of shared hubs of this module pair by the full A module's hub count, giving `NA` if A has none. These hubs use a different criterion from Zi-Pi.
+
+## Follow a node's role {#role-transition}
+
+`get_node_role_transition()` computes [Zi and Pi](#zipi-definition) separately in each **full** graph, then aligns the names. The three neighbours of `b` initially span two modules in counts of 2 and 1, giving $P_b=1-(2^2+1^2)/3^2=4/9$. After the split they span three modules, giving $P_b=2/3$. Degree stays at three, while the role changes from peripheral to connector at the default cutoff of 0.62.
+
+```{r turnover-roles, fig.width=6.6, fig.height=3.25, out.width="92%", fig.alt="Node b changes from peripheral to connector. One peripheral is lost and another is gained."}
+roles <- get_node_role_transition(pair)
+subset(roles$transitions, status != "retained",
+       select = c(name, role_a, role_b, status, pi_a, pi_b))
+stopifnot(sum(roles$counts$n) == 8, abs(sum(roles$counts$fraction) - 1) < 1e-12)
+ggnetview_role_transition(roles, type = "flow") +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Each ribbon represents the number with that transition divided by the **node union**, including losses and gains. An isolate still has a role. A missing node has `NA` on the absent side. Supply `role_col` for a custom classification such as a functional guild. That route leaves `zi`, `pi` and `module` missing in `node_info`.
+
+## Compare WT, KO and OE {#turnover-asvs}
+
+Use the same 80 most abundant ASVs across groups as in [family removal](#family-removal). The three networks each use six samples. The raw p-value filter here is deliberately permissive (`proc = "none"`) to illustrate membership calculations. It provides no multiple-testing control.
+
+```{r turnover-microbial, message=FALSE}
+data("otu_rare_relative")
+data("otu_sample")
+data("tax_tab")
+ab <- as.matrix(otu_rare_relative)
+ab <- ab[order(rowSums(ab), decreasing = TRUE)[1:80], , drop = FALSE]
+taxa <- tax_tab[tax_tab$OTUID %in% rownames(ab), ]
+groups <- c("WT", "KO", "OE")
+nets <- setNames(lapply(groups, function(group) {
+  ids <- otu_sample$Sample[otu_sample$Group == group]
+  build_graph_from_mat(
+    ab[, ids, drop = FALSE], method = "cor", cor.method = "spearman",
+    r.threshold = 0.6, p.threshold = 0.05, proc = "none",
+    node_annotation = taxa, module.method = "Fast_greedy",
+    keep_stats = TRUE, seed = 1115
+  )
+}), groups)
+three_way <- get_network_overlap(nets, reference = "WT")
+three_way$similarity
+c(nodes = sum(three_way$node_info$core), edges = sum(three_way$edge_info$core))
+get_network_rewiring(nets, reference = "WT")$summary
+```
+
+WT and KO share 79 nodes and 40 edges. Of those 40 edges, 12 have opposite signs. Only 10 edges occur in **all three** networks. `reference = "WT"` changes the pairwise comparisons and the source of core attributes. It leaves the three-way intersection intact.
+
+```{r turnover-role-matrix, fig.width=7.2, fig.height=3.8, out.width="100%", fig.alt="Transition counts from WT to KO and WT to OE. Blank cells represent zero nodes."}
+wt_roles <- get_node_role_transition(nets, reference = "WT")
+ggnetview_role_transition(wt_roles, type = "heatmap", ncol = 2)
+get_module_preservation(nets, reference = "WT", min_shared = 3)$summary
+```
+
+Omit `reference` for all pairs in list order. For an ordered series, module preservation and role transitions also accept `comparisons = "adjacent"` without a reference. Record the input order, construction filters and number of samples. A node missing after isolate removal may still occur in the abundance table. Follow a surprising loss with a [sampling check](#sample-stability) and a [direct test of the correlation difference](#differential-edges).
+
+**Implementation guide.** See `R/overlap_inputs.R` and `R/network_overlap.R` for the alignment and signs, `R/network_rewiring.R` for the decomposition, `R/compare_modules_info.R` and `R/module_preservation.R` for overlap tests and events, and `R/node_role_transition.R` for transition counts.

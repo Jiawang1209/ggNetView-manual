@@ -24,6 +24,8 @@ Select one of the 15 `build_graph_from_*()` functions by the data you have. When
 
 For abundance matrices, use **features in rows and samples in columns**. Put matching feature IDs in the first column of `node_annotation`. The [multi-omics walkthrough](#multi-omics-network-analysis) shows how to align samples and keep cross-matrix edges. The [layout chapter](#layout-data) shows how to draw the resulting graph.
 
+To check a retained association later, set `keep_stats = TRUE` in a matrix builder. See [edge statistics and the original testing family](#edge-statistics). For a correlation cutoff scan, start with [threshold sensitivity](#threshold-sensitivity).
+
 ### Load the packages
 
 ```{r warning=F, message=F}

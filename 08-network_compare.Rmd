@@ -1,5 +1,7 @@
 # Multi-Network and comparison
 
+Use linked panels to show the same nodes or modules in several groups. The connecting lines and comparison brackets are visual annotations. To align node positions, see [shared coordinates](#layout-reference). To count shared edges, separate [rewiring from turnover](#network-rewiring) or [match modules](#module-preservation), supply a list of graphs. To test for [changes in correlations or topology](#differential-analysis), use the original matrix and the sample design. The duplicated samples in the four- and eight-group layout examples below are for plotting only.
+
 > Load R Package
 
 

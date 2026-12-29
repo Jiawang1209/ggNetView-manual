@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node removal lab · ggNetView</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#183348;--muted:#4d6577;--teal:#006b63;--brick:#a43f1e;--line:#c8d8de;--paper:#f2f7f7;--ink:#183348}
+body{margin:0}
+main{max-width:1170px;width:92%;margin:auto;padding-bottom:2rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.75rem,3vw,2.55rem);line-height:1.12;letter-spacing:-.038em;margin:.8em 0 .28em;text-wrap:balance}
+h2{font-size:1.16rem;letter-spacing:-.02em}
+h3{font-size:1rem}
+a,summary{color:var(--teal);text-underline-offset:3px}
+button,summary{font:inherit;cursor:pointer}
+button{background:white;color:var(--teal);border:1px solid #a4bfc2;border-radius:6px;font-size:.9rem;padding:.38rem .72rem;font-weight:550}
+button:hover,summary:hover{background:#e9f3f3}
+:focus-visible{outline:3px solid #bd540f;outline-offset:3px}
+nav,.bar,.choice,footer{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+nav{padding:1.25rem 0 1rem;border-bottom:1px solid var(--line);font-size:.9rem}
+nav strong{letter-spacing:.025em}
+nav span{color:var(--muted);font-weight:400;padding-left:.4rem}
+p,footer{color:var(--muted)}
+.intro{max-width:70ch}
+.spread{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);margin-top:1.8rem}
+section{min-width:0}
+.bar{min-height:2.4rem}
+#result{color:var(--ink);font-weight:650}
+.stage{margin:.85rem 0 1rem;padding:1.1rem 0 .8rem;border-block:1px solid var(--line);background:linear-gradient(180deg,#f5f9fa,#fff)}
+.graph{width:100%;position:relative;height:clamp(158px,17vw,212px)}
+svg{position:absolute;width:100%;height:100%;inset:0}
+line{stroke:#628097;stroke-width:3}
+line.removed{stroke:#c4775a;stroke-dasharray:5 6;stroke-width:2}
+.vertex{position:absolute;transform:translate(-50%,-50%);width:clamp(34px,3.5vw,46px);aspect-ratio:1;display:grid;place-items:center;font-size:1.15rem;font-weight:650;background:#245574;color:white;border:2px solid #245574;border-radius:50%;padding:0}
+.vertex.peer{background:var(--teal);border-color:var(--teal)}
+.vertex[aria-pressed=true]{background:#fff4ee;border:2px dashed var(--brick);color:var(--brick)}
+.vertex:hover{box-shadow:0 0 0 4px #bcd9db}
+.vertex:focus-visible{outline-offset:4px}
+figcaption{margin:.8rem 1rem 0;font-size:.91rem;text-align:center;color:var(--muted)}
+#finding{color:var(--ink);margin-bottom:1.1rem}
+.note{border-left:3px solid var(--teal);padding:.05rem 0 .05rem .9rem;margin:1.15rem 0}
+.note p{font-size:.92rem;margin-top:.15rem}
+.note details{margin-top:.45rem;font-size:.92rem}
+#parts{color:var(--ink);font-variant-numeric:tabular-nums}
+.formula{font-size:1.23rem;color:var(--teal);font-weight:650;letter-spacing:.005em;font-variant-numeric:tabular-nums}
+.choice{gap:0}
+.choice button{border-radius:5px 0 0 5px;font-size:.85rem;min-height:34px}
+.choice button+button{border-left:0;border-radius:0 5px 5px 0}
+.choice button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#loss-rule,.how{font-size:.89rem;margin:.7rem 0}
+table{width:100%;border-collapse:collapse;font-size:.935rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:.53rem .35rem;border-bottom:1px solid #dae4e7}
+th:first-child{text-align:left}
+thead th{color:var(--muted);border-color:var(--line);font-size:.84rem}
+tbody button{padding:0;text-align:left;border:0;background:none;color:var(--ink);font-size:inherit;font-weight:500;line-height:1.35;text-decoration:underline;text-decoration-color:#a6bfc1;text-underline-offset:3px}
+tbody button[aria-pressed=true]{color:var(--teal);font-weight:680;text-decoration:none}
+tbody tr:has([aria-pressed=true]){background:#e8f4f1}
+td:last-child{font-weight:640}
+td.down{color:var(--brick)}
+td.up{color:#175d8d}
+#readout{padding:.9rem 1rem;background:var(--paper);border-radius:6px}
+#readout p{font-size:.93rem;margin-top:.3rem}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88rem}
+#field{overflow-wrap:anywhere}
+#method{margin-top:1.5rem;border-block:1px solid var(--line);padding:1rem 0}
+summary{font-weight:600}
+#method p{margin:.8rem 0;max-width:80ch;font-size:.94rem}
+pre{padding:1rem;background:var(--paper);overflow:auto;line-height:1.6}
+footer{font-size:.86rem;padding-top:.9rem}
+@media(max-width:925px){
+  main{max-width:640px}
+  .spread{grid-template-columns:minmax(0,1fr);gap:.6rem}
+  .graph{height:clamp(152px,35vw,206px)}
+  .vertex{width:clamp(32px,9.6vw,46px)}
+}
+@media(max-width:540px){
+  nav{font-size:.83rem;padding-top:.95rem}
+  .bar{gap:.45rem}
+  .intro{font-size:.95rem}
+  .spread{margin-top:1.3rem}
+  .choice button,#restore{font-size:.82rem;padding:.34rem .56rem}
+  h2{font-size:1.04rem}
+  th,td{padding:.56rem .2rem;font-size:.83rem}
+  thead th{font-size:.79rem}
+  .vertex{font-size:1.02rem}
+  .stage{padding-top:.6rem}
+  figcaption{margin:.5rem .35rem 0}
+}
+@media(max-width:355px){
+  .vertex{width:29px}
+  th,td{font-size:.78rem;padding-inline:.1rem}
+}
+@media print{
+  main{width:100%}
+  nav a,#restore,.choice,.how,footer a{display:none}
+  .vertex{print-color-adjust:exact}
+  table,.note,.stage{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Manual">
+  <strong>ggNetView <span id="version"></span></strong>
+  <a href="network-perturbation.html#node-removal">← Back to node removal</a>
+</nav>
+<h1>Which node holds the network together?</h1>
+<p class="intro">Choose a node to remove it from the original graph. Try <b>a</b> and <b>e</b>. Both have two links, but only one connects the triangles.</p>
+<noscript>Enable JavaScript to explore the nine removals. The linked manual includes a worked example.</noscript>
+<div class="spread">
+<section aria-labelledby="result">
+  <div class="bar">
+    <h2 id="result">Single node removal</h2>
+    <button id="restore" type="button">Restore graph</button>
+  </div>
+  <figure class="stage">
+    <div class="graph" id="graph" role="group" aria-label="Choose one of the nine nodes" aria-describedby="edges">
+      <svg id="lines" aria-hidden="true"></svg>
+    </div>
+    <figcaption id="stats"></figcaption>
+  </figure>
+  <div role="status" aria-atomic="true"><p id="finding"></p></div>
+  <div class="note">
+    <h3>Largest connected component</h3>
+    <div id="lcc" class="formula"></div>
+    <p>The denominator stays at <b>9 original nodes</b>. Only nodes in the largest connected component count toward the numerator.</p>
+  </div>
+  <div class="note">
+    <h3>Efficiency</h3>
+    <div id="efficiency" class="formula"></div>
+    <p id="pair-count"></p>
+    <details>
+      <summary>Check the reciprocal sum</summary>
+      <p>For each shortest path length, divide the number of ordered pairs at that distance by the length. Pairs without a path add zero.</p>
+      <p id="parts"></p>
+    </details>
+  </div>
+</section>
+<section aria-labelledby="table-title">
+  <div class="bar">
+    <h2 id="table-title">Eight network metrics</h2>
+    <div class="choice" role="group" aria-label="Loss scale">
+      <button id="raw" aria-pressed="true">Loss</button>
+      <button id="percent" aria-pressed="false">Relative loss</button>
+    </div>
+  </div>
+  <p id="loss-rule"></p>
+  <table aria-labelledby="table-title" aria-describedby="loss-rule">
+    <thead><tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th><th scope="col" id="delta">Loss</th></tr></thead>
+    <tbody id="metrics"></tbody>
+  </table>
+  <p class="how">Select a metric to see how ggNetView calculates it.</p>
+  <div id="readout" aria-live="polite">
+    <strong><code id="field"></code></strong>
+    <p id="explain"></p>
+  </div>
+</section>
+</div>
+<details id="method">
+  <summary>Reproduce this result in R</summary>
+  <p id="edges">The intact graph has two triangles, a–b–c and g–h–i, joined by the path c–d–e–f–g. All edges are undirected and have unit weight. Each trial removes one node and its incident edges. Dashed lines mark the deleted links. The remaining colors distinguish connected components.</p>
+  <p id="source"></p>
+  <pre tabindex="0" aria-label="Reproducible R code"><code id="example"></code></pre>
+</details>
+<footer>
+  <span>Values are rounded for display. Loss uses the unrounded estimates.</span>
+  <a href="network-perturbation.html#removal-metrics">Read the equations →</a>
+</footer>
+</main>
+<script type="application/json" id="data">
+@@DATA@@
+</script>
+<script>
+'use strict';
+const lab=JSON.parse(document.getElementById('data').textContent);
+const el=id=>document.getElementById(id);
+const intact=lab.states.intact;
+const display={
+  LCC_fraction:'LCC fraction',
+  Efficiency:'Efficiency',
+  N_components:'Components',
+  Mean_degree:'Mean degree',
+  Density:'Density',
+  Transitivity_global:'Global transitivity',
+  Natural_connectivity:'Natural connectivity',
+  Modularity:'Modularity'
+};
+let selection='e', metric='LCC_fraction', relative=false;
+const buttons={}, rows={};
+const point=node=>[8+node.x*14,50-node.y*34];
+const coords=Object.fromEntries(lab.nodes.map(n=>[n.name,point(n)]));
+el('version').textContent='v'+lab.version+'  /  Node removal lab';
+el('source').textContent='These results were computed offline with ggNetView '+lab.version+
+  ' and igraph '+lab.igraph+'. The eight metrics for each deletion were checked against a separate manual perturbation. Fast-greedy modularity can differ between mirror-image deletions when ties are resolved in a different order.';
+const lines=lab.edges.map(({from,to})=>{
+  const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+  ['x','y'].forEach((axis,i)=>{
+    line.setAttribute(axis+'1',coords[from][i]+'%');
+    line.setAttribute(axis+'2',coords[to][i]+'%');
+  });
+  el('lines').append(line);
+  return line;
+});
+for(const node of lab.nodes){
+  const b=document.createElement('button');
+  const [x,y]=coords[node.name];
+  b.className='vertex';
+  b.style.left=x+'%'; b.style.top=y+'%';
+  b.textContent=node.name;
+  b.setAttribute('aria-label','Remove node '+node.name);
+  b.onclick=()=>choose(selection===node.name?'intact':node.name);
+  el('graph').append(b);
+  buttons[node.name]=b;
+}
+for(const [name,label] of Object.entries(display)){
+  const tr=el('metrics').insertRow();
+  const th=document.createElement('th');
+  const b=document.createElement('button');
+  th.scope='row';
+  b.textContent=label;
+  b.setAttribute('aria-controls','readout');
+  b.onclick=()=>{metric=name; updateTable()};
+  th.append(b);tr.append(th);
+  rows[name]={b, before:tr.insertCell(), after:tr.insertCell(), loss:tr.insertCell()};
+}
+const fmt=x=>x.toFixed(4).replace('-','−');
+const show=(x,key)=>key==='N_components'?String(x).replace('-','−'):fmt(x);
+function updateTable(){
+  const state=lab.states[selection];
+  el('raw').setAttribute('aria-pressed',!relative);
+  el('percent').setAttribute('aria-pressed',relative);
+  el('delta').textContent=relative?'Loss (%)':'Loss';
+  el('loss-rule').textContent=(relative?'Relative loss = (before − after) / |before|. ':'Loss = before − after. ')+
+    'A negative loss means the metric increased.';
+  for(const m of state.metrics){
+    const row=rows[m.metric];
+    row.b.setAttribute('aria-pressed',m.metric===metric);
+    row.before.textContent=show(m.before,m.metric);
+    row.after.textContent=show(m.after,m.metric);
+    row.loss.textContent=relative?(100*m.relative_loss).toFixed(1).replace('-','−'):show(m.loss,m.metric);
+    row.loss.className=m.loss>0?'down':m.loss<0?'up':'';
+  }
+  const groups=Object.values(state.members);
+  const groupSizes=[...new Set(groups)].map(g=>groups.filter(x=>x===g).length);
+  const m=state.nodes,q=state.edges;
+  const definitions={
+    LCC_fraction:'Divide the largest component size by the original node count. '+(groupSizes.length===1?'All '+state.nodes+' nodes belong to one component.':'The component sizes are '+groupSizes.join(' and ')+'.'),
+    N_components:'Count all disconnected groups, including any isolated nodes. A loss of −1 means the graph gained one component.',
+    Efficiency:'Sum reciprocal shortest path lengths over distinct ordered pairs. Unreachable pairs contribute zero. Total reciprocal distance is '+fmt(state.reciprocal)+' for '+state.pairs+' pairs.',
+    Mean_degree:'Each edge contributes to two node degrees. Divide twice the number of edges by the number of remaining nodes, giving 2 × '+q+' / '+m+'.',
+    Density:'Divide the number of edges by the number of possible unordered pairs, giving '+q+' / '+(state.pairs/2)+'. With fewer nodes, density can rise even as edges disappear.',
+    Transitivity_global:'Divide three times the triangle count by the number of connected triples, giving 3 × '+state.triangles+' / '+state.triples+'.',
+    Natural_connectivity:'Take the eigenvalues of the unweighted adjacency matrix, exponentiate them, then take the natural logarithm of their mean. Try removing c and e to compare their rankings by this metric and LCC fraction.',
+    Modularity:'Fit a new fast-greedy partition and measure its modularity. The partition can subdivide a connected component. The diagram colors show connectivity only.'
+  };
+  el('field').textContent=metric;
+  el('explain').textContent=definitions[metric];
+}
+function choose(next){
+  selection=next;
+  const state=lab.states[next], full=next==='intact';
+  el('result').textContent=full?'Intact graph':'Removed node '+next;
+  for(const [id,b] of Object.entries(buttons)){
+    b.setAttribute('aria-pressed',id===next);
+    b.classList.toggle('peer',state.members[id]===2);
+    b.title=id===next?'Restore node '+id:'Remove node '+id;
+  }
+  lab.edges.forEach(({from,to},i)=>lines[i].classList.toggle('removed',from===next||to===next));
+  const values=Object.fromEntries(state.metrics.map(m=>[m.metric,m.after]));
+  const components=values.N_components;
+  el('stats').textContent=state.nodes+' nodes  ·  '+state.edges+' edges  ·  '+components+
+    (components===1?' component':' components');
+  const removed=intact.edges-state.edges;
+  el('finding').textContent=full?'All nine nodes are connected. Select a node to see which paths disappear.':
+    'Removing '+next+' cuts '+removed+' links. '+(components===1?
+       'All eight survivors stay connected. The mean reciprocal distance rises even though no new links appear.':
+       'The graph splits into groups of '+state.largest+' and '+(state.nodes-state.largest)+' nodes.');
+  el('lcc').textContent=state.largest+' / '+intact.nodes+' = '+fmt(values.LCC_fraction);
+  el('efficiency').textContent=fmt(state.reciprocal)+' / '+state.pairs+' = '+fmt(values.Efficiency);
+  const count=el('pair-count');
+  const strong=document.createElement('strong');
+  strong.textContent=state.nodes+' × '+(state.nodes-1)+' ordered pairs';
+  count.replaceChildren('Divide the sum of reciprocal path lengths by ',strong,
+      ' among the remaining nodes. '+(state.unreachable?
+        state.unreachable+' unreachable pairs contribute zero.':'Every pair has a path.'));
+  const terms=state.paths.map(row=>row.Freq+' / '+row.distance);
+  if(state.unreachable)terms.push(state.unreachable+' × 0');
+  el('parts').textContent=terms.join(' + ')+' ≈ '+fmt(state.reciprocal);
+  el('example').textContent=lab.example+'\n\nscan9 <- get_node_robustness(g9)\n'+
+    (full?'subset(scan9$topology, name == "a", select = c(metric, before))':
+    'subset(scan9$topology, name == "'+next+'")\n\ncut9 <- get_network_perturbation(\n  g9, strategy = "manual", target = "'+next+'",\n  return_graph = TRUE, plot = FALSE\n)\ncut9$topology[, c("metric", "before", "after", "loss", "relative_loss")]');
+  updateTable();
+}
+el('restore').onclick=()=>choose('intact');
+el('raw').onclick=()=>{relative=false;updateTable()};
+el('percent').onclick=()=>{relative=true;updateTable()};
+choose('e');
+</script>
+</body>
+</html>

@@ -35,15 +35,18 @@ cross <- build_graph_from_double_mat_with_module(
   node_annotation = annotation,
   transfrom.method = c("none", "none"), edge_scope = "cross",
   method = "cor", cor.method = "pearson", proc = "BH",
-  r.threshold = 0.6, p.threshold = NULL, seed = 1115
+  r.threshold = 0.6, p.threshold = NULL, seed = 1115, keep_stats = TRUE
 )
+cross_info <- get_info_from_graph(cross)
+cross_info$settings[c("sample_size", "candidate_pairs", "tested_pairs")]
+stopifnot(cross_info$settings$candidate_pairs == nrow(BASV_tab) * nrow(fungi))
 table(igraph::V(cross)$matrix_source)
 links <- igraph::as_data_frame(cross, what = "edges")
 head(links[, c("from", "to", "correlation", "p_value", "p_adjusted")])
 sum(links$p_adjusted < 0.05, na.rm = TRUE)
 ```
 
-`proc` adjusts p-values over all unique tested pairs in scope before filtering. The last line counts retained edges that also pass the strict adjusted p-value cutoff. Setting `p.threshold = 0.05` here would produce an empty graph. Inspect the edge count before plotting.
+With `keep_stats = TRUE`, the [edge metadata](#edge-statistics) records all 2,500 eligible bacterial-fungal pairs. `proc` adjusts p-values over all unique tested pairs in scope before filtering. The last line counts retained edges that also pass the strict adjusted p-value cutoff. Setting `p.threshold = 0.05` here would produce an empty graph. Inspect the edge count before plotting.
 
 ## Compare the two views {#omics-views}
 

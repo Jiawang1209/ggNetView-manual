@@ -1,8 +1,10 @@
 # Network layout
 
-Use **ForceAtlas2** to see how edges connect groups, **WGCNA** to compare the sizes of modules, **Gephi** for concentric rings or **Pack** for a filled disk. In ggNetView v0.4.0, all 65 layouts support module attraction and node separation. By default both are off.
+Use **ForceAtlas2** to see how edges connect groups, **WGCNA** to compare the sizes of modules, **Gephi** for concentric rings or **Pack** for a filled disk. In ggNetView v0.5.0 all 68 layouts support module attraction and node separation. Both are off by default.
 
-Start with the [comparison](#forceatlas2), explore [all nine new arguments](#layout-controls), [draw a dendrogram](#dendrogram) or use the [layout index](#layout-index) to find the exact spelling of a layout.
+In version 0.5.0 you can [align groups in columns](#linear-columns), [center one module](#centered-modules), [rank nodes by distance from the center](#core-periphery), [draw a density map](#network-density) or [compare graphs in the same frame](#layout-reference).
+
+For the original layouts, start with the [ForceAtlas2 and WGCNA comparison](#forceatlas2), adjust [spacing and attraction](#layout-controls), [draw a dendrogram](#dendrogram) or use the [layout index](#layout-index) to find an exact name.
 
 ## Build the comparison graph {#layout-data}
 
@@ -95,9 +97,9 @@ p_wgcna
 
 The positive multiplier `inner_shrink` (default `1`) sets the initial fill inside WGCNA disks while leaving their radii and centers intact. For a network built from a saved WGCNA topological overlap matrix, see the [TOM example](#wgcna-network).
 
-## New layout arguments {#layout-controls}
+## Shared layout controls {#layout-controls}
 
-`ggNetView()` and `ggNetView_multi_link()` accept the same nine new arguments. The defaults preserve the earlier behavior of existing layouts. A numeric argument must be finite.
+`ggNetView()` and `ggNetView_multi_link()` accept the following controls. Numeric values must be finite.
 
 ### Grouping and spacing across layouts
 
@@ -118,7 +120,7 @@ The positive multiplier `inner_shrink` (default `1`) sets the initial fill insid
 | `linlog` | `FALSE` | Set `TRUE` to weaken long-edge attraction with a logarithmic model. |
 | `strong_gravity` | `FALSE` | Set `TRUE` for gravity that grows with distance. Try `gravity = 0.025` first. |
 
-An explicit `iterations` limit works with `"forceatlas2"`, `"fr"`, `"fr1"`, `"fr2"`, `"kk"`, `"stress"` and the local runs in `"WGCNA"`. Leave it at `NULL` elsewhere. Only ForceAtlas2 accepts changes to the last four settings. The `group_by = "pie"` renderer does not support ForceAtlas2, module attraction, iteration limits or node separation.
+An explicit `iterations` limit works with `"forceatlas2"`, `"fr"`, `"fr1"`, `"fr2"`, `"kk"`, `"stress"` and the local runs in `"WGCNA"` and `"circular_modules_centered"`. Leave it at `NULL` elsewhere. Only ForceAtlas2 accepts changes to the last four settings. The `group_by = "pie"` renderer does not support ForceAtlas2, the three [grouped layouts](#grouped-layouts), coordinate references, module attraction, iteration limits or node separation.
 
 ### How the controls interact
 
@@ -201,6 +203,198 @@ ggsave("network-fixed.pdf", plot = fixed$plot, width = 18, height = 18,
 
 Match coordinates to annotations by `name`. Fixed positions stay the same when the figure is resized, so the physical gap can change. For linked networks, see [within-network and between-network spacing](#multi-forceatlas2).
 
+
+## Three ways to position the same groups {#grouped-layouts}
+
+What changes if a drawing emphasizes group size, the neighbors of one module or the strongest nodes? Start with the [100-feature example](#node-spacing). Keep its five largest modules and recompute degree and weighted degree on the retained edges. The same 52 ASVs appear in every drawing below.
+
+```{r layout-grouped-setup, message=FALSE}
+counts <- sort(table(igraph::V(small)$Modularity), decreasing = TRUE)
+chosen <- names(counts)[1:5]
+five <- get_subgraph(small, select_module = chosen)$sub_graph_select
+five <- five %>%
+  tidygraph::activate(nodes) %>%
+  mutate(Degree = tidygraph::centrality_degree(),
+         Strength = tidygraph::centrality_degree(weights = weight))
+counts[chosen]
+five_colors <- setNames(c("#2763A0", "#B94623", "#006E6A",
+                          "#78529B", "#557234"), chosen)
+```
+
+In all three layouts, `group_by` sets the groups. Factor levels set their order. Other columns follow first appearance. Empty levels drop out and `"Others"` comes last. Use a column without missing or blank entries. To group by a taxon, for example, supply a network with that annotation and set `group_by = "Phylum"`. Match `node_fill` to it if colors should show the same groups.
+
+### Compare groups in columns {#linear-columns}
+
+With `layout = "multipartite_linear"`, every group gets a column. The left panel stretches the four members of M6 to the height of the 21 members of M1. On the right, all columns use the same step so the difference in group sizes is visible. Curved edges reveal links within columns.
+
+```{r layout-grouped-columns, fig.width=9, fig.height=4.8, dpi=180, fig.align='center', out.width='100%', fig.alt="The same five modules at equal height and equal vertical spacing. M1 has 21 members and M6 has four."}
+columns <- function(equal_height) {
+  ggNetView(
+    five, layout = "multipartite_linear", layout_module = "order",
+    group_by = "Modularity", scale = equal_height, r = 1,
+    anchor_dist = 5, node_size_range = c(1.5, 4),
+    node_fill_values = five_colors, node_color = "white",
+    module_label = "M", module_label_layout = "above",
+    module_label_pad = 0.32, module_label_size = 3.5,
+    edge_curve = TRUE, edge_color = "#365875", edge_width = 0.25
+  )
+}
+patchwork::wrap_plots(
+  columns(TRUE) + labs(title = "Equal height"),
+  columns(FALSE) + labs(title = "Equal step"),
+  nrow = 1
+) & theme(legend.position = "none")
+```
+
+- `anchor_dist` sets the distance between columns. With `scale = TRUE`, the common height is $(n_{\max} - 1)r$, where $n_{\max}$ is the largest group size. With `FALSE`, consecutive points are $r$ units apart. A singleton sits at mid-height.
+- `layout_module = "order"` puts high-degree nodes first. Supply `node_order = "name"` to sort by name instead. Explicit values increase from top to bottom, with ties resolved in vertex order.
+- For crowded columns, try `prevent_overlap = TRUE` without jitter. When space permits, points separate along the column axis. Increase the plot height if the largest group still overlaps.
+
+Here `module_label = "M"` supplies a prefix and `module_label_layout = "above"` puts a boxed title over each group except `"Others"`. Increase `module_label_pad` for more clearance. The default title size for this placement is 4 mm.
+
+### Focus on one module {#centered-modules}
+
+Set `center_module` to the **group name**. The second largest group here is M9, so `chosen[2]` selects `"9"`. Passing `2` would select M2. With the default `NULL`, the largest group other than `"Others"` takes the center when available. Ties follow group order.
+
+```{r layout-grouped-centered, fig.width=6, fig.height=6.4, dpi=180, fig.align='center', out.width='78%', fig.alt="Module 9 is in the center with modules 1, 2, 5 and 6 arranged clockwise from the top."}
+disks <- ggNetView(
+  five, layout = "circular_modules_centered",
+  center_module = chosen[2], layout_module = "order",
+  inner_shrink = 0.8, seed = 1115, iterations = 500,
+  module_label = "M", module_label_layout = "above",
+  module_label_pad = 0.45, module_outline = TRUE,
+  module_outline_width = 0.35, node_fill_values = five_colors,
+  node_size_range = c(2, 5), edge_color = "#365875",
+  prevent_overlap = TRUE, overlap_span_mm = 130,
+  return_layout = TRUE
+)
+disks$plot + labs(title = NULL) + theme(legend.position = "none")
+```
+
+The outer groups run clockwise from the top. A group of $n_g$ nodes receives a disk of radius $r\sqrt{n_g}$, or the largest disk radius for every group when `scale = FALSE`. The ring expands beyond `anchor_dist` if necessary to fit the disks with a 15% margin. The outlines trace the plotted groups and can differ from those disks.
+
+The largest connected component inside each group uses a local Fruchterman–Reingold layout with absolute weights. Zero-weight edges are omitted from this calculation. Other members use a seeded disk fill. With `layout_module = "order"`, high-degree nodes receive the inner positions. Use `inner_shrink` to adjust the spread around each anchor. Changing which group sits in the center changes none of its connections.
+
+### Rank nodes by distance from the center {#core-periphery}
+
+Use `core_by` to choose a finite numeric score. The default uses `Degree`. Here the radius and point size both encode `Strength`. A node near the center therefore has high weighted degree **by construction**. This drawing alone cannot establish a core–periphery structure.
+
+```{r layout-grouped-core, fig.width=6.5, fig.height=6.5, dpi=180, fig.align='center', out.width='82%', fig.alt="ASV_2 lies at the origin. Radius increases with descending strength rank. Labels mark degree leaders."}
+radial <- ggNetView(
+  five, layout = "core_periphery", core_by = "Strength",
+  node_size = "Strength", node_size_range = c(2, 5),
+  node_fill_values = five_colors, node_label = "top1",
+  node_label_size = "Degree", node_label_size_range = c(3, 4.6),
+  node_label_check_overlap = TRUE, edge_color = "#365875",
+  edge_width = 0.35, node_alpha = 0.5, node_color = "white",
+  return_layout = TRUE
+)
+radial$plot + labs(title = NULL) + theme(legend.position = "none")
+```
+
+For $n>1$, let $q_i$ be the descending rank of score $i$ with ties averaged, $c=1$ when `center = TRUE` and $c=0$ otherwise, and $a$ the positive integer `node_add`. Before jitter or separation, the radius is
+
+$$
+p_i = \frac{q_i-c}{n-c}, \qquad
+R_i = r \left\lceil\sqrt{2n/a}\right\rceil
+      \sqrt{p_i(2-p_i)}.
+$$
+
+Equal scores share a radius. A unique highest score reaches the origin when `center = TRUE`. Within a radial band, members of a group occupy adjacent angles. The following check reconstructs every radius with the defaults $r=1$, $a=7$ and $c=1$.
+
+```{r layout-grouped-core-check}
+d <- radial$layout_data$graph_ly_final
+n <- nrow(d)
+p <- (rank(-d$Strength) - 1) / (n - 1)
+radius <- ceiling(sqrt(2 * n / 7)) * sqrt(p * (2 - p))
+stopifnot(max(abs(sqrt(d$x^2 + d$y^2) - radius)) < 1e-8)
+head(d[order(radius), c("name", "Degree", "Strength")])
+```
+
+**Label selection and text size are separate choices.** `node_label = "top1"` selects one degree leader per group, even if radius uses strength. `node_label_size = "Degree"` scales text over the full visible network before selecting labels. You can also use a fixed size in mm and a font in `node_label_family`. With `node_label_check_overlap = TRUE`, larger mapped labels have priority and conflicting text disappears at draw time. Node positions stay fixed.
+
+All three layouts also work with `ggNetView_multi_link()`. Use `layout_anchor_dist` to control spacing within a network and `anchor_dist` to move whole networks apart. In these layouts, `drop_others = TRUE` removes the `"Others"` group from `group_by` before placement. Use `hide_others = TRUE` to hide it after placement. Module outlines follow the same grouping, including small groups.
+
+## Map node density at saved positions {#network-density}
+
+Are the most crowded parts of a drawing also where the high-degree nodes concentrate? Reuse the [centered layout](#centered-modules) twice. The white points mark the same positions in both maps. The only change is how much weight each ASV contributes.
+
+```{r layout-grouped-density, fig.width=9, fig.height=5, dpi=180, fig.align='center', out.width='100%', fig.alt="The highest density moves from the upper group with equal weights to the central group with degree weights."}
+map_view <- function(weight = NULL) {
+  ggnetview_density(
+    disks, weight = weight, grid_size = 256, bandwidth = 1.5,
+    colors = c("#F3F7FA", "#8CD5CD", "#138687", "#143C67"),
+    node_size = 1.2, node_fill = "white", node_color = "#375169",
+    node_stroke = 0.15, return_layout = TRUE
+  )
+}
+equal <- map_view()
+weighted <- map_view("Degree")
+stopifnot(identical(positions(disks), positions(weighted)))
+peak <- function(map) {
+  z <- map$density_data
+  z[which.max(z$density), c("x", "y", "density")]
+}
+rbind(equal = peak(equal), weighted = peak(weighted))
+patchwork::wrap_plots(
+  equal$plot + labs(title = "Equal weights"),
+  weighted$plot + labs(title = "Degree weights"),
+  nrow = 1, guides = "collect"
+) & theme(legend.position = "bottom")
+```
+
+Here the peak moves from M1 at the top to M9 in the middle. Both peaks equal one because each grid uses **its own maximum**. A dark region indicates a local concentration of node weights in the drawing. Graph density, the fraction of possible edges present, is a separate quantity.
+
+### What the color scale measures
+
+For a grid point $z=(x,y)$, node coordinates $z_i$, weights $w_i$ and bandwidth $h$, the code sums Gaussian contributions and divides by the largest sum on the grid $G$.
+
+$$
+S(z) = \sum_i w_i \exp\left(-\frac{\lVert z-z_i\rVert^2}{2h^2}\right),
+\qquad
+D(z) = \frac{S(z)}{\max_{u\in G} S(u)}.
+$$
+
+- `weight = NULL` assigns one to every node. A named numeric column must have finite, non-negative values with at least one positive weight. A zero-weight node can still be drawn.
+- `bandwidth` is in layout units. It defaults to one twentieth of the longer span, or one for coincident points. Increasing it smooths the map. The grid extends three bandwidths beyond each axis range.
+- `grid_size` sets the number of points per axis, from 2 to 1,024. The default 256 gives 65,536 rows in `$density_data`, containing `x`, `y` and `density`.
+
+To draw a map directly, use `ggnetview_density(five, layout = "pack")`. Saved results and their `$layout_data` retain grouping and node label settings. Omit layout arguments when passing either. Set `node_label = NULL` to clear inherited text. Request `node_size` to overlay points, `show_edges = TRUE` to overlay edges, or supply module title and outline settings. With automatic separation, **draw the network first** so the map uses its most recent positions. A fixed `overlap_span_mm` as in `disks` avoids this dependency.
+
+## Compare networks at fixed coordinates {#layout-reference}
+
+Raising the correlation cutoff can remove edges and leave some ASVs without neighbors. To see exactly where this happens, compare the [small network](#node-spacing) at cutoffs 0.7 and 0.8. The lower cutoff retains all nodes needed for both panels. A common fill avoids treating module numbers from independent fits as matching communities.
+
+```{r layout-grouped-reference, message=FALSE, fig.width=9, fig.height=4.8, dpi=180, fig.align='center', out.width='100%', fig.alt="The network at 0.8 has fewer nodes and edges than at 0.7. Shared ASVs occupy identical coordinates."}
+strict <- build_graph_from_mat(
+  otu_rare_relative[1:100, ], method = "WGCNA", proc = "BH",
+  r.threshold = 0.8, p.threshold = 0.05, seed = 1115
+)
+baseline <- ggNetView(
+  small, layout = "pack", layout_module = "adjacent", k_nn = 52,
+  seed = 1115, node_fill = "#087F83", node_size_range = c(2, 6),
+  edge_color = "#385979", return_layout = TRUE
+)
+target <- ggNetView(
+  strict, layout_reference = baseline, node_fill = "#087F83",
+  edge_color = "#385979", return_layout = TRUE
+)
+a <- positions(baseline)
+b <- positions(target)
+i <- match(b$name, a$name)
+stopifnot(!anyNA(i), all(a$x[i] == b$x), all(a$y[i] == b$y))
+patchwork::wrap_plots(
+  baseline$plot + labs(title = "Cutoff 0.7"),
+  target$plot + labs(title = "Cutoff 0.8"),
+  nrow = 1
+) & theme(legend.position = "none")
+```
+
+The stricter graph retains 43 of 66 nodes and 73 of 172 edges. The check pairs nodes by `name` and verifies both coordinates for every retained node. Each panel uses its own edges and degree values. Missing nodes leave gaps. If both graphs contain the same numeric size field, the reference sets its limits. Out-of-range values are capped with a warning.
+
+For your own data, choose a reference covering the **union of node names**. Pass a complete saved result to keep the trained panel bounds, its `$layout_data` to reuse the node positions, or a table such as `a` with unique, nonblank `name` and finite numeric `x` and `y`. Missing target IDs cause an error. Apply jitter, separation and other adjustments to the reference only. Omit `layout` on the target. Export both panels at the same dimensions.
+
+With `ggNetView_multi_link()`, `scale_groups = TRUE` uses common reference bounds before translating groups to their anchors. With `FALSE` only the translation applies. For a map, `ggnetview_density(strict, layout_reference = baseline)` uses the reference extent and only the target nodes contribute. Each map still has its own peak.
 
 ## Choose how to place modules {#full-graph-layout}
 
@@ -379,7 +573,13 @@ If you see the error “`graph` must be directed”, check which object you pass
 
 ## Layout index {#layout-index}
 
-See the [five-step examples](#gallery-layouts) for the visual comparison. The following 65 strings are case-sensitive values of `layout`. Each group uses the same spelling in `ggNetView()` and `ggNetView_multi_link()`. Match the graph to the selected layout before adjusting its appearance.
+See the [five-step examples](#gallery-layouts) for the visual comparison. The following 68 strings are case-sensitive values of `layout`. Each group uses the same spelling in `ggNetView()` and `ggNetView_multi_link()`. Match the graph to the selected layout before adjusting its appearance.
+
+**Grouped layouts in 0.5.0 (3)**
+
+- `multipartite_linear` for [columns](#linear-columns), with optional `node_order`.
+- `circular_modules_centered` for [a focal module](#centered-modules), with optional `center_module`.
+- `core_periphery` for [radial ranking](#core-periphery), with optional `core_by`.
 
 **Force and automatic layouts (9)**
 

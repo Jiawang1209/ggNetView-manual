@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 13 Differential networks and topology | ggNetView user manual</title>
+  <meta name="description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts." />
+  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 13 Differential networks and topology | ggNetView user manual" />
+  <meta property="og:type" content="book" />
+
+  <meta property="og:description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts." />
+  <meta name="github-repo" content="Jiawang1209/ggNetView-manual" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 13 Differential networks and topology | ggNetView user manual" />
+
+  <meta name="twitter:description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts." />
+
+
+<meta name="author" content="Yue Liu" />
+
+
+<meta name="date" content="2026-12-29" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+<link rel="prev" href="network-turnover.html"/>
+<link rel="next" href="network-environment.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">ggNetView user manual</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Getting started with ggNetView</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#analysis-guide"><i class="fa fa-check"></i><b>1.1</b> Choose an analysis</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#layout-preview"><i class="fa fa-check"></i><b>1.2</b> One network, two layouts</a></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#installation"><i class="fa fa-check"></i><b>1.3</b> Installation</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#first-network"><i class="fa fa-check"></i><b>1.4</b> Your first network</a></li>
+<li class="chapter" data-level="1.5" data-path="index.html"><a href="index.html#citation"><i class="fa fa-check"></i><b>1.5</b> Citation</a></li>
+<li class="chapter" data-level="1.6" data-path="index.html"><a href="index.html#source-code"><i class="fa fa-check"></i><b>1.6</b> Source code and contact</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="build-graph-object.html"><a href="build-graph-object.html"><i class="fa fa-check"></i><b>2</b> Build graph object</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="build-graph-object.html"><a href="build-graph-object.html#builder-guide"><i class="fa fa-check"></i><b>2.1</b> Choose a graph builder</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="build-graph-object.html"><a href="build-graph-object.html#load-the-packages"><i class="fa fa-check"></i><b>2.1.1</b> Load the packages</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-matrix"><i class="fa fa-check"></i><b>2.2</b> Build graph from matrix</a></li>
+<li class="chapter" data-level="2.3" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame"><i class="fa fa-check"></i><b>2.3</b> Build graph from data frame</a></li>
+<li class="chapter" data-level="2.4" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame-with-module"><i class="fa fa-check"></i><b>2.4</b> Build graph from data frame with module</a></li>
+<li class="chapter" data-level="2.5" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix"><i class="fa fa-check"></i><b>2.5</b> Build graph from adjacency matrix</a></li>
+<li class="chapter" data-level="2.6" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix-with-module-information"><i class="fa fa-check"></i><b>2.6</b> Build graph from adjacency matrix with module information</a></li>
+<li class="chapter" data-level="2.7" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-double-matrix"><i class="fa fa-check"></i><b>2.7</b> Build graph from double matrix</a></li>
+<li class="chapter" data-level="2.8" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-igraph-object"><i class="fa fa-check"></i><b>2.8</b> Build graph from igraph object</a></li>
+<li class="chapter" data-level="2.9" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-wgcna"><i class="fa fa-check"></i><b>2.9</b> Build graph from WGCNA</a></li>
+<li class="chapter" data-level="2.10" data-path="build-graph-object.html"><a href="build-graph-object.html#build-a-consensus-graph"><i class="fa fa-check"></i><b>2.10</b> Build a consensus graph</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html"><i class="fa fa-check"></i><b>3</b> Random Matrix Theory (RMT)–based random network</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#load-the-packages-1"><i class="fa fa-check"></i><b>3.1</b> Load the packages</a></li>
+<li class="chapter" data-level="3.2" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#example-data"><i class="fa fa-check"></i><b>3.2</b> Example data</a></li>
+<li class="chapter" data-level="3.3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#compute-the-rmt-threshold"><i class="fa fa-check"></i><b>3.3</b> Compute the RMT threshold</a></li>
+<li class="chapter" data-level="3.4" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#rmt-score"><i class="fa fa-check"></i><b>3.4</b> How the scan selects a cutoff</a></li>
+<li class="chapter" data-level="3.5" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#build-graph-from-matrix-based-on-rmt-threshold"><i class="fa fa-check"></i><b>3.5</b> Build graph from matrix based on RMT-threshold</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="get-network-information.html"><a href="get-network-information.html"><i class="fa fa-check"></i><b>4</b> Get network information</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="get-network-information.html"><a href="get-network-information.html#full-network-information"><i class="fa fa-check"></i><b>4.1</b> Full-network information</a></li>
+<li class="chapter" data-level="4.2" data-path="get-network-information.html"><a href="get-network-information.html#edge-statistics"><i class="fa fa-check"></i><b>4.2</b> Retain the evidence for an edge</a></li>
+<li class="chapter" data-level="4.3" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-modularity-information"><i class="fa fa-check"></i><b>4.3</b> Sub-network (modularity) information</a></li>
+<li class="chapter" data-level="4.4" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-sample-information"><i class="fa fa-check"></i><b>4.4</b> Sub-network (sample) information</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="extract-subgraph.html"><a href="extract-subgraph.html"><i class="fa fa-check"></i><b>5</b> Extract subgraph</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-module"><i class="fa fa-check"></i><b>5.1</b> Extract subgraph by module</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#select-subgraph-by-modularity"><i class="fa fa-check"></i><b>5.1.1</b> select subgraph by modularity</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="extract-subgraph.html"><a href="extract-subgraph.html#zoom-module"><i class="fa fa-check"></i><b>5.2</b> Magnify a module with ForceAtlas2</a></li>
+<li class="chapter" data-level="5.3" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-sample"><i class="fa fa-check"></i><b>5.3</b> Extract subgraph by sample</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#select-subgraph-by-sample-name"><i class="fa fa-check"></i><b>5.3.1</b> select subgraph by sample name</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="network-layout.html"><a href="network-layout.html"><i class="fa fa-check"></i><b>6</b> Network layout</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="network-layout.html"><a href="network-layout.html#layout-data"><i class="fa fa-check"></i><b>6.1</b> Build the comparison graph</a>
+<ul>
+<li class="chapter" data-level="6.1.1" data-path="network-layout.html"><a href="network-layout.html#layout-palette"><i class="fa fa-check"></i><b>6.1.1</b> Keep colors comparable</a></li>
+</ul></li>
+<li class="chapter" data-level="6.2" data-path="network-layout.html"><a href="network-layout.html#forceatlas2"><i class="fa fa-check"></i><b>6.2</b> ForceAtlas2 and ordered WGCNA</a>
+<ul>
+<li class="chapter" data-level="6.2.1" data-path="network-layout.html"><a href="network-layout.html#forceatlas2-network"><i class="fa fa-check"></i><b>6.2.1</b> Follow edges with ForceAtlas2</a></li>
+<li class="chapter" data-level="6.2.2" data-path="network-layout.html"><a href="network-layout.html#ordered-wgcna"><i class="fa fa-check"></i><b>6.2.2</b> Compare module sizes with WGCNA</a></li>
+</ul></li>
+<li class="chapter" data-level="6.3" data-path="network-layout.html"><a href="network-layout.html#layout-controls"><i class="fa fa-check"></i><b>6.3</b> Shared layout controls</a>
+<ul>
+<li class="chapter" data-level="6.3.1" data-path="network-layout.html"><a href="network-layout.html#grouping-and-spacing-across-layouts"><i class="fa fa-check"></i><b>6.3.1</b> Grouping and spacing across layouts</a></li>
+<li class="chapter" data-level="6.3.2" data-path="network-layout.html"><a href="network-layout.html#iterations-and-forceatlas2-settings"><i class="fa fa-check"></i><b>6.3.2</b> Iterations and ForceAtlas2 settings</a></li>
+<li class="chapter" data-level="6.3.3" data-path="network-layout.html"><a href="network-layout.html#how-the-controls-interact"><i class="fa fa-check"></i><b>6.3.3</b> How the controls interact</a></li>
+<li class="chapter" data-level="6.3.4" data-path="network-layout.html"><a href="network-layout.html#module-attraction"><i class="fa fa-check"></i><b>6.3.4</b> Compare module attraction and LinLog</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="network-layout.html"><a href="network-layout.html#node-spacing"><i class="fa fa-check"></i><b>6.4</b> Separate crowded nodes</a>
+<ul>
+<li class="chapter" data-level="6.4.1" data-path="network-layout.html"><a href="network-layout.html#export-sizes"><i class="fa fa-check"></i><b>6.4.1</b> Export the same plot at two sizes</a></li>
+<li class="chapter" data-level="6.4.2" data-path="network-layout.html"><a href="network-layout.html#fixed-coordinates"><i class="fa fa-check"></i><b>6.4.2</b> Retrieve fixed coordinates</a></li>
+</ul></li>
+<li class="chapter" data-level="6.5" data-path="network-layout.html"><a href="network-layout.html#grouped-layouts"><i class="fa fa-check"></i><b>6.5</b> Three ways to position the same groups</a>
+<ul>
+<li class="chapter" data-level="6.5.1" data-path="network-layout.html"><a href="network-layout.html#linear-columns"><i class="fa fa-check"></i><b>6.5.1</b> Compare groups in columns</a></li>
+<li class="chapter" data-level="6.5.2" data-path="network-layout.html"><a href="network-layout.html#centered-modules"><i class="fa fa-check"></i><b>6.5.2</b> Focus on one module</a></li>
+<li class="chapter" data-level="6.5.3" data-path="network-layout.html"><a href="network-layout.html#core-periphery"><i class="fa fa-check"></i><b>6.5.3</b> Rank nodes by distance from the center</a></li>
+</ul></li>
+<li class="chapter" data-level="6.6" data-path="network-layout.html"><a href="network-layout.html#network-density"><i class="fa fa-check"></i><b>6.6</b> Map node density at saved positions</a>
+<ul>
+<li class="chapter" data-level="6.6.1" data-path="network-layout.html"><a href="network-layout.html#what-the-color-scale-measures"><i class="fa fa-check"></i><b>6.6.1</b> What the color scale measures</a></li>
+</ul></li>
+<li class="chapter" data-level="6.7" data-path="network-layout.html"><a href="network-layout.html#layout-reference"><i class="fa fa-check"></i><b>6.7</b> Compare networks at fixed coordinates</a></li>
+<li class="chapter" data-level="6.8" data-path="network-layout.html"><a href="network-layout.html#full-graph-layout"><i class="fa fa-check"></i><b>6.8</b> Choose how to place modules</a>
+<ul>
+<li class="chapter" data-level="6.8.1" data-path="network-layout.html"><a href="network-layout.html#gephi-layout"><i class="fa fa-check"></i><b>6.8.1</b> Gephi and Pack</a>
+<ul>
+<li class="chapter" data-level="6.8.1.1" data-path="network-layout.html"><a href="network-layout.html#pack-layout"><i class="fa fa-check"></i><b>6.8.1.1</b> Compare rings and a disk</a></li>
+</ul></li>
+<li class="chapter" data-level="6.8.2" data-path="network-layout.html"><a href="network-layout.html#circular-and-consensus-modules"><i class="fa fa-check"></i><b>6.8.2</b> Circular and consensus modules</a></li>
+</ul></li>
+<li class="chapter" data-level="6.9" data-path="network-layout.html"><a href="network-layout.html#sub-graph-layout"><i class="fa fa-check"></i><b>6.9</b> Subgraph layouts</a></li>
+<li class="chapter" data-level="6.10" data-path="network-layout.html"><a href="network-layout.html#dendrogram"><i class="fa fa-check"></i><b>6.10</b> Draw a circular dendrogram</a>
+<ul>
+<li class="chapter" data-level="6.10.1" data-path="network-layout.html"><a href="network-layout.html#tree-input"><i class="fa fa-check"></i><b>6.10.1</b> Start with a parent–child table</a></li>
+<li class="chapter" data-level="6.10.2" data-path="network-layout.html"><a href="network-layout.html#module-tree"><i class="fa fa-check"></i><b>6.10.2</b> Turn network modules into a tree</a></li>
+</ul></li>
+<li class="chapter" data-level="6.11" data-path="network-layout.html"><a href="network-layout.html#layout-index"><i class="fa fa-check"></i><b>6.11</b> Layout index</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="network-topology-information.html"><a href="network-topology-information.html"><i class="fa fa-check"></i><b>7</b> Network topology information</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information"><i class="fa fa-check"></i><b>7.1</b> Get network topology information</a></li>
+<li class="chapter" data-level="7.2" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-formulas"><i class="fa fa-check"></i><b>7.2</b> Formulas for all 24 topology rows</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="network-topology-information.html"><a href="network-topology-information.html#size-distances"><i class="fa fa-check"></i><b>7.2.1</b> Size, distances and density</a></li>
+<li class="chapter" data-level="7.2.2" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-triangles"><i class="fa fa-check"></i><b>7.2.2</b> Global and local transitivity</a></li>
+<li class="chapter" data-level="7.2.3" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-centralities"><i class="fa fa-check"></i><b>7.2.3</b> Mean centralities</a></li>
+<li class="chapter" data-level="7.2.4" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-modules"><i class="fa fa-check"></i><b>7.2.4</b> Modularity and k-cores</a></li>
+<li class="chapter" data-level="7.2.5" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-efficiency"><i class="fa fa-check"></i><b>7.2.5</b> Efficiency, information centrality and vulnerability</a></li>
+<li class="chapter" data-level="7.2.6" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-directed"><i class="fa fa-check"></i><b>7.2.6</b> How directed graphs differ</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-with-matrix"><i class="fa fa-check"></i><b>7.3</b> Get network topology information with matrix</a>
+<ul>
+<li class="chapter" data-level="7.3.1" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-cohesion"><i class="fa fa-check"></i><b>7.3.1</b> Positive and negative cohesion</a></li>
+<li class="chapter" data-level="7.3.2" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-stability"><i class="fa fa-check"></i><b>7.3.2</b> What the Stability row measures</a></li>
+</ul></li>
+<li class="chapter" data-level="7.4" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-check"><i class="fa fa-check"></i><b>7.4</b> Reproduce the 24 rows from the matrix</a></li>
+<li class="chapter" data-level="7.5" data-path="network-topology-information.html"><a href="network-topology-information.html#sample-level-topology"><i class="fa fa-check"></i><b>7.5</b> Sample-level topology</a></li>
+<li class="chapter" data-level="7.6" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-without-an-abundance-matrix"><i class="fa fa-check"></i><b>7.6</b> Parallel analysis without an abundance matrix</a></li>
+<li class="chapter" data-level="7.7" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-with-an-abundance-matrix"><i class="fa fa-check"></i><b>7.7</b> Parallel analysis with an abundance matrix</a></li>
+<li class="chapter" data-level="7.8" data-path="network-topology-information.html"><a href="network-topology-information.html#integrated-value-of-influence-ivi"><i class="fa fa-check"></i><b>7.8</b> Integrated Value of Influence (IVI)</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="network-stability.html"><a href="network-stability.html"><i class="fa fa-check"></i><b>8</b> Network stability</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="network-stability.html"><a href="network-stability.html#threshold-sensitivity"><i class="fa fa-check"></i><b>8.1</b> Hold the data fixed and vary the cutoff</a></li>
+<li class="chapter" data-level="8.2" data-path="network-stability.html"><a href="network-stability.html#sample-stability"><i class="fa fa-check"></i><b>8.2</b> Refit on sampled columns</a></li>
+<li class="chapter" data-level="8.3" data-path="network-stability.html"><a href="network-stability.html#edge-frequencies"><i class="fa fa-check"></i><b>8.3</b> Three frequencies for one edge</a>
+<ul>
+<li class="chapter" data-level="8.3.1" data-path="network-stability.html"><a href="network-stability.html#stability-replay"><i class="fa fa-check"></i><b>8.3.1</b> Check one edge from the original samples</a></li>
+</ul></li>
+<li class="chapter" data-level="8.4" data-path="network-stability.html"><a href="network-stability.html#hub-stability"><i class="fa fa-check"></i><b>8.4</b> How often does a hub return?</a></li>
+<li class="chapter" data-level="8.5" data-path="network-stability.html"><a href="network-stability.html#topology-ranges"><i class="fa fa-check"></i><b>8.5</b> Topology across fits</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="network-perturbation.html"><a href="network-perturbation.html"><i class="fa fa-check"></i><b>9</b> Perturbation and node removal</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="network-perturbation.html"><a href="network-perturbation.html#node-removal"><i class="fa fa-check"></i><b>9.1</b> Which node holds the graph together?</a></li>
+<li class="chapter" data-level="9.2" data-path="network-perturbation.html"><a href="network-perturbation.html#removal-metrics"><i class="fa fa-check"></i><b>9.2</b> What changes after deletion?</a></li>
+<li class="chapter" data-level="9.3" data-path="network-perturbation.html"><a href="network-perturbation.html#attack-curves"><i class="fa fa-check"></i><b>9.3</b> Random and targeted attack curves</a>
+<ul>
+<li class="chapter" data-level="9.3.1" data-path="network-perturbation.html"><a href="network-perturbation.html#attack-area"><i class="fa fa-check"></i><b>9.3.1</b> Area under the curve</a></li>
+<li class="chapter" data-level="9.3.2" data-path="network-perturbation.html"><a href="network-perturbation.html#attack-critical"><i class="fa fa-check"></i><b>9.3.2</b> Locate a change along the curve</a></li>
+</ul></li>
+<li class="chapter" data-level="9.4" data-path="network-perturbation.html"><a href="network-perturbation.html#family-removal"><i class="fa fa-check"></i><b>9.4</b> Remove one family at a time</a>
+<ul>
+<li class="chapter" data-level="9.4.1" data-path="network-perturbation.html"><a href="network-perturbation.html#removal-survivors"><i class="fa fa-check"></i><b>9.4.1</b> Inspect the survivors</a></li>
+</ul></li>
+<li class="chapter" data-level="9.5" data-path="network-perturbation.html"><a href="network-perturbation.html#matched-removal"><i class="fa fa-check"></i><b>9.5</b> Is the observed loss unusual?</a></li>
+<li class="chapter" data-level="9.6" data-path="network-perturbation.html"><a href="network-perturbation.html#press-response"><i class="fa fa-check"></i><b>9.6</b> Influence and sustained pressure</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="zi-pi.html"><a href="zi-pi.html"><i class="fa fa-check"></i><b>10</b> Zi-Pi</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="zi-pi.html"><a href="zi-pi.html#zipi-definition"><i class="fa fa-check"></i><b>10.1</b> How the role scores are calculated</a></li>
+<li class="chapter" data-level="10.2" data-path="zi-pi.html"><a href="zi-pi.html#zi-pi-analysis-and-plot"><i class="fa fa-check"></i><b>10.2</b> Zi-Pi analysis and plot</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html"><i class="fa fa-check"></i><b>11</b> Multi-Network and comparison</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#comparison-of-multi-sample-networks"><i class="fa fa-check"></i><b>11.1</b> Comparison of multi-sample networks</a>
+<ul>
+<li class="chapter" data-level="11.1.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-false"><i class="fa fa-check"></i><b>11.1.1</b> layout = “gephi”, scale_groups = FALSE</a></li>
+<li class="chapter" data-level="11.1.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-true"><i class="fa fa-check"></i><b>11.1.2</b> layout = “gephi”, scale_groups = TRUE</a>
+<ul>
+<li class="chapter" data-level="11.1.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#gephi-with-a-network-outline"><i class="fa fa-check"></i><b>11.1.2.1</b> Gephi with a network outline</a></li>
+</ul></li>
+<li class="chapter" data-level="11.1.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-pack"><i class="fa fa-check"></i><b>11.1.3</b> Pack with adjacent modules</a></li>
+<li class="chapter" data-level="11.1.4" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-forceatlas2"><i class="fa fa-check"></i><b>11.1.4</b> ForceAtlas2 for linked networks</a></li>
+<li class="chapter" data-level="11.1.5" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#circular-modules-with-node-links"><i class="fa fa-check"></i><b>11.1.5</b> Circular modules with node links</a></li>
+<li class="chapter" data-level="11.1.6" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#combine-node-and-module-links"><i class="fa fa-check"></i><b>11.1.6</b> Combine node and module links</a></li>
+<li class="chapter" data-level="11.1.7" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#select-pairs-of-groups-to-compare"><i class="fa fa-check"></i><b>11.1.7</b> Select pairs of groups to compare</a></li>
+</ul></li>
+<li class="chapter" data-level="11.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-4-groups"><i class="fa fa-check"></i><b>11.2</b> multi network (4 groups)</a>
+<ul>
+<li class="chapter" data-level="11.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-row"><i class="fa fa-check"></i><b>11.2.1</b> group_layout = “row”</a></li>
+<li class="chapter" data-level="11.2.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-square"><i class="fa fa-check"></i><b>11.2.2</b> group_layout = “square”</a></li>
+</ul></li>
+<li class="chapter" data-level="11.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-8-groups"><i class="fa fa-check"></i><b>11.3</b> multi network (8 groups)</a>
+<ul>
+<li class="chapter" data-level="11.3.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-triangle_down"><i class="fa fa-check"></i><b>11.3.1</b> group_layout = “triangle_down”</a></li>
+<li class="chapter" data-level="11.3.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-snake_vertical"><i class="fa fa-check"></i><b>11.3.2</b> group_layout = “snake_vertical”</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="network-turnover.html"><a href="network-turnover.html"><i class="fa fa-check"></i><b>12</b> Network overlap and rewiring</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="network-turnover.html"><a href="network-turnover.html#graph-alignment"><i class="fa fa-check"></i><b>12.1</b> Align the graphs by node name</a></li>
+<li class="chapter" data-level="12.2" data-path="network-turnover.html"><a href="network-turnover.html#network-overlap"><i class="fa fa-check"></i><b>12.2</b> Core, exclusive edges and sign reversals</a></li>
+<li class="chapter" data-level="12.3" data-path="network-turnover.html"><a href="network-turnover.html#network-rewiring"><i class="fa fa-check"></i><b>12.3</b> Separate rewiring from node turnover</a></li>
+<li class="chapter" data-level="12.4" data-path="network-turnover.html"><a href="network-turnover.html#module-preservation"><i class="fa fa-check"></i><b>12.4</b> Match modules by membership</a></li>
+<li class="chapter" data-level="12.5" data-path="network-turnover.html"><a href="network-turnover.html#role-transition"><i class="fa fa-check"></i><b>12.5</b> Follow a node’s role</a></li>
+<li class="chapter" data-level="12.6" data-path="network-turnover.html"><a href="network-turnover.html#turnover-asvs"><i class="fa fa-check"></i><b>12.6</b> Compare WT, KO and OE</a></li>
+</ul></li>
+<li class="chapter" data-level="13" data-path="differential-analysis.html"><a href="differential-analysis.html"><i class="fa fa-check"></i><b>13</b> Differential networks and topology</a>
+<ul>
+<li class="chapter" data-level="13.1" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-edges"><i class="fa fa-check"></i><b>13.1</b> Compare individual correlations</a></li>
+<li class="chapter" data-level="13.2" data-path="differential-analysis.html"><a href="differential-analysis.html#permutation-design"><i class="fa fa-check"></i><b>13.2</b> Check the permutation calculation</a></li>
+<li class="chapter" data-level="13.3" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-plots"><i class="fa fa-check"></i><b>13.3</b> Intervals and exploratory networks</a></li>
+<li class="chapter" data-level="13.4" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-topology"><i class="fa fa-check"></i><b>13.4</b> Refit networks to compare topology</a>
+<ul>
+<li class="chapter" data-level="13.4.1" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-valid"><i class="fa fa-check"></i><b>13.4.1</b> Why are there fewer valid assignments for degree?</a></li>
+</ul></li>
+<li class="chapter" data-level="13.5" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-multigroup"><i class="fa fa-check"></i><b>13.5</b> Three groups, blocks and paired samples</a></li>
+</ul></li>
+<li class="chapter" data-level="14" data-path="network-environment.html"><a href="network-environment.html"><i class="fa fa-check"></i><b>14</b> Network &amp; Environment</a>
+<ul>
+<li class="chapter" data-level="14.1" data-path="network-environment.html"><a href="network-environment.html#module-heatmap"><i class="fa fa-check"></i><b>14.1</b> Module associations with the environment</a></li>
+<li class="chapter" data-level="14.2" data-path="network-environment.html"><a href="network-environment.html#one-central-group-and-four-environmental-tables"><i class="fa fa-check"></i><b>14.2</b> One central group and four environmental tables</a></li>
+<li class="chapter" data-level="14.3" data-path="network-environment.html"><a href="network-environment.html#network-environment-one-core-with-3-environment-matrix"><i class="fa fa-check"></i><b>14.3</b> Network Environment (one core with 3 Environment matrix)</a></li>
+<li class="chapter" data-level="14.4" data-path="network-environment.html"><a href="network-environment.html#adjust-the-four-heatmaps"><i class="fa fa-check"></i><b>14.4</b> Adjust the four heatmaps</a></li>
+<li class="chapter" data-level="14.5" data-path="network-environment.html"><a href="network-environment.html#network-environment-two-core"><i class="fa fa-check"></i><b>14.5</b> Network Environment (two core)</a></li>
+<li class="chapter" data-level="14.6" data-path="network-environment.html"><a href="network-environment.html#network-environment-three-core"><i class="fa fa-check"></i><b>14.6</b> Network Environment (three core)</a></li>
+<li class="chapter" data-level="14.7" data-path="network-environment.html"><a href="network-environment.html#column-mantel"><i class="fa fa-check"></i><b>14.7</b> Mantel tests for individual columns</a></li>
+<li class="chapter" data-level="14.8" data-path="network-environment.html"><a href="network-environment.html#ten-networks"><i class="fa fa-check"></i><b>14.8</b> Show the ten networks</a></li>
+<li class="chapter" data-level="14.9" data-path="network-environment.html"><a href="network-environment.html#block-mantel"><i class="fa fa-check"></i><b>14.9</b> Mantel tests for whole blocks</a>
+<ul>
+<li class="chapter" data-level="14.9.1" data-path="network-environment.html"><a href="network-environment.html#change-group-angle"><i class="fa fa-check"></i><b>14.9.1</b> Rotate the groups into an arc</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="15" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html"><i class="fa fa-check"></i><b>15</b> Multi-omics network analysis</a>
+<ul>
+<li class="chapter" data-level="15.1" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#align-the-two-tables"><i class="fa fa-check"></i><b>15.1</b> Align the two tables</a></li>
+<li class="chapter" data-level="15.2" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-cross"><i class="fa fa-check"></i><b>15.2</b> Keep supplied groups</a></li>
+<li class="chapter" data-level="15.3" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-views"><i class="fa fa-check"></i><b>15.3</b> Compare the two views</a></li>
+<li class="chapter" data-level="15.4" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-multi"><i class="fa fa-check"></i><b>15.4</b> Add more matrices</a></li>
+</ul></li>
+<li class="chapter" data-level="16" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html"><i class="fa fa-check"></i><b>16</b> Gallery of Reproducible Examples</a>
+<ul>
+<li class="chapter" data-level="16.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-layouts"><i class="fa fa-check"></i><b>16.1</b> Five steps across 68 layouts</a>
+<ul>
+<li class="chapter" data-level="16.1.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#rebuild-atlas"><i class="fa fa-check"></i><b>16.1.1</b> Rebuild the examples</a></li>
+<li class="chapter" data-level="16.1.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#read-one-row-from-left-to-right"><i class="fa fa-check"></i><b>16.1.2</b> Read one row from left to right</a></li>
+<li class="chapter" data-level="16.1.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-changes-at-each-step"><i class="fa fa-check"></i><b>16.1.3</b> What changes at each step?</a></li>
+</ul></li>
+<li class="chapter" data-level="16.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-full"><i class="fa fa-check"></i><b>16.2</b> Six layouts on the full microbial network</a></li>
+<li class="chapter" data-level="16.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-fa"><i class="fa fa-check"></i><b>16.3</b> Four settings for ForceAtlas2</a></li>
+<li class="chapter" data-level="16.4" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-size"><i class="fa fa-check"></i><b>16.4</b> Point size, panel size and node separation</a>
+<ul>
+<li class="chapter" data-level="16.4.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-if-points-still-overlap"><i class="fa fa-check"></i><b>16.4.1</b> What if points still overlap?</a></li>
+</ul></li>
+<li class="chapter" data-level="16.5" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-two"><i class="fa fa-check"></i><b>16.5</b> Attraction and separation on five other layouts</a></li>
+<li class="chapter" data-level="16.6" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#microbial-community-network"><i class="fa fa-check"></i><b>16.6</b> Microbial Community Network</a></li>
+<li class="chapter" data-level="16.7" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#wgcna-network"><i class="fa fa-check"></i><b>16.7</b> WGCNA network</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/Jiawang1209/ggNetView" target="_blank">ggNetView package</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">ggNetView user manual</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="differential-analysis" class="section level1 hasAnchor" number="13">
+<h1><span class="header-section-number">Chapter 13</span> Differential networks and topology<a href="differential-analysis.html#differential-analysis" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Suppose a pair of ASVs has a positive correlation in KO and a negative correlation in WT. How often would a change this large arise if the group labels were exchangeable? Now suppose the KO network has more edges. How often would relabelling the same samples give a difference of that size after rebuilding both networks?</p>
+<p>Use <code>get_differential_network()</code> for the first question and <code>get_differential_topology()</code> for the second. Both start from <strong>sample measurements</strong>. A significant association in one group and a nonsignificant association in another do not establish a difference between groups.</p>
+<div id="differential-edges" class="section level2 hasAnchor" number="13.1">
+<h2><span class="header-section-number">13.1</span> Compare individual correlations<a href="differential-analysis.html#differential-edges" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Choose the features before examining group differences. Here we use the first eight rows of the bundled table so we can check the calculation by hand. The matrix needs unique feature IDs in rows, unique sample IDs in columns and finite values in the selected samples. Each selected <code>Sample</code> in the metadata must match a column. The functions align samples by ID and ignore unselected columns.</p>
+<div class="sourceCode" id="cb429"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb429-1"><a href="differential-analysis.html#cb429-1" tabindex="-1"></a><span class="fu">library</span>(ggNetView)</span>
+<span id="cb429-2"><a href="differential-analysis.html#cb429-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;otu_rare_relative&quot;</span>)</span>
+<span id="cb429-3"><a href="differential-analysis.html#cb429-3" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;otu_sample&quot;</span>)</span>
+<span id="cb429-4"><a href="differential-analysis.html#cb429-4" tabindex="-1"></a>dx <span class="ot">&lt;-</span> otu_rare_relative[<span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>, , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb429-5"><a href="differential-analysis.html#cb429-5" tabindex="-1"></a>de <span class="ot">&lt;-</span> <span class="fu">get_differential_network</span>(</span>
+<span id="cb429-6"><a href="differential-analysis.html#cb429-6" tabindex="-1"></a>  dx, otu_sample, <span class="at">groups =</span> <span class="fu">c</span>(<span class="st">&quot;WT&quot;</span>, <span class="st">&quot;KO&quot;</span>),</span>
+<span id="cb429-7"><a href="differential-analysis.html#cb429-7" tabindex="-1"></a>  <span class="at">cor.method =</span> <span class="st">&quot;spearman&quot;</span>, <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,</span>
+<span id="cb429-8"><a href="differential-analysis.html#cb429-8" tabindex="-1"></a>  <span class="at">proc =</span> <span class="st">&quot;BH&quot;</span>, <span class="at">p.threshold =</span> <span class="fl">0.05</span>,</span>
+<span id="cb429-9"><a href="differential-analysis.html#cb429-9" tabindex="-1"></a>  <span class="at">permutations =</span> <span class="dv">999</span>, <span class="at">bootstrap =</span> <span class="dv">199</span>, <span class="at">seed =</span> <span class="dv">1115</span></span>
+<span id="cb429-10"><a href="differential-analysis.html#cb429-10" tabindex="-1"></a>)</span>
+<span id="cb429-11"><a href="differential-analysis.html#cb429-11" tabindex="-1"></a>de<span class="sc">$</span>sample_counts</span></code></pre></div>
+<pre><code>## WT KO
+##  6  6</code></pre>
+<div class="sourceCode" id="cb431"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb431-1"><a href="differential-analysis.html#cb431-1" tabindex="-1"></a>de<span class="sc">$</span>settings[<span class="fu">c</span>(<span class="st">&quot;permutation_type&quot;</span>, <span class="st">&quot;permutations&quot;</span>)]</span></code></pre></div>
+<pre><code>## $permutation_type
+## [1] &quot;exact&quot;
+##
+## $permutations
+## [1] 924</code></pre>
+<p>The order in <code>groups</code> defines the direction. For each unordered pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i,j</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi><mo>,</mo><mi>g</mi></mrow></msub><annotation encoding="application/x-tex">r_{ij,g}</annotation></semantics></math> denote its correlation in group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>. The columns <code>r1</code> and <code>r2</code> follow this order. The signed effect and two-sided test statistic are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi><mo>,</mo><mn>2</mn></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi><mo>,</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>T</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi mathvariant="normal">Δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+  \Delta_{ij} = r_{ij,2} - r_{ij,1}, \qquad T_{ij} = |\Delta_{ij}|.
+</annotation></semantics></math></p>
+<p>The function applies <code>transfrom.method</code> <strong>once</strong> to the pooled selected samples. It then calls <code>stats::cor()</code> within each group. Choose Pearson, Kendall or Spearman correlation. Spearman ranks are recalculated within each group for every assignment. All <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>8</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">\binom{8}{2}=28</annotation></semantics></math> pairs enter the analysis without a within-group correlation cutoff.</p>
+<div class="sourceCode" id="cb433"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb433-1"><a href="differential-analysis.html#cb433-1" tabindex="-1"></a>et <span class="ot">&lt;-</span> de<span class="sc">$</span>edge_info</span>
+<span id="cb433-2"><a href="differential-analysis.html#cb433-2" tabindex="-1"></a>largest <span class="ot">&lt;-</span> <span class="fu">head</span>(<span class="fu">order</span>(<span class="fu">abs</span>(et<span class="sc">$</span>delta), <span class="at">decreasing =</span> <span class="cn">TRUE</span>), <span class="dv">4</span>)</span>
+<span id="cb433-3"><a href="differential-analysis.html#cb433-3" tabindex="-1"></a>cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;from&quot;</span>, <span class="st">&quot;to&quot;</span>, <span class="st">&quot;r1&quot;</span>, <span class="st">&quot;r2&quot;</span>, <span class="st">&quot;delta&quot;</span>, <span class="st">&quot;p_value&quot;</span>, <span class="st">&quot;p_adjusted&quot;</span>)</span>
+<span id="cb433-4"><a href="differential-analysis.html#cb433-4" tabindex="-1"></a><span class="fu">print</span>(et[largest, cols], <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<pre><code>##   from    to     r1     r2 delta p_value p_adjusted
+##  ASV_1 ASV_9 -0.600  0.771  1.37  0.0325      0.227
+##  ASV_6 ASV_8  0.600 -0.714 -1.31  0.0476      0.267
+##  ASV_1 ASV_7  0.314 -0.771 -1.09  0.1558      0.457
+##  ASV_2 ASV_9  0.143 -0.943 -1.09  0.0216      0.227</code></pre>
+<div class="sourceCode" id="cb435"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb435-1"><a href="differential-analysis.html#cb435-1" tabindex="-1"></a><span class="fu">c</span>(<span class="at">features =</span> igraph<span class="sc">::</span><span class="fu">vcount</span>(de<span class="sc">$</span>graph), <span class="at">hits =</span> igraph<span class="sc">::</span><span class="fu">ecount</span>(de<span class="sc">$</span>graph))</span></code></pre></div>
+<pre><code>## features     hits
+##        8        0</code></pre>
+<p>For <code>ASV_1</code> and <code>ASV_9</code>, the Spearman correlation changes from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.600</mn></mrow><annotation encoding="application/x-tex">-0.600</annotation></semantics></math> in WT to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.771</mn><annotation encoding="application/x-tex">0.771</annotation></semantics></math> in KO. The increase is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.371</mn><annotation encoding="application/x-tex">1.371</annotation></semantics></math>. In general, an increase means the signed correlation is higher. A change from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.8</mn></mrow><annotation encoding="application/x-tex">-0.8</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.2</mn></mrow><annotation encoding="application/x-tex">-0.2</annotation></semantics></math> would also be an increase, even though the association weakens in magnitude.</p>
+<div class="sourceCode" id="cb437"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb437-1"><a href="differential-analysis.html#cb437-1" tabindex="-1"></a><span class="fu">ggnetview_differential</span>(de, <span class="at">type =</span> <span class="st">&quot;scatter&quot;</span>, <span class="at">top_n =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb437-2"><a href="differential-analysis.html#cb437-2" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.key.width =</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">1.2</span>, <span class="st">&quot;cm&quot;</span>))</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/diff-scatter-1.png" alt="WT and KO Spearman correlations for all 28 pairs. ASV_1 and ASV_9 lie far above the diagonal." width="94%" style="display: block; margin: auto;" /></p>
+<p>Above the diagonal, KO has the higher correlation. The scatter plot labels the three largest absolute differences and keeps all estimable pairs. Black rings mark discoveries after adjustment. This example has none.</p>
+</div>
+<div id="permutation-design" class="section level2 hasAnchor" number="13.2">
+<h2><span class="header-section-number">13.2</span> Check the permutation calculation<a href="differential-analysis.html#permutation-design" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The test moves a sample’s entire feature vector together and preserves group sizes. It requires <strong>exchangeable labels under the null</strong>. Equal correlations alone do not guarantee exchangeability if the groups differ in their distributions. This example treats the twelve samples as independent for illustration. Use the <a href="differential-analysis.html#differential-multigroup">restricted designs</a> below when appropriate.</p>
+<p>There are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>12</mn><mn>6</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>924</mn></mrow><annotation encoding="application/x-tex">\binom{12}{6}=924</annotation></semantics></math> assignments. Since 999 covers them all, ggNetView counts each once, including the observed assignment. A smaller budget draws assignments independently with replacement. For each statistic, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> count assignments with a finite test statistic and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math> count those with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>≥</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>−</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">T_{\mathrm{perm}} \ge T_{\mathrm{obs}} - \epsilon</annotation></semantics></math>. Ties count towards the tail. The raw P value is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mfrac><mi>E</mi><mi>V</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>P</mi><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">C</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>E</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>V</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+  P_{\mathrm{exact}} = \frac{E}{V}, \qquad
+  P_{\mathrm{MC}} = \frac{E+1}{V+1}.
+</annotation></semantics></math></p>
+<p>Recompute the largest difference with base R. The tolerance for correlation differences is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\epsilon=10^{-12}</annotation></semantics></math>.</p>
+<div class="sourceCode" id="cb438"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb438-1"><a href="differential-analysis.html#cb438-1" tabindex="-1"></a>xy <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(dx[<span class="fu">c</span>(<span class="st">&quot;ASV_1&quot;</span>, <span class="st">&quot;ASV_9&quot;</span>), de<span class="sc">$</span>group_info<span class="sc">$</span>Sample])</span>
+<span id="cb438-2"><a href="differential-analysis.html#cb438-2" tabindex="-1"></a>rho <span class="ot">&lt;-</span> <span class="cf">function</span>(k) stats<span class="sc">::</span><span class="fu">cor</span>(xy[<span class="dv">1</span>, k], xy[<span class="dv">2</span>, k], <span class="at">method =</span> <span class="st">&quot;spearman&quot;</span>)</span>
+<span id="cb438-3"><a href="differential-analysis.html#cb438-3" tabindex="-1"></a>ko <span class="ot">&lt;-</span> <span class="fu">which</span>(de<span class="sc">$</span>group_info<span class="sc">$</span>Group <span class="sc">==</span> <span class="st">&quot;KO&quot;</span>)</span>
+<span id="cb438-4"><a href="differential-analysis.html#cb438-4" tabindex="-1"></a>observed <span class="ot">&lt;-</span> <span class="fu">rho</span>(ko) <span class="sc">-</span> <span class="fu">rho</span>(<span class="sc">-</span>ko)</span>
+<span id="cb438-5"><a href="differential-analysis.html#cb438-5" tabindex="-1"></a>null <span class="ot">&lt;-</span> utils<span class="sc">::</span><span class="fu">combn</span>(<span class="dv">12</span>, <span class="dv">6</span>, <span class="cf">function</span>(k) <span class="fu">abs</span>(<span class="fu">rho</span>(k) <span class="sc">-</span> <span class="fu">rho</span>(<span class="sc">-</span>k)))</span>
+<span id="cb438-6"><a href="differential-analysis.html#cb438-6" tabindex="-1"></a>valid <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">is.finite</span>(null))</span>
+<span id="cb438-7"><a href="differential-analysis.html#cb438-7" tabindex="-1"></a>extreme <span class="ot">&lt;-</span> <span class="fu">sum</span>(null <span class="sc">&gt;=</span> <span class="fu">abs</span>(observed) <span class="sc">-</span> <span class="fl">1e-12</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb438-8"><a href="differential-analysis.html#cb438-8" tabindex="-1"></a>one <span class="ot">&lt;-</span> <span class="fu">subset</span>(et, from <span class="sc">==</span> <span class="st">&quot;ASV_1&quot;</span> <span class="sc">&amp;</span> to <span class="sc">==</span> <span class="st">&quot;ASV_9&quot;</span>)</span>
+<span id="cb438-9"><a href="differential-analysis.html#cb438-9" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(observed <span class="sc">-</span> one<span class="sc">$</span>delta) <span class="sc">&lt;</span> <span class="fl">1e-12</span>,</span>
+<span id="cb438-10"><a href="differential-analysis.html#cb438-10" tabindex="-1"></a>          valid <span class="sc">==</span> one<span class="sc">$</span>valid_permutations,</span>
+<span id="cb438-11"><a href="differential-analysis.html#cb438-11" tabindex="-1"></a>          <span class="fu">abs</span>(extreme <span class="sc">/</span> valid <span class="sc">-</span> one<span class="sc">$</span>p_value) <span class="sc">&lt;</span> <span class="fl">1e-12</span>)</span>
+<span id="cb438-12"><a href="differential-analysis.html#cb438-12" tabindex="-1"></a><span class="fu">c</span>(<span class="at">extreme =</span> extreme, <span class="at">valid =</span> valid, <span class="at">raw =</span> extreme <span class="sc">/</span> valid,</span>
+<span id="cb438-13"><a href="differential-analysis.html#cb438-13" tabindex="-1"></a>  <span class="at">adjusted =</span> one<span class="sc">$</span>p_adjusted)</span></code></pre></div>
+<pre><code>##      extreme        valid          raw     adjusted
+##  30.00000000 924.00000000   0.03246753   0.22727273</code></pre>
+<p>The raw P value is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mi>/</mi><mn>924</mn><mo>≈</mo><mn>0.0325</mn></mrow><annotation encoding="application/x-tex">30/924 \approx 0.0325</annotation></semantics></math>. After Benjamini–Hochberg (BH) adjustment across the 28 pairs it is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.227</mn><annotation encoding="application/x-tex">0.227</annotation></semantics></math>. The graph retains all eight features and only edges with <code>p_adjusted &lt; p.threshold</code>. An empty edge set is a valid outcome.</p>
+<p><strong>Check the denominator for each row.</strong> A constant feature in one observed group makes the correlation undefined, so the difference and P value are missing. Undefined assignments drop out of <code>valid_permutations</code>. If an estimable pair has no valid Monte Carlo assignments, the plus-one formula returns 1. A topology metric with no valid assignments returns <code>NA</code>. Both procedures keep unavailable tests in the adjustment family.</p>
+</div>
+<div id="differential-plots" class="section level2 hasAnchor" number="13.3">
+<h2><span class="header-section-number">13.3</span> Intervals and exploratory networks<a href="differential-analysis.html#differential-plots" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>For independent groups the bootstrap samples columns with replacement separately within each group. With confidence level <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math>, the endpoints are the empirical <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\alpha/2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1-\alpha/2</annotation></semantics></math> quantiles of finite bootstrap differences. Each pair needs at least two finite replicates. Inspect <code>valid_bootstrap</code>, especially with sparse features. These intervals are pointwise and can be unreliable with only six samples per group.</p>
+<div class="sourceCode" id="cb440"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb440-1"><a href="differential-analysis.html#cb440-1" tabindex="-1"></a><span class="fu">ggnetview_differential</span>(de, <span class="at">type =</span> <span class="st">&quot;interval&quot;</span>, <span class="at">top_n =</span> <span class="dv">6</span>)</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/diff-intervals-1.png" alt="Pointwise 95 percent bootstrap intervals for the six largest absolute KO minus WT correlation differences." width="96%" style="display: block; margin: auto;" /></p>
+<p>The <code>ASV_6</code> and <code>ASV_8</code> interval excludes zero in this run. The adjusted permutation test still gives no discovery for that pair. The interval describes uncertainty for one effect, while the BH decision accounts for testing the full family.</p>
+<p>Set <code>bootstrap = 0</code> to skip intervals. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> features and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> bootstrap replicates, the function rejects requests with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>m</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>B</mi><mo>&gt;</mo><msup><mn>2</mn><mn>30</mn></msup></mrow><annotation encoding="application/x-tex">8\binom{m}{2}B &gt; 2^{30}</annotation></semantics></math> bytes of potential bootstrap storage.</p>
+<p>The network view defaults to significant edges. Here we deliberately display the seven largest nonzero changes for exploration. Line width represents <code>weight = abs(delta)</code>. The edge field <code>change</code> records an increase or decrease in correlation. This display leaves <code>de$graph</code> and the test results unchanged.</p>
+<div class="sourceCode" id="cb441"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb441-1"><a href="differential-analysis.html#cb441-1" tabindex="-1"></a><span class="fu">ggnetview_differential</span>(</span>
+<span id="cb441-2"><a href="differential-analysis.html#cb441-2" tabindex="-1"></a>  de, <span class="at">type =</span> <span class="st">&quot;network&quot;</span>, <span class="at">significant_only =</span> <span class="cn">FALSE</span>, <span class="at">top_n =</span> <span class="dv">7</span>,</span>
+<span id="cb441-3"><a href="differential-analysis.html#cb441-3" tabindex="-1"></a>  <span class="at">node_label =</span> <span class="st">&quot;ALL&quot;</span>, <span class="at">node_size =</span> <span class="dv">14</span></span>
+<span id="cb441-4"><a href="differential-analysis.html#cb441-4" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb441-5"><a href="differential-analysis.html#cb441-5" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(<span class="at">expand =</span> ggplot2<span class="sc">::</span><span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fl">0.10</span>)) <span class="sc">+</span></span>
+<span id="cb441-6"><a href="differential-analysis.html#cb441-6" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> ggplot2<span class="sc">::</span><span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fl">0.10</span>))</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/diff-network-1.png" alt="Exploratory network with seven large differences. Orange marks increases and blue marks decreases from WT to KO." width="96%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="differential-topology" class="section level2 hasAnchor" number="13.4">
+<h2><span class="header-section-number">13.4</span> Refit networks to compare topology<a href="differential-analysis.html#differential-topology" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>For a metric <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> on fitted networks <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>1</mn></msub><mo>,</mo><msub><mi>G</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">G_1,G_2</annotation></semantics></math>, <code>difference</code> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h(G_2)-h(G_1)</annotation></semantics></math>. The permutation test uses its absolute value. The computation repeats these steps <strong>within each group for every assignment</strong>.</p>
+<ol style="list-style-type: decimal">
+<li>Remove all-zero rows, apply the transformation within that group and exclude rows without finite variation. Estimate associations with <code>method = "WGCNA"</code>, <code>"cor"</code> or <code>"Hmisc"</code>. Both differential functions need at least three samples per group. Hmisc requires five and supports Pearson and Spearman.</li>
+<li>Apply <code>proc</code> to association P values within the fit. For cutoff <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> (<code>r.threshold</code>), keep finite, nonzero correlations with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>r</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">|r| \ge t</annotation></semantics></math> and adjusted P below <code>p.threshold</code>. Use the same cutoffs throughout. Drop isolated vertices.</li>
+<li>Compute <a href="network-topology-information.html#topology-formulas">the 24 target metrics</a> using the fitted edges and transformed data. Empty networks have zero nodes and edges. Metrics such as mean degree can be undefined. The refits omit random reference graphs.</li>
+<li>Compare each absolute difference with its permutation distribution. Apply <code>topology.proc</code> across the 24 permutation tests. A metric passes when <code>p_adjusted &lt; topology.p.threshold</code>.</li>
+</ol>
+<p>The following example uses unadjusted association P values to build small networks and BH adjustment for the topology tests. The low simulation budgets keep the example quick.</p>
+<div class="sourceCode" id="cb442"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb442-1"><a href="differential-analysis.html#cb442-1" tabindex="-1"></a>dt <span class="ot">&lt;-</span> <span class="fu">get_differential_topology</span>(</span>
+<span id="cb442-2"><a href="differential-analysis.html#cb442-2" tabindex="-1"></a>  dx, otu_sample, <span class="at">groups =</span> <span class="fu">c</span>(<span class="st">&quot;WT&quot;</span>, <span class="st">&quot;KO&quot;</span>),</span>
+<span id="cb442-3"><a href="differential-analysis.html#cb442-3" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;WGCNA&quot;</span>, <span class="at">cor.method =</span> <span class="st">&quot;spearman&quot;</span>,</span>
+<span id="cb442-4"><a href="differential-analysis.html#cb442-4" tabindex="-1"></a>  <span class="at">r.threshold =</span> <span class="fl">0.7</span>, <span class="at">p.threshold =</span> <span class="fl">0.05</span>, <span class="at">proc =</span> <span class="st">&quot;none&quot;</span>,</span>
+<span id="cb442-5"><a href="differential-analysis.html#cb442-5" tabindex="-1"></a>  <span class="at">topology.proc =</span> <span class="st">&quot;BH&quot;</span>, <span class="at">topology.p.threshold =</span> <span class="fl">0.05</span>,</span>
+<span id="cb442-6"><a href="differential-analysis.html#cb442-6" tabindex="-1"></a>  <span class="at">permutations =</span> <span class="dv">99</span>, <span class="at">topology.bootstrap =</span> <span class="dv">2</span>, <span class="at">seed =</span> <span class="dv">1115</span></span>
+<span id="cb442-7"><a href="differential-analysis.html#cb442-7" tabindex="-1"></a>)</span>
+<span id="cb442-8"><a href="differential-analysis.html#cb442-8" tabindex="-1"></a>tt <span class="ot">&lt;-</span> dt<span class="sc">$</span>topology</span>
+<span id="cb442-9"><a href="differential-analysis.html#cb442-9" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(tt) <span class="sc">==</span> <span class="dv">24</span>,</span>
+<span id="cb442-10"><a href="differential-analysis.html#cb442-10" tabindex="-1"></a>          <span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(tt<span class="sc">$</span>p_adjusted,</span>
+<span id="cb442-11"><a href="differential-analysis.html#cb442-11" tabindex="-1"></a>                           stats<span class="sc">::</span><span class="fu">p.adjust</span>(tt<span class="sc">$</span>p_value, <span class="st">&quot;BH&quot;</span>, <span class="at">n =</span> <span class="dv">24</span>))))</span>
+<span id="cb442-12"><a href="differential-analysis.html#cb442-12" tabindex="-1"></a>show <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Node&quot;</span>, <span class="st">&quot;Edge&quot;</span>, <span class="st">&quot;Degree&quot;</span>, <span class="st">&quot;Density&quot;</span>)</span>
+<span id="cb442-13"><a href="differential-analysis.html#cb442-13" tabindex="-1"></a><span class="fu">print</span>(tt[tt<span class="sc">$</span>Topology <span class="sc">%in%</span> show,</span>
+<span id="cb442-14"><a href="differential-analysis.html#cb442-14" tabindex="-1"></a>         <span class="fu">c</span>(<span class="st">&quot;Topology&quot;</span>, <span class="st">&quot;difference&quot;</span>, <span class="st">&quot;valid_permutations&quot;</span>,</span>
+<span id="cb442-15"><a href="differential-analysis.html#cb442-15" tabindex="-1"></a>           <span class="st">&quot;p_value&quot;</span>, <span class="st">&quot;p_adjusted&quot;</span>)], <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<pre><code>##  Topology difference valid_permutations p_value p_adjusted
+##      Node        0.0                 99  1.0000      1.000
+##      Edge        3.0                 99  0.4200      1.000
+##    Degree        1.5                 87  0.0455      0.682
+##   Density        0.5                 87  0.5455      1.000</code></pre>
+<div class="sourceCode" id="cb444"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb444-1"><a href="differential-analysis.html#cb444-1" tabindex="-1"></a><span class="fu">ggnetview_differential</span>(dt, <span class="at">topology =</span> show)</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/diff-topology-plot-1.png" alt="WT and KO each retain four nodes. The edge count increases from two to five, with fewer usable assignments for degree and density." width="96%" style="display: block; margin: auto;" /></p>
+<p>Both graphs retain four nodes. KO has five edges versus two in WT, so mean degree increases by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>4</mn><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">2(5-2)/4 = 1.5</annotation></semantics></math>. The panels have separate scales. The header’s <code>n</code> counts valid assignments for that metric. Displaying four panels leaves all 24 tests in the adjustment.</p>
+<div id="differential-valid" class="section level3 hasAnchor" number="13.4.1">
+<h3><span class="header-section-number">13.4.1</span> Why are there fewer valid assignments for degree?<a href="differential-analysis.html#differential-valid" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Reproduce the 99 draws in the sample order returned by the function. Here every feature varies in each group, the transformation is <code>"none"</code> and the edge P values are unadjusted. We can therefore reconstruct mean degree from a logical adjacency matrix. Summing its entries counts each edge twice. The denominator counts only vertices incident to an edge. An empty graph gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mi>/</mi><mn>0</mn></mrow><annotation encoding="application/x-tex">0/0</annotation></semantics></math>.</p>
+<div class="sourceCode" id="cb445"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb445-1"><a href="differential-analysis.html#cb445-1" tabindex="-1"></a>mx <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(dx[, dt<span class="sc">$</span>group_info<span class="sc">$</span>Sample])</span>
+<span id="cb445-2"><a href="differential-analysis.html#cb445-2" tabindex="-1"></a>avg_degree <span class="ot">&lt;-</span> <span class="cf">function</span>(j) {</span>
+<span id="cb445-3"><a href="differential-analysis.html#cb445-3" tabindex="-1"></a>  r <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">cor</span>(<span class="fu">t</span>(mx[, j]), <span class="at">method =</span> <span class="st">&quot;spearman&quot;</span>)</span>
+<span id="cb445-4"><a href="differential-analysis.html#cb445-4" tabindex="-1"></a>  p <span class="ot">&lt;-</span> WGCNA<span class="sc">::</span><span class="fu">corPvalueStudent</span>(r, <span class="dv">6</span>)</span>
+<span id="cb445-5"><a href="differential-analysis.html#cb445-5" tabindex="-1"></a>  adj <span class="ot">&lt;-</span> <span class="fu">abs</span>(r) <span class="sc">&gt;=</span> <span class="fl">0.7</span> <span class="sc">&amp;</span> p <span class="sc">&lt;</span> <span class="fl">0.05</span></span>
+<span id="cb445-6"><a href="differential-analysis.html#cb445-6" tabindex="-1"></a>  <span class="fu">diag</span>(adj) <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
+<span id="cb445-7"><a href="differential-analysis.html#cb445-7" tabindex="-1"></a>  <span class="fu">sum</span>(adj) <span class="sc">/</span> <span class="fu">sum</span>(<span class="fu">rowSums</span>(adj) <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb445-8"><a href="differential-analysis.html#cb445-8" tabindex="-1"></a>}</span>
+<span id="cb445-9"><a href="differential-analysis.html#cb445-9" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1115</span>)</span>
+<span id="cb445-10"><a href="differential-analysis.html#cb445-10" tabindex="-1"></a>degrees <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">99</span>, {</span>
+<span id="cb445-11"><a href="differential-analysis.html#cb445-11" tabindex="-1"></a>  j <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">sample.int</span>(<span class="dv">12</span>, <span class="dv">6</span>))</span>
+<span id="cb445-12"><a href="differential-analysis.html#cb445-12" tabindex="-1"></a>  <span class="fu">abs</span>(<span class="fu">avg_degree</span>(j) <span class="sc">-</span> <span class="fu">avg_degree</span>(<span class="sc">-</span>j))</span>
+<span id="cb445-13"><a href="differential-analysis.html#cb445-13" tabindex="-1"></a>})</span>
+<span id="cb445-14"><a href="differential-analysis.html#cb445-14" tabindex="-1"></a>target <span class="ot">&lt;-</span> <span class="fu">subset</span>(tt, Topology <span class="sc">==</span> <span class="st">&quot;Degree&quot;</span>)</span>
+<span id="cb445-15"><a href="differential-analysis.html#cb445-15" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">is.finite</span>(degrees))</span>
+<span id="cb445-16"><a href="differential-analysis.html#cb445-16" tabindex="-1"></a>cutoff <span class="ot">&lt;-</span> <span class="fu">abs</span>(target<span class="sc">$</span>difference) <span class="sc">-</span> <span class="fl">1.5e-12</span></span>
+<span id="cb445-17"><a href="differential-analysis.html#cb445-17" tabindex="-1"></a>e <span class="ot">&lt;-</span> <span class="fu">sum</span>(degrees <span class="sc">&gt;=</span> cutoff, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb445-18"><a href="differential-analysis.html#cb445-18" tabindex="-1"></a><span class="fu">stopifnot</span>(v <span class="sc">==</span> target<span class="sc">$</span>valid_permutations,</span>
+<span id="cb445-19"><a href="differential-analysis.html#cb445-19" tabindex="-1"></a>          <span class="fu">abs</span>((e <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> (v <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">-</span> target<span class="sc">$</span>p_value) <span class="sc">&lt;</span> <span class="fl">1e-12</span>)</span>
+<span id="cb445-20"><a href="differential-analysis.html#cb445-20" tabindex="-1"></a><span class="fu">c</span>(<span class="at">extreme =</span> e, <span class="at">valid =</span> v, <span class="at">raw =</span> (e <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> (v <span class="sc">+</span> <span class="dv">1</span>))</span></code></pre></div>
+<pre><code>##     extreme       valid         raw
+##  3.00000000 87.00000000  0.04545455</code></pre>
+<p>In this run 12 assignments yield an empty graph in at least one group. Three of the 87 usable assignments reach the observed difference, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>87</mn><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.0455</mn></mrow><annotation encoding="application/x-tex">(3+1)/(87+1) \approx 0.0455</annotation></semantics></math>. The BH-adjusted value is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.682</mn><annotation encoding="application/x-tex">0.682</annotation></semantics></math>. For degree the tie tolerance is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">10^{-12}\max(1,T_{\mathrm{obs}})</annotation></semantics></math>, hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.5 \times 10^{-12}</annotation></semantics></math> here.</p>
+<p>For a general topology statistic <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>, the tolerance is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">10^{-12}\max(1,T_{\mathrm{obs}})</annotation></semantics></math>. For the two cohesion rows, unless the transformation is <code>"center"</code> or <code>"scale"</code>, it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>,</mo><msub><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mi>g</mi></msub><mo stretchy="false" form="prefix">|</mo><msub><mi>θ</mi><mi>g</mi></msub><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">10^{-12}\max(T_{\mathrm{obs}},\max_g |\theta_g|)</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>g</mi></msub><annotation encoding="application/x-tex">\theta_g</annotation></semantics></math> is the observed value in group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>. This keeps tiny abundance units from turning all differences into ties.</p>
+<p>The outer <code>permutations</code> control label assignments. The inner <code>topology.bootstrap</code> controls <a href="network-topology-information.html#topology-stability">node removals</a> per fraction and weighting scheme in each fit. Set it to zero to omit the simulations. Then <code>Robustness_weight</code>, <code>Robustness_unweight</code> and their mean <code>Stability</code> are missing. Each fit resets the local seed so the inner simulations do not advance the label draws. Increase both budgets when these measures matter.</p>
+</div>
+</div>
+<div id="differential-multigroup" class="section level2 hasAnchor" number="13.5">
+<h2><span class="header-section-number">13.5</span> Three groups, blocks and paired samples<a href="differential-analysis.html#differential-multigroup" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>With more than two groups, supply <code>groups</code> or <code>comparisons</code> explicitly. For either a correlation or a topology estimate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>g</mi></msub><annotation encoding="application/x-tex">\theta_g</annotation></semantics></math>, the overall statistic is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><munder><mi mathvariant="normal">max</mi><mi>g</mi></munder><msub><mi>θ</mi><mi>g</mi></msub><mo>−</mo><munder><mi mathvariant="normal">min</mi><mi>g</mi></munder><msub><mi>θ</mi><mi>g</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+  T_{\mathrm{overall}} = \max_g \theta_g - \min_g \theta_g .
+</annotation></semantics></math></p>
+<p>Every selected group must have a finite estimate. The range identifies heterogeneity without specifying which contrast drives it. Use <code>comparisons = "overall"</code> for the range alone, <code>"all"</code> for every pair, or a list for planned contrasts. Each pair permutes its two groups only. The second member minus the first gives the signed effect. Correlation contrasts share the original pooled transformation.</p>
+<p>For a blocked experiment, supply the name of a metadata column to <code>block</code>. Each block <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> keeps its number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mi>b</mi><mi>g</mi></mrow></msub><annotation encoding="application/x-tex">n_{bg}</annotation></semantics></math> of samples in each group. The number of possible assignments is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><munder><mo>∏</mo><mi>b</mi></munder><mfrac><mrow><msub><mi>n</mi><mi>b</mi></msub><mi>!</mi></mrow><mrow><munder><mo>∏</mo><mi>g</mi></munder><msub><mi>n</mi><mrow><mi>b</mi><mi>g</mi></mrow></msub><mi>!</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>n</mi><mi>b</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>g</mi></munder><msub><mi>n</mi><mrow><mi>b</mi><mi>g</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+  M = \prod_b \frac{n_b!}{\prod_g n_{bg}!}, \qquad
+  n_b = \sum_g n_{bg}.
+</annotation></semantics></math></p>
+<p>The groups must be connected through shared blocks, and each requested pair must share at least one block. A time trend or dependence among technical replicates can invalidate within-block shuffling. Specify <code>paired = TRUE</code> only with exactly one observation per subject per selected group. Bootstrap intervals then resample whole subjects. Other blocked designs require <code>bootstrap = 0</code> for correlations.</p>
+<p>Here four simulated subjects each receive three conditions. Only B versus A and C versus A were planned.</p>
+<div class="sourceCode" id="cb447"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb447-1"><a href="differential-analysis.html#cb447-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb447-2"><a href="differential-analysis.html#cb447-2" tabindex="-1"></a>xm <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rexp</span>(<span class="dv">36</span>), <span class="at">nrow =</span> <span class="dv">3</span>,</span>
+<span id="cb447-3"><a href="differential-analysis.html#cb447-3" tabindex="-1"></a>             <span class="at">dimnames =</span> <span class="fu">list</span>(letters[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>], <span class="fu">paste0</span>(<span class="st">&quot;s&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>)))</span>
+<span id="cb447-4"><a href="differential-analysis.html#cb447-4" tabindex="-1"></a>subjects <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb447-5"><a href="differential-analysis.html#cb447-5" tabindex="-1"></a>  <span class="at">Sample =</span> <span class="fu">colnames</span>(xm), <span class="at">Group =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>, <span class="st">&quot;C&quot;</span>), <span class="dv">4</span>),</span>
+<span id="cb447-6"><a href="differential-analysis.html#cb447-6" tabindex="-1"></a>  <span class="at">Subject =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">each =</span> <span class="dv">3</span>)</span>
+<span id="cb447-7"><a href="differential-analysis.html#cb447-7" tabindex="-1"></a>)</span>
+<span id="cb447-8"><a href="differential-analysis.html#cb447-8" tabindex="-1"></a>contrasts_ab_ac <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>), <span class="fu">c</span>(<span class="st">&quot;A&quot;</span>, <span class="st">&quot;C&quot;</span>))</span>
+<span id="cb447-9"><a href="differential-analysis.html#cb447-9" tabindex="-1"></a>dm <span class="ot">&lt;-</span> <span class="fu">get_differential_network</span>(</span>
+<span id="cb447-10"><a href="differential-analysis.html#cb447-10" tabindex="-1"></a>  xm, subjects, <span class="at">groups =</span> <span class="fu">c</span>(<span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>, <span class="st">&quot;C&quot;</span>),</span>
+<span id="cb447-11"><a href="differential-analysis.html#cb447-11" tabindex="-1"></a>  <span class="at">comparisons =</span> contrasts_ab_ac, <span class="at">block =</span> <span class="st">&quot;Subject&quot;</span>, <span class="at">paired =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb447-12"><a href="differential-analysis.html#cb447-12" tabindex="-1"></a>  <span class="at">permutations =</span> <span class="dv">199</span>, <span class="at">bootstrap =</span> <span class="dv">199</span>, <span class="at">seed =</span> <span class="dv">1115</span></span>
+<span id="cb447-13"><a href="differential-analysis.html#cb447-13" tabindex="-1"></a>)</span>
+<span id="cb447-14"><a href="differential-analysis.html#cb447-14" tabindex="-1"></a><span class="fu">print</span>(dm<span class="sc">$</span>overall, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<pre><code>##  from to statistic p_value p_adjusted significant valid_permutations
+##     a  b     1.046   0.465      0.465       FALSE                199
+##     a  c     1.982   0.035      0.105       FALSE                199
+##     b  c     0.881   0.350      0.465       FALSE                199</code></pre>
+<div class="sourceCode" id="cb449"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb449-1"><a href="differential-analysis.html#cb449-1" tabindex="-1"></a>dm<span class="sc">$</span>comparisons</span></code></pre></div>
+<pre><code>##   group1 group2
+## 1      A      B
+## 2      A      C</code></pre>
+<div class="sourceCode" id="cb451"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb451-1"><a href="differential-analysis.html#cb451-1" tabindex="-1"></a>dm<span class="sc">$</span>settings[<span class="fu">c</span>(<span class="st">&quot;permutation_type&quot;</span>, <span class="st">&quot;permutations&quot;</span>)]</span></code></pre></div>
+<pre><code>## $permutation_type
+## [1] &quot;monte_carlo&quot;
+##
+## $permutations
+## [1] 199</code></pre>
+<div class="sourceCode" id="cb453"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb453-1"><a href="differential-analysis.html#cb453-1" tabindex="-1"></a>dm<span class="sc">$</span>pairwise[[<span class="dv">1</span>]]<span class="sc">$</span>settings[<span class="fu">c</span>(<span class="st">&quot;permutation_type&quot;</span>, <span class="st">&quot;permutations&quot;</span>)]</span></code></pre></div>
+<pre><code>## $permutation_type
+## [1] &quot;exact&quot;
+##
+## $permutations
+## [1] 16</code></pre>
+<p>The overall test has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>!</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo>=</mo><mn>1296</mn></mrow><annotation encoding="application/x-tex">(3!)^4=1296</annotation></semantics></math> assignments, so 199 gives a Monte Carlo test. Each pair has just <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>4</mn></msup><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">2^4=16</annotation></semantics></math> assignments, so both contrasts are exact. Inspect <code>dm$estimates</code> for each group and use <code>ggnetview_differential(dm$pairwise[[1]])</code> for the first contrast. With <code>comparisons = "overall"</code>, omit the bootstrap and expect an empty <code>pairwise</code> list.</p>
+<p>The three overall tests form one adjustment family. The two requested contrasts form another family of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">2 \times 3 = 6</annotation></semantics></math> tests. Check this directly by stacking the pairwise results.</p>
+<div class="sourceCode" id="cb455"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb455-1"><a href="differential-analysis.html#cb455-1" tabindex="-1"></a>all_pairs <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(dm<span class="sc">$</span>pairwise, <span class="cf">function</span>(z) z<span class="sc">$</span>edge_info))</span>
+<span id="cb455-2"><a href="differential-analysis.html#cb455-2" tabindex="-1"></a>bh <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">p.adjust</span>(all_pairs<span class="sc">$</span>p_value, <span class="st">&quot;BH&quot;</span>, <span class="at">n =</span> <span class="dv">6</span>)</span>
+<span id="cb455-3"><a href="differential-analysis.html#cb455-3" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(bh, all_pairs<span class="sc">$</span>p_adjusted)))</span>
+<span id="cb455-4"><a href="differential-analysis.html#cb455-4" tabindex="-1"></a><span class="fu">print</span>(all_pairs[, <span class="fu">c</span>(<span class="st">&quot;from&quot;</span>, <span class="st">&quot;to&quot;</span>, <span class="st">&quot;delta&quot;</span>, <span class="st">&quot;p_value&quot;</span>, <span class="st">&quot;p_adjusted&quot;</span>)],</span>
+<span id="cb455-5"><a href="differential-analysis.html#cb455-5" tabindex="-1"></a>      <span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div>
+<pre><code>##         from to  delta p_value p_adjusted
+## B - A.1    a  b  0.922   0.375      0.750
+## B - A.2    a  c -1.982   0.125      0.375
+## B - A.3    b  c -0.881   0.125      0.375
+## C - A.1    a  b -0.125   0.875      0.875
+## C - A.2    a  c -0.314   0.875      0.875
+## C - A.3    b  c -0.271   0.750      0.875</code></pre>
+<p>The same design works for topology. The two families contain 24 overall tests and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>24</mn><mo>=</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">2 \times 24 = 48</annotation></semantics></math> pairwise tests. We allow all association P values below 1 to illustrate the effect of the correlation cutoff alone. The small permutation budget is for demonstration.</p>
+<div class="sourceCode" id="cb457"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb457-1"><a href="differential-analysis.html#cb457-1" tabindex="-1"></a>tm <span class="ot">&lt;-</span> <span class="fu">get_differential_topology</span>(</span>
+<span id="cb457-2"><a href="differential-analysis.html#cb457-2" tabindex="-1"></a>  xm, subjects, <span class="at">groups =</span> <span class="fu">c</span>(<span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>, <span class="st">&quot;C&quot;</span>),</span>
+<span id="cb457-3"><a href="differential-analysis.html#cb457-3" tabindex="-1"></a>  <span class="at">comparisons =</span> contrasts_ab_ac, <span class="at">block =</span> <span class="st">&quot;Subject&quot;</span>, <span class="at">paired =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb457-4"><a href="differential-analysis.html#cb457-4" tabindex="-1"></a>  <span class="at">r.threshold =</span> <span class="fl">0.7</span>, <span class="at">p.threshold =</span> <span class="dv">1</span>, <span class="at">proc =</span> <span class="st">&quot;none&quot;</span>,</span>
+<span id="cb457-5"><a href="differential-analysis.html#cb457-5" tabindex="-1"></a>  <span class="at">permutations =</span> <span class="dv">16</span>, <span class="at">topology.bootstrap =</span> <span class="dv">0</span>, <span class="at">seed =</span> <span class="dv">1115</span></span>
+<span id="cb457-6"><a href="differential-analysis.html#cb457-6" tabindex="-1"></a>)</span>
+<span id="cb457-7"><a href="differential-analysis.html#cb457-7" tabindex="-1"></a><span class="fu">subset</span>(tm<span class="sc">$</span>estimates, Topology <span class="sc">==</span> <span class="st">&quot;Edge&quot;</span>)</span></code></pre></div>
+<pre><code>##    Group Topology value
+## 2      A     Edge     1
+## 26     B     Edge     3
+## 50     C     Edge     0</code></pre>
+<div class="sourceCode" id="cb459"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb459-1"><a href="differential-analysis.html#cb459-1" tabindex="-1"></a><span class="fu">subset</span>(tm<span class="sc">$</span>overall, Topology <span class="sc">==</span> <span class="st">&quot;Edge&quot;</span>)</span></code></pre></div>
+<pre><code>##   Topology statistic   p_value p_adjusted significant valid_permutations
+## 2     Edge         3 0.3529412          1       FALSE                 16</code></pre>
+<p>When reporting a comparison, give the sample counts and pairing or blocking structure, feature selection, transformation, contrast order, estimator and any graph cutoffs. Report the effect, valid assignment count, exact or Monte Carlo method, adjustment family and adjusted P value. For a bootstrap interval include the resampling unit and finite replicate count. Save <code>settings</code> for the overall test and for each reported pair.</p>
+<p><strong>Implementation guide.</strong> In ggNetView 0.5.0, <code>R/differential_internals.R</code> and <code>R/differential_multigroup.R</code> define permutation counts and adjustment families. See <code>R/get_differential_network.R</code> for bootstrap intervals and <code>R/get_differential_topology.R</code> for refits and numerical tolerances.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="network-turnover.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="network-environment.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/Jiawang1209/ggNetView-manual/edit/main/08c-differential.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["ggNetView-manual.pdf", "ggNetView-manual.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "none"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>

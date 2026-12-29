@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 12 Network overlap and rewiring | ggNetView user manual</title>
+  <meta name="description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts." />
+  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 12 Network overlap and rewiring | ggNetView user manual" />
+  <meta property="og:type" content="book" />
+
+  <meta property="og:description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts." />
+  <meta name="github-repo" content="Jiawang1209/ggNetView-manual" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 12 Network overlap and rewiring | ggNetView user manual" />
+
+  <meta name="twitter:description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts." />
+
+
+<meta name="author" content="Yue Liu" />
+
+
+<meta name="date" content="2026-12-29" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+<link rel="prev" href="multi-network-and-comparison.html"/>
+<link rel="next" href="differential-analysis.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">ggNetView user manual</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Getting started with ggNetView</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#analysis-guide"><i class="fa fa-check"></i><b>1.1</b> Choose an analysis</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#layout-preview"><i class="fa fa-check"></i><b>1.2</b> One network, two layouts</a></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#installation"><i class="fa fa-check"></i><b>1.3</b> Installation</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#first-network"><i class="fa fa-check"></i><b>1.4</b> Your first network</a></li>
+<li class="chapter" data-level="1.5" data-path="index.html"><a href="index.html#citation"><i class="fa fa-check"></i><b>1.5</b> Citation</a></li>
+<li class="chapter" data-level="1.6" data-path="index.html"><a href="index.html#source-code"><i class="fa fa-check"></i><b>1.6</b> Source code and contact</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="build-graph-object.html"><a href="build-graph-object.html"><i class="fa fa-check"></i><b>2</b> Build graph object</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="build-graph-object.html"><a href="build-graph-object.html#builder-guide"><i class="fa fa-check"></i><b>2.1</b> Choose a graph builder</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="build-graph-object.html"><a href="build-graph-object.html#load-the-packages"><i class="fa fa-check"></i><b>2.1.1</b> Load the packages</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-matrix"><i class="fa fa-check"></i><b>2.2</b> Build graph from matrix</a></li>
+<li class="chapter" data-level="2.3" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame"><i class="fa fa-check"></i><b>2.3</b> Build graph from data frame</a></li>
+<li class="chapter" data-level="2.4" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame-with-module"><i class="fa fa-check"></i><b>2.4</b> Build graph from data frame with module</a></li>
+<li class="chapter" data-level="2.5" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix"><i class="fa fa-check"></i><b>2.5</b> Build graph from adjacency matrix</a></li>
+<li class="chapter" data-level="2.6" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix-with-module-information"><i class="fa fa-check"></i><b>2.6</b> Build graph from adjacency matrix with module information</a></li>
+<li class="chapter" data-level="2.7" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-double-matrix"><i class="fa fa-check"></i><b>2.7</b> Build graph from double matrix</a></li>
+<li class="chapter" data-level="2.8" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-igraph-object"><i class="fa fa-check"></i><b>2.8</b> Build graph from igraph object</a></li>
+<li class="chapter" data-level="2.9" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-wgcna"><i class="fa fa-check"></i><b>2.9</b> Build graph from WGCNA</a></li>
+<li class="chapter" data-level="2.10" data-path="build-graph-object.html"><a href="build-graph-object.html#build-a-consensus-graph"><i class="fa fa-check"></i><b>2.10</b> Build a consensus graph</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html"><i class="fa fa-check"></i><b>3</b> Random Matrix Theory (RMT)–based random network</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#load-the-packages-1"><i class="fa fa-check"></i><b>3.1</b> Load the packages</a></li>
+<li class="chapter" data-level="3.2" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#example-data"><i class="fa fa-check"></i><b>3.2</b> Example data</a></li>
+<li class="chapter" data-level="3.3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#compute-the-rmt-threshold"><i class="fa fa-check"></i><b>3.3</b> Compute the RMT threshold</a></li>
+<li class="chapter" data-level="3.4" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#rmt-score"><i class="fa fa-check"></i><b>3.4</b> How the scan selects a cutoff</a></li>
+<li class="chapter" data-level="3.5" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#build-graph-from-matrix-based-on-rmt-threshold"><i class="fa fa-check"></i><b>3.5</b> Build graph from matrix based on RMT-threshold</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="get-network-information.html"><a href="get-network-information.html"><i class="fa fa-check"></i><b>4</b> Get network information</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="get-network-information.html"><a href="get-network-information.html#full-network-information"><i class="fa fa-check"></i><b>4.1</b> Full-network information</a></li>
+<li class="chapter" data-level="4.2" data-path="get-network-information.html"><a href="get-network-information.html#edge-statistics"><i class="fa fa-check"></i><b>4.2</b> Retain the evidence for an edge</a></li>
+<li class="chapter" data-level="4.3" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-modularity-information"><i class="fa fa-check"></i><b>4.3</b> Sub-network (modularity) information</a></li>
+<li class="chapter" data-level="4.4" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-sample-information"><i class="fa fa-check"></i><b>4.4</b> Sub-network (sample) information</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="extract-subgraph.html"><a href="extract-subgraph.html"><i class="fa fa-check"></i><b>5</b> Extract subgraph</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-module"><i class="fa fa-check"></i><b>5.1</b> Extract subgraph by module</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#select-subgraph-by-modularity"><i class="fa fa-check"></i><b>5.1.1</b> select subgraph by modularity</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="extract-subgraph.html"><a href="extract-subgraph.html#zoom-module"><i class="fa fa-check"></i><b>5.2</b> Magnify a module with ForceAtlas2</a></li>
+<li class="chapter" data-level="5.3" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-sample"><i class="fa fa-check"></i><b>5.3</b> Extract subgraph by sample</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#select-subgraph-by-sample-name"><i class="fa fa-check"></i><b>5.3.1</b> select subgraph by sample name</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="network-layout.html"><a href="network-layout.html"><i class="fa fa-check"></i><b>6</b> Network layout</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="network-layout.html"><a href="network-layout.html#layout-data"><i class="fa fa-check"></i><b>6.1</b> Build the comparison graph</a>
+<ul>
+<li class="chapter" data-level="6.1.1" data-path="network-layout.html"><a href="network-layout.html#layout-palette"><i class="fa fa-check"></i><b>6.1.1</b> Keep colors comparable</a></li>
+</ul></li>
+<li class="chapter" data-level="6.2" data-path="network-layout.html"><a href="network-layout.html#forceatlas2"><i class="fa fa-check"></i><b>6.2</b> ForceAtlas2 and ordered WGCNA</a>
+<ul>
+<li class="chapter" data-level="6.2.1" data-path="network-layout.html"><a href="network-layout.html#forceatlas2-network"><i class="fa fa-check"></i><b>6.2.1</b> Follow edges with ForceAtlas2</a></li>
+<li class="chapter" data-level="6.2.2" data-path="network-layout.html"><a href="network-layout.html#ordered-wgcna"><i class="fa fa-check"></i><b>6.2.2</b> Compare module sizes with WGCNA</a></li>
+</ul></li>
+<li class="chapter" data-level="6.3" data-path="network-layout.html"><a href="network-layout.html#layout-controls"><i class="fa fa-check"></i><b>6.3</b> Shared layout controls</a>
+<ul>
+<li class="chapter" data-level="6.3.1" data-path="network-layout.html"><a href="network-layout.html#grouping-and-spacing-across-layouts"><i class="fa fa-check"></i><b>6.3.1</b> Grouping and spacing across layouts</a></li>
+<li class="chapter" data-level="6.3.2" data-path="network-layout.html"><a href="network-layout.html#iterations-and-forceatlas2-settings"><i class="fa fa-check"></i><b>6.3.2</b> Iterations and ForceAtlas2 settings</a></li>
+<li class="chapter" data-level="6.3.3" data-path="network-layout.html"><a href="network-layout.html#how-the-controls-interact"><i class="fa fa-check"></i><b>6.3.3</b> How the controls interact</a></li>
+<li class="chapter" data-level="6.3.4" data-path="network-layout.html"><a href="network-layout.html#module-attraction"><i class="fa fa-check"></i><b>6.3.4</b> Compare module attraction and LinLog</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="network-layout.html"><a href="network-layout.html#node-spacing"><i class="fa fa-check"></i><b>6.4</b> Separate crowded nodes</a>
+<ul>
+<li class="chapter" data-level="6.4.1" data-path="network-layout.html"><a href="network-layout.html#export-sizes"><i class="fa fa-check"></i><b>6.4.1</b> Export the same plot at two sizes</a></li>
+<li class="chapter" data-level="6.4.2" data-path="network-layout.html"><a href="network-layout.html#fixed-coordinates"><i class="fa fa-check"></i><b>6.4.2</b> Retrieve fixed coordinates</a></li>
+</ul></li>
+<li class="chapter" data-level="6.5" data-path="network-layout.html"><a href="network-layout.html#grouped-layouts"><i class="fa fa-check"></i><b>6.5</b> Three ways to position the same groups</a>
+<ul>
+<li class="chapter" data-level="6.5.1" data-path="network-layout.html"><a href="network-layout.html#linear-columns"><i class="fa fa-check"></i><b>6.5.1</b> Compare groups in columns</a></li>
+<li class="chapter" data-level="6.5.2" data-path="network-layout.html"><a href="network-layout.html#centered-modules"><i class="fa fa-check"></i><b>6.5.2</b> Focus on one module</a></li>
+<li class="chapter" data-level="6.5.3" data-path="network-layout.html"><a href="network-layout.html#core-periphery"><i class="fa fa-check"></i><b>6.5.3</b> Rank nodes by distance from the center</a></li>
+</ul></li>
+<li class="chapter" data-level="6.6" data-path="network-layout.html"><a href="network-layout.html#network-density"><i class="fa fa-check"></i><b>6.6</b> Map node density at saved positions</a>
+<ul>
+<li class="chapter" data-level="6.6.1" data-path="network-layout.html"><a href="network-layout.html#what-the-color-scale-measures"><i class="fa fa-check"></i><b>6.6.1</b> What the color scale measures</a></li>
+</ul></li>
+<li class="chapter" data-level="6.7" data-path="network-layout.html"><a href="network-layout.html#layout-reference"><i class="fa fa-check"></i><b>6.7</b> Compare networks at fixed coordinates</a></li>
+<li class="chapter" data-level="6.8" data-path="network-layout.html"><a href="network-layout.html#full-graph-layout"><i class="fa fa-check"></i><b>6.8</b> Choose how to place modules</a>
+<ul>
+<li class="chapter" data-level="6.8.1" data-path="network-layout.html"><a href="network-layout.html#gephi-layout"><i class="fa fa-check"></i><b>6.8.1</b> Gephi and Pack</a>
+<ul>
+<li class="chapter" data-level="6.8.1.1" data-path="network-layout.html"><a href="network-layout.html#pack-layout"><i class="fa fa-check"></i><b>6.8.1.1</b> Compare rings and a disk</a></li>
+</ul></li>
+<li class="chapter" data-level="6.8.2" data-path="network-layout.html"><a href="network-layout.html#circular-and-consensus-modules"><i class="fa fa-check"></i><b>6.8.2</b> Circular and consensus modules</a></li>
+</ul></li>
+<li class="chapter" data-level="6.9" data-path="network-layout.html"><a href="network-layout.html#sub-graph-layout"><i class="fa fa-check"></i><b>6.9</b> Subgraph layouts</a></li>
+<li class="chapter" data-level="6.10" data-path="network-layout.html"><a href="network-layout.html#dendrogram"><i class="fa fa-check"></i><b>6.10</b> Draw a circular dendrogram</a>
+<ul>
+<li class="chapter" data-level="6.10.1" data-path="network-layout.html"><a href="network-layout.html#tree-input"><i class="fa fa-check"></i><b>6.10.1</b> Start with a parent–child table</a></li>
+<li class="chapter" data-level="6.10.2" data-path="network-layout.html"><a href="network-layout.html#module-tree"><i class="fa fa-check"></i><b>6.10.2</b> Turn network modules into a tree</a></li>
+</ul></li>
+<li class="chapter" data-level="6.11" data-path="network-layout.html"><a href="network-layout.html#layout-index"><i class="fa fa-check"></i><b>6.11</b> Layout index</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="network-topology-information.html"><a href="network-topology-information.html"><i class="fa fa-check"></i><b>7</b> Network topology information</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information"><i class="fa fa-check"></i><b>7.1</b> Get network topology information</a></li>
+<li class="chapter" data-level="7.2" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-formulas"><i class="fa fa-check"></i><b>7.2</b> Formulas for all 24 topology rows</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="network-topology-information.html"><a href="network-topology-information.html#size-distances"><i class="fa fa-check"></i><b>7.2.1</b> Size, distances and density</a></li>
+<li class="chapter" data-level="7.2.2" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-triangles"><i class="fa fa-check"></i><b>7.2.2</b> Global and local transitivity</a></li>
+<li class="chapter" data-level="7.2.3" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-centralities"><i class="fa fa-check"></i><b>7.2.3</b> Mean centralities</a></li>
+<li class="chapter" data-level="7.2.4" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-modules"><i class="fa fa-check"></i><b>7.2.4</b> Modularity and k-cores</a></li>
+<li class="chapter" data-level="7.2.5" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-efficiency"><i class="fa fa-check"></i><b>7.2.5</b> Efficiency, information centrality and vulnerability</a></li>
+<li class="chapter" data-level="7.2.6" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-directed"><i class="fa fa-check"></i><b>7.2.6</b> How directed graphs differ</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-with-matrix"><i class="fa fa-check"></i><b>7.3</b> Get network topology information with matrix</a>
+<ul>
+<li class="chapter" data-level="7.3.1" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-cohesion"><i class="fa fa-check"></i><b>7.3.1</b> Positive and negative cohesion</a></li>
+<li class="chapter" data-level="7.3.2" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-stability"><i class="fa fa-check"></i><b>7.3.2</b> What the Stability row measures</a></li>
+</ul></li>
+<li class="chapter" data-level="7.4" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-check"><i class="fa fa-check"></i><b>7.4</b> Reproduce the 24 rows from the matrix</a></li>
+<li class="chapter" data-level="7.5" data-path="network-topology-information.html"><a href="network-topology-information.html#sample-level-topology"><i class="fa fa-check"></i><b>7.5</b> Sample-level topology</a></li>
+<li class="chapter" data-level="7.6" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-without-an-abundance-matrix"><i class="fa fa-check"></i><b>7.6</b> Parallel analysis without an abundance matrix</a></li>
+<li class="chapter" data-level="7.7" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-with-an-abundance-matrix"><i class="fa fa-check"></i><b>7.7</b> Parallel analysis with an abundance matrix</a></li>
+<li class="chapter" data-level="7.8" data-path="network-topology-information.html"><a href="network-topology-information.html#integrated-value-of-influence-ivi"><i class="fa fa-check"></i><b>7.8</b> Integrated Value of Influence (IVI)</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="network-stability.html"><a href="network-stability.html"><i class="fa fa-check"></i><b>8</b> Network stability</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="network-stability.html"><a href="network-stability.html#threshold-sensitivity"><i class="fa fa-check"></i><b>8.1</b> Hold the data fixed and vary the cutoff</a></li>
+<li class="chapter" data-level="8.2" data-path="network-stability.html"><a href="network-stability.html#sample-stability"><i class="fa fa-check"></i><b>8.2</b> Refit on sampled columns</a></li>
+<li class="chapter" data-level="8.3" data-path="network-stability.html"><a href="network-stability.html#edge-frequencies"><i class="fa fa-check"></i><b>8.3</b> Three frequencies for one edge</a>
+<ul>
+<li class="chapter" data-level="8.3.1" data-path="network-stability.html"><a href="network-stability.html#stability-replay"><i class="fa fa-check"></i><b>8.3.1</b> Check one edge from the original samples</a></li>
+</ul></li>
+<li class="chapter" data-level="8.4" data-path="network-stability.html"><a href="network-stability.html#hub-stability"><i class="fa fa-check"></i><b>8.4</b> How often does a hub return?</a></li>
+<li class="chapter" data-level="8.5" data-path="network-stability.html"><a href="network-stability.html#topology-ranges"><i class="fa fa-check"></i><b>8.5</b> Topology across fits</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="network-perturbation.html"><a href="network-perturbation.html"><i class="fa fa-check"></i><b>9</b> Perturbation and node removal</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="network-perturbation.html"><a href="network-perturbation.html#node-removal"><i class="fa fa-check"></i><b>9.1</b> Which node holds the graph together?</a></li>
+<li class="chapter" data-level="9.2" data-path="network-perturbation.html"><a href="network-perturbation.html#removal-metrics"><i class="fa fa-check"></i><b>9.2</b> What changes after deletion?</a></li>
+<li class="chapter" data-level="9.3" data-path="network-perturbation.html"><a href="network-perturbation.html#attack-curves"><i class="fa fa-check"></i><b>9.3</b> Random and targeted attack curves</a>
+<ul>
+<li class="chapter" data-level="9.3.1" data-path="network-perturbation.html"><a href="network-perturbation.html#attack-area"><i class="fa fa-check"></i><b>9.3.1</b> Area under the curve</a></li>
+<li class="chapter" data-level="9.3.2" data-path="network-perturbation.html"><a href="network-perturbation.html#attack-critical"><i class="fa fa-check"></i><b>9.3.2</b> Locate a change along the curve</a></li>
+</ul></li>
+<li class="chapter" data-level="9.4" data-path="network-perturbation.html"><a href="network-perturbation.html#family-removal"><i class="fa fa-check"></i><b>9.4</b> Remove one family at a time</a>
+<ul>
+<li class="chapter" data-level="9.4.1" data-path="network-perturbation.html"><a href="network-perturbation.html#removal-survivors"><i class="fa fa-check"></i><b>9.4.1</b> Inspect the survivors</a></li>
+</ul></li>
+<li class="chapter" data-level="9.5" data-path="network-perturbation.html"><a href="network-perturbation.html#matched-removal"><i class="fa fa-check"></i><b>9.5</b> Is the observed loss unusual?</a></li>
+<li class="chapter" data-level="9.6" data-path="network-perturbation.html"><a href="network-perturbation.html#press-response"><i class="fa fa-check"></i><b>9.6</b> Influence and sustained pressure</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="zi-pi.html"><a href="zi-pi.html"><i class="fa fa-check"></i><b>10</b> Zi-Pi</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="zi-pi.html"><a href="zi-pi.html#zipi-definition"><i class="fa fa-check"></i><b>10.1</b> How the role scores are calculated</a></li>
+<li class="chapter" data-level="10.2" data-path="zi-pi.html"><a href="zi-pi.html#zi-pi-analysis-and-plot"><i class="fa fa-check"></i><b>10.2</b> Zi-Pi analysis and plot</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html"><i class="fa fa-check"></i><b>11</b> Multi-Network and comparison</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#comparison-of-multi-sample-networks"><i class="fa fa-check"></i><b>11.1</b> Comparison of multi-sample networks</a>
+<ul>
+<li class="chapter" data-level="11.1.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-false"><i class="fa fa-check"></i><b>11.1.1</b> layout = “gephi”, scale_groups = FALSE</a></li>
+<li class="chapter" data-level="11.1.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-true"><i class="fa fa-check"></i><b>11.1.2</b> layout = “gephi”, scale_groups = TRUE</a>
+<ul>
+<li class="chapter" data-level="11.1.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#gephi-with-a-network-outline"><i class="fa fa-check"></i><b>11.1.2.1</b> Gephi with a network outline</a></li>
+</ul></li>
+<li class="chapter" data-level="11.1.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-pack"><i class="fa fa-check"></i><b>11.1.3</b> Pack with adjacent modules</a></li>
+<li class="chapter" data-level="11.1.4" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-forceatlas2"><i class="fa fa-check"></i><b>11.1.4</b> ForceAtlas2 for linked networks</a></li>
+<li class="chapter" data-level="11.1.5" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#circular-modules-with-node-links"><i class="fa fa-check"></i><b>11.1.5</b> Circular modules with node links</a></li>
+<li class="chapter" data-level="11.1.6" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#combine-node-and-module-links"><i class="fa fa-check"></i><b>11.1.6</b> Combine node and module links</a></li>
+<li class="chapter" data-level="11.1.7" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#select-pairs-of-groups-to-compare"><i class="fa fa-check"></i><b>11.1.7</b> Select pairs of groups to compare</a></li>
+</ul></li>
+<li class="chapter" data-level="11.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-4-groups"><i class="fa fa-check"></i><b>11.2</b> multi network (4 groups)</a>
+<ul>
+<li class="chapter" data-level="11.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-row"><i class="fa fa-check"></i><b>11.2.1</b> group_layout = “row”</a></li>
+<li class="chapter" data-level="11.2.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-square"><i class="fa fa-check"></i><b>11.2.2</b> group_layout = “square”</a></li>
+</ul></li>
+<li class="chapter" data-level="11.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-8-groups"><i class="fa fa-check"></i><b>11.3</b> multi network (8 groups)</a>
+<ul>
+<li class="chapter" data-level="11.3.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-triangle_down"><i class="fa fa-check"></i><b>11.3.1</b> group_layout = “triangle_down”</a></li>
+<li class="chapter" data-level="11.3.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-snake_vertical"><i class="fa fa-check"></i><b>11.3.2</b> group_layout = “snake_vertical”</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="network-turnover.html"><a href="network-turnover.html"><i class="fa fa-check"></i><b>12</b> Network overlap and rewiring</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="network-turnover.html"><a href="network-turnover.html#graph-alignment"><i class="fa fa-check"></i><b>12.1</b> Align the graphs by node name</a></li>
+<li class="chapter" data-level="12.2" data-path="network-turnover.html"><a href="network-turnover.html#network-overlap"><i class="fa fa-check"></i><b>12.2</b> Core, exclusive edges and sign reversals</a></li>
+<li class="chapter" data-level="12.3" data-path="network-turnover.html"><a href="network-turnover.html#network-rewiring"><i class="fa fa-check"></i><b>12.3</b> Separate rewiring from node turnover</a></li>
+<li class="chapter" data-level="12.4" data-path="network-turnover.html"><a href="network-turnover.html#module-preservation"><i class="fa fa-check"></i><b>12.4</b> Match modules by membership</a></li>
+<li class="chapter" data-level="12.5" data-path="network-turnover.html"><a href="network-turnover.html#role-transition"><i class="fa fa-check"></i><b>12.5</b> Follow a node’s role</a></li>
+<li class="chapter" data-level="12.6" data-path="network-turnover.html"><a href="network-turnover.html#turnover-asvs"><i class="fa fa-check"></i><b>12.6</b> Compare WT, KO and OE</a></li>
+</ul></li>
+<li class="chapter" data-level="13" data-path="differential-analysis.html"><a href="differential-analysis.html"><i class="fa fa-check"></i><b>13</b> Differential networks and topology</a>
+<ul>
+<li class="chapter" data-level="13.1" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-edges"><i class="fa fa-check"></i><b>13.1</b> Compare individual correlations</a></li>
+<li class="chapter" data-level="13.2" data-path="differential-analysis.html"><a href="differential-analysis.html#permutation-design"><i class="fa fa-check"></i><b>13.2</b> Check the permutation calculation</a></li>
+<li class="chapter" data-level="13.3" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-plots"><i class="fa fa-check"></i><b>13.3</b> Intervals and exploratory networks</a></li>
+<li class="chapter" data-level="13.4" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-topology"><i class="fa fa-check"></i><b>13.4</b> Refit networks to compare topology</a>
+<ul>
+<li class="chapter" data-level="13.4.1" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-valid"><i class="fa fa-check"></i><b>13.4.1</b> Why are there fewer valid assignments for degree?</a></li>
+</ul></li>
+<li class="chapter" data-level="13.5" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-multigroup"><i class="fa fa-check"></i><b>13.5</b> Three groups, blocks and paired samples</a></li>
+</ul></li>
+<li class="chapter" data-level="14" data-path="network-environment.html"><a href="network-environment.html"><i class="fa fa-check"></i><b>14</b> Network &amp; Environment</a>
+<ul>
+<li class="chapter" data-level="14.1" data-path="network-environment.html"><a href="network-environment.html#module-heatmap"><i class="fa fa-check"></i><b>14.1</b> Module associations with the environment</a></li>
+<li class="chapter" data-level="14.2" data-path="network-environment.html"><a href="network-environment.html#one-central-group-and-four-environmental-tables"><i class="fa fa-check"></i><b>14.2</b> One central group and four environmental tables</a></li>
+<li class="chapter" data-level="14.3" data-path="network-environment.html"><a href="network-environment.html#network-environment-one-core-with-3-environment-matrix"><i class="fa fa-check"></i><b>14.3</b> Network Environment (one core with 3 Environment matrix)</a></li>
+<li class="chapter" data-level="14.4" data-path="network-environment.html"><a href="network-environment.html#adjust-the-four-heatmaps"><i class="fa fa-check"></i><b>14.4</b> Adjust the four heatmaps</a></li>
+<li class="chapter" data-level="14.5" data-path="network-environment.html"><a href="network-environment.html#network-environment-two-core"><i class="fa fa-check"></i><b>14.5</b> Network Environment (two core)</a></li>
+<li class="chapter" data-level="14.6" data-path="network-environment.html"><a href="network-environment.html#network-environment-three-core"><i class="fa fa-check"></i><b>14.6</b> Network Environment (three core)</a></li>
+<li class="chapter" data-level="14.7" data-path="network-environment.html"><a href="network-environment.html#column-mantel"><i class="fa fa-check"></i><b>14.7</b> Mantel tests for individual columns</a></li>
+<li class="chapter" data-level="14.8" data-path="network-environment.html"><a href="network-environment.html#ten-networks"><i class="fa fa-check"></i><b>14.8</b> Show the ten networks</a></li>
+<li class="chapter" data-level="14.9" data-path="network-environment.html"><a href="network-environment.html#block-mantel"><i class="fa fa-check"></i><b>14.9</b> Mantel tests for whole blocks</a>
+<ul>
+<li class="chapter" data-level="14.9.1" data-path="network-environment.html"><a href="network-environment.html#change-group-angle"><i class="fa fa-check"></i><b>14.9.1</b> Rotate the groups into an arc</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="15" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html"><i class="fa fa-check"></i><b>15</b> Multi-omics network analysis</a>
+<ul>
+<li class="chapter" data-level="15.1" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#align-the-two-tables"><i class="fa fa-check"></i><b>15.1</b> Align the two tables</a></li>
+<li class="chapter" data-level="15.2" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-cross"><i class="fa fa-check"></i><b>15.2</b> Keep supplied groups</a></li>
+<li class="chapter" data-level="15.3" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-views"><i class="fa fa-check"></i><b>15.3</b> Compare the two views</a></li>
+<li class="chapter" data-level="15.4" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-multi"><i class="fa fa-check"></i><b>15.4</b> Add more matrices</a></li>
+</ul></li>
+<li class="chapter" data-level="16" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html"><i class="fa fa-check"></i><b>16</b> Gallery of Reproducible Examples</a>
+<ul>
+<li class="chapter" data-level="16.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-layouts"><i class="fa fa-check"></i><b>16.1</b> Five steps across 68 layouts</a>
+<ul>
+<li class="chapter" data-level="16.1.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#rebuild-atlas"><i class="fa fa-check"></i><b>16.1.1</b> Rebuild the examples</a></li>
+<li class="chapter" data-level="16.1.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#read-one-row-from-left-to-right"><i class="fa fa-check"></i><b>16.1.2</b> Read one row from left to right</a></li>
+<li class="chapter" data-level="16.1.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-changes-at-each-step"><i class="fa fa-check"></i><b>16.1.3</b> What changes at each step?</a></li>
+</ul></li>
+<li class="chapter" data-level="16.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-full"><i class="fa fa-check"></i><b>16.2</b> Six layouts on the full microbial network</a></li>
+<li class="chapter" data-level="16.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-fa"><i class="fa fa-check"></i><b>16.3</b> Four settings for ForceAtlas2</a></li>
+<li class="chapter" data-level="16.4" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-size"><i class="fa fa-check"></i><b>16.4</b> Point size, panel size and node separation</a>
+<ul>
+<li class="chapter" data-level="16.4.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-if-points-still-overlap"><i class="fa fa-check"></i><b>16.4.1</b> What if points still overlap?</a></li>
+</ul></li>
+<li class="chapter" data-level="16.5" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-two"><i class="fa fa-check"></i><b>16.5</b> Attraction and separation on five other layouts</a></li>
+<li class="chapter" data-level="16.6" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#microbial-community-network"><i class="fa fa-check"></i><b>16.6</b> Microbial Community Network</a></li>
+<li class="chapter" data-level="16.7" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#wgcna-network"><i class="fa fa-check"></i><b>16.7</b> WGCNA network</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/Jiawang1209/ggNetView" target="_blank">ggNetView package</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">ggNetView user manual</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="network-turnover" class="section level1 hasAnchor" number="12">
+<h1><span class="header-section-number">Chapter 12</span> Network overlap and rewiring<a href="network-turnover.html#network-turnover" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>A network can keep the same size while its neighbours, modules and node roles change. We will track those changes in two small graphs, then repeat the analysis for WT, KO and OE. These comparisons describe the supplied graphs. To test whether the underlying correlations differ, return to the <a href="differential-analysis.html#differential-analysis">sample measurements</a>.</p>
+<div id="graph-alignment" class="section level2 hasAnchor" number="12.1">
+<h2><span class="header-section-number">12.1</span> Align the graphs by node name<a href="network-turnover.html#graph-alignment" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Supply a named list of at least two simple <code>igraph</code> or <code>tbl_graph</code> objects. Use unique, nonempty graph names and unique vertex <code>name</code> values within each graph. Check that each name refers to the same entity in all groups. All graphs must have the same directedness, with no loops or parallel edges. Isolates are allowed. Vertex order can differ.</p>
+<p>Here <code>"ab"</code> is shorthand for the undirected edge between <code>a</code> and <code>b</code>. The example helper uses single letters only. For real data keep complete IDs in separate endpoint columns. Each graph has seven nodes and seven edges. The node <code>x</code> disappears, <code>y</code> appears, and <code>ab</code> changes from positive to negative.</p>
+<div class="sourceCode" id="cb398"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb398-1"><a href="network-turnover.html#cb398-1" tabindex="-1"></a><span class="fu">library</span>(ggNetView)</span>
+<span id="cb398-2"><a href="network-turnover.html#cb398-2" tabindex="-1"></a>make_example <span class="ot">&lt;-</span> <span class="cf">function</span>(edges, signs, ids, modules) {</span>
+<span id="cb398-3"><a href="network-turnover.html#cb398-3" tabindex="-1"></a>  vertices <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">name =</span> ids, <span class="at">Modularity =</span> modules)</span>
+<span id="cb398-4"><a href="network-turnover.html#cb398-4" tabindex="-1"></a>  igraph<span class="sc">::</span><span class="fu">graph_from_data_frame</span>(</span>
+<span id="cb398-5"><a href="network-turnover.html#cb398-5" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">from =</span> <span class="fu">substr</span>(edges, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">to =</span> <span class="fu">substr</span>(edges, <span class="dv">2</span>, <span class="dv">2</span>),</span>
+<span id="cb398-6"><a href="network-turnover.html#cb398-6" tabindex="-1"></a>               <span class="at">correlation =</span> <span class="fl">0.8</span> <span class="sc">*</span> signs),</span>
+<span id="cb398-7"><a href="network-turnover.html#cb398-7" tabindex="-1"></a>    <span class="at">directed =</span> <span class="cn">FALSE</span>, <span class="at">vertices =</span> vertices</span>
+<span id="cb398-8"><a href="network-turnover.html#cb398-8" tabindex="-1"></a>  )</span>
+<span id="cb398-9"><a href="network-turnover.html#cb398-9" tabindex="-1"></a>}</span>
+<span id="cb398-10"><a href="network-turnover.html#cb398-10" tabindex="-1"></a>before <span class="ot">&lt;-</span> <span class="fu">make_example</span>(<span class="fu">c</span>(<span class="st">&quot;ab&quot;</span>, <span class="st">&quot;bc&quot;</span>, <span class="st">&quot;cd&quot;</span>, <span class="st">&quot;ad&quot;</span>, <span class="st">&quot;ef&quot;</span>, <span class="st">&quot;ex&quot;</span>, <span class="st">&quot;be&quot;</span>),</span>
+<span id="cb398-11"><a href="network-turnover.html#cb398-11" tabindex="-1"></a>                       <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">7</span>), <span class="fu">c</span>(letters[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>], <span class="st">&quot;x&quot;</span>),</span>
+<span id="cb398-12"><a href="network-turnover.html#cb398-12" tabindex="-1"></a>                       <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;North&quot;</span>, <span class="st">&quot;South&quot;</span>), <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">3</span>)))</span>
+<span id="cb398-13"><a href="network-turnover.html#cb398-13" tabindex="-1"></a>after <span class="ot">&lt;-</span> <span class="fu">make_example</span>(<span class="fu">c</span>(<span class="st">&quot;ab&quot;</span>, <span class="st">&quot;ac&quot;</span>, <span class="st">&quot;cd&quot;</span>, <span class="st">&quot;bd&quot;</span>, <span class="st">&quot;ef&quot;</span>, <span class="st">&quot;ey&quot;</span>, <span class="st">&quot;be&quot;</span>),</span>
+<span id="cb398-14"><a href="network-turnover.html#cb398-14" tabindex="-1"></a>                      <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">6</span>)), <span class="fu">c</span>(letters[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>], <span class="st">&quot;y&quot;</span>),</span>
+<span id="cb398-15"><a href="network-turnover.html#cb398-15" tabindex="-1"></a>                      <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;I&quot;</span>, <span class="st">&quot;II&quot;</span>, <span class="st">&quot;III&quot;</span>), <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">3</span>)))</span>
+<span id="cb398-16"><a href="network-turnover.html#cb398-16" tabindex="-1"></a>pair <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">Before =</span> before, <span class="at">After =</span> after)</span>
+<span id="cb398-17"><a href="network-turnover.html#cb398-17" tabindex="-1"></a>overlap <span class="ot">&lt;-</span> <span class="fu">get_network_overlap</span>(pair)</span>
+<span id="cb398-18"><a href="network-turnover.html#cb398-18" tabindex="-1"></a>rw <span class="ot">&lt;-</span> <span class="fu">get_network_rewiring</span>(pair)</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/turnover-diagram-1.png" alt="Before and after networks with the same positions. Edge ab reverses sign. At node e the edge to x is replaced by one to y." width="100%" /></p>
+</div>
+<div id="network-overlap" class="section level2 hasAnchor" number="12.2">
+<h2><span class="header-section-number">12.2</span> Core, exclusive edges and sign reversals<a href="network-turnover.html#network-overlap" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>For item <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> (a node or edge), <code>frequency</code> is the number of input graphs containing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> divided by the number of graphs. <code>core</code> means present in <strong>every</strong> graph. <code>unique_to</code> identifies an item present in exactly one. For two graphs A and B, the node and edge Jaccard indices are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>V</mi></msub><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>V</mi><mi>A</mi></msub><mo>∩</mo><msub><mi>V</mi><mi>B</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>V</mi><mi>A</mi></msub><mo>∪</mo><msub><mi>V</mi><mi>B</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>J</mi><mi>E</mi></msub><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>E</mi><mi>A</mi></msub><mo>∩</mo><msub><mi>E</mi><mi>B</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>E</mi><mi>A</mi></msub><mo>∪</mo><msub><mi>E</mi><mi>B</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+J_V=\frac{|V_A\cap V_B|}{|V_A\cup V_B|},\qquad
+J_E=\frac{|E_A\cap E_B|}{|E_A\cup E_B|}.
+</annotation></semantics></math></p>
+<p>An empty union gives <code>NA</code>. An undirected edge is identified by its two endpoints. A directed arc also depends on orientation. Reversing an arc loses one connection and gains another. Reversing only its sign preserves the connection.</p>
+<div class="sourceCode" id="cb399"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb399-1"><a href="network-turnover.html#cb399-1" tabindex="-1"></a>overlap<span class="sc">$</span>similarity</span></code></pre></div>
+<pre><code>##   group_a group_b nodes_a nodes_b shared_nodes edges_a edges_b shared_edges
+## 1  Before   After       7       7            6       7       7            4
+##   node_jaccard edge_jaccard signed_shared sign_flips
+## 1         0.75          0.4             4          1</code></pre>
+<div class="sourceCode" id="cb401"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb401-1"><a href="network-turnover.html#cb401-1" tabindex="-1"></a>overlap<span class="sc">$</span>edge_info[, <span class="fu">c</span>(<span class="st">&quot;from&quot;</span>, <span class="st">&quot;to&quot;</span>, <span class="st">&quot;core&quot;</span>, <span class="st">&quot;unique_to&quot;</span>, <span class="st">&quot;sign_changed&quot;</span>)]</span></code></pre></div>
+<pre><code>##    from to  core unique_to sign_changed
+## 1     a  b  TRUE      &lt;NA&gt;         TRUE
+## 2     a  c FALSE     After           NA
+## 3     a  d FALSE    Before           NA
+## 4     b  c FALSE    Before           NA
+## 5     b  d FALSE     After           NA
+## 6     b  e  TRUE      &lt;NA&gt;        FALSE
+## 7     c  d  TRUE      &lt;NA&gt;        FALSE
+## 8     e  f  TRUE      &lt;NA&gt;        FALSE
+## 9     e  x FALSE    Before           NA
+## 10    e  y FALSE     After           NA</code></pre>
+<div class="sourceCode" id="cb403"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb403-1"><a href="network-turnover.html#cb403-1" tabindex="-1"></a><span class="fu">stopifnot</span>(overlap<span class="sc">$</span>similarity<span class="sc">$</span>node_jaccard <span class="sc">==</span> <span class="dv">6</span><span class="sc">/</span><span class="dv">8</span>,</span>
+<span id="cb403-2"><a href="network-turnover.html#cb403-2" tabindex="-1"></a>          overlap<span class="sc">$</span>similarity<span class="sc">$</span>edge_jaccard <span class="sc">==</span> <span class="dv">4</span><span class="sc">/</span><span class="dv">10</span>,</span>
+<span id="cb403-3"><a href="network-turnover.html#cb403-3" tabindex="-1"></a>          overlap<span class="sc">$</span>similarity<span class="sc">$</span>sign_flips <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb403-4"><a href="network-turnover.html#cb403-4" tabindex="-1"></a>igraph<span class="sc">::</span><span class="fu">V</span>(overlap<span class="sc">$</span>unique_graph<span class="sc">$</span>Before)<span class="sc">$</span>name</span></code></pre></div>
+<pre><code>## [1] &quot;a&quot; &quot;b&quot; &quot;c&quot; &quot;d&quot; &quot;e&quot; &quot;x&quot;</code></pre>
+<p>Both <code>a</code> and <code>d</code> appear in both graphs, yet <code>ad</code> belongs only to Before. An exclusive graph includes exclusive nodes <strong>and</strong> the endpoints of exclusive edges. <code>core_graph</code> keeps shared nodes even if they become isolated. The first graph (or <code>reference</code>) supplies core annotations and edge attributes. The function updates degree and strength, using outgoing edges for directed graphs, and retains the supplied modules. It sums absolute numeric <code>weight</code> values for strength. With only <code>correlation</code>, as here, strength defaults to degree.</p>
+<p>Use <code>node_presence</code> and <code>edge_presence</code> to check membership and <code>edge_sign</code> to inspect signs. Recognized <code>corr_direction</code> labels take precedence over the numeric <code>correlation</code>. A zero or nonfinite numeric correlation makes the sign unknown. If both attributes are absent the function interprets numeric <code>weight</code> as signed. Avoid relying on that fallback if your weights are unsigned magnitudes. A missing sign contributes to overlap but cannot establish a flip. <code>signed_shared</code> counts retained edges with two known signs. Across a list, <code>sign_changed</code> is missing with fewer than two known signs.</p>
+</div>
+<div id="network-rewiring" class="section level2 hasAnchor" number="12.3">
+<h2><span class="header-section-number">12.3</span> Separate rewiring from node turnover<a href="network-turnover.html#network-rewiring" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Read a comparison from <code>group_a</code> to <code>group_b</code>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><msub><mi>E</mi><mi>A</mi></msub><mo>\</mo><msub><mi>E</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">L=E_A\setminus E_B</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><msub><mi>E</mi><mi>B</mi></msub><mo>\</mo><msub><mi>E</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">G=E_B\setminus E_A</annotation></semantics></math> denote lost and gained edges. Partition <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>∪</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">L\cup G</annotation></semantics></math> into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>, the changes <strong>between two shared nodes</strong>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>, changes involving a node present on only one side. The three reported contributions share a denominator <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>E</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>E</mi><mi>B</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">D=|E_A|+|E_B|</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><mi>L</mi><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="prefix">|</mo></mrow><mi>D</mi></mfrac><mo>=</mo><munder><munder><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><mi>W</mi><mo stretchy="false" form="prefix">|</mo></mrow><mi>D</mi></mfrac><mo accent="true">⏟</mo></munder><msub><mi>β</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub></munder><mo>+</mo><munder><munder><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><mi>T</mi><mo stretchy="false" form="prefix">|</mo></mrow><mi>D</mi></mfrac><mo accent="true">⏟</mo></munder><msub><mi>β</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></msub></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\beta_{\mathrm{total}}=\frac{|L|+|G|}{D}
+=\underbrace{\frac{|W|}{D}}_{\beta_{\mathrm{rewiring}}}
++\underbrace{\frac{|T|}{D}}_{\beta_{\mathrm{turnover}}}.
+</annotation></semantics></math></p>
+<p>This is a decomposition of Sørensen dissimilarity. If both graphs are edgeless, all three values are <code>NA</code>. Here <code>ad</code> and <code>bc</code> are lost and <code>ac</code> and <code>bd</code> are gained among the six shared nodes. The change from <code>ex</code> to <code>ey</code> contributes two turnover edges. The total is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>/</mi><mn>14</mn><mo>=</mo><mn>4</mn><mi>/</mi><mn>14</mn><mo>+</mo><mn>2</mn><mi>/</mi><mn>14</mn></mrow><annotation encoding="application/x-tex">6/14=4/14+2/14</annotation></semantics></math>.</p>
+<div class="sourceCode" id="cb405"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb405-1"><a href="network-turnover.html#cb405-1" tabindex="-1"></a>rw<span class="sc">$</span>edge_info[, <span class="fu">c</span>(<span class="st">&quot;from&quot;</span>, <span class="st">&quot;to&quot;</span>, <span class="st">&quot;status&quot;</span>, <span class="st">&quot;change&quot;</span>, <span class="st">&quot;sign_flip&quot;</span>)]</span></code></pre></div>
+<pre><code>##    from to   status   change sign_flip
+## 1     a  b retained retained      TRUE
+## 2     a  c   gained rewiring        NA
+## 3     a  d     lost rewiring        NA
+## 4     b  c     lost rewiring        NA
+## 5     b  d   gained rewiring        NA
+## 6     b  e retained retained     FALSE
+## 7     c  d retained retained     FALSE
+## 8     e  f retained retained     FALSE
+## 9     e  x     lost turnover        NA
+## 10    e  y   gained turnover        NA</code></pre>
+<div class="sourceCode" id="cb407"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb407-1"><a href="network-turnover.html#cb407-1" tabindex="-1"></a><span class="fu">with</span>(rw<span class="sc">$</span>summary, <span class="fu">stopifnot</span>(beta_total <span class="sc">==</span> <span class="dv">6</span><span class="sc">/</span><span class="dv">14</span>, beta_rewiring <span class="sc">==</span> <span class="dv">4</span><span class="sc">/</span><span class="dv">14</span>,</span>
+<span id="cb407-2"><a href="network-turnover.html#cb407-2" tabindex="-1"></a>                           beta_turnover <span class="sc">==</span> <span class="dv">2</span><span class="sc">/</span><span class="dv">14</span>))</span>
+<span id="cb407-3"><a href="network-turnover.html#cb407-3" tabindex="-1"></a><span class="fu">subset</span>(rw<span class="sc">$</span>node_info, name <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;b&quot;</span>, <span class="st">&quot;e&quot;</span>),</span>
+<span id="cb407-4"><a href="network-turnover.html#cb407-4" tabindex="-1"></a>       <span class="at">select =</span> <span class="fu">c</span>(name, retained, gained, lost, neighbor_jaccard, rewiring))</span></code></pre></div>
+<pre><code>##   name retained gained lost neighbor_jaccard rewiring
+## 2    b        2      1    1              0.5      0.5
+## 5    e        2      1    1              0.5      0.0</code></pre>
+<p>For a shared node <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, count incident retained, lost, gained and rewired connections as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>,</mo><msub><mi>l</mi><mi>i</mi></msub><mo>,</mo><msub><mi>g</mi><mi>i</mi></msub><mo>,</mo><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">h_i,l_i,g_i,w_i</annotation></semantics></math>. Incoming and outgoing arcs are distinct. The two local ratios are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>h</mi><mi>i</mi></msub><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>+</mo><msub><mi>l</mi><mi>i</mi></msub><mo>+</mo><msub><mi>g</mi><mi>i</mi></msub></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>w</mi><mi>i</mi></msub><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>+</mo><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+J_i=\frac{h_i}{h_i+l_i+g_i},\qquad
+\mathrm{rewiring}_i=\frac{w_i}{h_i+w_i}.
+</annotation></semantics></math></p>
+<p>Both <code>b</code> and <code>e</code> keep two connections out of four in the union. Node <code>b</code> exchanges one shared neighbour for another, giving local rewiring <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">2/4</annotation></semantics></math>. Node <code>e</code> only exchanges an absent neighbour for a newly present one, giving zero. A missing node or a zero denominator gives <code>NA</code>. Always report whether a rewiring statistic is for a node or the whole graph.</p>
+</div>
+<div id="module-preservation" class="section level2 hasAnchor" number="12.4">
+<h2><span class="header-section-number">12.4</span> Match modules by membership<a href="network-turnover.html#module-preservation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Matching module numbers or colours across graphs can be misleading. <code>get_module_preservation()</code> aligns members by name. Use <code>module_col</code> to choose a node attribute with complete labels. In the two graphs, North contains <code>a,b,c,d</code> and splits into I and II. South contains <code>e,f,x</code> and matches III containing <code>e,f,y</code>.</p>
+<div class="sourceCode" id="cb409"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb409-1"><a href="network-turnover.html#cb409-1" tabindex="-1"></a>mp <span class="ot">&lt;-</span> <span class="fu">get_module_preservation</span>(pair, <span class="at">min_shared =</span> <span class="dv">2</span>, <span class="at">min_overlap =</span> <span class="fl">0.5</span>)</span>
+<span id="cb409-2"><a href="network-turnover.html#cb409-2" tabindex="-1"></a>mp<span class="sc">$</span>module_info[, <span class="fu">c</span>(<span class="st">&quot;side&quot;</span>, <span class="st">&quot;module&quot;</span>, <span class="st">&quot;n_nodes&quot;</span>, <span class="st">&quot;n_shared&quot;</span>,</span>
+<span id="cb409-3"><a href="network-turnover.html#cb409-3" tabindex="-1"></a>                   <span class="st">&quot;n_matches&quot;</span>, <span class="st">&quot;event_id&quot;</span>, <span class="st">&quot;status&quot;</span>)]</span></code></pre></div>
+<pre><code>##   side module n_nodes n_shared n_matches event_id    status
+## 1    A  North       4        4         2        1     split
+## 2    A  South       3        2         1        2 preserved
+## 3    B      I       2        2         1        1     split
+## 4    B     II       2        2         1        1     split
+## 5    B    III       3        2         1        2 preserved</code></pre>
+<div class="sourceCode" id="cb411"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb411-1"><a href="network-turnover.html#cb411-1" tabindex="-1"></a><span class="fu">subset</span>(mp<span class="sc">$</span>overlap, matched,</span>
+<span id="cb411-2"><a href="network-turnover.html#cb411-2" tabindex="-1"></a>       <span class="at">select =</span> <span class="fu">c</span>(modA, modB, overlap, overlap_coef, retention_a,</span>
+<span id="cb411-3"><a href="network-turnover.html#cb411-3" tabindex="-1"></a>                  retention_b, FDR))</span></code></pre></div>
+<pre><code>##    modA modB overlap overlap_coef retention_a retention_b FDR
+## 1 North    I       2            1   0.5000000   1.0000000 0.8
+## 3 North   II       2            1   0.5000000   1.0000000 0.8
+## 6 South  III       2            1   0.6666667   0.6666667 0.4</code></pre>
+<p>The overlap test uses the shared universe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><msub><mi>V</mi><mi>A</mi></msub><mo>∩</mo><msub><mi>V</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">U=V_A\cap V_B</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">N=|U|</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>A</mi><mi>i</mi></msub><mo>∩</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">a=|A_i\cap U|</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>B</mi><mi>j</mi></msub><mo>∩</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">b=|B_j\cap U|</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>A</mi><mi>i</mi></msub><mo>∩</mo><msub><mi>B</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">k=|A_i\cap B_j|</annotation></semantics></math> for modules <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>,</mo><msub><mi>B</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">A_i,B_j</annotation></semantics></math>. Only modules represented in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> enter the test. The overlap coefficient and the one-sided hypergeometric probability are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mi>k</mi><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mi>k</mi></mrow><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></munderover><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>a</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>N</mi><mo>−</mo><mi>a</mi></mrow><mrow><mi>b</mi><mo>−</mo><mi>t</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mi>b</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+O_{ij}=\frac{k}{\min(a,b)},\qquad
+p_{ij}=\sum_{t=k}^{\min(a,b)}
+\frac{\binom{a}{t}\binom{N-a}{b-t}}{\binom{N}{b}}.
+</annotation></semantics></math></p>
+<p>The BH adjustment includes <strong>all tested module pairs within that graph pair</strong>, including zero overlaps and <code>"Others"</code> before it is hidden. A match needs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo></mrow><annotation encoding="application/x-tex">k\ge</annotation></semantics></math> <code>min_shared</code> (default 1) and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≥</mo></mrow><annotation encoding="application/x-tex">O_{ij}\ge</annotation></semantics></math> <code>min_overlap</code> (default 0.5). With <code>alpha = NULL</code>, FDR does not filter matches. Supply <code>alpha</code> to require <code>FDR &lt;= alpha</code> as well.</p>
+<div class="sourceCode" id="cb413"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb413-1"><a href="network-turnover.html#cb413-1" tabindex="-1"></a>south <span class="ot">&lt;-</span> <span class="fu">subset</span>(mp<span class="sc">$</span>overlap, modA <span class="sc">==</span> <span class="st">&quot;South&quot;</span> <span class="sc">&amp;</span> modB <span class="sc">==</span> <span class="st">&quot;III&quot;</span>)</span>
+<span id="cb413-2"><a href="network-turnover.html#cb413-2" tabindex="-1"></a>p_south <span class="ot">&lt;-</span> <span class="fu">phyper</span>(<span class="dv">2</span> <span class="sc">-</span> <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">6</span> <span class="sc">-</span> <span class="dv">2</span>, <span class="dv">2</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb413-3"><a href="network-turnover.html#cb413-3" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(south<span class="sc">$</span>pvalue <span class="sc">-</span> p_south) <span class="sc">&lt;</span> <span class="fl">1e-12</span>,</span>
+<span id="cb413-4"><a href="network-turnover.html#cb413-4" tabindex="-1"></a>          <span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(mp<span class="sc">$</span>overlap<span class="sc">$</span>FDR, <span class="fu">p.adjust</span>(mp<span class="sc">$</span>overlap<span class="sc">$</span>pvalue, <span class="st">&quot;BH&quot;</span>))))</span>
+<span id="cb413-5"><a href="network-turnover.html#cb413-5" tabindex="-1"></a><span class="fu">c</span>(<span class="at">p =</span> p_south, <span class="at">adjusted =</span> south<span class="sc">$</span>FDR, <span class="at">hub_retention =</span> south<span class="sc">$</span>hub_retention)</span></code></pre></div>
+<pre><code>##             p      adjusted hub_retention
+##    0.06666667    0.40000000    1.00000000</code></pre>
+<div class="sourceCode" id="cb415"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb415-1"><a href="network-turnover.html#cb415-1" tabindex="-1"></a><span class="fu">get_module_preservation</span>(pair, <span class="at">min_shared =</span> <span class="dv">2</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>)<span class="sc">$</span>summary</span></code></pre></div>
+<pre><code>##   group_a group_b n_common preserved split merged reorganized disappeared emerged
+## 1  Before   After        6         0     0      0           0           0       0
+##   unmatched
+## 1         5</code></pre>
+<p>South and III have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">O=1</annotation></semantics></math> but each retains only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math> of its <strong>full</strong> membership. The probability is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">1/15</annotation></semantics></math> and the adjusted value is 0.4. Requiring <code>alpha = 0.05</code> leaves no matches here. Even an accepted membership match does not establish conservation of internal edges.</p>
+<p>Each connected component of the bipartite graph of accepted module pairs defines one event. <code>summary</code> counts events. <code>module_info</code> lists the modules involved. Use <code>event_id</code> within a graph pair only.</p>
+<table>
+<colgroup>
+<col width="45%" />
+<col width="54%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Modules on the two sides</th>
+<th align="left">Event</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">One to one</td>
+<td align="left"><code>preserved</code></td>
+</tr>
+<tr class="even">
+<td align="left">One to many or many to one</td>
+<td align="left"><code>split</code> or <code>merged</code></td>
+</tr>
+<tr class="odd">
+<td align="left">Many to many</td>
+<td align="left"><code>reorganized</code></td>
+</tr>
+<tr class="even">
+<td align="left">No shared members</td>
+<td align="left"><code>disappeared</code> in A or <code>emerged</code> in B</td>
+</tr>
+<tr class="odd">
+<td align="left">Shared members without an accepted match</td>
+<td align="left"><code>unmatched</code></td>
+</tr>
+</tbody>
+</table>
+<p>Density uses the full module’s internal edge count divided by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>s</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\binom{s}{2}</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> undirected members or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s(s-1)</annotation></semantics></math> for directed members. A singleton has undefined density. <code>delta_density</code> is B minus A. The default hubs are <strong>all</strong> nodes tied for the highest positive internal degree, counting both directions. Pass a logical <code>hub_col</code> to use a predefined set. <code>hub_retention</code> divides the number of shared hubs of this module pair by the full A module’s hub count, giving <code>NA</code> if A has none. These hubs use a different criterion from Zi-Pi.</p>
+</div>
+<div id="role-transition" class="section level2 hasAnchor" number="12.5">
+<h2><span class="header-section-number">12.5</span> Follow a node’s role<a href="network-turnover.html#role-transition" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><code>get_node_role_transition()</code> computes <a href="zi-pi.html#zipi-definition">Zi and Pi</a> separately in each <strong>full</strong> graph, then aligns the names. The three neighbours of <code>b</code> initially span two modules in counts of 2 and 1, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>b</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><msup><mn>1</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo><mn>4</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">P_b=1-(2^2+1^2)/3^2=4/9</annotation></semantics></math>. After the split they span three modules, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>b</mi></msub><mo>=</mo><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">P_b=2/3</annotation></semantics></math>. Degree stays at three, while the role changes from peripheral to connector at the default cutoff of 0.62.</p>
+<div class="sourceCode" id="cb417"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb417-1"><a href="network-turnover.html#cb417-1" tabindex="-1"></a>roles <span class="ot">&lt;-</span> <span class="fu">get_node_role_transition</span>(pair)</span>
+<span id="cb417-2"><a href="network-turnover.html#cb417-2" tabindex="-1"></a><span class="fu">subset</span>(roles<span class="sc">$</span>transitions, status <span class="sc">!=</span> <span class="st">&quot;retained&quot;</span>,</span>
+<span id="cb417-3"><a href="network-turnover.html#cb417-3" tabindex="-1"></a>       <span class="at">select =</span> <span class="fu">c</span>(name, role_a, role_b, status, pi_a, pi_b))</span></code></pre></div>
+<pre><code>##   name      role_a      role_b  status      pi_a      pi_b
+## 2    b Peripherals  Connectors changed 0.4444444 0.6666667
+## 7    x Peripherals        &lt;NA&gt;    lost 0.0000000        NA
+## 8    y        &lt;NA&gt; Peripherals  gained        NA 0.0000000</code></pre>
+<div class="sourceCode" id="cb419"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb419-1"><a href="network-turnover.html#cb419-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">sum</span>(roles<span class="sc">$</span>counts<span class="sc">$</span>n) <span class="sc">==</span> <span class="dv">8</span>, <span class="fu">abs</span>(<span class="fu">sum</span>(roles<span class="sc">$</span>counts<span class="sc">$</span>fraction) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">&lt;</span> <span class="fl">1e-12</span>)</span>
+<span id="cb419-2"><a href="network-turnover.html#cb419-2" tabindex="-1"></a><span class="fu">ggnetview_role_transition</span>(roles, <span class="at">type =</span> <span class="st">&quot;flow&quot;</span>) <span class="sc">+</span></span>
+<span id="cb419-3"><a href="network-turnover.html#cb419-3" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>)</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/turnover-roles-1.png" alt="Node b changes from peripheral to connector. One peripheral is lost and another is gained." width="92%" /></p>
+<p>Each ribbon represents the number with that transition divided by the <strong>node union</strong>, including losses and gains. An isolate still has a role. A missing node has <code>NA</code> on the absent side. Supply <code>role_col</code> for a custom classification such as a functional guild. That route leaves <code>zi</code>, <code>pi</code> and <code>module</code> missing in <code>node_info</code>.</p>
+</div>
+<div id="turnover-asvs" class="section level2 hasAnchor" number="12.6">
+<h2><span class="header-section-number">12.6</span> Compare WT, KO and OE<a href="network-turnover.html#turnover-asvs" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Use the same 80 most abundant ASVs across groups as in <a href="network-perturbation.html#family-removal">family removal</a>. The three networks each use six samples. The raw p-value filter here is deliberately permissive (<code>proc = "none"</code>) to illustrate membership calculations. It provides no multiple-testing control.</p>
+<div class="sourceCode" id="cb420"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb420-1"><a href="network-turnover.html#cb420-1" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;otu_rare_relative&quot;</span>)</span>
+<span id="cb420-2"><a href="network-turnover.html#cb420-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;otu_sample&quot;</span>)</span>
+<span id="cb420-3"><a href="network-turnover.html#cb420-3" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;tax_tab&quot;</span>)</span>
+<span id="cb420-4"><a href="network-turnover.html#cb420-4" tabindex="-1"></a>ab <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(otu_rare_relative)</span>
+<span id="cb420-5"><a href="network-turnover.html#cb420-5" tabindex="-1"></a>ab <span class="ot">&lt;-</span> ab[<span class="fu">order</span>(<span class="fu">rowSums</span>(ab), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)[<span class="dv">1</span><span class="sc">:</span><span class="dv">80</span>], , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb420-6"><a href="network-turnover.html#cb420-6" tabindex="-1"></a>taxa <span class="ot">&lt;-</span> tax_tab[tax_tab<span class="sc">$</span>OTUID <span class="sc">%in%</span> <span class="fu">rownames</span>(ab), ]</span>
+<span id="cb420-7"><a href="network-turnover.html#cb420-7" tabindex="-1"></a>groups <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;WT&quot;</span>, <span class="st">&quot;KO&quot;</span>, <span class="st">&quot;OE&quot;</span>)</span>
+<span id="cb420-8"><a href="network-turnover.html#cb420-8" tabindex="-1"></a>nets <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">lapply</span>(groups, <span class="cf">function</span>(group) {</span>
+<span id="cb420-9"><a href="network-turnover.html#cb420-9" tabindex="-1"></a>  ids <span class="ot">&lt;-</span> otu_sample<span class="sc">$</span>Sample[otu_sample<span class="sc">$</span>Group <span class="sc">==</span> group]</span>
+<span id="cb420-10"><a href="network-turnover.html#cb420-10" tabindex="-1"></a>  <span class="fu">build_graph_from_mat</span>(</span>
+<span id="cb420-11"><a href="network-turnover.html#cb420-11" tabindex="-1"></a>    ab[, ids, <span class="at">drop =</span> <span class="cn">FALSE</span>], <span class="at">method =</span> <span class="st">&quot;cor&quot;</span>, <span class="at">cor.method =</span> <span class="st">&quot;spearman&quot;</span>,</span>
+<span id="cb420-12"><a href="network-turnover.html#cb420-12" tabindex="-1"></a>    <span class="at">r.threshold =</span> <span class="fl">0.6</span>, <span class="at">p.threshold =</span> <span class="fl">0.05</span>, <span class="at">proc =</span> <span class="st">&quot;none&quot;</span>,</span>
+<span id="cb420-13"><a href="network-turnover.html#cb420-13" tabindex="-1"></a>    <span class="at">node_annotation =</span> taxa, <span class="at">module.method =</span> <span class="st">&quot;Fast_greedy&quot;</span>,</span>
+<span id="cb420-14"><a href="network-turnover.html#cb420-14" tabindex="-1"></a>    <span class="at">keep_stats =</span> <span class="cn">TRUE</span>, <span class="at">seed =</span> <span class="dv">1115</span></span>
+<span id="cb420-15"><a href="network-turnover.html#cb420-15" tabindex="-1"></a>  )</span>
+<span id="cb420-16"><a href="network-turnover.html#cb420-16" tabindex="-1"></a>}), groups)</span>
+<span id="cb420-17"><a href="network-turnover.html#cb420-17" tabindex="-1"></a>three_way <span class="ot">&lt;-</span> <span class="fu">get_network_overlap</span>(nets, <span class="at">reference =</span> <span class="st">&quot;WT&quot;</span>)</span>
+<span id="cb420-18"><a href="network-turnover.html#cb420-18" tabindex="-1"></a>three_way<span class="sc">$</span>similarity</span></code></pre></div>
+<pre><code>##   group_a group_b nodes_a nodes_b shared_nodes edges_a edges_b shared_edges
+## 1      WT      KO      79      80           79     264     347           40
+## 2      WT      OE      79      80           79     264     245           25
+##   node_jaccard edge_jaccard signed_shared sign_flips
+## 1       0.9875   0.07005254            40         12
+## 2       0.9875   0.05165289            25          4</code></pre>
+<div class="sourceCode" id="cb422"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb422-1"><a href="network-turnover.html#cb422-1" tabindex="-1"></a><span class="fu">c</span>(<span class="at">nodes =</span> <span class="fu">sum</span>(three_way<span class="sc">$</span>node_info<span class="sc">$</span>core), <span class="at">edges =</span> <span class="fu">sum</span>(three_way<span class="sc">$</span>edge_info<span class="sc">$</span>core))</span></code></pre></div>
+<pre><code>## nodes edges
+##    79    10</code></pre>
+<div class="sourceCode" id="cb424"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb424-1"><a href="network-turnover.html#cb424-1" tabindex="-1"></a><span class="fu">get_network_rewiring</span>(nets, <span class="at">reference =</span> <span class="st">&quot;WT&quot;</span>)<span class="sc">$</span>summary</span></code></pre></div>
+<pre><code>##   group_a group_b shared_nodes retained gained lost signed_shared sign_flips
+## 1      WT      KO           79       40    307  224            40         12
+## 2      WT      OE           79       25    220  239            25          4
+##   beta_total beta_rewiring beta_turnover
+## 1  0.8690671     0.8592471   0.009819967
+## 2  0.9017682     0.8821218   0.019646365</code></pre>
+<p>WT and KO share 79 nodes and 40 edges. Of those 40 edges, 12 have opposite signs. Only 10 edges occur in <strong>all three</strong> networks. <code>reference = "WT"</code> changes the pairwise comparisons and the source of core attributes. It leaves the three-way intersection intact.</p>
+<div class="sourceCode" id="cb426"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb426-1"><a href="network-turnover.html#cb426-1" tabindex="-1"></a>wt_roles <span class="ot">&lt;-</span> <span class="fu">get_node_role_transition</span>(nets, <span class="at">reference =</span> <span class="st">&quot;WT&quot;</span>)</span>
+<span id="cb426-2"><a href="network-turnover.html#cb426-2" tabindex="-1"></a><span class="fu">ggnetview_role_transition</span>(wt_roles, <span class="at">type =</span> <span class="st">&quot;heatmap&quot;</span>, <span class="at">ncol =</span> <span class="dv">2</span>)</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/turnover-role-matrix-1.png" alt="Transition counts from WT to KO and WT to OE. Blank cells represent zero nodes." width="100%" /></p>
+<div class="sourceCode" id="cb427"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb427-1"><a href="network-turnover.html#cb427-1" tabindex="-1"></a><span class="fu">get_module_preservation</span>(nets, <span class="at">reference =</span> <span class="st">&quot;WT&quot;</span>, <span class="at">min_shared =</span> <span class="dv">3</span>)<span class="sc">$</span>summary</span></code></pre></div>
+<pre><code>##   group_a group_b n_common preserved split merged reorganized disappeared emerged
+## 1      WT      KO       79         2     0      1           0           0       0
+## 2      WT      OE       79         2     0      0           0           0       0
+##   unmatched
+## 1         6
+## 2         9</code></pre>
+<p>Omit <code>reference</code> for all pairs in list order. For an ordered series, module preservation and role transitions also accept <code>comparisons = "adjacent"</code> without a reference. Record the input order, construction filters and number of samples. A node missing after isolate removal may still occur in the abundance table. Follow a surprising loss with a <a href="network-stability.html#sample-stability">sampling check</a> and a <a href="differential-analysis.html#differential-edges">direct test of the correlation difference</a>.</p>
+<p><strong>Implementation guide.</strong> See <code>R/overlap_inputs.R</code> and <code>R/network_overlap.R</code> for the alignment and signs, <code>R/network_rewiring.R</code> for the decomposition, <code>R/compare_modules_info.R</code> and <code>R/module_preservation.R</code> for overlap tests and events, and <code>R/node_role_transition.R</code> for transition counts.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="multi-network-and-comparison.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="differential-analysis.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/Jiawang1209/ggNetView-manual/edit/main/08b-turnover.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["ggNetView-manual.pdf", "ggNetView-manual.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "none"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>

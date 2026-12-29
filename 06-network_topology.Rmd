@@ -1,239 +1,378 @@
 # Network topology information
 
-> Load R Package
-
-
-```{r warning=F, message=F}
-library(tidyverse)   # data manipulation / piping utilities
-library(ggNetView)   # graph builders + info-extraction helpers
-```
-
-
->  Example data
-
-```{r}
-# Access built-in example datasets in ggNetView
-
-# ---- Dataset 1: Relative abundance table of rarefied ASVs/OTUs ----
-# Rows = ASVs/OTUs (features / variables), Columns = samples
-data("otu_rare_relative")
-dim(otu_rare_relative)  # Check matrix dimensions: n_features x n_samples 
-otu_rare_relative[1:5, 1:5] # Preview first 5 rows x 5 cols to confirm data layout
-
-# ---- Dataset 2: Taxonomic annotation table for ASVs/OTUs ----
-# Rows = ASVs/OTUs (row names should match the abundance table above)
-# Columns = taxonomic ranks (Kingdom ~ Species, etc.)
-data("tax_tab")
-dim(tax_tab)
-tax_tab[1:5, 1:5]
-```
-
-> Build graph object
-
-```{r}
-# ---- Build a co-occurrence network from an abundance matrix ----
-# Internal pipeline: transform -> correlation -> p-value adjustment ->
-# edge filtering -> community detection -> attach taxonomy.
-graph_obj <- build_graph_from_mat(
-  mat              = otu_rare_relative,  # variables x samples numeric matrix
-  transfrom.method = "none",             # input already relative abundance, no extra transform
-  method           = "WGCNA",            # correlation backend: WGCNA::corAndPvalue
-  proc             = "bonferroni",       # multiple-testing correction
-  r.threshold      = 0.7,                # |r| cutoff for keeping an edge
-  p.threshold      = 0.05,               # adjusted p-value cutoff
-  node_annotation  = tax_tab,            # taxonomy joined onto each node by name
-  top_modules      = 15,                 # keep top-15 modules; rest -> "Others"
-  seed             = 1115                # fix RNG for reproducibility
-)
-
-graph_obj   # tbl_graph with Modularity / Degree / Strength + taxonomy columns
-```
-
+Use `get_network_topology()` to describe one fitted graph. It reports 24 statistics in `topology` and two removal curves in `Robustness`. We use the same small matrix as in [network stability](#network-stability) so that you can check the results of the two functions against one another.
 
 ## Get network topology information
 
-> when `mat = NULL`
-
-```{r}
-# ---- Compute network topology + robustness for a single graph ----
-# When `mat = NULL`, the function still computes all *purely topological*
-# metrics from the igraph object, but the following fields are returned as NA
-# because they require the original abundance matrix:
-#
-#   * Cohension_Positive  - needs per-ASV mean abundance to weight positive r
-#   * Cohension_Negative  - needs per-ASV mean abundance to weight negative r
-#   * Robustness_weight   - abundance-weighted node-removal bootstrap (needs sp.ra)
-#   * Robustness_unweight - tied to the same `mat` branch in the code, so also NA
-#   * Stability           - mean of the two Robustness_* fields, so also NA
-#   * out$Robustness      - the whole 5%-100% removal curve is NA (mean/sd/se)
-#
-# All other fields (Node, Edge, Degree, Distance, Diameter, Density,
-# Transitivity_global/local, Betweenness, Betweenness_edge, Closeness,
-# Eigen_centrality, Modularity, K_core_mean/max/min, Network_efficiency,
-# Network_info.centrality, Vulenrability) are computed normally from `graph_obj`.
-topology_out <- get_network_topology(
-  graph_obj        = graph_obj,   # input tbl_graph (required)
-  mat              = NULL,        # raw abundance matrix; NULL -> skip cohesion + robustness
-  transfrom.method = "none",      # pre-correlation transform (ignored when mat = NULL)
-  method           = "WGCNA",     # correlation backend used to rebuild network.raw from `mat`
-  proc             = "bonferroni",# multiple-testing correction for p-values (used with `mat`)
-  r.threshold      = 0.7,         # |r| cutoff applied when rebuilding network.raw from `mat`
-  p.threshold      = 0.05,        # adjusted p-value cutoff applied when rebuilding network.raw
-  bootstrap        = 100          # # of random ER networks for `Random_nerwork` column;
-                                  # also # of bootstrap iterations for robustness (only when mat != NULL)
+```{r topology-input, message=FALSE}
+library(ggNetView)
+data("otu_rare_relative")
+data("tax_tab")
+x_top <- as.matrix(otu_rare_relative[1:40, ])
+g_top <- build_graph_from_mat(
+  x_top, method = "WGCNA", cor.method = "pearson",
+  proc = "BH", r.threshold = 0.7, p.threshold = 0.05,
+  node_annotation = tax_tab, keep_stats = TRUE, seed = 1115
 )
-
-class(topology_out)
-
-names(topology_out)
-
-topology_out
+topology_out <- get_network_topology(g_top, mat = NULL, bootstrap = 5)
+print(topology_out$topology, n = 24)
 ```
+
+`Target_network` describes the fitted graph. `Random_nerwork` (spelling in the output) gives means over loop-free $G(n,m)$ graphs with the same number of nodes and edges and the same directedness. These random graphs have unit weights, even when the fitted network has unequal weights. In particular, this affects eigenvector centrality and modularity. The five matrix-dependent rows always have missing reference values. The column means retain missing results, so one undefined draw can make a reference mean undefined. This column does not supply p-values. Five replicates are sufficient for this walkthrough only. Check Monte Carlo variability before interpreting a simulation study.
+
+## Formulas for all 24 topology rows {#topology-formulas}
+
+The following definitions follow `R/topology_metrics.R` in ggNetView 0.5.0. They describe the **target** column for a simple, loop-free undirected association graph. Let $H_{ij}$ indicate an edge, $W_{ij}$ denote its nonnegative weight (here $|r_{ij}|$), and $A_{ij}$ denote the signed filtered correlation. A binary path ignores $W$. The [cohesion](#topology-cohesion) and [removal](#topology-stability) calculations retain the signs in $A$.
+
+| Rows in `topology` | Quantity and input |
+|:--------------------|:-----------------------------------------------------|
+| 1–6 | [Counts, distances and density](#size-distances) from the binary graph |
+| 7–8 | [Transitivity](#topology-triangles) from closed triples |
+| 9–12 | [Mean centralities](#topology-centralities) of vertices or edges |
+| 13–16 | [Modularity and core numbers](#topology-modules) |
+| 17–18, 23 | [Efficiency and its change after deletion](#topology-efficiency) |
+| 19–20 | [Signed cohesion](#topology-cohesion) using transformed row means |
+| 21–22, 24 | [Two robustness scores and their mean](#topology-stability) |
+
+### Size, distances and density {#size-distances}
+
+`Node` is $n=|V|$. `Edge` is $m=|E|=\sum_{i<j}H_{ij}$. Write $k_i=\sum_j H_{ij}$. The row named `Degree` reports the **mean**, while the node table reports each $k_i$.
+
+$$
+\mathrm{Degree}=\frac{1}{n}\sum_i k_i=\frac{2m}{n},\qquad
+\mathrm{Density}=\frac{m}{\binom{n}{2}}.
+$$
+
+Write $d_{ij}$ for the fewest edges on a path between $i$ and $j$, with $\infty$ for disconnected pairs. Let $\mathcal P$ contain all reachable pairs $i<j$. The code uses the unweighted igraph defaults for disconnected graphs with direction switched off.
+
+$$
+\mathrm{Distance}=\frac{\sum_{(i,j)\in\mathcal P}d_{ij}}{|\mathcal P|},\qquad
+\mathrm{Diameter}=\max_{(i,j)\in\mathcal P}d_{ij}.
+$$
+
+For the example only 58 of 190 possible pairs are reachable. A mean path length of about 1.91 describes **those 58 pairs**. Use [efficiency](#topology-efficiency) to include the other 132.
+
+```{r topology-reachable}
+D <- igraph::distances(g_top, weights = NA)
+d <- D[upper.tri(D) & is.finite(D)]
+c(reachable = length(d), possible = choose(nrow(D), 2),
+  distance = mean(d), diameter = max(d))
+```
+
+### Global and local transitivity {#topology-triangles}
+
+Let $t_i=(H^3)_{ii}/2$ be the number of triangles containing $i$, and $b_i=\binom{k_i}{2}$ the number of neighbour pairs centred there. Use $\mathcal V_2=\{i:k_i\ge2\}$.
+
+$$
+C_{\mathrm{global}}=\frac{\sum_i t_i}{\sum_i b_i},\qquad
+C_{\mathrm{local}}=\frac{1}{|\mathcal V_2|}\sum_{i\in\mathcal V_2}\frac{t_i}{b_i}.
+$$
+
+`Transitivity_global` weights a local fraction by the number of possible neighbour pairs. `Transitivity_local` gives every eligible node equal weight and drops undefined local values. A graph without eligible triples has no defined fraction. [Attack curves](#removal-metrics) specifically replace a global `NaN` by zero.
+
+```{r topology-triples}
+H <- 1 * (get_graph_adjacency(g_top) > 0)
+triangles <- diag(H %*% H %*% H) / 2
+possible <- choose(rowSums(H), 2)
+c(global = sum(triangles) / sum(possible),
+  local = mean(triangles / possible, na.rm = TRUE))
+```
+
+### Mean centralities {#topology-centralities}
+
+**`Betweenness` and `Betweenness_edge`.** For reachable pair $s,t$, let $\sigma_{st}$ count shortest paths and $\sigma_{st}(z)$ count those passing through vertex or edge $z$. Exclude endpoints for vertex scores. Ties split the credit. The underlying individual scores are unnormalized.
+
+$$
+B(z)=\sum_{(s,t)\in\mathcal P}\frac{\sigma_{st}(z)}{\sigma_{st}}.
+$$
+
+Averaging over vertices and edges respectively gives
+
+$$
+\bar B_V=\frac{\sum_{i\in V}B(i)}{n},\quad
+\bar B_E=\frac{\sum_{e\in E}B(e)}{m}.
+$$
+
+Every shortest path of length $d$ contains $d-1$ internal vertices and $d$ edges. This gives a quick check on both means, even with tied paths.
+
+```{r topology-shortest-check}
+c(Betweenness = sum(d - 1) / igraph::vcount(g_top),
+  Betweenness_edge = sum(d) / igraph::ecount(g_top))
+```
+
+**`Closeness`.** For $R_i=\{j\ne i:d_{ij}<\infty\}$ and $V_+=\{i:|R_i|>0\}$, the code averages unnormalized reciprocal distance sums. Isolates have an undefined value and drop out of the mean. Small disconnected components can give high closeness.
+
+$$
+\bar C=\frac{1}{|V_+|}\sum_{i\in V_+}
+\frac{1}{\sum_{j\in R_i}d_{ij}}.
+$$
+
+**`Eigen_centrality`.** igraph uses the edge `weight` attribute when present. In this nonnegative graph the dominant eigenvector $v$ is scaled to maximum one, then averaged. A component with smaller spectral radius can have zero scores. If components share the top eigenvalue, the leading vector need not be unique.
+
+$$
+Wv=\lambda_{\max}v,\qquad \max_i v_i=1,\qquad
+\bar v=\frac{1}{n}\sum_i v_i.
+$$
+
+### Modularity and k-cores {#topology-modules}
+
+**`Modularity`.** The function runs fast-greedy clustering again, regardless of the module labels displayed on the graph. For membership $g_i$, strength $s_i=\sum_j W_{ij}$ and total strength $2w=\sum_i s_i$, it reports
+
+$$
+Q=\frac{1}{2w}\sum_{ij}
+\left(W_{ij}-\frac{s_i s_j}{2w}\right)\mathbf{1}\{g_i=g_j\}.
+$$
+
+The term subtracted is the expected weight under the strength-based reference in the modularity formula. It is distinct from the simulated `Random_nerwork` column. Unit weights give the binary version. Recompute the statistic with the fitted partition in the original graph order.
+
+```{r topology-modularity}
+W <- get_graph_adjacency(g_top)
+s <- rowSums(W)
+membership_top <- igraph::membership(igraph::cluster_fast_greedy(g_top))
+same <- outer(membership_top, membership_top, "==")
+Q <- sum((W - outer(s, s) / sum(s)) * same) / sum(s)
+Q
+```
+
+**`K_core_mean`, `K_core_max` and `K_core_min`.** For each integer $k$, repeatedly remove all vertices with current degree below $k$ until none qualify. The remaining vertices form the $k$-core $G_k$. Take the mean, maximum and minimum of the unweighted core numbers
+
+$$
+c_i=\max\{k:i\in G_k\}.
+$$
+
+The three summaries are
+
+$$
+\bar c=\frac{1}{n}\sum_i c_i,\quad c_{\max}=\max_i c_i,\quad c_{\min}=\min_i c_i.
+$$
+
+This recursive pruning differs from ranking by degree in the [core-periphery layout](#core-periphery). A star centre with many neighbours has core number one because all leaves disappear at $k=2$.
+
+### Efficiency, information centrality and vulnerability {#topology-efficiency}
+
+`Network_efficiency` averages inverse distances over all ordered pairs of distinct vertices. An unreachable pair contributes zero. Deleting vertex $i$ also changes the denominator from $n(n-1)$ to $(n-1)(n-2)$.
+
+$$
+E(G)=\frac{\sum_{i\ne j}1/d_{ij}}{n(n-1)},\qquad
+I_i=\frac{E(G)-E(G-i)}{E(G)}.
+$$
+
+The output retains the historical spellings `Network_info.centrality` and `Vulenrability`. Their values are $\sum_i I_i$ and $\max_i I_i$ respectively. A deletion can increase efficiency and produce negative $I_i$. Zero baseline efficiency or fewer than two remaining nodes can make these summaries undefined.
+
+### How directed graphs differ {#topology-directed}
+
+For a simple directed input, `Edge` counts arcs, total degree counts incoming and outgoing arcs, density uses $m/[n(n-1)]$ and coreness uses total degree. Path length, diameter, efficiency, transitivity and eigenvector centrality ignore direction. Both betweenness measures respect direction and count ordered source-target pairs. Closeness follows outgoing paths. Fast-greedy modularity uses an undirected projection with reciprocal weights summed. These conventions follow the specific igraph calls in version 0.5.0. Check them before comparing a directed network with an undirected one.
 
 ## Get network topology information with matrix
 
-> When a matrix is passed to `mat`, all topology properties are computed.
+The matrix supplies the signed associations and transformed mean abundances. Pass the same observations, preprocessing, correlation method and filters used for the intended network. Changing these settings can make the matrix-based values describe a different network from the structural measurements. Without `mat`, the five cohesion, robustness and stability fields and the removal estimates are missing.
 
-```{r}
-# ---- Compute the FULL set of network topology + robustness metrics ----
-# When `mat` is provided, the function recomputes the thresholded correlation
-# matrix from `mat` (used as `network.raw`) and ALL topology fields are
-# returned with real values - including the ones that are NA when mat = NULL:
-#   Cohension_Positive / Cohension_Negative
-#   Robustness_weight  / Robustness_unweight
-#   Stability
-#   out$Robustness     (the 5%-100% node-removal curve)
+```{r topology-with-matrix}
 topology_with_mat <- get_network_topology(
-  graph_obj        = graph_obj,         # input tbl_graph (required)
-  mat              = otu_rare_relative, # raw abundance matrix used to derive sp.ra and rebuild network.raw
-  transfrom.method = "none",            # pre-correlation transform on `mat`; "none" = keep as-is
-  method           = "WGCNA",           # correlation backend: WGCNA::corAndPvalue
-  proc             = "bonferroni",      # multiple-testing correction
-  r.threshold      = 0.7,               # |r| cutoff for keeping an edge in network.raw
-  p.threshold      = 0.05,              # adjusted p-value cutoff for keeping an edge
-  bootstrap        = 100                # # of bootstrap iterations for robustness AND # of random ER networks for the Random_nerwork column
+  g_top, mat = x_top, transfrom.method = "none",
+  method = "WGCNA", cor.method = "pearson", proc = "BH",
+  r.threshold = 0.7, p.threshold = 0.05, bootstrap = 5, seed = 1115
 )
-
-
-topology_with_mat
+tt <- topology_with_mat$topology
+tt[19:24, ]
 ```
+
+### Positive and negative cohesion {#topology-cohesion}
+
+For the correlation example, let $A$ be the signed filtered matrix after removing isolates, $d_i$ the number of nonzero off-diagonal entries in row $i$, and $a_i$ the mean transformed abundance of feature $i$ across columns. For each sign, compute
+
+$$
+c_i^+=\frac{a_i}{d_i}\sum_{j\ne i}\max(A_{ij},0),\qquad
+c_i^-=\frac{a_i}{d_i}\sum_{j\ne i}\min(A_{ij},0).
+$$
+
+Both denominators count all retained neighbours. The code averages the **nonzero** $c_i^+$ and $c_i^-$ separately. A missing sign gives `NA` for its mean. With nonnegative abundances, negative cohesion keeps its sign. The function uses transformed row means directly. Centring or standardizing each row leaves a mean near zero. Rounding errors can then change the signs of tiny contributions. Use a scale with meaningful positive row means to interpret abundance weighting, including the removal calculation below. To reproduce this calculation, use the signed `correlation` field. `get_graph_adjacency()` for this builder contains magnitudes.
+
+```{r topology-cohesion-check}
+ed <- get_info_from_graph(g_top)$edge_info
+ids <- rownames(x_top)
+A <- matrix(0, length(ids), length(ids), dimnames = list(ids, ids))
+A[cbind(ed$from, ed$to)] <- ed$correlation
+A <- A + t(A)
+active <- rowSums(abs(A)) > 0
+A <- A[active, active]
+abund <- rowMeans(x_top[active, ])
+cohesion <- function(part) {
+  value <- abund * rowSums(part) / rowSums(A != 0)
+  if (any(value != 0)) mean(value[value != 0]) else NA_real_
+}
+check <- c(cohesion(pmax(A, 0)), cohesion(pmin(A, 0)))
+metric <- setNames(tt$Target_network, tt$Topology)
+stopifnot(isTRUE(all.equal(check, unname(metric[
+  c("Cohension_Positive", "Cohension_Negative")
+]))))
+check
+```
+
+### What the Stability row measures {#topology-stability}
+
+In this calculation $n$ is the number of rows of the reconstructed matrix $A$ **after dropping isolates**. Check the graph filters if this differs from the graph's node count. At each fraction $f=0.05,0.10,\ldots,1$, sample `round(n * f)` distinct vertices uniformly. Zero their rows and columns to obtain $A^{(b,f)}$. For each simulation $b$, use $w_i=a_i$ in the weighted curve or $w_i=1$ in the unweighted curve.
+
+$$
+R_{b,f}(w)=\frac{1}{n}\sum_{j=1}^n
+\mathbf{1}\left\{\frac{1}{n}\sum_{i=1}^n w_i A^{(b,f)}_{ij}>0\right\}.
+$$
+
+**A remaining node needs a positive signed column mean.** A node can still have neighbours and fail that condition. The denominator stays at the original $n$. Weighting multiplies the contributing rows. It leaves the sampling probabilities unchanged. The code evaluates the condition once per draw. Each fraction gets a fresh removal sample.
+
+Average the $B$ replicates at each fraction, then average the 20 means. The weighted and unweighted simulations use separate draws.
+
+$$
+R(w)=\frac{1}{20B}\sum_f\sum_{b=1}^B R_{b,f}(w).
+$$
+
+The last row gives equal weight to the two versions, using the abundance vector $a$ and a vector of ones.
+
+$$
+\mathrm{Stability}=\frac{R(a)+R(1)}{2}.
+$$
+
+```{r topology-removal-check, fig.width=6.5, fig.height=3.35, out.width="95%", fig.alt="Mean fractions with positive signed support after random removals, weighted and unweighted."}
+curve_data <- topology_with_mat$Robustness
+scores <- with(curve_data, tapply(remain.mean, weighted, mean))
+scores
+stopifnot(isTRUE(all.equal(mean(scores), metric[["Stability"]])))
+ggplot2::ggplot(curve_data, ggplot2::aes(
+  Proportion.removed, remain.mean, colour = weighted, linetype = weighted
+)) +
+  ggplot2::geom_line(linewidth = 0.9) +
+  ggplot2::geom_point(size = 1.6) +
+  ggplot2::scale_colour_manual(values = c("#B6522A", "#176976")) +
+  ggplot2::labs(x = "Fraction selected for removal",
+                y = "Fraction with positive support",
+                colour = NULL, linetype = NULL) +
+  ggplot2::theme_classic() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+`remain.sd` is the sample SD across replicates and `remain.se` divides it by $\sqrt{B}$. The mean above gives equal weight to each listed fraction, with no baseline at zero. For the area under a progressive attack curve or the size of the largest connected component, see [perturbation and node removal](#network-perturbation).
+
+## Reproduce the 24 rows from the matrix {#topology-check}
+
+```{r topology-check-link, echo=FALSE, results="asis"}
+if (knitr::is_html_output() && !knitr::pandoc_to(c("epub", "epub2", "epub3"))) {
+  cat("Download [topology-check.R](examples/topology-check.R) and run it in a fresh R session.\n\n")
+} else {
+  cat("Download [topology-check.R](https://github.com/Jiawang1209/ggNetView-manual/blob/main/examples/topology-check.R) and run it in a fresh R session.\n\n")
+}
+```
+
+The script rebuilds Pearson associations from the matrix, constructs shortest paths with the Floyd–Warshall algorithm, counts triangles by matrix multiplication and peels the cores. It reuses igraph's fast-greedy partition, computes $Q$ from the formula and reproduces all 40 removal means from the sampled survivor sets. It compares each of the 24 values with `Target_network` and stops if the absolute error reaches $10^{-8}$. This checks the worked example only.
+
+```{r topology-comparison, message=FALSE}
+replay_top <- new.env()
+invisible(capture.output(
+  sys.source("examples/topology-check.R", envir = replay_top)
+))
+check24 <- replay_top$check24
+stopifnot(isTRUE(all.equal(check24$package, tt$Target_network,
+                           tolerance = 1e-8)))
+print(check24, digits = 5, row.names = FALSE)
+```
+
+The 20-node example gives `Robustness_weight` of 0.352 and `Robustness_unweight` of 0.365. Their mean is 0.3585. A larger simulation budget changes these estimates. Compare this with [how often a particular edge is recovered](#edge-frequencies).
 
 
 ## Sample-level topology
 
-```{r}
-# ---- Per-sample subgraph topology -------------------------------------------
-# Step 1: split `graph_obj` into per-sample subgraphs by the abundance matrix
-#         (the package selects OTUs with nonzero abundance in the sample).
-# Step 2: run the full `get_network_topology()` pipeline on EACH sample subgraph.
-# When `mat` is supplied, every topology field (including cohesion, robustness,
-# stability) is computed for each sample.
-t3_group <- system.time(
-  topology_from_sample <- get_sample_subgraph_topology(
-    graph_obj        = graph_obj,         # input tbl_graph (the full network)
-    mat              = otu_rare_relative, # abundance matrix used for both presence-call AND cohesion/robustness
-    transfrom.method = "none",            # pre-correlation transform on `mat`; "none" = keep as-is
-    method           = "WGCNA",           # correlation backend: WGCNA::corAndPvalue
-    cor.method       = "pearson",         # Pearson correlation
-    proc             = "bonferroni",      # multiple-testing correction 
-    bootstrap        = 100                # # of bootstrap iterations for robustness; also # of random ER nets for reference
-  )
-)
+For a sample $s$, `get_sample_subgraph_topology()` keeps graph vertices whose abundance in $s$ is nonzero, then takes their induced subgraph. The matrix calculation uses those feature rows across **all sample columns**. A sample therefore identifies the vertices. A single observation could not estimate a correlation. The resulting sample summaries share data and a parent graph.
 
-# Check all sample statuses before inspecting the results.
-topology_from_sample$sample_stat
+```{r topology-samples}
+topology_from_sample <- get_sample_subgraph_topology(
+  graph_obj = g_top, mat = x_top, method = "WGCNA",
+  cor.method = "pearson", proc = "BH",
+  r.threshold = 0.7, p.threshold = 0.05, bootstrap = 5, seed = 1115
+)
+table(topology_from_sample$sample_stat$Status)
+unique(topology_from_sample$sample_stat[, c("Node", "Edge")])
 head(topology_from_sample$topology)
 head(topology_from_sample$Robustness)
 ```
 
+Read `sample_stat` first. A sample without present nodes or with a failed fit has a status entry but no successful topology block. Here all 18 samples retain the same 20 nodes and 22 edges. Each fit increments the seed by its zero-based column position. Simulation differences in this example do not imply differences in graph structure. When the retained rows vary, the function retests associations on that smaller set. The adjustment family can change, so its matrix-based edges can differ from the induced graph.
 
-
-
+For multiple parent graphs, use `get_network_topology(graph_obj_list = ...)`. Supply the optional `graph_mat_list` in the same **position** order. List processing increments the seed by the zero-based list position.
 
 ## Parallel analysis without an abundance matrix
 
-```{r}
-# ---- Same as get_network_topology(), but with parallel execution ------------
-# Useful when `bootstrap` is large (the random-ER-network reference loop is
-# the main bottleneck) or when running on `graph_obj_list` of many networks.
-# With `mat = NULL`, cohesion / robustness / stability fields are NA - see
-# get_network_topology() docs for the full list of skipped metrics.
-t4 <- system.time(
-  topology_parallel <- get_network_topology_parallel(
-    graph_obj        = graph_obj,
-    mat              = NULL,           # no abundance matrix -> cohesion + robustness = NA
-    transfrom.method = "none",         # ignored when mat = NULL
-    method           = "WGCNA",        # ignored when mat = NULL (no correlation rebuild)
-    cor.method       = "pearson",      # ignored when mat = NULL
-    proc             = "bonferroni",   # ignored when mat = NULL
-    bootstrap        = 100,            # # of random ER networks for the Random_nerwork column
-    parallel         = TRUE,           # enable parallel backend
-    n_workers        = 2               # # of parallel workers (keep <= cores; 2 is safe under R CMD check)
-  )
-)
+The parallel implementation distributes the random graph comparisons. With small graphs, worker startup can take longer than the calculation. Use `parallel = FALSE` for sequential execution.
 
-topology_parallel
+```{r topology-parallel, message=FALSE}
+topology_parallel <- get_network_topology_parallel(
+  g_top, mat = NULL, bootstrap = 5, seed = 1115,
+  parallel = TRUE, n_workers = 2
+)
+head(topology_parallel$topology)
 ```
 
 ## Parallel analysis with an abundance matrix
 
-```{r}
-# ---- Parallel + abundance matrix -> FULL topology panel ---------------------
-# Same as above, but `mat` is now provided, so every topology field gets a
-# real value (cohesion, robustness, stability included).
-t5 <- system.time(
-  topology_parallel_with_mat <- get_network_topology_parallel(
-    graph_obj        = graph_obj,
-    mat              = otu_rare_relative, # abundance matrix -> enables cohesion + robustness
-    transfrom.method = "none",            # pre-correlation transform on `mat`
-    method           = "WGCNA",           # correlation backend used to rebuild network.raw from `mat`
-    cor.method       = "pearson",         # Pearson correlation
-    proc             = "bonferroni",      # multiple-testing correction
-    bootstrap        = 100,               # bootstrap iterations for robustness + # of random ER reference nets
-    parallel         = TRUE,              # enable parallel backend
-    n_workers        = 2                  # # of parallel workers
-  )
+```{r topology-parallel-full, message=FALSE}
+topology_parallel_with_mat <- get_network_topology_parallel(
+  g_top, mat = x_top, method = "WGCNA", cor.method = "pearson",
+  proc = "BH", r.threshold = 0.7, p.threshold = 0.05,
+  bootstrap = 5, seed = 1115, parallel = TRUE, n_workers = 2
 )
-
-topology_parallel_with_mat
+stopifnot(isTRUE(all.equal(topology_parallel_with_mat$Robustness,
+                           topology_with_mat$Robustness)))
 ```
-
-
-
-
-
-
-
 
 ## Integrated Value of Influence (IVI)
 
-```{r}
-# ---- Compute IVI (Salavaty et al. 2020) per node ----------------------------
-# IVI integrates 6 centrality measures across 3 scales (local / semi-local /
-# global) into a single robust influence score. Thin wrapper over
-# influential::ivi() — that package must be installed.
-obj_aug <- get_node_ivi(
-  graph_obj = graph_obj,   # input tbl_graph
-  weights   = NULL,        # NULL = unweighted IVI; pass "weight" to use the graph's `weight` edge attribute
-  mode      = "all",       # edge mode; "all" is the right choice for undirected graphs
-  directed  = FALSE,       # treat the graph as undirected
-  d         = 3,           # search radius for the collective-influence component (paper recommends 3)
-  scale     = "z-scale",   # "range" [1,100] for single-network view, "z-scale" for cross-network / thresholding (z > 1.645), "none" for raw
-  ncores    = 1            # parallel cores for the cluster-rank step; 1 is the safe default
+Network summaries can conceal large differences between nodes. For individual scores, `get_node_centrality()` adds selected measures to the graph. With positive strength weights, `weighted = TRUE` uses reciprocal weights as path lengths for betweenness, closeness and harmonic centrality. Coreness always counts connections.
+
+```{r topology-centrality}
+scored <- get_node_centrality(
+  g_top, measures = c("Betweenness", "Harmonic", "Coreness"),
+  weighted = TRUE
 )
-
-
-obj_aug         # tbl_graph with one extra node column: IVI
-
-
-class(obj_aug)  # still a tbl_graph - all other vertex/edge columns are preserved
-
-
-# ---- Top-10 most influential nodes ------------------------------------------
-# Activate the node table, convert to tibble, sort by IVI descending, take 10.
-obj_aug %>%
-  tidygraph::activate(nodes) %>%
-  tidygraph::as_tibble() %>%
-  dplyr::arrange(desc(IVI)) %>%
-  dplyr::slice_head(n = 10)
+head(get_graph_nodes(scored)[, c("name", "Betweenness", "Harmonic", "Coreness")])
 ```
+
+`get_node_ivi()` calls `influential::ivi()`. In influential 2.3.1 the six components are degree ($D$), local H-index ($H$), neighbourhood connectivity ($N$), ClusterRank ($C$), betweenness ($B$) and collective influence ($I$). Replace nonfinite entries by zero in each vector $x$. For a nonconstant component with a positive maximum, transform it to
+
+$$
+x_i^*=1+99\,\frac{x_i-\min x}{\max x-\min x}.
+$$
+
+Other components retain their cleaned values. Compute the hub and spreading terms separately.
+
+$$
+h_i=D_i^*+H_i^*,\qquad
+s_i=(N_i^*+C_i^*)(B_i^*+I_i^*).
+$$
+
+Replace any zero or nonfinite $h_i$ or $s_i$ by one before multiplying. For `scale = "z-scale"`, the example standardizes the product using its sample standard deviation.
+
+$$
+v_i=h_i s_i,\qquad
+\mathrm{IVI}_i=\frac{v_i-\bar v}{\operatorname{sd}(v)}.
+$$
+
+`scale = "none"` returns the product, which already incorporates component scaling. The default `"range"` maps a nonconstant product to 1–100. Only betweenness uses the supplied edge weights, directly as distances. The wrapper sends `NA` for `weights = NULL` to keep this step unweighted.
+
+Here we use the full table with Bonferroni correction as in the [Zi-Pi example](#zi-pi). A high score identifies a candidate for a [node removal experiment](#node-removal).
+
+```{r topology-ivi, message=FALSE}
+graph_obj <- build_graph_from_mat(
+  otu_rare_relative, method = "WGCNA", cor.method = "pearson",
+  proc = "bonferroni", r.threshold = 0.7, p.threshold = 0.05,
+  node_annotation = tax_tab, seed = 1115
+)
+obj_aug <- get_node_ivi(
+  graph_obj, weights = NULL, mode = "all", directed = FALSE,
+  d = 3, scale = "z-scale", ncores = 1
+)
+ivi <- get_graph_nodes(obj_aug)
+product <- get_node_ivi(graph_obj, d = 3, scale = "none", ncores = 1)
+raw_ivi <- get_graph_nodes(product)$IVI
+stopifnot(max(abs(ivi$IVI - as.numeric(scale(raw_ivi)))) < 1e-10)
+head(ivi[order(-ivi$IVI), c("name", "Degree", "IVI")], 10)
+```
+
+**Implementation guide.** See `R/topology_fit.R` for matrix reconstruction, `R/topology_internals.R` for cohesion and `R/topology_metrics.R` for the removal simulation and structural summaries.

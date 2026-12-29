@@ -50,11 +50,15 @@
 <li><a class="" href="extract-subgraph.html"><span class="header-section-number">5</span> Extract subgraph</a></li>
 <li><a class="" href="network-layout.html"><span class="header-section-number">6</span> Network layout</a></li>
 <li><a class="" href="network-topology-information.html"><span class="header-section-number">7</span> Network topology information</a></li>
-<li><a class="" href="zi-pi.html"><span class="header-section-number">8</span> Zi-Pi</a></li>
-<li><a class="" href="multi-network-and-comparison.html"><span class="header-section-number">9</span> Multi-Network and comparison</a></li>
-<li><a class="" href="network-environment.html"><span class="header-section-number">10</span> Network &amp; Environment</a></li>
-<li><a class="" href="multi-omics-network-analysis.html"><span class="header-section-number">11</span> Multi-omics network analysis</a></li>
-<li><a class="" href="gallery-of-reproducible-examples.html"><span class="header-section-number">12</span> Gallery of Reproducible Examples</a></li>
+<li><a class="" href="network-stability.html"><span class="header-section-number">8</span> Network stability</a></li>
+<li><a class="" href="network-perturbation.html"><span class="header-section-number">9</span> Perturbation and node removal</a></li>
+<li><a class="" href="zi-pi.html"><span class="header-section-number">10</span> Zi-Pi</a></li>
+<li><a class="" href="multi-network-and-comparison.html"><span class="header-section-number">11</span> Multi-Network and comparison</a></li>
+<li><a class="" href="network-turnover.html"><span class="header-section-number">12</span> Network overlap and rewiring</a></li>
+<li><a class="" href="differential-analysis.html"><span class="header-section-number">13</span> Differential networks and topology</a></li>
+<li><a class="" href="network-environment.html"><span class="header-section-number">14</span> Network &amp; Environment</a></li>
+<li><a class="" href="multi-omics-network-analysis.html"><span class="header-section-number">15</span> Multi-omics network analysis</a></li>
+<li><a class="" href="gallery-of-reproducible-examples.html"><span class="header-section-number">16</span> Gallery of Reproducible Examples</a></li>
 </ul>
 
         <div class="book-extra">
@@ -73,20 +77,20 @@
 <blockquote>
 <p>Load R Package</p>
 </blockquote>
-<div class="sourceCode" id="cb100"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb101"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span>   <span class="co"># data manipulation / piping utilities</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span>   <span class="co"># graph builders + info-extraction helpers</span></span></code></pre></div>
 <blockquote>
 <p>Example data</p>
 </blockquote>
-<div class="sourceCode" id="cb101"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb102"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Built-in example datasets ----</span></span>
 <span></span>
 <span><span class="co"># Relative abundance table of rarefied ASVs/OTUs (rows = ASVs, cols = samples).</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_rare_relative"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">otu_rare_relative</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 2859   18</code></pre>
-<div class="sourceCode" id="cb103"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb104"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">otu_rare_relative</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>##              KO1        KO2        KO3        KO4        KO5
 ## ASV_1 0.03306667 0.05453333 0.02013333 0.03613333 0.02686667
@@ -94,12 +98,12 @@
 ## ASV_3 0.01733333 0.01296667 0.02290000 0.02336667 0.03106667
 ## ASV_4 0.04266667 0.01093333 0.01416667 0.01933333 0.03346667
 ## ASV_6 0.02646667 0.01856667 0.02110000 0.02353333 0.03806667</code></pre>
-<div class="sourceCode" id="cb105"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb106"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Taxonomic annotation; first column must be the ASV/OTU ID.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"tax_tab"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">tax_tab</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 2859    8</code></pre>
-<div class="sourceCode" id="cb107"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb108"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tax_tab</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
 <pre><code>## # A tibble: 5 × 5
 ##   OTUID  Kingdom  Phylum          Class          Order
@@ -112,7 +116,7 @@
 <blockquote>
 <p>Build graph object</p>
 </blockquote>
-<div class="sourceCode" id="cb109"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb110"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Build a co-occurrence network as the input for downstream queries ----</span></span>
 <span><span class="va">graph_obj</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_mat.html">build_graph_from_mat</a></span><span class="op">(</span></span>
 <span>  mat              <span class="op">=</span> <span class="va">otu_rare_relative</span>,  <span class="co"># variables x samples numeric matrix</span></span>
@@ -161,17 +165,17 @@
 <h2>
 <span class="header-section-number">4.1</span> Full-network information<a class="anchor" aria-label="anchor" href="#full-network-information"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb111"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb112"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Retrieve node-level and edge-level info for the FULL graph ----</span></span>
 <span><span class="co"># Returns a list with `node_info` and `edge_info` tibbles.</span></span>
 <span><span class="va">graph_obj_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_info_from_graph.html">get_info_from_graph</a></span><span class="op">(</span>graph_obj <span class="op">=</span> <span class="va">graph_obj</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">graph_obj_info</span><span class="op">)</span>         <span class="co"># "list"</span></span></code></pre></div>
 <pre><code>## [1] "list"</code></pre>
-<div class="sourceCode" id="cb113"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb114"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">graph_obj_info</span><span class="op">)</span>         <span class="co"># "node_info", "edge_info"</span></span></code></pre></div>
 <pre><code>## [1] "node_info" "edge_info"</code></pre>
-<div class="sourceCode" id="cb115"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb116"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">graph_obj_info</span><span class="op">$</span><span class="va">node_info</span>      <span class="co"># per-node attributes: name, Modularity, Degree, Strength, taxonomy, ...</span></span></code></pre></div>
 <pre><code>## # A tibble: 236 × 11
 ##    name     Modularity Degree Strength Kingdom  Phylum    Class Order Family Genus
@@ -188,7 +192,7 @@
 ## 10 ASV_2562 6              27     26.4 Bacteria Bacteroi… Sphi… Sphi… Chiti… Unas…
 ## # ℹ 226 more rows
 ## # ℹ 1 more variable: Species &lt;chr&gt;</code></pre>
-<div class="sourceCode" id="cb117"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb118"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">graph_obj_info</span><span class="op">$</span><span class="va">edge_info</span>      <span class="co"># per-edge attributes: from, to, weight, ...</span></span></code></pre></div>
 <pre><code>## # A tibble: 924 × 5
 ##    from     to       weight correlation corr_direction
@@ -205,11 +209,70 @@
 ## 10 ASV_614  ASV_65    0.943       0.943 Positive
 ## # ℹ 914 more rows</code></pre>
 </div>
-<div id="sub-network-modularity-information" class="section level2" number="4.2">
+<div id="edge-statistics" class="section level2" number="4.2">
 <h2>
-<span class="header-section-number">4.2</span> Sub-network (modularity) information<a class="anchor" aria-label="anchor" href="#sub-network-modularity-information"><i class="fas fa-link"></i></a>
+<span class="header-section-number">4.2</span> Retain the evidence for an edge<a class="anchor" aria-label="anchor" href="#edge-statistics"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb119"><pre class="downlit sourceCode r">
+<p>Use <code>keep_stats = TRUE</code> <strong>when constructing</strong> the graph. The table below follows the 40-feature example from <a href="network-stability.html#network-stability">network stability</a>. The procedure adjusts raw p-values over the eligible pair family before filtering. Retaining the metadata lets you distinguish how many pairs were considered, how many could be tested and how many passed.</p>
+<div class="sourceCode" id="cb120"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">audit_x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">otu_rare_relative</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">40</span>, <span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">audit_g</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_mat.html">build_graph_from_mat</a></span><span class="op">(</span></span>
+<span>  <span class="va">audit_x</span>, method <span class="op">=</span> <span class="st">"WGCNA"</span>, cor.method <span class="op">=</span> <span class="st">"pearson"</span>, proc <span class="op">=</span> <span class="st">"BH"</span>,</span>
+<span>  r.threshold <span class="op">=</span> <span class="fl">0.7</span>, p.threshold <span class="op">=</span> <span class="fl">0.05</span>, keep_stats <span class="op">=</span> <span class="cn">TRUE</span>, seed <span class="op">=</span> <span class="fl">1115</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">audit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_info_from_graph.html">get_info_from_graph</a></span><span class="op">(</span><span class="va">audit_g</span><span class="op">)</span></span>
+<span><span class="va">s</span> <span class="op">&lt;-</span> <span class="va">audit</span><span class="op">$</span><span class="va">settings</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>samples <span class="op">=</span> <span class="va">s</span><span class="op">$</span><span class="va">sample_size</span>, eligible <span class="op">=</span> <span class="va">s</span><span class="op">$</span><span class="va">candidate_pairs</span>,</span>
+<span>  tested <span class="op">=</span> <span class="va">s</span><span class="op">$</span><span class="va">tested_pairs</span>, retained <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">audit</span><span class="op">$</span><span class="va">edge_info</span><span class="op">)</span>,</span>
+<span>  isolates <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">isolates</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##  samples eligible   tested retained isolates
+##       18      780      780       22       20</code></pre>
+<div class="sourceCode" id="cb122"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">audit</span><span class="op">$</span><span class="va">edge_info</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"from"</span>, <span class="st">"to"</span>, <span class="st">"correlation"</span>, <span class="st">"p_value"</span>,</span>
+<span>                         <span class="st">"p_adjusted"</span>, <span class="st">"n_obs"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 6 × 6
+##   from   to     correlation     p_value p_adjusted n_obs
+##   &lt;chr&gt;  &lt;chr&gt;        &lt;dbl&gt;       &lt;dbl&gt;      &lt;dbl&gt; &lt;int&gt;
+## 1 ASV_34 ASV_1        0.793 0.0000861     0.00816     18
+## 2 ASV_2  ASV_6        0.895 0.000000542   0.000423    18
+## 3 ASV_2  ASV_10       0.864 0.00000385    0.00100     18
+## 4 ASV_2  ASV_17       0.763 0.000230      0.0126      18
+## 5 ASV_2  ASV_33      -0.730 0.000583      0.0230      18
+## 6 ASV_2  ASV_24       0.768 0.000197      0.0126      18</code></pre>
+<p>All 780 pairs have a finite raw p-value. When estimates are missing, the default adjustment in ordinary matrix fits and stability scans operates on the nonmissing p-values. Missing entries stay missing. For directed multi-matrix fits the package copies reciprocal arcs, where requested, after adjustment. Count tests before this duplication. The graph contains 22 edges. Reapplying <code><a href="https://rdrr.io/r/stats/p.adjust.html">p.adjust()</a></code> to those 22 rows alone changes the testing family. To verify the reported values, recover the original family from the abundance matrix. Use endpoint names since undirected edges can appear in either order.</p>
+<p>For the Benjamini–Hochberg procedure let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>≤</mo><mi>⋯</mi><mo>≤</mo><msub><mi>p</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">p_{(1)}\le\cdots\le p_{(M)}</annotation></semantics></math> be the ordered raw p-values. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>40</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>780</mn></mrow><annotation encoding="application/x-tex">M=\binom{40}{2}=780</annotation></semantics></math>. For rank <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, take the smallest scaled value from that rank through the end, capped at one.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><munder><mi mathvariant="normal">min</mi><mrow><mi>i</mi><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>M</mi></mrow></munder><mfrac><mi>M</mi><mi>j</mi></mfrac><mspace width="0.167em"></mspace><msub><mi>p</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+q_{(i)}=\min\left(1,\min_{i\le j\le M}\frac{M}{j}\,p_{(j)}\right).
+</annotation></semantics></math></p>
+<p>Restore the original pair order before matching each value to an edge.</p>
+<div class="sourceCode" id="cb124"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">raw_p</span> <span class="op">&lt;-</span> <span class="fu">WGCNA</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/WGCNA/man/corAndPvalue.html">corAndPvalue</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="va">audit_x</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">p</span></span>
+<span><span class="va">q</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">raw_p</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">ncol</a></span><span class="op">(</span><span class="va">raw_p</span><span class="op">)</span>, dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/dimnames.html">dimnames</a></span><span class="op">(</span><span class="va">raw_p</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="va">raw_p</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lower.tri.html">upper.tri</a></span><span class="op">(</span><span class="va">raw_p</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="va">rank_order</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span>
+<span><span class="va">scaled</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="op">*</span> <span class="va">p</span><span class="op">[</span><span class="va">rank_order</span><span class="op">]</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_along</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span>
+<span><span class="va">adjusted</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">adjusted</span><span class="op">[</span><span class="va">rank_order</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmin</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/rev.html">rev</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cumsum.html">cummin</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rev.html">rev</a></span><span class="op">(</span><span class="va">scaled</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">adjusted</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/p.adjust.html">p.adjust</a></span><span class="op">(</span><span class="va">p</span>, <span class="st">"BH"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">1e-12</span><span class="op">)</span></span>
+<span><span class="va">q</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lower.tri.html">upper.tri</a></span><span class="op">(</span><span class="va">q</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">adjusted</span></span>
+<span><span class="va">q</span> <span class="op">&lt;-</span> <span class="va">q</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="va">q</span><span class="op">)</span></span>
+<span><span class="va">e</span> <span class="op">&lt;-</span> <span class="va">audit</span><span class="op">$</span><span class="va">edge_info</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.html">all</a></span><span class="op">(</span><span class="va">e</span><span class="op">$</span><span class="va">n_obs</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">ncol</a></span><span class="op">(</span><span class="va">audit_x</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>          <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">q</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">e</span><span class="op">$</span><span class="va">from</span>, <span class="va">e</span><span class="op">$</span><span class="va">to</span><span class="op">)</span><span class="op">]</span> <span class="op">-</span> <span class="va">e</span><span class="op">$</span><span class="va">p_adjusted</span><span class="op">)</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">1e-12</span><span class="op">)</span></span></code></pre></div>
+<ul>
+<li>
+<code>correlation</code> retains the sign. <code>weight</code> is the magnitude used in many plots. <code>n_obs</code> records the column count for this single-matrix builder. The multi-matrix builders use the backend observation counts for aligned samples.</li>
+<li>
+<code>candidate_pairs</code> counts eligible pairs after preprocessing and before edge filtering. <code>tested_pairs</code> counts finite raw p-values. <code>isolates</code> lists IDs dropped as isolates after preprocessing. The settings describe the original fit even when inspected on a subgraph that retained them.</li>
+<li>The four builders accepting <code>keep_stats</code> are <code><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_mat.html">build_graph_from_mat()</a></code>, <code><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_double_mat.html">build_graph_from_double_mat()</a></code>, <code><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_double_mat_with_module.html">build_graph_from_double_mat_with_module()</a></code> and <code><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_multi_mat.html">build_graph_from_multi_mat()</a></code>. The last three already expose p-value columns by default. The option adds observation counts and construction settings. See the <a href="multi-omics-network-analysis.html#omics-cross">cross-assay example</a>.</li>
+<li>SPIEC-EASI selects model support without pairwise tests. Its p-value fields are missing and <code>tested_pairs</code> is zero. For a <a href="differential-analysis.html#differential-edges">two-group differential graph</a>, inspect <code>r1</code>, <code>r2</code>, <code>delta</code>, <code>change</code>, the two p-value fields, valid counts and interval endpoints. Use the analysis result’s <code>edge_info</code> for pairs that did not enter the graph.</li>
+</ul>
+</div>
+<div id="sub-network-modularity-information" class="section level2" number="4.3">
+<h2>
+<span class="header-section-number">4.3</span> Sub-network (modularity) information<a class="anchor" aria-label="anchor" href="#sub-network-modularity-information"><i class="fas fa-link"></i></a>
+</h2>
+<div class="sourceCode" id="cb125"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Split the graph by `Modularity` (one subgraph per module) ----</span></span>
 <span><span class="co"># `select_module = NULL` -&gt; no merged subgraph; only per-module split + stats.</span></span>
 <span><span class="va">subgraph_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_subgraph.html">get_subgraph</a></span><span class="op">(</span></span>
@@ -233,13 +296,13 @@
 ## 14     11      4
 ## 15     14      4
 ## 16 Others     51</code></pre>
-<div class="sourceCode" id="cb121"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb127"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">subgraph_info</span><span class="op">)</span>          <span class="co"># "list"</span></span></code></pre></div>
 <pre><code>## [1] "list"</code></pre>
-<div class="sourceCode" id="cb123"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb129"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">subgraph_info</span><span class="op">)</span>          <span class="co"># "sub_graph_all", "stat_module", "sub_graph_select"</span></span></code></pre></div>
 <pre><code>## [1] "sub_graph_all"    "stat_module"      "sub_graph_select"</code></pre>
-<div class="sourceCode" id="cb125"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb131"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Per-module node counts (data.frame with columns: Module, Number).</span></span>
 <span><span class="va">subgraph_info</span><span class="op">$</span><span class="va">stat_module</span></span></code></pre></div>
 <pre><code>##    Module Number
@@ -259,10 +322,8 @@
 ## 14     11      4
 ## 15     14      4
 ## 16 Others     51</code></pre>
-<blockquote>
-<p>We select modulerity 5</p>
-</blockquote>
-<div class="sourceCode" id="cb127"><pre class="downlit sourceCode r">
+<p>Select module 5 by its label.</p>
+<div class="sourceCode" id="cb133"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Build a merged subgraph for a chosen module ----</span></span>
 <span><span class="co"># `select_module = "5"` keeps nodes whose Modularity == "5"</span></span>
 <span><span class="co"># (and the edges between them) in `sub_graph_select`.</span></span>
@@ -287,7 +348,7 @@
 ## 14     11      4
 ## 15     14      4
 ## 16 Others     51</code></pre>
-<div class="sourceCode" id="cb129"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb135"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Inspect the module-5 subgraph using the same info helper ----</span></span>
 <span><span class="va">graph_obj_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_info_from_graph.html">get_info_from_graph</a></span><span class="op">(</span></span>
 <span>  graph_obj <span class="op">=</span> <span class="va">graph_module5</span><span class="op">$</span><span class="va">sub_graph_select</span>   <span class="co"># the merged tbl_graph for module 5</span></span>
@@ -295,10 +356,10 @@
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">graph_obj_info</span><span class="op">)</span>         <span class="co"># "list"</span></span></code></pre></div>
 <pre><code>## [1] "list"</code></pre>
-<div class="sourceCode" id="cb131"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb137"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">graph_obj_info</span><span class="op">)</span>         <span class="co"># "node_info", "edge_info"</span></span></code></pre></div>
 <pre><code>## [1] "node_info" "edge_info"</code></pre>
-<div class="sourceCode" id="cb133"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb139"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">graph_obj_info</span><span class="op">$</span><span class="va">node_info</span>      <span class="co"># nodes belonging to module 5</span></span></code></pre></div>
 <pre><code>## # A tibble: 11 × 11
 ##    name     Modularity Degree Strength Kingdom  Phylum    Class Order Family Genus
@@ -315,7 +376,7 @@
 ## 10 ASV_218  5               2    1.89  Bacteria Proteoba… Alph… Rhiz… Unass… Unas…
 ## 11 ASV_1493 5               1    0.944 Bacteria Proteoba… Alph… Unas… Unass… Unas…
 ## # ℹ 1 more variable: Species &lt;chr&gt;</code></pre>
-<div class="sourceCode" id="cb135"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb141"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">graph_obj_info</span><span class="op">$</span><span class="va">edge_info</span>      <span class="co"># edges between module-5 nodes</span></span></code></pre></div>
 <pre><code>## # A tibble: 39 × 5
 ##    from     to       weight correlation corr_direction
@@ -332,11 +393,11 @@
 ## 10 ASV_173  ASV_744   0.985       0.985 Positive
 ## # ℹ 29 more rows</code></pre>
 </div>
-<div id="sub-network-sample-information" class="section level2" number="4.3">
+<div id="sub-network-sample-information" class="section level2" number="4.4">
 <h2>
-<span class="header-section-number">4.3</span> Sub-network (sample) information<a class="anchor" aria-label="anchor" href="#sub-network-sample-information"><i class="fas fa-link"></i></a>
+<span class="header-section-number">4.4</span> Sub-network (sample) information<a class="anchor" aria-label="anchor" href="#sub-network-sample-information"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb137"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb143"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Extract sample-level subgraphs ------------------------------------</span></span>
 <span><span class="co"># For each sample (column of `mat`), an OTU is treated as "present" when</span></span>
 <span><span class="co"># its abundance is &gt; `min_abundance` (default 0). The induced subgraph of</span></span>
@@ -350,7 +411,7 @@
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span>   <span class="co"># "sub_graph_all", "stat_sample", "sub_graph_select"</span></span></code></pre></div>
 <pre><code>## [1] "sub_graph_all"    "stat_sample"      "sub_graph_select"</code></pre>
-<div class="sourceCode" id="cb139"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb145"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ---- Inspect the merged 3-sample subgraph ----</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">sub_graph_select</span>   <span class="co"># tbl_graph: nodes = union/intersect of present OTUs across the 3 samples</span></span></code></pre></div>
 <pre><code>## # A tbl_graph: 201 nodes and 660 edges
@@ -381,7 +442,7 @@
 ## 2   151   153  0.941       0.941 Positive
 ## 3   151   154  0.940       0.940 Positive
 ## # ℹ 657 more rows</code></pre>
-<div class="sourceCode" id="cb141"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb147"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">graph_obj_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_info_from_graph.html">get_info_from_graph</a></span><span class="op">(</span>graph_obj <span class="op">=</span> <span class="va">res</span><span class="op">$</span><span class="va">sub_graph_select</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">graph_obj_info</span><span class="op">$</span><span class="va">node_info</span>   <span class="co"># node attributes + n_present_samples / present_in_samples columns</span></span></code></pre></div>
@@ -401,7 +462,7 @@
 ## # ℹ 191 more rows
 ## # ℹ 3 more variables: Species &lt;chr&gt;, n_present_samples &lt;int&gt;,
 ## #   present_in_samples &lt;chr&gt;</code></pre>
-<div class="sourceCode" id="cb143"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb149"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">graph_obj_info</span><span class="op">$</span><span class="va">edge_info</span>   <span class="co"># induced edges between surviving nodes</span></span></code></pre></div>
 <pre><code>## # A tibble: 660 × 5
 ##    from    to       weight correlation corr_direction
@@ -428,8 +489,9 @@
       <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#get-network-information"><span class="header-section-number">4</span> Get network information</a></li>
 <li><a class="nav-link" href="#full-network-information"><span class="header-section-number">4.1</span> Full-network information</a></li>
-<li><a class="nav-link" href="#sub-network-modularity-information"><span class="header-section-number">4.2</span> Sub-network (modularity) information</a></li>
-<li><a class="nav-link" href="#sub-network-sample-information"><span class="header-section-number">4.3</span> Sub-network (sample) information</a></li>
+<li><a class="nav-link" href="#edge-statistics"><span class="header-section-number">4.2</span> Retain the evidence for an edge</a></li>
+<li><a class="nav-link" href="#sub-network-modularity-information"><span class="header-section-number">4.3</span> Sub-network (modularity) information</a></li>
+<li><a class="nav-link" href="#sub-network-sample-information"><span class="header-section-number">4.4</span> Sub-network (sample) information</a></li>
 </ul>
 
       <div class="book-extra">
@@ -447,7 +509,7 @@
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>ggNetView user manual</strong>" was written by Yue Liu. It was last built on 2026-12-28.</p>
+    <p>"<strong>ggNetView user manual</strong>" was written by Yue Liu. It was last built on 2026-12-29.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

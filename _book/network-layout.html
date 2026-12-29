@@ -5,25 +5,25 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 6 Network layout | ggNetView user manual</title>
-  <meta name="description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
+  <meta name="description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts." />
   <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 6 Network layout | ggNetView user manual" />
   <meta property="og:type" content="book" />
 
-  <meta property="og:description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
+  <meta property="og:description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts." />
   <meta name="github-repo" content="Jiawang1209/ggNetView-manual" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Chapter 6 Network layout | ggNetView user manual" />
 
-  <meta name="twitter:description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
+  <meta name="twitter:description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts." />
 
 
 <meta name="author" content="Yue Liu" />
 
 
-<meta name="date" content="2026-12-28" />
+<meta name="date" content="2026-12-29" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -143,11 +143,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="divider"></li>
 <li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Getting started with ggNetView</a>
 <ul>
-<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#layout-preview"><i class="fa fa-check"></i><b>1.1</b> One network, two layouts</a></li>
-<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#installation"><i class="fa fa-check"></i><b>1.2</b> Installation</a></li>
-<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#first-network"><i class="fa fa-check"></i><b>1.3</b> Your first network</a></li>
-<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#citation"><i class="fa fa-check"></i><b>1.4</b> Citation</a></li>
-<li class="chapter" data-level="1.5" data-path="index.html"><a href="index.html#source-code"><i class="fa fa-check"></i><b>1.5</b> Source code and contact</a></li>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#analysis-guide"><i class="fa fa-check"></i><b>1.1</b> Choose an analysis</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#layout-preview"><i class="fa fa-check"></i><b>1.2</b> One network, two layouts</a></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#installation"><i class="fa fa-check"></i><b>1.3</b> Installation</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#first-network"><i class="fa fa-check"></i><b>1.4</b> Your first network</a></li>
+<li class="chapter" data-level="1.5" data-path="index.html"><a href="index.html#citation"><i class="fa fa-check"></i><b>1.5</b> Citation</a></li>
+<li class="chapter" data-level="1.6" data-path="index.html"><a href="index.html#source-code"><i class="fa fa-check"></i><b>1.6</b> Source code and contact</a></li>
 </ul></li>
 <li class="chapter" data-level="2" data-path="build-graph-object.html"><a href="build-graph-object.html"><i class="fa fa-check"></i><b>2</b> Build graph object</a>
 <ul>
@@ -167,16 +168,18 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 <li class="chapter" data-level="3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html"><i class="fa fa-check"></i><b>3</b> Random Matrix Theory (RMT)–based random network</a>
 <ul>
-<li class="chapter" data-level="3.1" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#random-matrix-theory-rmt"><i class="fa fa-check"></i><b>3.1</b> Random Matrix Theory (RMT)</a></li>
+<li class="chapter" data-level="3.1" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#load-the-packages-1"><i class="fa fa-check"></i><b>3.1</b> Load the packages</a></li>
 <li class="chapter" data-level="3.2" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#example-data"><i class="fa fa-check"></i><b>3.2</b> Example data</a></li>
-<li class="chapter" data-level="3.3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#compute-rmt-threshold"><i class="fa fa-check"></i><b>3.3</b> Compute RMT threshold</a></li>
-<li class="chapter" data-level="3.4" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#build-graph-from-matrix-based-on-rmt-threshold"><i class="fa fa-check"></i><b>3.4</b> Build graph from matrix based on RMT-threshold</a></li>
+<li class="chapter" data-level="3.3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#compute-the-rmt-threshold"><i class="fa fa-check"></i><b>3.3</b> Compute the RMT threshold</a></li>
+<li class="chapter" data-level="3.4" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#rmt-score"><i class="fa fa-check"></i><b>3.4</b> How the scan selects a cutoff</a></li>
+<li class="chapter" data-level="3.5" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#build-graph-from-matrix-based-on-rmt-threshold"><i class="fa fa-check"></i><b>3.5</b> Build graph from matrix based on RMT-threshold</a></li>
 </ul></li>
 <li class="chapter" data-level="4" data-path="get-network-information.html"><a href="get-network-information.html"><i class="fa fa-check"></i><b>4</b> Get network information</a>
 <ul>
 <li class="chapter" data-level="4.1" data-path="get-network-information.html"><a href="get-network-information.html#full-network-information"><i class="fa fa-check"></i><b>4.1</b> Full-network information</a></li>
-<li class="chapter" data-level="4.2" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-modularity-information"><i class="fa fa-check"></i><b>4.2</b> Sub-network (modularity) information</a></li>
-<li class="chapter" data-level="4.3" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-sample-information"><i class="fa fa-check"></i><b>4.3</b> Sub-network (sample) information</a></li>
+<li class="chapter" data-level="4.2" data-path="get-network-information.html"><a href="get-network-information.html#edge-statistics"><i class="fa fa-check"></i><b>4.2</b> Retain the evidence for an edge</a></li>
+<li class="chapter" data-level="4.3" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-modularity-information"><i class="fa fa-check"></i><b>4.3</b> Sub-network (modularity) information</a></li>
+<li class="chapter" data-level="4.4" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-sample-information"><i class="fa fa-check"></i><b>4.4</b> Sub-network (sample) information</a></li>
 </ul></li>
 <li class="chapter" data-level="5" data-path="extract-subgraph.html"><a href="extract-subgraph.html"><i class="fa fa-check"></i><b>5</b> Extract subgraph</a>
 <ul>
@@ -201,7 +204,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="6.2.1" data-path="network-layout.html"><a href="network-layout.html#forceatlas2-network"><i class="fa fa-check"></i><b>6.2.1</b> Follow edges with ForceAtlas2</a></li>
 <li class="chapter" data-level="6.2.2" data-path="network-layout.html"><a href="network-layout.html#ordered-wgcna"><i class="fa fa-check"></i><b>6.2.2</b> Compare module sizes with WGCNA</a></li>
 </ul></li>
-<li class="chapter" data-level="6.3" data-path="network-layout.html"><a href="network-layout.html#layout-controls"><i class="fa fa-check"></i><b>6.3</b> New layout arguments</a>
+<li class="chapter" data-level="6.3" data-path="network-layout.html"><a href="network-layout.html#layout-controls"><i class="fa fa-check"></i><b>6.3</b> Shared layout controls</a>
 <ul>
 <li class="chapter" data-level="6.3.1" data-path="network-layout.html"><a href="network-layout.html#grouping-and-spacing-across-layouts"><i class="fa fa-check"></i><b>6.3.1</b> Grouping and spacing across layouts</a></li>
 <li class="chapter" data-level="6.3.2" data-path="network-layout.html"><a href="network-layout.html#iterations-and-forceatlas2-settings"><i class="fa fa-check"></i><b>6.3.2</b> Iterations and ForceAtlas2 settings</a></li>
@@ -213,95 +216,173 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="6.4.1" data-path="network-layout.html"><a href="network-layout.html#export-sizes"><i class="fa fa-check"></i><b>6.4.1</b> Export the same plot at two sizes</a></li>
 <li class="chapter" data-level="6.4.2" data-path="network-layout.html"><a href="network-layout.html#fixed-coordinates"><i class="fa fa-check"></i><b>6.4.2</b> Retrieve fixed coordinates</a></li>
 </ul></li>
-<li class="chapter" data-level="6.5" data-path="network-layout.html"><a href="network-layout.html#full-graph-layout"><i class="fa fa-check"></i><b>6.5</b> Choose how to place modules</a>
+<li class="chapter" data-level="6.5" data-path="network-layout.html"><a href="network-layout.html#grouped-layouts"><i class="fa fa-check"></i><b>6.5</b> Three ways to position the same groups</a>
 <ul>
-<li class="chapter" data-level="6.5.1" data-path="network-layout.html"><a href="network-layout.html#gephi-layout"><i class="fa fa-check"></i><b>6.5.1</b> Gephi and Pack</a>
+<li class="chapter" data-level="6.5.1" data-path="network-layout.html"><a href="network-layout.html#linear-columns"><i class="fa fa-check"></i><b>6.5.1</b> Compare groups in columns</a></li>
+<li class="chapter" data-level="6.5.2" data-path="network-layout.html"><a href="network-layout.html#centered-modules"><i class="fa fa-check"></i><b>6.5.2</b> Focus on one module</a></li>
+<li class="chapter" data-level="6.5.3" data-path="network-layout.html"><a href="network-layout.html#core-periphery"><i class="fa fa-check"></i><b>6.5.3</b> Rank nodes by distance from the center</a></li>
+</ul></li>
+<li class="chapter" data-level="6.6" data-path="network-layout.html"><a href="network-layout.html#network-density"><i class="fa fa-check"></i><b>6.6</b> Map node density at saved positions</a>
 <ul>
-<li class="chapter" data-level="6.5.1.1" data-path="network-layout.html"><a href="network-layout.html#pack-layout"><i class="fa fa-check"></i><b>6.5.1.1</b> Compare rings and a disk</a></li>
+<li class="chapter" data-level="6.6.1" data-path="network-layout.html"><a href="network-layout.html#what-the-color-scale-measures"><i class="fa fa-check"></i><b>6.6.1</b> What the color scale measures</a></li>
 </ul></li>
-<li class="chapter" data-level="6.5.2" data-path="network-layout.html"><a href="network-layout.html#circular-and-consensus-modules"><i class="fa fa-check"></i><b>6.5.2</b> Circular and consensus modules</a></li>
+<li class="chapter" data-level="6.7" data-path="network-layout.html"><a href="network-layout.html#layout-reference"><i class="fa fa-check"></i><b>6.7</b> Compare networks at fixed coordinates</a></li>
+<li class="chapter" data-level="6.8" data-path="network-layout.html"><a href="network-layout.html#full-graph-layout"><i class="fa fa-check"></i><b>6.8</b> Choose how to place modules</a>
+<ul>
+<li class="chapter" data-level="6.8.1" data-path="network-layout.html"><a href="network-layout.html#gephi-layout"><i class="fa fa-check"></i><b>6.8.1</b> Gephi and Pack</a>
+<ul>
+<li class="chapter" data-level="6.8.1.1" data-path="network-layout.html"><a href="network-layout.html#pack-layout"><i class="fa fa-check"></i><b>6.8.1.1</b> Compare rings and a disk</a></li>
 </ul></li>
-<li class="chapter" data-level="6.6" data-path="network-layout.html"><a href="network-layout.html#sub-graph-layout"><i class="fa fa-check"></i><b>6.6</b> Subgraph layouts</a></li>
-<li class="chapter" data-level="6.7" data-path="network-layout.html"><a href="network-layout.html#layout-index"><i class="fa fa-check"></i><b>6.7</b> Layout index</a></li>
+<li class="chapter" data-level="6.8.2" data-path="network-layout.html"><a href="network-layout.html#circular-and-consensus-modules"><i class="fa fa-check"></i><b>6.8.2</b> Circular and consensus modules</a></li>
+</ul></li>
+<li class="chapter" data-level="6.9" data-path="network-layout.html"><a href="network-layout.html#sub-graph-layout"><i class="fa fa-check"></i><b>6.9</b> Subgraph layouts</a></li>
+<li class="chapter" data-level="6.10" data-path="network-layout.html"><a href="network-layout.html#dendrogram"><i class="fa fa-check"></i><b>6.10</b> Draw a circular dendrogram</a>
+<ul>
+<li class="chapter" data-level="6.10.1" data-path="network-layout.html"><a href="network-layout.html#tree-input"><i class="fa fa-check"></i><b>6.10.1</b> Start with a parent–child table</a></li>
+<li class="chapter" data-level="6.10.2" data-path="network-layout.html"><a href="network-layout.html#module-tree"><i class="fa fa-check"></i><b>6.10.2</b> Turn network modules into a tree</a></li>
+</ul></li>
+<li class="chapter" data-level="6.11" data-path="network-layout.html"><a href="network-layout.html#layout-index"><i class="fa fa-check"></i><b>6.11</b> Layout index</a></li>
 </ul></li>
 <li class="chapter" data-level="7" data-path="network-topology-information.html"><a href="network-topology-information.html"><i class="fa fa-check"></i><b>7</b> Network topology information</a>
 <ul>
 <li class="chapter" data-level="7.1" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information"><i class="fa fa-check"></i><b>7.1</b> Get network topology information</a></li>
-<li class="chapter" data-level="7.2" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-with-matrix"><i class="fa fa-check"></i><b>7.2</b> Get network topology information with matrix</a></li>
-<li class="chapter" data-level="7.3" data-path="network-topology-information.html"><a href="network-topology-information.html#sample-level-topology"><i class="fa fa-check"></i><b>7.3</b> Sample-level topology</a></li>
-<li class="chapter" data-level="7.4" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-without-an-abundance-matrix"><i class="fa fa-check"></i><b>7.4</b> Parallel analysis without an abundance matrix</a></li>
-<li class="chapter" data-level="7.5" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-with-an-abundance-matrix"><i class="fa fa-check"></i><b>7.5</b> Parallel analysis with an abundance matrix</a></li>
-<li class="chapter" data-level="7.6" data-path="network-topology-information.html"><a href="network-topology-information.html#integrated-value-of-influence-ivi"><i class="fa fa-check"></i><b>7.6</b> Integrated Value of Influence (IVI)</a></li>
-</ul></li>
-<li class="chapter" data-level="8" data-path="zi-pi.html"><a href="zi-pi.html"><i class="fa fa-check"></i><b>8</b> Zi-Pi</a>
+<li class="chapter" data-level="7.2" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-formulas"><i class="fa fa-check"></i><b>7.2</b> Formulas for all 24 topology rows</a>
 <ul>
-<li class="chapter" data-level="8.1" data-path="zi-pi.html"><a href="zi-pi.html#zi-pi-analysis-and-plot"><i class="fa fa-check"></i><b>8.1</b> Zi-Pi analysis and plot</a></li>
+<li class="chapter" data-level="7.2.1" data-path="network-topology-information.html"><a href="network-topology-information.html#size-distances"><i class="fa fa-check"></i><b>7.2.1</b> Size, distances and density</a></li>
+<li class="chapter" data-level="7.2.2" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-triangles"><i class="fa fa-check"></i><b>7.2.2</b> Global and local transitivity</a></li>
+<li class="chapter" data-level="7.2.3" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-centralities"><i class="fa fa-check"></i><b>7.2.3</b> Mean centralities</a></li>
+<li class="chapter" data-level="7.2.4" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-modules"><i class="fa fa-check"></i><b>7.2.4</b> Modularity and k-cores</a></li>
+<li class="chapter" data-level="7.2.5" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-efficiency"><i class="fa fa-check"></i><b>7.2.5</b> Efficiency, information centrality and vulnerability</a></li>
+<li class="chapter" data-level="7.2.6" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-directed"><i class="fa fa-check"></i><b>7.2.6</b> How directed graphs differ</a></li>
 </ul></li>
-<li class="chapter" data-level="9" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html"><i class="fa fa-check"></i><b>9</b> Multi-Network and comparison</a>
+<li class="chapter" data-level="7.3" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-with-matrix"><i class="fa fa-check"></i><b>7.3</b> Get network topology information with matrix</a>
 <ul>
-<li class="chapter" data-level="9.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#comparison-of-multi-sample-networks"><i class="fa fa-check"></i><b>9.1</b> Comparison of multi-sample networks</a>
-<ul>
-<li class="chapter" data-level="9.1.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-false"><i class="fa fa-check"></i><b>9.1.1</b> layout = “gephi”, scale_groups = FALSE</a></li>
-<li class="chapter" data-level="9.1.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-true"><i class="fa fa-check"></i><b>9.1.2</b> layout = “gephi”, scale_groups = TRUE</a>
-<ul>
-<li class="chapter" data-level="9.1.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#gephi-with-a-network-outline"><i class="fa fa-check"></i><b>9.1.2.1</b> Gephi with a network outline</a></li>
+<li class="chapter" data-level="7.3.1" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-cohesion"><i class="fa fa-check"></i><b>7.3.1</b> Positive and negative cohesion</a></li>
+<li class="chapter" data-level="7.3.2" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-stability"><i class="fa fa-check"></i><b>7.3.2</b> What the Stability row measures</a></li>
 </ul></li>
-<li class="chapter" data-level="9.1.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-pack"><i class="fa fa-check"></i><b>9.1.3</b> Pack with adjacent modules</a></li>
-<li class="chapter" data-level="9.1.4" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-forceatlas2"><i class="fa fa-check"></i><b>9.1.4</b> ForceAtlas2 for linked networks</a></li>
-<li class="chapter" data-level="9.1.5" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#circular-modules-with-node-links"><i class="fa fa-check"></i><b>9.1.5</b> Circular modules with node links</a></li>
-<li class="chapter" data-level="9.1.6" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#combine-node-and-module-links"><i class="fa fa-check"></i><b>9.1.6</b> Combine node and module links</a></li>
-<li class="chapter" data-level="9.1.7" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#select-pairs-of-groups-to-compare"><i class="fa fa-check"></i><b>9.1.7</b> Select pairs of groups to compare</a></li>
+<li class="chapter" data-level="7.4" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-check"><i class="fa fa-check"></i><b>7.4</b> Reproduce the 24 rows from the matrix</a></li>
+<li class="chapter" data-level="7.5" data-path="network-topology-information.html"><a href="network-topology-information.html#sample-level-topology"><i class="fa fa-check"></i><b>7.5</b> Sample-level topology</a></li>
+<li class="chapter" data-level="7.6" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-without-an-abundance-matrix"><i class="fa fa-check"></i><b>7.6</b> Parallel analysis without an abundance matrix</a></li>
+<li class="chapter" data-level="7.7" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-with-an-abundance-matrix"><i class="fa fa-check"></i><b>7.7</b> Parallel analysis with an abundance matrix</a></li>
+<li class="chapter" data-level="7.8" data-path="network-topology-information.html"><a href="network-topology-information.html#integrated-value-of-influence-ivi"><i class="fa fa-check"></i><b>7.8</b> Integrated Value of Influence (IVI)</a></li>
 </ul></li>
-<li class="chapter" data-level="9.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-4-groups"><i class="fa fa-check"></i><b>9.2</b> multi network (4 groups)</a>
+<li class="chapter" data-level="8" data-path="network-stability.html"><a href="network-stability.html"><i class="fa fa-check"></i><b>8</b> Network stability</a>
 <ul>
-<li class="chapter" data-level="9.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-row"><i class="fa fa-check"></i><b>9.2.1</b> group_layout = “row”</a></li>
-<li class="chapter" data-level="9.2.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-square"><i class="fa fa-check"></i><b>9.2.2</b> group_layout = “square”</a></li>
-</ul></li>
-<li class="chapter" data-level="9.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-8-groups"><i class="fa fa-check"></i><b>9.3</b> multi network (8 groups)</a>
+<li class="chapter" data-level="8.1" data-path="network-stability.html"><a href="network-stability.html#threshold-sensitivity"><i class="fa fa-check"></i><b>8.1</b> Hold the data fixed and vary the cutoff</a></li>
+<li class="chapter" data-level="8.2" data-path="network-stability.html"><a href="network-stability.html#sample-stability"><i class="fa fa-check"></i><b>8.2</b> Refit on sampled columns</a></li>
+<li class="chapter" data-level="8.3" data-path="network-stability.html"><a href="network-stability.html#edge-frequencies"><i class="fa fa-check"></i><b>8.3</b> Three frequencies for one edge</a>
 <ul>
-<li class="chapter" data-level="9.3.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-triangle_down"><i class="fa fa-check"></i><b>9.3.1</b> group_layout = “triangle_down”</a></li>
-<li class="chapter" data-level="9.3.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-snake_vertical"><i class="fa fa-check"></i><b>9.3.2</b> group_layout = “snake_vertical”</a></li>
+<li class="chapter" data-level="8.3.1" data-path="network-stability.html"><a href="network-stability.html#stability-replay"><i class="fa fa-check"></i><b>8.3.1</b> Check one edge from the original samples</a></li>
 </ul></li>
+<li class="chapter" data-level="8.4" data-path="network-stability.html"><a href="network-stability.html#hub-stability"><i class="fa fa-check"></i><b>8.4</b> How often does a hub return?</a></li>
+<li class="chapter" data-level="8.5" data-path="network-stability.html"><a href="network-stability.html#topology-ranges"><i class="fa fa-check"></i><b>8.5</b> Topology across fits</a></li>
 </ul></li>
-<li class="chapter" data-level="10" data-path="network-environment.html"><a href="network-environment.html"><i class="fa fa-check"></i><b>10</b> Network &amp; Environment</a>
+<li class="chapter" data-level="9" data-path="network-perturbation.html"><a href="network-perturbation.html"><i class="fa fa-check"></i><b>9</b> Perturbation and node removal</a>
 <ul>
-<li class="chapter" data-level="10.1" data-path="network-environment.html"><a href="network-environment.html#module-heatmap"><i class="fa fa-check"></i><b>10.1</b> Module associations with the environment</a></li>
-<li class="chapter" data-level="10.2" data-path="network-environment.html"><a href="network-environment.html#one-central-group-and-four-environmental-tables"><i class="fa fa-check"></i><b>10.2</b> One central group and four environmental tables</a></li>
-<li class="chapter" data-level="10.3" data-path="network-environment.html"><a href="network-environment.html#network-environment-one-core-with-3-environment-matrix"><i class="fa fa-check"></i><b>10.3</b> Network Environment (one core with 3 Environment matrix)</a></li>
-<li class="chapter" data-level="10.4" data-path="network-environment.html"><a href="network-environment.html#adjust-the-four-heatmaps"><i class="fa fa-check"></i><b>10.4</b> Adjust the four heatmaps</a></li>
-<li class="chapter" data-level="10.5" data-path="network-environment.html"><a href="network-environment.html#network-environment-two-core"><i class="fa fa-check"></i><b>10.5</b> Network Environment (two core)</a></li>
-<li class="chapter" data-level="10.6" data-path="network-environment.html"><a href="network-environment.html#network-environment-three-core"><i class="fa fa-check"></i><b>10.6</b> Network Environment (three core)</a></li>
-<li class="chapter" data-level="10.7" data-path="network-environment.html"><a href="network-environment.html#column-mantel"><i class="fa fa-check"></i><b>10.7</b> Mantel tests for individual columns</a></li>
-<li class="chapter" data-level="10.8" data-path="network-environment.html"><a href="network-environment.html#ten-networks"><i class="fa fa-check"></i><b>10.8</b> Show the ten networks</a></li>
-<li class="chapter" data-level="10.9" data-path="network-environment.html"><a href="network-environment.html#block-mantel"><i class="fa fa-check"></i><b>10.9</b> Mantel tests for whole blocks</a>
+<li class="chapter" data-level="9.1" data-path="network-perturbation.html"><a href="network-perturbation.html#node-removal"><i class="fa fa-check"></i><b>9.1</b> Which node holds the graph together?</a></li>
+<li class="chapter" data-level="9.2" data-path="network-perturbation.html"><a href="network-perturbation.html#removal-metrics"><i class="fa fa-check"></i><b>9.2</b> What changes after deletion?</a></li>
+<li class="chapter" data-level="9.3" data-path="network-perturbation.html"><a href="network-perturbation.html#attack-curves"><i class="fa fa-check"></i><b>9.3</b> Random and targeted attack curves</a>
 <ul>
-<li class="chapter" data-level="10.9.1" data-path="network-environment.html"><a href="network-environment.html#change-group-angle"><i class="fa fa-check"></i><b>10.9.1</b> Rotate the groups into an arc</a></li>
+<li class="chapter" data-level="9.3.1" data-path="network-perturbation.html"><a href="network-perturbation.html#attack-area"><i class="fa fa-check"></i><b>9.3.1</b> Area under the curve</a></li>
+<li class="chapter" data-level="9.3.2" data-path="network-perturbation.html"><a href="network-perturbation.html#attack-critical"><i class="fa fa-check"></i><b>9.3.2</b> Locate a change along the curve</a></li>
+</ul></li>
+<li class="chapter" data-level="9.4" data-path="network-perturbation.html"><a href="network-perturbation.html#family-removal"><i class="fa fa-check"></i><b>9.4</b> Remove one family at a time</a>
+<ul>
+<li class="chapter" data-level="9.4.1" data-path="network-perturbation.html"><a href="network-perturbation.html#removal-survivors"><i class="fa fa-check"></i><b>9.4.1</b> Inspect the survivors</a></li>
+</ul></li>
+<li class="chapter" data-level="9.5" data-path="network-perturbation.html"><a href="network-perturbation.html#matched-removal"><i class="fa fa-check"></i><b>9.5</b> Is the observed loss unusual?</a></li>
+<li class="chapter" data-level="9.6" data-path="network-perturbation.html"><a href="network-perturbation.html#press-response"><i class="fa fa-check"></i><b>9.6</b> Influence and sustained pressure</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="zi-pi.html"><a href="zi-pi.html"><i class="fa fa-check"></i><b>10</b> Zi-Pi</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="zi-pi.html"><a href="zi-pi.html#zipi-definition"><i class="fa fa-check"></i><b>10.1</b> How the role scores are calculated</a></li>
+<li class="chapter" data-level="10.2" data-path="zi-pi.html"><a href="zi-pi.html#zi-pi-analysis-and-plot"><i class="fa fa-check"></i><b>10.2</b> Zi-Pi analysis and plot</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html"><i class="fa fa-check"></i><b>11</b> Multi-Network and comparison</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#comparison-of-multi-sample-networks"><i class="fa fa-check"></i><b>11.1</b> Comparison of multi-sample networks</a>
+<ul>
+<li class="chapter" data-level="11.1.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-false"><i class="fa fa-check"></i><b>11.1.1</b> layout = “gephi”, scale_groups = FALSE</a></li>
+<li class="chapter" data-level="11.1.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-true"><i class="fa fa-check"></i><b>11.1.2</b> layout = “gephi”, scale_groups = TRUE</a>
+<ul>
+<li class="chapter" data-level="11.1.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#gephi-with-a-network-outline"><i class="fa fa-check"></i><b>11.1.2.1</b> Gephi with a network outline</a></li>
+</ul></li>
+<li class="chapter" data-level="11.1.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-pack"><i class="fa fa-check"></i><b>11.1.3</b> Pack with adjacent modules</a></li>
+<li class="chapter" data-level="11.1.4" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-forceatlas2"><i class="fa fa-check"></i><b>11.1.4</b> ForceAtlas2 for linked networks</a></li>
+<li class="chapter" data-level="11.1.5" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#circular-modules-with-node-links"><i class="fa fa-check"></i><b>11.1.5</b> Circular modules with node links</a></li>
+<li class="chapter" data-level="11.1.6" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#combine-node-and-module-links"><i class="fa fa-check"></i><b>11.1.6</b> Combine node and module links</a></li>
+<li class="chapter" data-level="11.1.7" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#select-pairs-of-groups-to-compare"><i class="fa fa-check"></i><b>11.1.7</b> Select pairs of groups to compare</a></li>
+</ul></li>
+<li class="chapter" data-level="11.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-4-groups"><i class="fa fa-check"></i><b>11.2</b> multi network (4 groups)</a>
+<ul>
+<li class="chapter" data-level="11.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-row"><i class="fa fa-check"></i><b>11.2.1</b> group_layout = “row”</a></li>
+<li class="chapter" data-level="11.2.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-square"><i class="fa fa-check"></i><b>11.2.2</b> group_layout = “square”</a></li>
+</ul></li>
+<li class="chapter" data-level="11.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-8-groups"><i class="fa fa-check"></i><b>11.3</b> multi network (8 groups)</a>
+<ul>
+<li class="chapter" data-level="11.3.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-triangle_down"><i class="fa fa-check"></i><b>11.3.1</b> group_layout = “triangle_down”</a></li>
+<li class="chapter" data-level="11.3.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-snake_vertical"><i class="fa fa-check"></i><b>11.3.2</b> group_layout = “snake_vertical”</a></li>
 </ul></li>
 </ul></li>
-<li class="chapter" data-level="11" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html"><i class="fa fa-check"></i><b>11</b> Multi-omics network analysis</a>
+<li class="chapter" data-level="12" data-path="network-turnover.html"><a href="network-turnover.html"><i class="fa fa-check"></i><b>12</b> Network overlap and rewiring</a>
 <ul>
-<li class="chapter" data-level="11.1" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#align-the-two-tables"><i class="fa fa-check"></i><b>11.1</b> Align the two tables</a></li>
-<li class="chapter" data-level="11.2" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-cross"><i class="fa fa-check"></i><b>11.2</b> Keep supplied groups</a></li>
-<li class="chapter" data-level="11.3" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-views"><i class="fa fa-check"></i><b>11.3</b> Compare the two views</a></li>
-<li class="chapter" data-level="11.4" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-multi"><i class="fa fa-check"></i><b>11.4</b> Add more matrices</a></li>
+<li class="chapter" data-level="12.1" data-path="network-turnover.html"><a href="network-turnover.html#graph-alignment"><i class="fa fa-check"></i><b>12.1</b> Align the graphs by node name</a></li>
+<li class="chapter" data-level="12.2" data-path="network-turnover.html"><a href="network-turnover.html#network-overlap"><i class="fa fa-check"></i><b>12.2</b> Core, exclusive edges and sign reversals</a></li>
+<li class="chapter" data-level="12.3" data-path="network-turnover.html"><a href="network-turnover.html#network-rewiring"><i class="fa fa-check"></i><b>12.3</b> Separate rewiring from node turnover</a></li>
+<li class="chapter" data-level="12.4" data-path="network-turnover.html"><a href="network-turnover.html#module-preservation"><i class="fa fa-check"></i><b>12.4</b> Match modules by membership</a></li>
+<li class="chapter" data-level="12.5" data-path="network-turnover.html"><a href="network-turnover.html#role-transition"><i class="fa fa-check"></i><b>12.5</b> Follow a node’s role</a></li>
+<li class="chapter" data-level="12.6" data-path="network-turnover.html"><a href="network-turnover.html#turnover-asvs"><i class="fa fa-check"></i><b>12.6</b> Compare WT, KO and OE</a></li>
 </ul></li>
-<li class="chapter" data-level="12" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html"><i class="fa fa-check"></i><b>12</b> Gallery of Reproducible Examples</a>
+<li class="chapter" data-level="13" data-path="differential-analysis.html"><a href="differential-analysis.html"><i class="fa fa-check"></i><b>13</b> Differential networks and topology</a>
 <ul>
-<li class="chapter" data-level="12.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-layouts"><i class="fa fa-check"></i><b>12.1</b> Five steps across 65 layouts</a>
+<li class="chapter" data-level="13.1" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-edges"><i class="fa fa-check"></i><b>13.1</b> Compare individual correlations</a></li>
+<li class="chapter" data-level="13.2" data-path="differential-analysis.html"><a href="differential-analysis.html#permutation-design"><i class="fa fa-check"></i><b>13.2</b> Check the permutation calculation</a></li>
+<li class="chapter" data-level="13.3" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-plots"><i class="fa fa-check"></i><b>13.3</b> Intervals and exploratory networks</a></li>
+<li class="chapter" data-level="13.4" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-topology"><i class="fa fa-check"></i><b>13.4</b> Refit networks to compare topology</a>
 <ul>
-<li class="chapter" data-level="12.1.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#rebuild-atlas"><i class="fa fa-check"></i><b>12.1.1</b> Rebuild the examples</a></li>
-<li class="chapter" data-level="12.1.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#read-one-row-from-left-to-right"><i class="fa fa-check"></i><b>12.1.2</b> Read one row from left to right</a></li>
-<li class="chapter" data-level="12.1.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-changes-at-each-step"><i class="fa fa-check"></i><b>12.1.3</b> What changes at each step?</a></li>
+<li class="chapter" data-level="13.4.1" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-valid"><i class="fa fa-check"></i><b>13.4.1</b> Why are there fewer valid assignments for degree?</a></li>
 </ul></li>
-<li class="chapter" data-level="12.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-full"><i class="fa fa-check"></i><b>12.2</b> Six layouts on the full microbial network</a></li>
-<li class="chapter" data-level="12.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-fa"><i class="fa fa-check"></i><b>12.3</b> Four settings for ForceAtlas2</a></li>
-<li class="chapter" data-level="12.4" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-size"><i class="fa fa-check"></i><b>12.4</b> Point size, panel size and node separation</a>
-<ul>
-<li class="chapter" data-level="12.4.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-if-points-still-overlap"><i class="fa fa-check"></i><b>12.4.1</b> What if points still overlap?</a></li>
+<li class="chapter" data-level="13.5" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-multigroup"><i class="fa fa-check"></i><b>13.5</b> Three groups, blocks and paired samples</a></li>
 </ul></li>
-<li class="chapter" data-level="12.5" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-two"><i class="fa fa-check"></i><b>12.5</b> Attraction and separation on five other layouts</a></li>
-<li class="chapter" data-level="12.6" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#microbial-community-network"><i class="fa fa-check"></i><b>12.6</b> Microbial Community Network</a></li>
-<li class="chapter" data-level="12.7" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#wgcna-network"><i class="fa fa-check"></i><b>12.7</b> WGCNA network</a></li>
+<li class="chapter" data-level="14" data-path="network-environment.html"><a href="network-environment.html"><i class="fa fa-check"></i><b>14</b> Network &amp; Environment</a>
+<ul>
+<li class="chapter" data-level="14.1" data-path="network-environment.html"><a href="network-environment.html#module-heatmap"><i class="fa fa-check"></i><b>14.1</b> Module associations with the environment</a></li>
+<li class="chapter" data-level="14.2" data-path="network-environment.html"><a href="network-environment.html#one-central-group-and-four-environmental-tables"><i class="fa fa-check"></i><b>14.2</b> One central group and four environmental tables</a></li>
+<li class="chapter" data-level="14.3" data-path="network-environment.html"><a href="network-environment.html#network-environment-one-core-with-3-environment-matrix"><i class="fa fa-check"></i><b>14.3</b> Network Environment (one core with 3 Environment matrix)</a></li>
+<li class="chapter" data-level="14.4" data-path="network-environment.html"><a href="network-environment.html#adjust-the-four-heatmaps"><i class="fa fa-check"></i><b>14.4</b> Adjust the four heatmaps</a></li>
+<li class="chapter" data-level="14.5" data-path="network-environment.html"><a href="network-environment.html#network-environment-two-core"><i class="fa fa-check"></i><b>14.5</b> Network Environment (two core)</a></li>
+<li class="chapter" data-level="14.6" data-path="network-environment.html"><a href="network-environment.html#network-environment-three-core"><i class="fa fa-check"></i><b>14.6</b> Network Environment (three core)</a></li>
+<li class="chapter" data-level="14.7" data-path="network-environment.html"><a href="network-environment.html#column-mantel"><i class="fa fa-check"></i><b>14.7</b> Mantel tests for individual columns</a></li>
+<li class="chapter" data-level="14.8" data-path="network-environment.html"><a href="network-environment.html#ten-networks"><i class="fa fa-check"></i><b>14.8</b> Show the ten networks</a></li>
+<li class="chapter" data-level="14.9" data-path="network-environment.html"><a href="network-environment.html#block-mantel"><i class="fa fa-check"></i><b>14.9</b> Mantel tests for whole blocks</a>
+<ul>
+<li class="chapter" data-level="14.9.1" data-path="network-environment.html"><a href="network-environment.html#change-group-angle"><i class="fa fa-check"></i><b>14.9.1</b> Rotate the groups into an arc</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="15" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html"><i class="fa fa-check"></i><b>15</b> Multi-omics network analysis</a>
+<ul>
+<li class="chapter" data-level="15.1" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#align-the-two-tables"><i class="fa fa-check"></i><b>15.1</b> Align the two tables</a></li>
+<li class="chapter" data-level="15.2" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-cross"><i class="fa fa-check"></i><b>15.2</b> Keep supplied groups</a></li>
+<li class="chapter" data-level="15.3" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-views"><i class="fa fa-check"></i><b>15.3</b> Compare the two views</a></li>
+<li class="chapter" data-level="15.4" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-multi"><i class="fa fa-check"></i><b>15.4</b> Add more matrices</a></li>
+</ul></li>
+<li class="chapter" data-level="16" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html"><i class="fa fa-check"></i><b>16</b> Gallery of Reproducible Examples</a>
+<ul>
+<li class="chapter" data-level="16.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-layouts"><i class="fa fa-check"></i><b>16.1</b> Five steps across 68 layouts</a>
+<ul>
+<li class="chapter" data-level="16.1.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#rebuild-atlas"><i class="fa fa-check"></i><b>16.1.1</b> Rebuild the examples</a></li>
+<li class="chapter" data-level="16.1.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#read-one-row-from-left-to-right"><i class="fa fa-check"></i><b>16.1.2</b> Read one row from left to right</a></li>
+<li class="chapter" data-level="16.1.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-changes-at-each-step"><i class="fa fa-check"></i><b>16.1.3</b> What changes at each step?</a></li>
+</ul></li>
+<li class="chapter" data-level="16.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-full"><i class="fa fa-check"></i><b>16.2</b> Six layouts on the full microbial network</a></li>
+<li class="chapter" data-level="16.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-fa"><i class="fa fa-check"></i><b>16.3</b> Four settings for ForceAtlas2</a></li>
+<li class="chapter" data-level="16.4" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-size"><i class="fa fa-check"></i><b>16.4</b> Point size, panel size and node separation</a>
+<ul>
+<li class="chapter" data-level="16.4.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-if-points-still-overlap"><i class="fa fa-check"></i><b>16.4.1</b> What if points still overlap?</a></li>
+</ul></li>
+<li class="chapter" data-level="16.5" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-two"><i class="fa fa-check"></i><b>16.5</b> Attraction and separation on five other layouts</a></li>
+<li class="chapter" data-level="16.6" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#microbial-community-network"><i class="fa fa-check"></i><b>16.6</b> Microbial Community Network</a></li>
+<li class="chapter" data-level="16.7" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#wgcna-network"><i class="fa fa-check"></i><b>16.7</b> WGCNA network</a></li>
 </ul></li>
 <li class="divider"></li>
 <li><a href="https://github.com/Jiawang1209/ggNetView" target="_blank">ggNetView package</a></li>
@@ -325,58 +406,59 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
             <section class="normal" id="section-">
 <div id="network-layout" class="section level1 hasAnchor" number="6">
 <h1><span class="header-section-number">Chapter 6</span> Network layout<a href="network-layout.html#network-layout" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<p>Use <strong>ForceAtlas2</strong> to see how edges connect groups, <strong>WGCNA</strong> to compare the sizes of modules, <strong>Gephi</strong> for concentric rings or <strong>Pack</strong> for a filled disk. In ggNetView v0.4.0, all 65 layouts support module attraction and node separation. By default both are off.</p>
-<p>Start with the <a href="network-layout.html#forceatlas2">comparison</a>, jump to <a href="network-layout.html#layout-controls">all nine new arguments</a> or use the <a href="network-layout.html#layout-index">layout index</a> to find the exact spelling of a layout.</p>
+<p>Use <strong>ForceAtlas2</strong> to see how edges connect groups, <strong>WGCNA</strong> to compare the sizes of modules, <strong>Gephi</strong> for concentric rings or <strong>Pack</strong> for a filled disk. In ggNetView v0.5.0 all 68 layouts support module attraction and node separation. Both are off by default.</p>
+<p>In version 0.5.0 you can <a href="network-layout.html#linear-columns">align groups in columns</a>, <a href="network-layout.html#centered-modules">center one module</a>, <a href="network-layout.html#core-periphery">rank nodes by distance from the center</a>, <a href="network-layout.html#network-density">draw a density map</a> or <a href="network-layout.html#layout-reference">compare graphs in the same frame</a>.</p>
+<p>For the original layouts, start with the <a href="network-layout.html#forceatlas2">ForceAtlas2 and WGCNA comparison</a>, adjust <a href="network-layout.html#layout-controls">spacing and attraction</a>, <a href="network-layout.html#dendrogram">draw a dendrogram</a> or use the <a href="network-layout.html#layout-index">layout index</a> to find an exact name.</p>
 <div id="layout-data" class="section level2 hasAnchor" number="6.1">
 <h2><span class="header-section-number">6.1</span> Build the comparison graph<a href="network-layout.html#layout-data" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Run these blocks in order. The opening figures and this chapter use the same microbial abundance table, thresholds and module assignments. The graph is built once. A layout changes its drawing coordinates, leaving the edges and group assignments intact.</p>
-<div class="sourceCode" id="cb190"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb190-1"><a href="network-layout.html#cb190-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb190-2"><a href="network-layout.html#cb190-2" tabindex="-1"></a><span class="fu">library</span>(ggNetView)</span>
-<span id="cb190-3"><a href="network-layout.html#cb190-3" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;otu_rare_relative&quot;</span>)</span>
-<span id="cb190-4"><a href="network-layout.html#cb190-4" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;tax_tab&quot;</span>)</span>
-<span id="cb190-5"><a href="network-layout.html#cb190-5" tabindex="-1"></a></span>
-<span id="cb190-6"><a href="network-layout.html#cb190-6" tabindex="-1"></a>graph_obj <span class="ot">&lt;-</span> <span class="fu">build_graph_from_mat</span>(</span>
-<span id="cb190-7"><a href="network-layout.html#cb190-7" tabindex="-1"></a>  <span class="at">mat =</span> otu_rare_relative, <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,</span>
-<span id="cb190-8"><a href="network-layout.html#cb190-8" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;WGCNA&quot;</span>, <span class="at">cor.method =</span> <span class="st">&quot;pearson&quot;</span>,</span>
-<span id="cb190-9"><a href="network-layout.html#cb190-9" tabindex="-1"></a>  <span class="at">r.threshold =</span> <span class="fl">0.7</span>, <span class="at">p.threshold =</span> <span class="fl">0.05</span>, <span class="at">proc =</span> <span class="st">&quot;BH&quot;</span>,</span>
-<span id="cb190-10"><a href="network-layout.html#cb190-10" tabindex="-1"></a>  <span class="at">module.method =</span> <span class="st">&quot;Fast_greedy&quot;</span>, <span class="at">top_modules =</span> <span class="dv">15</span>,</span>
-<span id="cb190-11"><a href="network-layout.html#cb190-11" tabindex="-1"></a>  <span class="at">node_annotation =</span> tax_tab, <span class="at">seed =</span> <span class="dv">1115</span></span>
-<span id="cb190-12"><a href="network-layout.html#cb190-12" tabindex="-1"></a>)</span>
-<span id="cb190-13"><a href="network-layout.html#cb190-13" tabindex="-1"></a><span class="fu">c</span>(<span class="at">nodes =</span> igraph<span class="sc">::</span><span class="fu">vcount</span>(graph_obj), <span class="at">edges =</span> igraph<span class="sc">::</span><span class="fu">ecount</span>(graph_obj))</span></code></pre></div>
+<p>Run these blocks in order. The comparisons below use the same microbial abundance table, thresholds and module assignments as the opening figures. The dendrogram example uses a separate tree. A layout changes its drawing coordinates, leaving the edges and group assignments intact.</p>
+<div class="sourceCode" id="cb196"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb196-1"><a href="network-layout.html#cb196-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb196-2"><a href="network-layout.html#cb196-2" tabindex="-1"></a><span class="fu">library</span>(ggNetView)</span>
+<span id="cb196-3"><a href="network-layout.html#cb196-3" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;otu_rare_relative&quot;</span>)</span>
+<span id="cb196-4"><a href="network-layout.html#cb196-4" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;tax_tab&quot;</span>)</span>
+<span id="cb196-5"><a href="network-layout.html#cb196-5" tabindex="-1"></a></span>
+<span id="cb196-6"><a href="network-layout.html#cb196-6" tabindex="-1"></a>graph_obj <span class="ot">&lt;-</span> <span class="fu">build_graph_from_mat</span>(</span>
+<span id="cb196-7"><a href="network-layout.html#cb196-7" tabindex="-1"></a>  <span class="at">mat =</span> otu_rare_relative, <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,</span>
+<span id="cb196-8"><a href="network-layout.html#cb196-8" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;WGCNA&quot;</span>, <span class="at">cor.method =</span> <span class="st">&quot;pearson&quot;</span>,</span>
+<span id="cb196-9"><a href="network-layout.html#cb196-9" tabindex="-1"></a>  <span class="at">r.threshold =</span> <span class="fl">0.7</span>, <span class="at">p.threshold =</span> <span class="fl">0.05</span>, <span class="at">proc =</span> <span class="st">&quot;BH&quot;</span>,</span>
+<span id="cb196-10"><a href="network-layout.html#cb196-10" tabindex="-1"></a>  <span class="at">module.method =</span> <span class="st">&quot;Fast_greedy&quot;</span>, <span class="at">top_modules =</span> <span class="dv">15</span>,</span>
+<span id="cb196-11"><a href="network-layout.html#cb196-11" tabindex="-1"></a>  <span class="at">node_annotation =</span> tax_tab, <span class="at">seed =</span> <span class="dv">1115</span></span>
+<span id="cb196-12"><a href="network-layout.html#cb196-12" tabindex="-1"></a>)</span>
+<span id="cb196-13"><a href="network-layout.html#cb196-13" tabindex="-1"></a><span class="fu">c</span>(<span class="at">nodes =</span> igraph<span class="sc">::</span><span class="fu">vcount</span>(graph_obj), <span class="at">edges =</span> igraph<span class="sc">::</span><span class="fu">ecount</span>(graph_obj))</span></code></pre></div>
 <pre><code>## nodes edges
 ##  1951  8732</code></pre>
 <p>Here <code>method = "WGCNA"</code> selects the correlation backend. The choice of drawing layout comes later. The argument <code>transfrom.method</code> follows the spelling in the package.</p>
 <div id="layout-palette" class="section level3 hasAnchor" number="6.1.1">
 <h3><span class="header-section-number">6.1.1</span> Keep colors comparable<a href="network-layout.html#layout-palette" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Use a named palette for the 15 largest modules plus <code>Others</code>. Give each edge the color of its shared group, or gray-blue if its endpoints belong to different groups. The <code>Others</code> category pools smaller modules.</p>
-<div class="sourceCode" id="cb192"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb192-1"><a href="network-layout.html#cb192-1" tabindex="-1"></a>module_colors <span class="ot">&lt;-</span> <span class="fu">setNames</span>(</span>
-<span id="cb192-2"><a href="network-layout.html#cb192-2" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">&quot;#2367AB&quot;</span>, <span class="st">&quot;#EF8F20&quot;</span>, <span class="st">&quot;#009C8D&quot;</span>, <span class="st">&quot;#DB4662&quot;</span>, <span class="st">&quot;#785BB9&quot;</span>,</span>
-<span id="cb192-3"><a href="network-layout.html#cb192-3" tabindex="-1"></a>    <span class="st">&quot;#28ACCE&quot;</span>, <span class="st">&quot;#BF509D&quot;</span>, <span class="st">&quot;#67A03D&quot;</span>, <span class="st">&quot;#F0693C&quot;</span>, <span class="st">&quot;#98664C&quot;</span>,</span>
-<span id="cb192-4"><a href="network-layout.html#cb192-4" tabindex="-1"></a>    <span class="st">&quot;#464CA2&quot;</span>, <span class="st">&quot;#C49323&quot;</span>, <span class="st">&quot;#207764&quot;</span>, <span class="st">&quot;#8F458D&quot;</span>, <span class="st">&quot;#9EBF42&quot;</span>, <span class="st">&quot;#A3B3C3&quot;</span>),</span>
-<span id="cb192-5"><a href="network-layout.html#cb192-5" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">15</span>, <span class="st">&quot;Others&quot;</span>)</span>
-<span id="cb192-6"><a href="network-layout.html#cb192-6" tabindex="-1"></a>)</span>
-<span id="cb192-7"><a href="network-layout.html#cb192-7" tabindex="-1"></a>ends <span class="ot">&lt;-</span> igraph<span class="sc">::</span><span class="fu">as_edgelist</span>(graph_obj, <span class="at">names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb192-8"><a href="network-layout.html#cb192-8" tabindex="-1"></a>group <span class="ot">&lt;-</span> <span class="fu">as.character</span>(igraph<span class="sc">::</span><span class="fu">V</span>(graph_obj)<span class="sc">$</span>Modularity)</span>
-<span id="cb192-9"><a href="network-layout.html#cb192-9" tabindex="-1"></a>left <span class="ot">&lt;-</span> group[ends[, <span class="dv">1</span>]]</span>
-<span id="cb192-10"><a href="network-layout.html#cb192-10" tabindex="-1"></a>right <span class="ot">&lt;-</span> group[ends[, <span class="dv">2</span>]]</span>
-<span id="cb192-11"><a href="network-layout.html#cb192-11" tabindex="-1"></a>module_graph <span class="ot">&lt;-</span> igraph<span class="sc">::</span><span class="fu">set_edge_attr</span>(</span>
-<span id="cb192-12"><a href="network-layout.html#cb192-12" tabindex="-1"></a>  graph_obj, <span class="st">&quot;link_group&quot;</span>,</span>
-<span id="cb192-13"><a href="network-layout.html#cb192-13" tabindex="-1"></a>  <span class="at">value =</span> <span class="fu">ifelse</span>(left <span class="sc">==</span> right, left, <span class="st">&quot;between&quot;</span>)</span>
-<span id="cb192-14"><a href="network-layout.html#cb192-14" tabindex="-1"></a>)</span>
-<span id="cb192-15"><a href="network-layout.html#cb192-15" tabindex="-1"></a></span>
-<span id="cb192-16"><a href="network-layout.html#cb192-16" tabindex="-1"></a>draw_network <span class="ot">&lt;-</span> <span class="cf">function</span>(layout, ...) {</span>
-<span id="cb192-17"><a href="network-layout.html#cb192-17" tabindex="-1"></a>  <span class="fu">ggNetView</span>(</span>
-<span id="cb192-18"><a href="network-layout.html#cb192-18" tabindex="-1"></a>    module_graph, <span class="at">layout =</span> layout, ...,</span>
-<span id="cb192-19"><a href="network-layout.html#cb192-19" tabindex="-1"></a>    <span class="at">group_by =</span> <span class="st">&quot;Modularity&quot;</span>, <span class="at">node_fill =</span> <span class="st">&quot;Modularity&quot;</span>,</span>
-<span id="cb192-20"><a href="network-layout.html#cb192-20" tabindex="-1"></a>    <span class="at">node_fill_values =</span> module_colors, <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="fl">0.75</span>, <span class="fl">2.15</span>),</span>
-<span id="cb192-21"><a href="network-layout.html#cb192-21" tabindex="-1"></a>    <span class="at">node_color =</span> <span class="st">&quot;white&quot;</span>, <span class="at">node_stroke =</span> <span class="fl">0.16</span>,</span>
-<span id="cb192-22"><a href="network-layout.html#cb192-22" tabindex="-1"></a>    <span class="at">edge_color =</span> <span class="st">&quot;link_group&quot;</span>, <span class="at">edge_width =</span> <span class="fl">0.16</span>,</span>
-<span id="cb192-23"><a href="network-layout.html#cb192-23" tabindex="-1"></a>    <span class="at">edge_color_values =</span> <span class="fu">c</span>(module_colors, <span class="at">between =</span> <span class="st">&quot;#465F7B&quot;</span>),</span>
-<span id="cb192-24"><a href="network-layout.html#cb192-24" tabindex="-1"></a>    <span class="at">prevent_overlap =</span> <span class="cn">TRUE</span></span>
-<span id="cb192-25"><a href="network-layout.html#cb192-25" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb192-26"><a href="network-layout.html#cb192-26" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb192-27"><a href="network-layout.html#cb192-27" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>, <span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
-<span id="cb192-28"><a href="network-layout.html#cb192-28" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb198"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb198-1"><a href="network-layout.html#cb198-1" tabindex="-1"></a>module_colors <span class="ot">&lt;-</span> <span class="fu">setNames</span>(</span>
+<span id="cb198-2"><a href="network-layout.html#cb198-2" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">&quot;#2367AB&quot;</span>, <span class="st">&quot;#EF8F20&quot;</span>, <span class="st">&quot;#009C8D&quot;</span>, <span class="st">&quot;#DB4662&quot;</span>, <span class="st">&quot;#785BB9&quot;</span>,</span>
+<span id="cb198-3"><a href="network-layout.html#cb198-3" tabindex="-1"></a>    <span class="st">&quot;#28ACCE&quot;</span>, <span class="st">&quot;#BF509D&quot;</span>, <span class="st">&quot;#67A03D&quot;</span>, <span class="st">&quot;#F0693C&quot;</span>, <span class="st">&quot;#98664C&quot;</span>,</span>
+<span id="cb198-4"><a href="network-layout.html#cb198-4" tabindex="-1"></a>    <span class="st">&quot;#464CA2&quot;</span>, <span class="st">&quot;#C49323&quot;</span>, <span class="st">&quot;#207764&quot;</span>, <span class="st">&quot;#8F458D&quot;</span>, <span class="st">&quot;#9EBF42&quot;</span>, <span class="st">&quot;#A3B3C3&quot;</span>),</span>
+<span id="cb198-5"><a href="network-layout.html#cb198-5" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">15</span>, <span class="st">&quot;Others&quot;</span>)</span>
+<span id="cb198-6"><a href="network-layout.html#cb198-6" tabindex="-1"></a>)</span>
+<span id="cb198-7"><a href="network-layout.html#cb198-7" tabindex="-1"></a>ends <span class="ot">&lt;-</span> igraph<span class="sc">::</span><span class="fu">as_edgelist</span>(graph_obj, <span class="at">names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb198-8"><a href="network-layout.html#cb198-8" tabindex="-1"></a>group <span class="ot">&lt;-</span> <span class="fu">as.character</span>(igraph<span class="sc">::</span><span class="fu">V</span>(graph_obj)<span class="sc">$</span>Modularity)</span>
+<span id="cb198-9"><a href="network-layout.html#cb198-9" tabindex="-1"></a>left <span class="ot">&lt;-</span> group[ends[, <span class="dv">1</span>]]</span>
+<span id="cb198-10"><a href="network-layout.html#cb198-10" tabindex="-1"></a>right <span class="ot">&lt;-</span> group[ends[, <span class="dv">2</span>]]</span>
+<span id="cb198-11"><a href="network-layout.html#cb198-11" tabindex="-1"></a>module_graph <span class="ot">&lt;-</span> igraph<span class="sc">::</span><span class="fu">set_edge_attr</span>(</span>
+<span id="cb198-12"><a href="network-layout.html#cb198-12" tabindex="-1"></a>  graph_obj, <span class="st">&quot;link_group&quot;</span>,</span>
+<span id="cb198-13"><a href="network-layout.html#cb198-13" tabindex="-1"></a>  <span class="at">value =</span> <span class="fu">ifelse</span>(left <span class="sc">==</span> right, left, <span class="st">&quot;between&quot;</span>)</span>
+<span id="cb198-14"><a href="network-layout.html#cb198-14" tabindex="-1"></a>)</span>
+<span id="cb198-15"><a href="network-layout.html#cb198-15" tabindex="-1"></a></span>
+<span id="cb198-16"><a href="network-layout.html#cb198-16" tabindex="-1"></a>draw_network <span class="ot">&lt;-</span> <span class="cf">function</span>(layout, ...) {</span>
+<span id="cb198-17"><a href="network-layout.html#cb198-17" tabindex="-1"></a>  <span class="fu">ggNetView</span>(</span>
+<span id="cb198-18"><a href="network-layout.html#cb198-18" tabindex="-1"></a>    module_graph, <span class="at">layout =</span> layout, ...,</span>
+<span id="cb198-19"><a href="network-layout.html#cb198-19" tabindex="-1"></a>    <span class="at">group_by =</span> <span class="st">&quot;Modularity&quot;</span>, <span class="at">node_fill =</span> <span class="st">&quot;Modularity&quot;</span>,</span>
+<span id="cb198-20"><a href="network-layout.html#cb198-20" tabindex="-1"></a>    <span class="at">node_fill_values =</span> module_colors, <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="fl">0.75</span>, <span class="fl">2.15</span>),</span>
+<span id="cb198-21"><a href="network-layout.html#cb198-21" tabindex="-1"></a>    <span class="at">node_color =</span> <span class="st">&quot;white&quot;</span>, <span class="at">node_stroke =</span> <span class="fl">0.16</span>,</span>
+<span id="cb198-22"><a href="network-layout.html#cb198-22" tabindex="-1"></a>    <span class="at">edge_color =</span> <span class="st">&quot;link_group&quot;</span>, <span class="at">edge_width =</span> <span class="fl">0.16</span>,</span>
+<span id="cb198-23"><a href="network-layout.html#cb198-23" tabindex="-1"></a>    <span class="at">edge_color_values =</span> <span class="fu">c</span>(module_colors, <span class="at">between =</span> <span class="st">&quot;#465F7B&quot;</span>),</span>
+<span id="cb198-24"><a href="network-layout.html#cb198-24" tabindex="-1"></a>    <span class="at">prevent_overlap =</span> <span class="cn">TRUE</span></span>
+<span id="cb198-25"><a href="network-layout.html#cb198-25" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb198-26"><a href="network-layout.html#cb198-26" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb198-27"><a href="network-layout.html#cb198-27" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>, <span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
+<span id="cb198-28"><a href="network-layout.html#cb198-28" tabindex="-1"></a>}</span></code></pre></div>
 </div>
 </div>
 <div id="forceatlas2" class="section level2 hasAnchor" number="6.2">
@@ -384,12 +466,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="forceatlas2-network" class="section level3 hasAnchor" number="6.2.1">
 <h3><span class="header-section-number">6.2.1</span> Follow edges with ForceAtlas2<a href="network-layout.html#forceatlas2-network" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Set <code>layout = "forceatlas2"</code>. Each edge attracts both endpoints using the absolute weight, so a negative correlation also pulls its endpoints together. Unweighted edges have weight one. Every pair of nodes repels, with mass equal to degree plus one. Edges between modules remain active. Pairwise repulsion makes each iteration more expensive as the square of the node count.</p>
-<div class="sourceCode" id="cb193"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb193-1"><a href="network-layout.html#cb193-1" tabindex="-1"></a>p_fa2 <span class="ot">&lt;-</span> <span class="fu">draw_network</span>(</span>
-<span id="cb193-2"><a href="network-layout.html#cb193-2" tabindex="-1"></a>  <span class="st">&quot;forceatlas2&quot;</span>, <span class="at">seed =</span> <span class="dv">28</span>, <span class="at">iterations =</span> <span class="dv">800</span>,</span>
-<span id="cb193-3"><a href="network-layout.html#cb193-3" tabindex="-1"></a>  <span class="at">strong_gravity =</span> <span class="cn">TRUE</span>, <span class="at">gravity =</span> <span class="fl">0.125</span>,</span>
-<span id="cb193-4"><a href="network-layout.html#cb193-4" tabindex="-1"></a>  <span class="at">module_strength =</span> <span class="fl">0.25</span>, <span class="at">overlap_padding =</span> <span class="fl">0.25</span>, <span class="at">edge_alpha =</span> <span class="fl">0.16</span></span>
-<span id="cb193-5"><a href="network-layout.html#cb193-5" tabindex="-1"></a>)</span>
-<span id="cb193-6"><a href="network-layout.html#cb193-6" tabindex="-1"></a>p_fa2</span></code></pre></div>
+<div class="sourceCode" id="cb199"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb199-1"><a href="network-layout.html#cb199-1" tabindex="-1"></a>p_fa2 <span class="ot">&lt;-</span> <span class="fu">draw_network</span>(</span>
+<span id="cb199-2"><a href="network-layout.html#cb199-2" tabindex="-1"></a>  <span class="st">&quot;forceatlas2&quot;</span>, <span class="at">seed =</span> <span class="dv">28</span>, <span class="at">iterations =</span> <span class="dv">800</span>,</span>
+<span id="cb199-3"><a href="network-layout.html#cb199-3" tabindex="-1"></a>  <span class="at">strong_gravity =</span> <span class="cn">TRUE</span>, <span class="at">gravity =</span> <span class="fl">0.125</span>,</span>
+<span id="cb199-4"><a href="network-layout.html#cb199-4" tabindex="-1"></a>  <span class="at">module_strength =</span> <span class="fl">0.25</span>, <span class="at">overlap_padding =</span> <span class="fl">0.25</span>, <span class="at">edge_alpha =</span> <span class="fl">0.16</span></span>
+<span id="cb199-5"><a href="network-layout.html#cb199-5" tabindex="-1"></a>)</span>
+<span id="cb199-6"><a href="network-layout.html#cb199-6" tabindex="-1"></a>p_fa2</span></code></pre></div>
 <p><img src="ggNetView-manual_files/figure-html/layout-forceatlas2-1.png" alt="ForceAtlas2 network. Colored links run within groups and gray-blue links cross groups." width="90%" style="display: block; margin: auto;" /></p>
 <p>The extra pull toward each group is a ggNetView option. Begin with <code>module_strength = 0</code> if you want to inspect the edge-driven arrangement first. A gap that grows after adding attraction reflects a drawing choice. It cannot independently confirm a community.</p>
 <p>ForceAtlas2 keeps coordinates attached to the vertices that generated them. <code>layout_module</code>, <code>center</code>, <code>idx</code>, <code>k_nn</code> and <code>push_others_delta</code> do not reassign these positions. The separate <code>"gephi"</code> layout still draws <a href="network-layout.html#gephi-layout">concentric rings</a>. See <code>?forceatlas2</code> for the algorithm and a small example.</p>
@@ -397,19 +479,19 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="ordered-wgcna" class="section level3 hasAnchor" number="6.2.2">
 <h3><span class="header-section-number">6.2.2</span> Compare module sizes with WGCNA<a href="network-layout.html#ordered-wgcna" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Use the case-sensitive name <code>"WGCNA"</code> and <code>layout_module = "order"</code>. Each module gets a disk with area proportional to its node count. The largest modules come first and <code>Others</code> comes last. Within a disk, the layout uses local Fruchterman–Reingold coordinates when internal edges are available. Links between disks do not set the distance between their centers.</p>
-<div class="sourceCode" id="cb194"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb194-1"><a href="network-layout.html#cb194-1" tabindex="-1"></a>p_wgcna <span class="ot">&lt;-</span> <span class="fu">draw_network</span>(</span>
-<span id="cb194-2"><a href="network-layout.html#cb194-2" tabindex="-1"></a>  <span class="st">&quot;WGCNA&quot;</span>, <span class="at">layout_module =</span> <span class="st">&quot;order&quot;</span>, <span class="at">seed =</span> <span class="dv">1115</span>,</span>
-<span id="cb194-3"><a href="network-layout.html#cb194-3" tabindex="-1"></a>  <span class="at">inner_shrink =</span> <span class="fl">0.95</span>, <span class="at">angle =</span> <span class="dv">38</span>,</span>
-<span id="cb194-4"><a href="network-layout.html#cb194-4" tabindex="-1"></a>  <span class="at">overlap_padding =</span> <span class="fl">0.32</span>, <span class="at">edge_alpha =</span> <span class="fl">0.13</span></span>
-<span id="cb194-5"><a href="network-layout.html#cb194-5" tabindex="-1"></a>)</span>
-<span id="cb194-6"><a href="network-layout.html#cb194-6" tabindex="-1"></a>p_wgcna</span></code></pre></div>
+<div class="sourceCode" id="cb200"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb200-1"><a href="network-layout.html#cb200-1" tabindex="-1"></a>p_wgcna <span class="ot">&lt;-</span> <span class="fu">draw_network</span>(</span>
+<span id="cb200-2"><a href="network-layout.html#cb200-2" tabindex="-1"></a>  <span class="st">&quot;WGCNA&quot;</span>, <span class="at">layout_module =</span> <span class="st">&quot;order&quot;</span>, <span class="at">seed =</span> <span class="dv">1115</span>,</span>
+<span id="cb200-3"><a href="network-layout.html#cb200-3" tabindex="-1"></a>  <span class="at">inner_shrink =</span> <span class="fl">0.95</span>, <span class="at">angle =</span> <span class="dv">38</span>,</span>
+<span id="cb200-4"><a href="network-layout.html#cb200-4" tabindex="-1"></a>  <span class="at">overlap_padding =</span> <span class="fl">0.32</span>, <span class="at">edge_alpha =</span> <span class="fl">0.13</span></span>
+<span id="cb200-5"><a href="network-layout.html#cb200-5" tabindex="-1"></a>)</span>
+<span id="cb200-6"><a href="network-layout.html#cb200-6" tabindex="-1"></a>p_wgcna</span></code></pre></div>
 <p><img src="ggNetView-manual_files/figure-html/layout-wgcna-order-1.png" alt="The same modules lie in separate packed disks. Disk area represents module size." width="90%" style="display: block; margin: auto;" /></p>
 <p>The positive multiplier <code>inner_shrink</code> (default <code>1</code>) sets the initial fill inside WGCNA disks while leaving their radii and centers intact. For a network built from a saved WGCNA topological overlap matrix, see the <a href="gallery-of-reproducible-examples.html#wgcna-network">TOM example</a>.</p>
 </div>
 </div>
 <div id="layout-controls" class="section level2 hasAnchor" number="6.3">
-<h2><span class="header-section-number">6.3</span> New layout arguments<a href="network-layout.html#layout-controls" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p><code>ggNetView()</code> and <code>ggNetView_multi_link()</code> accept the same nine new arguments. The defaults preserve the earlier behavior of existing layouts. A numeric argument must be finite.</p>
+<h2><span class="header-section-number">6.3</span> Shared layout controls<a href="network-layout.html#layout-controls" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><code>ggNetView()</code> and <code>ggNetView_multi_link()</code> accept the following controls. Numeric values must be finite.</p>
 <div id="grouping-and-spacing-across-layouts" class="section level3 hasAnchor" number="6.3.1">
 <h3><span class="header-section-number">6.3.1</span> Grouping and spacing across layouts<a href="network-layout.html#grouping-and-spacing-across-layouts" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <table>
@@ -492,7 +574,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </tr>
 </tbody>
 </table>
-<p>An explicit <code>iterations</code> limit works with <code>"forceatlas2"</code>, <code>"fr"</code>, <code>"fr1"</code>, <code>"fr2"</code>, <code>"kk"</code>, <code>"stress"</code> and the local runs in <code>"WGCNA"</code>. Leave it at <code>NULL</code> elsewhere. Only ForceAtlas2 accepts changes to the last four settings. The <code>group_by = "pie"</code> renderer does not support ForceAtlas2, module attraction, iteration limits or node separation.</p>
+<p>An explicit <code>iterations</code> limit works with <code>"forceatlas2"</code>, <code>"fr"</code>, <code>"fr1"</code>, <code>"fr2"</code>, <code>"kk"</code>, <code>"stress"</code> and the local runs in <code>"WGCNA"</code> and <code>"circular_modules_centered"</code>. Leave it at <code>NULL</code> elsewhere. Only ForceAtlas2 accepts changes to the last four settings. The <code>group_by = "pie"</code> renderer does not support ForceAtlas2, the three <a href="network-layout.html#grouped-layouts">grouped layouts</a>, coordinate references, module attraction, iteration limits or node separation.</p>
 </div>
 <div id="how-the-controls-interact" class="section level3 hasAnchor" number="6.3.3">
 <h3><span class="header-section-number">6.3.3</span> How the controls interact<a href="network-layout.html#how-the-controls-interact" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -512,50 +594,50 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="node-spacing" class="section level2 hasAnchor" number="6.4">
 <h2><span class="header-section-number">6.4</span> Separate crowded nodes<a href="network-layout.html#node-spacing" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Use the first 100 features to keep this comparison small. The example deliberately shrinks the groups on a packed disk. The right panel adds separation with a requested gap of 0.25 mm. Both panels use the same node sizes and jitter.</p>
-<div class="sourceCode" id="cb195"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb195-1"><a href="network-layout.html#cb195-1" tabindex="-1"></a>small <span class="ot">&lt;-</span> <span class="fu">build_graph_from_mat</span>(</span>
-<span id="cb195-2"><a href="network-layout.html#cb195-2" tabindex="-1"></a>  otu_rare_relative[<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, ], <span class="at">method =</span> <span class="st">&quot;WGCNA&quot;</span>, <span class="at">proc =</span> <span class="st">&quot;BH&quot;</span>,</span>
-<span id="cb195-3"><a href="network-layout.html#cb195-3" tabindex="-1"></a>  <span class="at">r.threshold =</span> <span class="fl">0.7</span>, <span class="at">p.threshold =</span> <span class="fl">0.05</span>, <span class="at">seed =</span> <span class="dv">1115</span></span>
-<span id="cb195-4"><a href="network-layout.html#cb195-4" tabindex="-1"></a>)</span>
-<span id="cb195-5"><a href="network-layout.html#cb195-5" tabindex="-1"></a>packed <span class="ot">&lt;-</span> <span class="cf">function</span>(separate, <span class="at">span =</span> <span class="cn">NULL</span>) {</span>
-<span id="cb195-6"><a href="network-layout.html#cb195-6" tabindex="-1"></a>  <span class="fu">ggNetView</span>(</span>
-<span id="cb195-7"><a href="network-layout.html#cb195-7" tabindex="-1"></a>    small, <span class="at">layout =</span> <span class="st">&quot;pack&quot;</span>, <span class="at">layout_module =</span> <span class="st">&quot;adjacent&quot;</span>, <span class="at">k_nn =</span> <span class="dv">52</span>,</span>
-<span id="cb195-8"><a href="network-layout.html#cb195-8" tabindex="-1"></a>    <span class="at">group_by =</span> <span class="st">&quot;Modularity&quot;</span>, <span class="at">seed =</span> <span class="dv">1115</span>,</span>
-<span id="cb195-9"><a href="network-layout.html#cb195-9" tabindex="-1"></a>    <span class="at">module_strength =</span> <span class="fl">0.5</span>, <span class="at">shrink =</span> <span class="fl">0.45</span>,</span>
-<span id="cb195-10"><a href="network-layout.html#cb195-10" tabindex="-1"></a>    <span class="at">node_jitter =</span> <span class="cn">TRUE</span>, <span class="at">node_jitter_sd =</span> <span class="fl">0.02</span>,</span>
-<span id="cb195-11"><a href="network-layout.html#cb195-11" tabindex="-1"></a>    <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">7</span>), <span class="at">node_stroke =</span> <span class="fl">0.25</span>,</span>
-<span id="cb195-12"><a href="network-layout.html#cb195-12" tabindex="-1"></a>    <span class="at">prevent_overlap =</span> separate, <span class="at">overlap_padding =</span> <span class="fl">0.25</span>,</span>
-<span id="cb195-13"><a href="network-layout.html#cb195-13" tabindex="-1"></a>    <span class="at">overlap_span_mm =</span> span, <span class="at">return_layout =</span> <span class="cn">TRUE</span></span>
-<span id="cb195-14"><a href="network-layout.html#cb195-14" tabindex="-1"></a>  )</span>
-<span id="cb195-15"><a href="network-layout.html#cb195-15" tabindex="-1"></a>}</span>
-<span id="cb195-16"><a href="network-layout.html#cb195-16" tabindex="-1"></a>raw <span class="ot">&lt;-</span> <span class="fu">packed</span>(<span class="cn">FALSE</span>)</span>
-<span id="cb195-17"><a href="network-layout.html#cb195-17" tabindex="-1"></a>auto <span class="ot">&lt;-</span> <span class="fu">packed</span>(<span class="cn">TRUE</span>)</span>
-<span id="cb195-18"><a href="network-layout.html#cb195-18" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(</span>
-<span id="cb195-19"><a href="network-layout.html#cb195-19" tabindex="-1"></a>  raw<span class="sc">$</span>plot <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Original positions&quot;</span>),</span>
-<span id="cb195-20"><a href="network-layout.html#cb195-20" tabindex="-1"></a>  auto<span class="sc">$</span>plot <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Automatic spacing&quot;</span>),</span>
-<span id="cb195-21"><a href="network-layout.html#cb195-21" tabindex="-1"></a>  <span class="at">nrow =</span> <span class="dv">1</span></span>
-<span id="cb195-22"><a href="network-layout.html#cb195-22" tabindex="-1"></a>) <span class="sc">&amp;</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb201"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb201-1"><a href="network-layout.html#cb201-1" tabindex="-1"></a>small <span class="ot">&lt;-</span> <span class="fu">build_graph_from_mat</span>(</span>
+<span id="cb201-2"><a href="network-layout.html#cb201-2" tabindex="-1"></a>  otu_rare_relative[<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, ], <span class="at">method =</span> <span class="st">&quot;WGCNA&quot;</span>, <span class="at">proc =</span> <span class="st">&quot;BH&quot;</span>,</span>
+<span id="cb201-3"><a href="network-layout.html#cb201-3" tabindex="-1"></a>  <span class="at">r.threshold =</span> <span class="fl">0.7</span>, <span class="at">p.threshold =</span> <span class="fl">0.05</span>, <span class="at">seed =</span> <span class="dv">1115</span></span>
+<span id="cb201-4"><a href="network-layout.html#cb201-4" tabindex="-1"></a>)</span>
+<span id="cb201-5"><a href="network-layout.html#cb201-5" tabindex="-1"></a>packed <span class="ot">&lt;-</span> <span class="cf">function</span>(separate, <span class="at">span =</span> <span class="cn">NULL</span>) {</span>
+<span id="cb201-6"><a href="network-layout.html#cb201-6" tabindex="-1"></a>  <span class="fu">ggNetView</span>(</span>
+<span id="cb201-7"><a href="network-layout.html#cb201-7" tabindex="-1"></a>    small, <span class="at">layout =</span> <span class="st">&quot;pack&quot;</span>, <span class="at">layout_module =</span> <span class="st">&quot;adjacent&quot;</span>, <span class="at">k_nn =</span> <span class="dv">52</span>,</span>
+<span id="cb201-8"><a href="network-layout.html#cb201-8" tabindex="-1"></a>    <span class="at">group_by =</span> <span class="st">&quot;Modularity&quot;</span>, <span class="at">seed =</span> <span class="dv">1115</span>,</span>
+<span id="cb201-9"><a href="network-layout.html#cb201-9" tabindex="-1"></a>    <span class="at">module_strength =</span> <span class="fl">0.5</span>, <span class="at">shrink =</span> <span class="fl">0.45</span>,</span>
+<span id="cb201-10"><a href="network-layout.html#cb201-10" tabindex="-1"></a>    <span class="at">node_jitter =</span> <span class="cn">TRUE</span>, <span class="at">node_jitter_sd =</span> <span class="fl">0.02</span>,</span>
+<span id="cb201-11"><a href="network-layout.html#cb201-11" tabindex="-1"></a>    <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">7</span>), <span class="at">node_stroke =</span> <span class="fl">0.25</span>,</span>
+<span id="cb201-12"><a href="network-layout.html#cb201-12" tabindex="-1"></a>    <span class="at">prevent_overlap =</span> separate, <span class="at">overlap_padding =</span> <span class="fl">0.25</span>,</span>
+<span id="cb201-13"><a href="network-layout.html#cb201-13" tabindex="-1"></a>    <span class="at">overlap_span_mm =</span> span, <span class="at">return_layout =</span> <span class="cn">TRUE</span></span>
+<span id="cb201-14"><a href="network-layout.html#cb201-14" tabindex="-1"></a>  )</span>
+<span id="cb201-15"><a href="network-layout.html#cb201-15" tabindex="-1"></a>}</span>
+<span id="cb201-16"><a href="network-layout.html#cb201-16" tabindex="-1"></a>raw <span class="ot">&lt;-</span> <span class="fu">packed</span>(<span class="cn">FALSE</span>)</span>
+<span id="cb201-17"><a href="network-layout.html#cb201-17" tabindex="-1"></a>auto <span class="ot">&lt;-</span> <span class="fu">packed</span>(<span class="cn">TRUE</span>)</span>
+<span id="cb201-18"><a href="network-layout.html#cb201-18" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(</span>
+<span id="cb201-19"><a href="network-layout.html#cb201-19" tabindex="-1"></a>  raw<span class="sc">$</span>plot <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Original positions&quot;</span>),</span>
+<span id="cb201-20"><a href="network-layout.html#cb201-20" tabindex="-1"></a>  auto<span class="sc">$</span>plot <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Automatic spacing&quot;</span>),</span>
+<span id="cb201-21"><a href="network-layout.html#cb201-21" tabindex="-1"></a>  <span class="at">nrow =</span> <span class="dv">1</span></span>
+<span id="cb201-22"><a href="network-layout.html#cb201-22" tabindex="-1"></a>) <span class="sc">&amp;</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
 <p><img src="ggNetView-manual_files/figure-html/layout-spacing-1.png" alt="Two packed networks show the effect of separating crowded nodes after shrink and jitter." width="100%" /></p>
 <p>The algorithm estimates a circular footprint from each point’s plotted size and stroke. Edges, labels and outlines follow their nodes but do not participate in collision detection. Non-circular symbols can still touch. If a panel is crowded, enlarge it or reduce <code>node_size_range</code> or <code>overlap_padding</code>. Padding must be non-negative.</p>
 <div id="export-sizes" class="section level3 hasAnchor" number="6.4.1">
 <h3><span class="header-section-number">6.4.1</span> Export the same plot at two sizes<a href="network-layout.html#export-sizes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>With <code>prevent_overlap = TRUE</code> and <code>overlap_span_mm = NULL</code>, ggNetView measures the Cartesian panel after titles, margins and legends on every redraw. Reuse the same plot object to recalculate spacing without rerunning the simulation. Scaling an existing image preserves its old positions.</p>
-<div class="sourceCode" id="cb196"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb196-1"><a href="network-layout.html#cb196-1" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;network-12cm.pdf&quot;</span>, <span class="at">plot =</span> p_fa2, <span class="at">width =</span> <span class="dv">12</span>, <span class="at">height =</span> <span class="dv">12</span>,</span>
-<span id="cb196-2"><a href="network-layout.html#cb196-2" tabindex="-1"></a>       <span class="at">units =</span> <span class="st">&quot;cm&quot;</span>)</span>
-<span id="cb196-3"><a href="network-layout.html#cb196-3" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;network-18cm.pdf&quot;</span>, <span class="at">plot =</span> p_fa2, <span class="at">width =</span> <span class="dv">18</span>, <span class="at">height =</span> <span class="dv">18</span>,</span>
-<span id="cb196-4"><a href="network-layout.html#cb196-4" tabindex="-1"></a>       <span class="at">units =</span> <span class="st">&quot;cm&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb202"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb202-1"><a href="network-layout.html#cb202-1" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;network-12cm.pdf&quot;</span>, <span class="at">plot =</span> p_fa2, <span class="at">width =</span> <span class="dv">12</span>, <span class="at">height =</span> <span class="dv">12</span>,</span>
+<span id="cb202-2"><a href="network-layout.html#cb202-2" tabindex="-1"></a>       <span class="at">units =</span> <span class="st">&quot;cm&quot;</span>)</span>
+<span id="cb202-3"><a href="network-layout.html#cb202-3" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;network-18cm.pdf&quot;</span>, <span class="at">plot =</span> p_fa2, <span class="at">width =</span> <span class="dv">18</span>, <span class="at">height =</span> <span class="dv">18</span>,</span>
+<span id="cb202-4"><a href="network-layout.html#cb202-4" tabindex="-1"></a>       <span class="at">units =</span> <span class="st">&quot;cm&quot;</span>)</span></code></pre></div>
 </div>
 <div id="fixed-coordinates" class="section level3 hasAnchor" number="6.4.2">
 <h3><span class="header-section-number">6.4.2</span> Retrieve fixed coordinates<a href="network-layout.html#fixed-coordinates" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><code>return_layout = TRUE</code> returns <code>$plot</code> and <code>$layout_data</code>. Automatic spacing keeps the stored coordinates <strong>after jitter and before device-specific separation</strong>. This check returns <code>TRUE</code> even when the two drawings above differ.</p>
-<div class="sourceCode" id="cb197"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb197-1"><a href="network-layout.html#cb197-1" tabindex="-1"></a>positions <span class="ot">&lt;-</span> <span class="cf">function</span>(result) {</span>
-<span id="cb197-2"><a href="network-layout.html#cb197-2" tabindex="-1"></a>  result<span class="sc">$</span>layout_data<span class="sc">$</span>graph_ly_final[, <span class="fu">c</span>(<span class="st">&quot;name&quot;</span>, <span class="st">&quot;x&quot;</span>, <span class="st">&quot;y&quot;</span>)]</span>
-<span id="cb197-3"><a href="network-layout.html#cb197-3" tabindex="-1"></a>}</span>
-<span id="cb197-4"><a href="network-layout.html#cb197-4" tabindex="-1"></a><span class="fu">identical</span>(<span class="fu">positions</span>(raw), <span class="fu">positions</span>(auto))</span></code></pre></div>
+<div class="sourceCode" id="cb203"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb203-1"><a href="network-layout.html#cb203-1" tabindex="-1"></a>positions <span class="ot">&lt;-</span> <span class="cf">function</span>(result) {</span>
+<span id="cb203-2"><a href="network-layout.html#cb203-2" tabindex="-1"></a>  result<span class="sc">$</span>layout_data<span class="sc">$</span>graph_ly_final[, <span class="fu">c</span>(<span class="st">&quot;name&quot;</span>, <span class="st">&quot;x&quot;</span>, <span class="st">&quot;y&quot;</span>)]</span>
+<span id="cb203-3"><a href="network-layout.html#cb203-3" tabindex="-1"></a>}</span>
+<span id="cb203-4"><a href="network-layout.html#cb203-4" tabindex="-1"></a><span class="fu">identical</span>(<span class="fu">positions</span>(raw), <span class="fu">positions</span>(auto))</span></code></pre></div>
 <pre><code>## [1] TRUE</code></pre>
 <p>For a custom layer that must align with the returned points, request separation once using a fixed span. Here <code>180</code> represents an estimated 18 cm along the longer network axis. Set the output file dimensions separately with <code>ggsave()</code>.</p>
-<div class="sourceCode" id="cb199"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb199-1"><a href="network-layout.html#cb199-1" tabindex="-1"></a>fixed <span class="ot">&lt;-</span> <span class="fu">packed</span>(<span class="cn">TRUE</span>, <span class="at">span =</span> <span class="dv">180</span>)</span>
-<span id="cb199-2"><a href="network-layout.html#cb199-2" tabindex="-1"></a>xy <span class="ot">&lt;-</span> <span class="fu">positions</span>(fixed)</span>
-<span id="cb199-3"><a href="network-layout.html#cb199-3" tabindex="-1"></a><span class="fu">head</span>(xy)</span></code></pre></div>
+<div class="sourceCode" id="cb205"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb205-1"><a href="network-layout.html#cb205-1" tabindex="-1"></a>fixed <span class="ot">&lt;-</span> <span class="fu">packed</span>(<span class="cn">TRUE</span>, <span class="at">span =</span> <span class="dv">180</span>)</span>
+<span id="cb205-2"><a href="network-layout.html#cb205-2" tabindex="-1"></a>xy <span class="ot">&lt;-</span> <span class="fu">positions</span>(fixed)</span>
+<span id="cb205-3"><a href="network-layout.html#cb205-3" tabindex="-1"></a><span class="fu">head</span>(xy)</span></code></pre></div>
 <pre><code>##     name         x          y
 ## 1 ASV_10 0.8021757 -0.9648782
 ## 2 ASV_44 0.7786702 -1.6381762
@@ -563,82 +645,258 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## 4 ASV_96 1.3286806 -1.3381028
 ## 5 ASV_62 0.9586304 -0.5823713
 ## 6 ASV_77 0.7397557 -2.4234949</code></pre>
-<div class="sourceCode" id="cb201"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb201-1"><a href="network-layout.html#cb201-1" tabindex="-1"></a><span class="fu">write.csv</span>(xy, <span class="st">&quot;network-coordinates.csv&quot;</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb201-2"><a href="network-layout.html#cb201-2" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;network-fixed.pdf&quot;</span>, <span class="at">plot =</span> fixed<span class="sc">$</span>plot, <span class="at">width =</span> <span class="dv">18</span>, <span class="at">height =</span> <span class="dv">18</span>,</span>
-<span id="cb201-3"><a href="network-layout.html#cb201-3" tabindex="-1"></a>       <span class="at">units =</span> <span class="st">&quot;cm&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb207"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb207-1"><a href="network-layout.html#cb207-1" tabindex="-1"></a><span class="fu">write.csv</span>(xy, <span class="st">&quot;network-coordinates.csv&quot;</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb207-2"><a href="network-layout.html#cb207-2" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;network-fixed.pdf&quot;</span>, <span class="at">plot =</span> fixed<span class="sc">$</span>plot, <span class="at">width =</span> <span class="dv">18</span>, <span class="at">height =</span> <span class="dv">18</span>,</span>
+<span id="cb207-3"><a href="network-layout.html#cb207-3" tabindex="-1"></a>       <span class="at">units =</span> <span class="st">&quot;cm&quot;</span>)</span></code></pre></div>
 <p>Match coordinates to annotations by <code>name</code>. Fixed positions stay the same when the figure is resized, so the physical gap can change. For linked networks, see <a href="multi-network-and-comparison.html#multi-forceatlas2">within-network and between-network spacing</a>.</p>
 </div>
 </div>
-<div id="full-graph-layout" class="section level2 hasAnchor" number="6.5">
-<h2><span class="header-section-number">6.5</span> Choose how to place modules<a href="network-layout.html#full-graph-layout" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<div id="gephi-layout" class="section level3 hasAnchor" number="6.5.1">
-<h3><span class="header-section-number">6.5.1</span> Gephi and Pack<a href="network-layout.html#gephi-layout" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="grouped-layouts" class="section level2 hasAnchor" number="6.5">
+<h2><span class="header-section-number">6.5</span> Three ways to position the same groups<a href="network-layout.html#grouped-layouts" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>What changes if a drawing emphasizes group size, the neighbors of one module or the strongest nodes? Start with the <a href="network-layout.html#node-spacing">100-feature example</a>. Keep its five largest modules and recompute degree and weighted degree on the retained edges. The same 52 ASVs appear in every drawing below.</p>
+<div class="sourceCode" id="cb208"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb208-1"><a href="network-layout.html#cb208-1" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">table</span>(igraph<span class="sc">::</span><span class="fu">V</span>(small)<span class="sc">$</span>Modularity), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb208-2"><a href="network-layout.html#cb208-2" tabindex="-1"></a>chosen <span class="ot">&lt;-</span> <span class="fu">names</span>(counts)[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span>
+<span id="cb208-3"><a href="network-layout.html#cb208-3" tabindex="-1"></a>five <span class="ot">&lt;-</span> <span class="fu">get_subgraph</span>(small, <span class="at">select_module =</span> chosen)<span class="sc">$</span>sub_graph_select</span>
+<span id="cb208-4"><a href="network-layout.html#cb208-4" tabindex="-1"></a>five <span class="ot">&lt;-</span> five <span class="sc">%&gt;%</span></span>
+<span id="cb208-5"><a href="network-layout.html#cb208-5" tabindex="-1"></a>  tidygraph<span class="sc">::</span><span class="fu">activate</span>(nodes) <span class="sc">%&gt;%</span></span>
+<span id="cb208-6"><a href="network-layout.html#cb208-6" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Degree =</span> tidygraph<span class="sc">::</span><span class="fu">centrality_degree</span>(),</span>
+<span id="cb208-7"><a href="network-layout.html#cb208-7" tabindex="-1"></a>         <span class="at">Strength =</span> tidygraph<span class="sc">::</span><span class="fu">centrality_degree</span>(<span class="at">weights =</span> weight))</span>
+<span id="cb208-8"><a href="network-layout.html#cb208-8" tabindex="-1"></a>counts[chosen]</span></code></pre></div>
+<pre><code>##
+##  1  9  2  5  6
+## 21 15  7  5  4</code></pre>
+<div class="sourceCode" id="cb210"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb210-1"><a href="network-layout.html#cb210-1" tabindex="-1"></a>five_colors <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">c</span>(<span class="st">&quot;#2763A0&quot;</span>, <span class="st">&quot;#B94623&quot;</span>, <span class="st">&quot;#006E6A&quot;</span>,</span>
+<span id="cb210-2"><a href="network-layout.html#cb210-2" tabindex="-1"></a>                          <span class="st">&quot;#78529B&quot;</span>, <span class="st">&quot;#557234&quot;</span>), chosen)</span></code></pre></div>
+<p>In all three layouts, <code>group_by</code> sets the groups. Factor levels set their order. Other columns follow first appearance. Empty levels drop out and <code>"Others"</code> comes last. Use a column without missing or blank entries. To group by a taxon, for example, supply a network with that annotation and set <code>group_by = "Phylum"</code>. Match <code>node_fill</code> to it if colors should show the same groups.</p>
+<div id="linear-columns" class="section level3 hasAnchor" number="6.5.1">
+<h3><span class="header-section-number">6.5.1</span> Compare groups in columns<a href="network-layout.html#linear-columns" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>With <code>layout = "multipartite_linear"</code>, every group gets a column. The left panel stretches the four members of M6 to the height of the 21 members of M1. On the right, all columns use the same step so the difference in group sizes is visible. Curved edges reveal links within columns.</p>
+<div class="sourceCode" id="cb211"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb211-1"><a href="network-layout.html#cb211-1" tabindex="-1"></a>columns <span class="ot">&lt;-</span> <span class="cf">function</span>(equal_height) {</span>
+<span id="cb211-2"><a href="network-layout.html#cb211-2" tabindex="-1"></a>  <span class="fu">ggNetView</span>(</span>
+<span id="cb211-3"><a href="network-layout.html#cb211-3" tabindex="-1"></a>    five, <span class="at">layout =</span> <span class="st">&quot;multipartite_linear&quot;</span>, <span class="at">layout_module =</span> <span class="st">&quot;order&quot;</span>,</span>
+<span id="cb211-4"><a href="network-layout.html#cb211-4" tabindex="-1"></a>    <span class="at">group_by =</span> <span class="st">&quot;Modularity&quot;</span>, <span class="at">scale =</span> equal_height, <span class="at">r =</span> <span class="dv">1</span>,</span>
+<span id="cb211-5"><a href="network-layout.html#cb211-5" tabindex="-1"></a>    <span class="at">anchor_dist =</span> <span class="dv">5</span>, <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="fl">1.5</span>, <span class="dv">4</span>),</span>
+<span id="cb211-6"><a href="network-layout.html#cb211-6" tabindex="-1"></a>    <span class="at">node_fill_values =</span> five_colors, <span class="at">node_color =</span> <span class="st">&quot;white&quot;</span>,</span>
+<span id="cb211-7"><a href="network-layout.html#cb211-7" tabindex="-1"></a>    <span class="at">module_label =</span> <span class="st">&quot;M&quot;</span>, <span class="at">module_label_layout =</span> <span class="st">&quot;above&quot;</span>,</span>
+<span id="cb211-8"><a href="network-layout.html#cb211-8" tabindex="-1"></a>    <span class="at">module_label_pad =</span> <span class="fl">0.32</span>, <span class="at">module_label_size =</span> <span class="fl">3.5</span>,</span>
+<span id="cb211-9"><a href="network-layout.html#cb211-9" tabindex="-1"></a>    <span class="at">edge_curve =</span> <span class="cn">TRUE</span>, <span class="at">edge_color =</span> <span class="st">&quot;#365875&quot;</span>, <span class="at">edge_width =</span> <span class="fl">0.25</span></span>
+<span id="cb211-10"><a href="network-layout.html#cb211-10" tabindex="-1"></a>  )</span>
+<span id="cb211-11"><a href="network-layout.html#cb211-11" tabindex="-1"></a>}</span>
+<span id="cb211-12"><a href="network-layout.html#cb211-12" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(</span>
+<span id="cb211-13"><a href="network-layout.html#cb211-13" tabindex="-1"></a>  <span class="fu">columns</span>(<span class="cn">TRUE</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Equal height&quot;</span>),</span>
+<span id="cb211-14"><a href="network-layout.html#cb211-14" tabindex="-1"></a>  <span class="fu">columns</span>(<span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Equal step&quot;</span>),</span>
+<span id="cb211-15"><a href="network-layout.html#cb211-15" tabindex="-1"></a>  <span class="at">nrow =</span> <span class="dv">1</span></span>
+<span id="cb211-16"><a href="network-layout.html#cb211-16" tabindex="-1"></a>) <span class="sc">&amp;</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/layout-grouped-columns-1.png" alt="The same five modules at equal height and equal vertical spacing. M1 has 21 members and M6 has four." width="100%" style="display: block; margin: auto;" /></p>
+<ul>
+<li><code>anchor_dist</code> sets the distance between columns. With <code>scale = TRUE</code>, the common height is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mi mathvariant="normal">max</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">(n_{\max} - 1)r</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi mathvariant="normal">max</mi></msub><annotation encoding="application/x-tex">n_{\max}</annotation></semantics></math> is the largest group size. With <code>FALSE</code>, consecutive points are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> units apart. A singleton sits at mid-height.</li>
+<li><code>layout_module = "order"</code> puts high-degree nodes first. Supply <code>node_order = "name"</code> to sort by name instead. Explicit values increase from top to bottom, with ties resolved in vertex order.</li>
+<li>For crowded columns, try <code>prevent_overlap = TRUE</code> without jitter. When space permits, points separate along the column axis. Increase the plot height if the largest group still overlaps.</li>
+</ul>
+<p>Here <code>module_label = "M"</code> supplies a prefix and <code>module_label_layout = "above"</code> puts a boxed title over each group except <code>"Others"</code>. Increase <code>module_label_pad</code> for more clearance. The default title size for this placement is 4 mm.</p>
+</div>
+<div id="centered-modules" class="section level3 hasAnchor" number="6.5.2">
+<h3><span class="header-section-number">6.5.2</span> Focus on one module<a href="network-layout.html#centered-modules" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Set <code>center_module</code> to the <strong>group name</strong>. The second largest group here is M9, so <code>chosen[2]</code> selects <code>"9"</code>. Passing <code>2</code> would select M2. With the default <code>NULL</code>, the largest group other than <code>"Others"</code> takes the center when available. Ties follow group order.</p>
+<div class="sourceCode" id="cb212"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb212-1"><a href="network-layout.html#cb212-1" tabindex="-1"></a>disks <span class="ot">&lt;-</span> <span class="fu">ggNetView</span>(</span>
+<span id="cb212-2"><a href="network-layout.html#cb212-2" tabindex="-1"></a>  five, <span class="at">layout =</span> <span class="st">&quot;circular_modules_centered&quot;</span>,</span>
+<span id="cb212-3"><a href="network-layout.html#cb212-3" tabindex="-1"></a>  <span class="at">center_module =</span> chosen[<span class="dv">2</span>], <span class="at">layout_module =</span> <span class="st">&quot;order&quot;</span>,</span>
+<span id="cb212-4"><a href="network-layout.html#cb212-4" tabindex="-1"></a>  <span class="at">inner_shrink =</span> <span class="fl">0.8</span>, <span class="at">seed =</span> <span class="dv">1115</span>, <span class="at">iterations =</span> <span class="dv">500</span>,</span>
+<span id="cb212-5"><a href="network-layout.html#cb212-5" tabindex="-1"></a>  <span class="at">module_label =</span> <span class="st">&quot;M&quot;</span>, <span class="at">module_label_layout =</span> <span class="st">&quot;above&quot;</span>,</span>
+<span id="cb212-6"><a href="network-layout.html#cb212-6" tabindex="-1"></a>  <span class="at">module_label_pad =</span> <span class="fl">0.45</span>, <span class="at">module_outline =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb212-7"><a href="network-layout.html#cb212-7" tabindex="-1"></a>  <span class="at">module_outline_width =</span> <span class="fl">0.35</span>, <span class="at">node_fill_values =</span> five_colors,</span>
+<span id="cb212-8"><a href="network-layout.html#cb212-8" tabindex="-1"></a>  <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>), <span class="at">edge_color =</span> <span class="st">&quot;#365875&quot;</span>,</span>
+<span id="cb212-9"><a href="network-layout.html#cb212-9" tabindex="-1"></a>  <span class="at">prevent_overlap =</span> <span class="cn">TRUE</span>, <span class="at">overlap_span_mm =</span> <span class="dv">130</span>,</span>
+<span id="cb212-10"><a href="network-layout.html#cb212-10" tabindex="-1"></a>  <span class="at">return_layout =</span> <span class="cn">TRUE</span></span>
+<span id="cb212-11"><a href="network-layout.html#cb212-11" tabindex="-1"></a>)</span>
+<span id="cb212-12"><a href="network-layout.html#cb212-12" tabindex="-1"></a>disks<span class="sc">$</span>plot <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/layout-grouped-centered-1.png" alt="Module 9 is in the center with modules 1, 2, 5 and 6 arranged clockwise from the top." width="78%" style="display: block; margin: auto;" /></p>
+<p>The outer groups run clockwise from the top. A group of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>g</mi></msub><annotation encoding="application/x-tex">n_g</annotation></semantics></math> nodes receives a disk of radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><msqrt><msub><mi>n</mi><mi>g</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">r\sqrt{n_g}</annotation></semantics></math>, or the largest disk radius for every group when <code>scale = FALSE</code>. The ring expands beyond <code>anchor_dist</code> if necessary to fit the disks with a 15% margin. The outlines trace the plotted groups and can differ from those disks.</p>
+<p>The largest connected component inside each group uses a local Fruchterman–Reingold layout with absolute weights. Zero-weight edges are omitted from this calculation. Other members use a seeded disk fill. With <code>layout_module = "order"</code>, high-degree nodes receive the inner positions. Use <code>inner_shrink</code> to adjust the spread around each anchor. Changing which group sits in the center changes none of its connections.</p>
+</div>
+<div id="core-periphery" class="section level3 hasAnchor" number="6.5.3">
+<h3><span class="header-section-number">6.5.3</span> Rank nodes by distance from the center<a href="network-layout.html#core-periphery" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Use <code>core_by</code> to choose a finite numeric score. The default uses <code>Degree</code>. Here the radius and point size both encode <code>Strength</code>. A node near the center therefore has high weighted degree <strong>by construction</strong>. This drawing alone cannot establish a core–periphery structure.</p>
+<div class="sourceCode" id="cb213"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb213-1"><a href="network-layout.html#cb213-1" tabindex="-1"></a>radial <span class="ot">&lt;-</span> <span class="fu">ggNetView</span>(</span>
+<span id="cb213-2"><a href="network-layout.html#cb213-2" tabindex="-1"></a>  five, <span class="at">layout =</span> <span class="st">&quot;core_periphery&quot;</span>, <span class="at">core_by =</span> <span class="st">&quot;Strength&quot;</span>,</span>
+<span id="cb213-3"><a href="network-layout.html#cb213-3" tabindex="-1"></a>  <span class="at">node_size =</span> <span class="st">&quot;Strength&quot;</span>, <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>),</span>
+<span id="cb213-4"><a href="network-layout.html#cb213-4" tabindex="-1"></a>  <span class="at">node_fill_values =</span> five_colors, <span class="at">node_label =</span> <span class="st">&quot;top1&quot;</span>,</span>
+<span id="cb213-5"><a href="network-layout.html#cb213-5" tabindex="-1"></a>  <span class="at">node_label_size =</span> <span class="st">&quot;Degree&quot;</span>, <span class="at">node_label_size_range =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="fl">4.6</span>),</span>
+<span id="cb213-6"><a href="network-layout.html#cb213-6" tabindex="-1"></a>  <span class="at">node_label_check_overlap =</span> <span class="cn">TRUE</span>, <span class="at">edge_color =</span> <span class="st">&quot;#365875&quot;</span>,</span>
+<span id="cb213-7"><a href="network-layout.html#cb213-7" tabindex="-1"></a>  <span class="at">edge_width =</span> <span class="fl">0.35</span>, <span class="at">node_alpha =</span> <span class="fl">0.5</span>, <span class="at">node_color =</span> <span class="st">&quot;white&quot;</span>,</span>
+<span id="cb213-8"><a href="network-layout.html#cb213-8" tabindex="-1"></a>  <span class="at">return_layout =</span> <span class="cn">TRUE</span></span>
+<span id="cb213-9"><a href="network-layout.html#cb213-9" tabindex="-1"></a>)</span>
+<span id="cb213-10"><a href="network-layout.html#cb213-10" tabindex="-1"></a>radial<span class="sc">$</span>plot <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/layout-grouped-core-1.png" alt="ASV_2 lies at the origin. Radius increases with descending strength rank. Labels mark degree leaders." width="82%" style="display: block; margin: auto;" /></p>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n&gt;1</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math> be the descending rank of score <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> with ties averaged, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math> when <code>center = TRUE</code> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c=0</annotation></semantics></math> otherwise, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> the positive integer <code>node_add</code>. Before jitter or separation, the radius is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>−</mo><mi>c</mi></mrow><mrow><mi>n</mi><mo>−</mo><mi>c</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>R</mi><mi>i</mi></msub><mo>=</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">⌈</mo><msqrt><mrow><mn>2</mn><mi>n</mi><mi>/</mi><mi>a</mi></mrow></msqrt><mo stretchy="true" form="postfix">⌉</mo></mrow><msqrt><mrow><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_i = \frac{q_i-c}{n-c}, \qquad
+R_i = r \left\lceil\sqrt{2n/a}\right\rceil
+      \sqrt{p_i(2-p_i)}.
+</annotation></semantics></math></p>
+<p>Equal scores share a radius. A unique highest score reaches the origin when <code>center = TRUE</code>. Within a radial band, members of a group occupy adjacent angles. The following check reconstructs every radius with the defaults <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">a=7</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math>.</p>
+<div class="sourceCode" id="cb214"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb214-1"><a href="network-layout.html#cb214-1" tabindex="-1"></a>d <span class="ot">&lt;-</span> radial<span class="sc">$</span>layout_data<span class="sc">$</span>graph_ly_final</span>
+<span id="cb214-2"><a href="network-layout.html#cb214-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(d)</span>
+<span id="cb214-3"><a href="network-layout.html#cb214-3" tabindex="-1"></a>p <span class="ot">&lt;-</span> (<span class="fu">rank</span>(<span class="sc">-</span>d<span class="sc">$</span>Strength) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> (n <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb214-4"><a href="network-layout.html#cb214-4" tabindex="-1"></a>radius <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">sqrt</span>(<span class="dv">2</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="dv">7</span>)) <span class="sc">*</span> <span class="fu">sqrt</span>(p <span class="sc">*</span> (<span class="dv">2</span> <span class="sc">-</span> p))</span>
+<span id="cb214-5"><a href="network-layout.html#cb214-5" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">sqrt</span>(d<span class="sc">$</span>x<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> d<span class="sc">$</span>y<span class="sc">^</span><span class="dv">2</span>) <span class="sc">-</span> radius)) <span class="sc">&lt;</span> <span class="fl">1e-8</span>)</span>
+<span id="cb214-6"><a href="network-layout.html#cb214-6" tabindex="-1"></a><span class="fu">head</span>(d[<span class="fu">order</span>(radius), <span class="fu">c</span>(<span class="st">&quot;name&quot;</span>, <span class="st">&quot;Degree&quot;</span>, <span class="st">&quot;Strength&quot;</span>)])</span></code></pre></div>
+<pre><code>##      name Degree Strength
+## 22  ASV_2     19 15.31635
+## 1  ASV_10     18 14.66776
+## 23  ASV_6     16 13.26144
+## 24 ASV_39     15 12.43440
+## 2  ASV_44     15 11.90296
+## 25 ASV_60     14 11.57921</code></pre>
+<p><strong>Label selection and text size are separate choices.</strong> <code>node_label = "top1"</code> selects one degree leader per group, even if radius uses strength. <code>node_label_size = "Degree"</code> scales text over the full visible network before selecting labels. You can also use a fixed size in mm and a font in <code>node_label_family</code>. With <code>node_label_check_overlap = TRUE</code>, larger mapped labels have priority and conflicting text disappears at draw time. Node positions stay fixed.</p>
+<p>All three layouts also work with <code>ggNetView_multi_link()</code>. Use <code>layout_anchor_dist</code> to control spacing within a network and <code>anchor_dist</code> to move whole networks apart. In these layouts, <code>drop_others = TRUE</code> removes the <code>"Others"</code> group from <code>group_by</code> before placement. Use <code>hide_others = TRUE</code> to hide it after placement. Module outlines follow the same grouping, including small groups.</p>
+</div>
+</div>
+<div id="network-density" class="section level2 hasAnchor" number="6.6">
+<h2><span class="header-section-number">6.6</span> Map node density at saved positions<a href="network-layout.html#network-density" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Are the most crowded parts of a drawing also where the high-degree nodes concentrate? Reuse the <a href="network-layout.html#centered-modules">centered layout</a> twice. The white points mark the same positions in both maps. The only change is how much weight each ASV contributes.</p>
+<div class="sourceCode" id="cb216"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb216-1"><a href="network-layout.html#cb216-1" tabindex="-1"></a>map_view <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">weight =</span> <span class="cn">NULL</span>) {</span>
+<span id="cb216-2"><a href="network-layout.html#cb216-2" tabindex="-1"></a>  <span class="fu">ggnetview_density</span>(</span>
+<span id="cb216-3"><a href="network-layout.html#cb216-3" tabindex="-1"></a>    disks, <span class="at">weight =</span> weight, <span class="at">grid_size =</span> <span class="dv">256</span>, <span class="at">bandwidth =</span> <span class="fl">1.5</span>,</span>
+<span id="cb216-4"><a href="network-layout.html#cb216-4" tabindex="-1"></a>    <span class="at">colors =</span> <span class="fu">c</span>(<span class="st">&quot;#F3F7FA&quot;</span>, <span class="st">&quot;#8CD5CD&quot;</span>, <span class="st">&quot;#138687&quot;</span>, <span class="st">&quot;#143C67&quot;</span>),</span>
+<span id="cb216-5"><a href="network-layout.html#cb216-5" tabindex="-1"></a>    <span class="at">node_size =</span> <span class="fl">1.2</span>, <span class="at">node_fill =</span> <span class="st">&quot;white&quot;</span>, <span class="at">node_color =</span> <span class="st">&quot;#375169&quot;</span>,</span>
+<span id="cb216-6"><a href="network-layout.html#cb216-6" tabindex="-1"></a>    <span class="at">node_stroke =</span> <span class="fl">0.15</span>, <span class="at">return_layout =</span> <span class="cn">TRUE</span></span>
+<span id="cb216-7"><a href="network-layout.html#cb216-7" tabindex="-1"></a>  )</span>
+<span id="cb216-8"><a href="network-layout.html#cb216-8" tabindex="-1"></a>}</span>
+<span id="cb216-9"><a href="network-layout.html#cb216-9" tabindex="-1"></a>equal <span class="ot">&lt;-</span> <span class="fu">map_view</span>()</span>
+<span id="cb216-10"><a href="network-layout.html#cb216-10" tabindex="-1"></a>weighted <span class="ot">&lt;-</span> <span class="fu">map_view</span>(<span class="st">&quot;Degree&quot;</span>)</span>
+<span id="cb216-11"><a href="network-layout.html#cb216-11" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">identical</span>(<span class="fu">positions</span>(disks), <span class="fu">positions</span>(weighted)))</span>
+<span id="cb216-12"><a href="network-layout.html#cb216-12" tabindex="-1"></a>peak <span class="ot">&lt;-</span> <span class="cf">function</span>(map) {</span>
+<span id="cb216-13"><a href="network-layout.html#cb216-13" tabindex="-1"></a>  z <span class="ot">&lt;-</span> map<span class="sc">$</span>density_data</span>
+<span id="cb216-14"><a href="network-layout.html#cb216-14" tabindex="-1"></a>  z[<span class="fu">which.max</span>(z<span class="sc">$</span>density), <span class="fu">c</span>(<span class="st">&quot;x&quot;</span>, <span class="st">&quot;y&quot;</span>, <span class="st">&quot;density&quot;</span>)]</span>
+<span id="cb216-15"><a href="network-layout.html#cb216-15" tabindex="-1"></a>}</span>
+<span id="cb216-16"><a href="network-layout.html#cb216-16" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">equal =</span> <span class="fu">peak</span>(equal), <span class="at">weighted =</span> <span class="fu">peak</span>(weighted))</span></code></pre></div>
+<pre><code>##                    x           y density
+## equal     0.07401764  9.71070560       1
+## weighted -0.28092771 -0.03829333       1</code></pre>
+<div class="sourceCode" id="cb218"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb218-1"><a href="network-layout.html#cb218-1" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(</span>
+<span id="cb218-2"><a href="network-layout.html#cb218-2" tabindex="-1"></a>  equal<span class="sc">$</span>plot <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Equal weights&quot;</span>),</span>
+<span id="cb218-3"><a href="network-layout.html#cb218-3" tabindex="-1"></a>  weighted<span class="sc">$</span>plot <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Degree weights&quot;</span>),</span>
+<span id="cb218-4"><a href="network-layout.html#cb218-4" tabindex="-1"></a>  <span class="at">nrow =</span> <span class="dv">1</span>, <span class="at">guides =</span> <span class="st">&quot;collect&quot;</span></span>
+<span id="cb218-5"><a href="network-layout.html#cb218-5" tabindex="-1"></a>) <span class="sc">&amp;</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>)</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/layout-grouped-density-1.png" alt="The highest density moves from the upper group with equal weights to the central group with degree weights." width="100%" style="display: block; margin: auto;" /></p>
+<p>Here the peak moves from M1 at the top to M9 in the middle. Both peaks equal one because each grid uses <strong>its own maximum</strong>. A dark region indicates a local concentration of node weights in the drawing. Graph density, the fraction of possible edges present, is a separate quantity.</p>
+<div id="what-the-color-scale-measures" class="section level3 hasAnchor" number="6.6.1">
+<h3><span class="header-section-number">6.6.1</span> What the color scale measures<a href="network-layout.html#what-the-color-scale-measures" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>For a grid point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z=(x,y)</annotation></semantics></math>, node coordinates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>i</mi></msub><annotation encoding="application/x-tex">z_i</annotation></semantics></math>, weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math> and bandwidth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>, the code sums Gaussian contributions and divides by the largest sum on the grid <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mfrac><msup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><msup><mi>h</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><munder><mi mathvariant="normal">max</mi><mrow><mi>u</mi><mo>∈</mo><mi>G</mi></mrow></munder><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S(z) = \sum_i w_i \exp\left(-\frac{\lVert z-z_i\rVert^2}{2h^2}\right),
+\qquad
+D(z) = \frac{S(z)}{\max_{u\in G} S(u)}.
+</annotation></semantics></math></p>
+<ul>
+<li><code>weight = NULL</code> assigns one to every node. A named numeric column must have finite, non-negative values with at least one positive weight. A zero-weight node can still be drawn.</li>
+<li><code>bandwidth</code> is in layout units. It defaults to one twentieth of the longer span, or one for coincident points. Increasing it smooths the map. The grid extends three bandwidths beyond each axis range.</li>
+<li><code>grid_size</code> sets the number of points per axis, from 2 to 1,024. The default 256 gives 65,536 rows in <code>$density_data</code>, containing <code>x</code>, <code>y</code> and <code>density</code>.</li>
+</ul>
+<p>To draw a map directly, use <code>ggnetview_density(five, layout = "pack")</code>. Saved results and their <code>$layout_data</code> retain grouping and node label settings. Omit layout arguments when passing either. Set <code>node_label = NULL</code> to clear inherited text. Request <code>node_size</code> to overlay points, <code>show_edges = TRUE</code> to overlay edges, or supply module title and outline settings. With automatic separation, <strong>draw the network first</strong> so the map uses its most recent positions. A fixed <code>overlap_span_mm</code> as in <code>disks</code> avoids this dependency.</p>
+</div>
+</div>
+<div id="layout-reference" class="section level2 hasAnchor" number="6.7">
+<h2><span class="header-section-number">6.7</span> Compare networks at fixed coordinates<a href="network-layout.html#layout-reference" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Raising the correlation cutoff can remove edges and leave some ASVs without neighbors. To see exactly where this happens, compare the <a href="network-layout.html#node-spacing">small network</a> at cutoffs 0.7 and 0.8. The lower cutoff retains all nodes needed for both panels. A common fill avoids treating module numbers from independent fits as matching communities.</p>
+<div class="sourceCode" id="cb219"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb219-1"><a href="network-layout.html#cb219-1" tabindex="-1"></a>strict <span class="ot">&lt;-</span> <span class="fu">build_graph_from_mat</span>(</span>
+<span id="cb219-2"><a href="network-layout.html#cb219-2" tabindex="-1"></a>  otu_rare_relative[<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, ], <span class="at">method =</span> <span class="st">&quot;WGCNA&quot;</span>, <span class="at">proc =</span> <span class="st">&quot;BH&quot;</span>,</span>
+<span id="cb219-3"><a href="network-layout.html#cb219-3" tabindex="-1"></a>  <span class="at">r.threshold =</span> <span class="fl">0.8</span>, <span class="at">p.threshold =</span> <span class="fl">0.05</span>, <span class="at">seed =</span> <span class="dv">1115</span></span>
+<span id="cb219-4"><a href="network-layout.html#cb219-4" tabindex="-1"></a>)</span>
+<span id="cb219-5"><a href="network-layout.html#cb219-5" tabindex="-1"></a>baseline <span class="ot">&lt;-</span> <span class="fu">ggNetView</span>(</span>
+<span id="cb219-6"><a href="network-layout.html#cb219-6" tabindex="-1"></a>  small, <span class="at">layout =</span> <span class="st">&quot;pack&quot;</span>, <span class="at">layout_module =</span> <span class="st">&quot;adjacent&quot;</span>, <span class="at">k_nn =</span> <span class="dv">52</span>,</span>
+<span id="cb219-7"><a href="network-layout.html#cb219-7" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">1115</span>, <span class="at">node_fill =</span> <span class="st">&quot;#087F83&quot;</span>, <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">6</span>),</span>
+<span id="cb219-8"><a href="network-layout.html#cb219-8" tabindex="-1"></a>  <span class="at">edge_color =</span> <span class="st">&quot;#385979&quot;</span>, <span class="at">return_layout =</span> <span class="cn">TRUE</span></span>
+<span id="cb219-9"><a href="network-layout.html#cb219-9" tabindex="-1"></a>)</span>
+<span id="cb219-10"><a href="network-layout.html#cb219-10" tabindex="-1"></a>target <span class="ot">&lt;-</span> <span class="fu">ggNetView</span>(</span>
+<span id="cb219-11"><a href="network-layout.html#cb219-11" tabindex="-1"></a>  strict, <span class="at">layout_reference =</span> baseline, <span class="at">node_fill =</span> <span class="st">&quot;#087F83&quot;</span>,</span>
+<span id="cb219-12"><a href="network-layout.html#cb219-12" tabindex="-1"></a>  <span class="at">edge_color =</span> <span class="st">&quot;#385979&quot;</span>, <span class="at">return_layout =</span> <span class="cn">TRUE</span></span>
+<span id="cb219-13"><a href="network-layout.html#cb219-13" tabindex="-1"></a>)</span>
+<span id="cb219-14"><a href="network-layout.html#cb219-14" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">positions</span>(baseline)</span>
+<span id="cb219-15"><a href="network-layout.html#cb219-15" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">positions</span>(target)</span>
+<span id="cb219-16"><a href="network-layout.html#cb219-16" tabindex="-1"></a>i <span class="ot">&lt;-</span> <span class="fu">match</span>(b<span class="sc">$</span>name, a<span class="sc">$</span>name)</span>
+<span id="cb219-17"><a href="network-layout.html#cb219-17" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyNA</span>(i), <span class="fu">all</span>(a<span class="sc">$</span>x[i] <span class="sc">==</span> b<span class="sc">$</span>x), <span class="fu">all</span>(a<span class="sc">$</span>y[i] <span class="sc">==</span> b<span class="sc">$</span>y))</span>
+<span id="cb219-18"><a href="network-layout.html#cb219-18" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(</span>
+<span id="cb219-19"><a href="network-layout.html#cb219-19" tabindex="-1"></a>  baseline<span class="sc">$</span>plot <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Cutoff 0.7&quot;</span>),</span>
+<span id="cb219-20"><a href="network-layout.html#cb219-20" tabindex="-1"></a>  target<span class="sc">$</span>plot <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Cutoff 0.8&quot;</span>),</span>
+<span id="cb219-21"><a href="network-layout.html#cb219-21" tabindex="-1"></a>  <span class="at">nrow =</span> <span class="dv">1</span></span>
+<span id="cb219-22"><a href="network-layout.html#cb219-22" tabindex="-1"></a>) <span class="sc">&amp;</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/layout-grouped-reference-1.png" alt="The network at 0.8 has fewer nodes and edges than at 0.7. Shared ASVs occupy identical coordinates." width="100%" style="display: block; margin: auto;" /></p>
+<p>The stricter graph retains 43 of 66 nodes and 73 of 172 edges. The check pairs nodes by <code>name</code> and verifies both coordinates for every retained node. Each panel uses its own edges and degree values. Missing nodes leave gaps. If both graphs contain the same numeric size field, the reference sets its limits. Out-of-range values are capped with a warning.</p>
+<p>For your own data, choose a reference covering the <strong>union of node names</strong>. Pass a complete saved result to keep the trained panel bounds, its <code>$layout_data</code> to reuse the node positions, or a table such as <code>a</code> with unique, nonblank <code>name</code> and finite numeric <code>x</code> and <code>y</code>. Missing target IDs cause an error. Apply jitter, separation and other adjustments to the reference only. Omit <code>layout</code> on the target. Export both panels at the same dimensions.</p>
+<p>With <code>ggNetView_multi_link()</code>, <code>scale_groups = TRUE</code> uses common reference bounds before translating groups to their anchors. With <code>FALSE</code> only the translation applies. For a map, <code>ggnetview_density(strict, layout_reference = baseline)</code> uses the reference extent and only the target nodes contribute. Each map still has its own peak.</p>
+</div>
+<div id="full-graph-layout" class="section level2 hasAnchor" number="6.8">
+<h2><span class="header-section-number">6.8</span> Choose how to place modules<a href="network-layout.html#full-graph-layout" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="gephi-layout" class="section level3 hasAnchor" number="6.8.1">
+<h3><span class="header-section-number">6.8.1</span> Gephi and Pack<a href="network-layout.html#gephi-layout" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Use <code>layout_module = "adjacent"</code> to place members of the same module close to one another. The default <code>"random"</code> changes their starting placement. Use <code>"order"</code> to assign positions by module order. For Gephi, <code>node_add</code> controls the increase in the number of positions on successive rings.</p>
-<div id="pack-layout" class="section level4 hasAnchor" number="6.5.1.1">
-<h4><span class="header-section-number">6.5.1.1</span> Compare rings and a disk<a href="network-layout.html#pack-layout" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<div id="pack-layout" class="section level4 hasAnchor" number="6.8.1.1">
+<h4><span class="header-section-number">6.8.1.1</span> Compare rings and a disk<a href="network-layout.html#pack-layout" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <p>Only <code>layout</code> changes between these two calls. Gephi uses concentric rings. Pack uses the centers of tightly packed circles in a disk.</p>
-<div class="sourceCode" id="cb202"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb202-1"><a href="network-layout.html#cb202-1" tabindex="-1"></a>place_modules <span class="ot">&lt;-</span> <span class="cf">function</span>(layout, <span class="at">placement =</span> <span class="st">&quot;adjacent&quot;</span>) {</span>
-<span id="cb202-2"><a href="network-layout.html#cb202-2" tabindex="-1"></a>  <span class="fu">ggNetView</span>(</span>
-<span id="cb202-3"><a href="network-layout.html#cb202-3" tabindex="-1"></a>    graph_obj, <span class="at">layout =</span> layout, <span class="at">layout_module =</span> placement,</span>
-<span id="cb202-4"><a href="network-layout.html#cb202-4" tabindex="-1"></a>    <span class="at">group_by =</span> <span class="st">&quot;Modularity&quot;</span>, <span class="at">node_fill =</span> <span class="st">&quot;Modularity&quot;</span>,</span>
-<span id="cb202-5"><a href="network-layout.html#cb202-5" tabindex="-1"></a>    <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>), <span class="at">center =</span> <span class="cn">FALSE</span>, <span class="at">shrink =</span> <span class="fl">0.8</span>,</span>
-<span id="cb202-6"><a href="network-layout.html#cb202-6" tabindex="-1"></a>    <span class="at">seed =</span> <span class="dv">1115</span></span>
-<span id="cb202-7"><a href="network-layout.html#cb202-7" tabindex="-1"></a>  )</span>
-<span id="cb202-8"><a href="network-layout.html#cb202-8" tabindex="-1"></a>}</span>
-<span id="cb202-9"><a href="network-layout.html#cb202-9" tabindex="-1"></a>p_gephi <span class="ot">&lt;-</span> <span class="fu">place_modules</span>(<span class="st">&quot;gephi&quot;</span>)</span>
-<span id="cb202-10"><a href="network-layout.html#cb202-10" tabindex="-1"></a>p_pack <span class="ot">&lt;-</span> <span class="fu">place_modules</span>(<span class="st">&quot;pack&quot;</span>)</span>
-<span id="cb202-11"><a href="network-layout.html#cb202-11" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(</span>
-<span id="cb202-12"><a href="network-layout.html#cb202-12" tabindex="-1"></a>  p_gephi <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">&quot;Gephi&quot;</span>), p_pack <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">&quot;Pack&quot;</span>),</span>
-<span id="cb202-13"><a href="network-layout.html#cb202-13" tabindex="-1"></a>  <span class="at">nrow =</span> <span class="dv">1</span>, <span class="at">guides =</span> <span class="st">&quot;collect&quot;</span></span>
-<span id="cb202-14"><a href="network-layout.html#cb202-14" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb220"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb220-1"><a href="network-layout.html#cb220-1" tabindex="-1"></a>place_modules <span class="ot">&lt;-</span> <span class="cf">function</span>(layout, <span class="at">placement =</span> <span class="st">&quot;adjacent&quot;</span>) {</span>
+<span id="cb220-2"><a href="network-layout.html#cb220-2" tabindex="-1"></a>  <span class="fu">ggNetView</span>(</span>
+<span id="cb220-3"><a href="network-layout.html#cb220-3" tabindex="-1"></a>    graph_obj, <span class="at">layout =</span> layout, <span class="at">layout_module =</span> placement,</span>
+<span id="cb220-4"><a href="network-layout.html#cb220-4" tabindex="-1"></a>    <span class="at">group_by =</span> <span class="st">&quot;Modularity&quot;</span>, <span class="at">node_fill =</span> <span class="st">&quot;Modularity&quot;</span>,</span>
+<span id="cb220-5"><a href="network-layout.html#cb220-5" tabindex="-1"></a>    <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>), <span class="at">center =</span> <span class="cn">FALSE</span>, <span class="at">shrink =</span> <span class="fl">0.8</span>,</span>
+<span id="cb220-6"><a href="network-layout.html#cb220-6" tabindex="-1"></a>    <span class="at">seed =</span> <span class="dv">1115</span></span>
+<span id="cb220-7"><a href="network-layout.html#cb220-7" tabindex="-1"></a>  )</span>
+<span id="cb220-8"><a href="network-layout.html#cb220-8" tabindex="-1"></a>}</span>
+<span id="cb220-9"><a href="network-layout.html#cb220-9" tabindex="-1"></a>p_gephi <span class="ot">&lt;-</span> <span class="fu">place_modules</span>(<span class="st">&quot;gephi&quot;</span>)</span>
+<span id="cb220-10"><a href="network-layout.html#cb220-10" tabindex="-1"></a>p_pack <span class="ot">&lt;-</span> <span class="fu">place_modules</span>(<span class="st">&quot;pack&quot;</span>)</span>
+<span id="cb220-11"><a href="network-layout.html#cb220-11" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(</span>
+<span id="cb220-12"><a href="network-layout.html#cb220-12" tabindex="-1"></a>  p_gephi <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">&quot;Gephi&quot;</span>), p_pack <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">&quot;Pack&quot;</span>),</span>
+<span id="cb220-13"><a href="network-layout.html#cb220-13" tabindex="-1"></a>  <span class="at">nrow =</span> <span class="dv">1</span>, <span class="at">guides =</span> <span class="st">&quot;collect&quot;</span></span>
+<span id="cb220-14"><a href="network-layout.html#cb220-14" tabindex="-1"></a>)</span></code></pre></div>
 <p><img src="ggNetView-manual_files/figure-html/gephi-pack-1.png" alt="Gephi rings on the left and the packed disk on the right with the same module colors." width="100%" style="display: block; margin: auto;" /></p>
 <p>Use the same helper to explore alternative placements. Check the <a href="network-layout.html#layout-index">layout index</a> for other names. For costly force layouts, try a smaller graph first.</p>
-<div class="sourceCode" id="cb203"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb203-1"><a href="network-layout.html#cb203-1" tabindex="-1"></a><span class="fu">place_modules</span>(<span class="st">&quot;gephi&quot;</span>, <span class="st">&quot;random&quot;</span>)</span>
-<span id="cb203-2"><a href="network-layout.html#cb203-2" tabindex="-1"></a><span class="fu">place_modules</span>(<span class="st">&quot;gephi&quot;</span>, <span class="st">&quot;order&quot;</span>)</span>
-<span id="cb203-3"><a href="network-layout.html#cb203-3" tabindex="-1"></a><span class="fu">place_modules</span>(<span class="st">&quot;diamond&quot;</span>)</span>
-<span id="cb203-4"><a href="network-layout.html#cb203-4" tabindex="-1"></a><span class="fu">place_modules</span>(<span class="st">&quot;fr2&quot;</span>, <span class="st">&quot;random&quot;</span>)</span>
-<span id="cb203-5"><a href="network-layout.html#cb203-5" tabindex="-1"></a><span class="fu">ggNetView</span>(small, <span class="at">layout =</span> <span class="st">&quot;kk&quot;</span>, <span class="at">iterations =</span> <span class="dv">300</span>, <span class="at">seed =</span> <span class="dv">1115</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb221"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb221-1"><a href="network-layout.html#cb221-1" tabindex="-1"></a><span class="fu">place_modules</span>(<span class="st">&quot;gephi&quot;</span>, <span class="st">&quot;random&quot;</span>)</span>
+<span id="cb221-2"><a href="network-layout.html#cb221-2" tabindex="-1"></a><span class="fu">place_modules</span>(<span class="st">&quot;gephi&quot;</span>, <span class="st">&quot;order&quot;</span>)</span>
+<span id="cb221-3"><a href="network-layout.html#cb221-3" tabindex="-1"></a><span class="fu">place_modules</span>(<span class="st">&quot;diamond&quot;</span>)</span>
+<span id="cb221-4"><a href="network-layout.html#cb221-4" tabindex="-1"></a><span class="fu">place_modules</span>(<span class="st">&quot;fr2&quot;</span>, <span class="st">&quot;random&quot;</span>)</span>
+<span id="cb221-5"><a href="network-layout.html#cb221-5" tabindex="-1"></a><span class="fu">ggNetView</span>(small, <span class="at">layout =</span> <span class="st">&quot;kk&quot;</span>, <span class="at">iterations =</span> <span class="dv">300</span>, <span class="at">seed =</span> <span class="dv">1115</span>)</span></code></pre></div>
 </div>
 </div>
-<div id="circular-and-consensus-modules" class="section level3 hasAnchor" number="6.5.2">
-<h3><span class="header-section-number">6.5.2</span> Circular and consensus modules<a href="network-layout.html#circular-and-consensus-modules" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="circular-and-consensus-modules" class="section level3 hasAnchor" number="6.8.2">
+<h3><span class="header-section-number">6.8.2</span> Circular and consensus modules<a href="network-layout.html#circular-and-consensus-modules" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Compare a circular arrangement with a grid of modules. The equal-sized variants give small modules more room. For circular layouts, increase <code>anchor_dist</code> when adjacent groups touch. The outline and labels can be enabled independently.</p>
-<div class="sourceCode" id="cb204"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb204-1"><a href="network-layout.html#cb204-1" tabindex="-1"></a>regions <span class="ot">&lt;-</span> <span class="cf">function</span>(layout, spacing, title) {</span>
-<span id="cb204-2"><a href="network-layout.html#cb204-2" tabindex="-1"></a>  <span class="fu">ggNetView</span>(</span>
-<span id="cb204-3"><a href="network-layout.html#cb204-3" tabindex="-1"></a>    graph_obj, <span class="at">layout =</span> layout, <span class="at">layout_module =</span> <span class="st">&quot;order&quot;</span>,</span>
-<span id="cb204-4"><a href="network-layout.html#cb204-4" tabindex="-1"></a>    <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">2.5</span>), <span class="at">edge_alpha =</span> <span class="fl">0.15</span>,</span>
-<span id="cb204-5"><a href="network-layout.html#cb204-5" tabindex="-1"></a>    <span class="at">r =</span> <span class="dv">1</span>, <span class="at">node_add =</span> <span class="dv">7</span>, <span class="at">anchor_dist =</span> spacing, <span class="at">seed =</span> <span class="dv">1115</span></span>
-<span id="cb204-6"><a href="network-layout.html#cb204-6" tabindex="-1"></a>  ) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> title) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span>
-<span id="cb204-7"><a href="network-layout.html#cb204-7" tabindex="-1"></a>}</span>
-<span id="cb204-8"><a href="network-layout.html#cb204-8" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(</span>
-<span id="cb204-9"><a href="network-layout.html#cb204-9" tabindex="-1"></a>  <span class="fu">regions</span>(<span class="st">&quot;circular_modules_gephi_layout&quot;</span>, <span class="dv">60</span>, <span class="st">&quot;Circular&quot;</span>),</span>
-<span id="cb204-10"><a href="network-layout.html#cb204-10" tabindex="-1"></a>  <span class="fu">regions</span>(<span class="st">&quot;circular_modules_equal_gephi_layout&quot;</span>, <span class="dv">60</span>, <span class="st">&quot;Circular, equal&quot;</span>),</span>
-<span id="cb204-11"><a href="network-layout.html#cb204-11" tabindex="-1"></a>  <span class="fu">regions</span>(<span class="st">&quot;consensus_module_gephi&quot;</span>, <span class="dv">50</span>, <span class="st">&quot;Consensus&quot;</span>),</span>
-<span id="cb204-12"><a href="network-layout.html#cb204-12" tabindex="-1"></a>  <span class="fu">regions</span>(<span class="st">&quot;consensus_module_equal_gephi&quot;</span>, <span class="dv">50</span>, <span class="st">&quot;Consensus, equal&quot;</span>),</span>
-<span id="cb204-13"><a href="network-layout.html#cb204-13" tabindex="-1"></a>  <span class="at">ncol =</span> <span class="dv">2</span></span>
-<span id="cb204-14"><a href="network-layout.html#cb204-14" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb222"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb222-1"><a href="network-layout.html#cb222-1" tabindex="-1"></a>regions <span class="ot">&lt;-</span> <span class="cf">function</span>(layout, spacing, title) {</span>
+<span id="cb222-2"><a href="network-layout.html#cb222-2" tabindex="-1"></a>  <span class="fu">ggNetView</span>(</span>
+<span id="cb222-3"><a href="network-layout.html#cb222-3" tabindex="-1"></a>    graph_obj, <span class="at">layout =</span> layout, <span class="at">layout_module =</span> <span class="st">&quot;order&quot;</span>,</span>
+<span id="cb222-4"><a href="network-layout.html#cb222-4" tabindex="-1"></a>    <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">2.5</span>), <span class="at">edge_alpha =</span> <span class="fl">0.15</span>,</span>
+<span id="cb222-5"><a href="network-layout.html#cb222-5" tabindex="-1"></a>    <span class="at">r =</span> <span class="dv">1</span>, <span class="at">node_add =</span> <span class="dv">7</span>, <span class="at">anchor_dist =</span> spacing, <span class="at">seed =</span> <span class="dv">1115</span></span>
+<span id="cb222-6"><a href="network-layout.html#cb222-6" tabindex="-1"></a>  ) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> title) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span>
+<span id="cb222-7"><a href="network-layout.html#cb222-7" tabindex="-1"></a>}</span>
+<span id="cb222-8"><a href="network-layout.html#cb222-8" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(</span>
+<span id="cb222-9"><a href="network-layout.html#cb222-9" tabindex="-1"></a>  <span class="fu">regions</span>(<span class="st">&quot;circular_modules_gephi_layout&quot;</span>, <span class="dv">60</span>, <span class="st">&quot;Circular&quot;</span>),</span>
+<span id="cb222-10"><a href="network-layout.html#cb222-10" tabindex="-1"></a>  <span class="fu">regions</span>(<span class="st">&quot;circular_modules_equal_gephi_layout&quot;</span>, <span class="dv">60</span>, <span class="st">&quot;Circular, equal&quot;</span>),</span>
+<span id="cb222-11"><a href="network-layout.html#cb222-11" tabindex="-1"></a>  <span class="fu">regions</span>(<span class="st">&quot;consensus_module_gephi&quot;</span>, <span class="dv">50</span>, <span class="st">&quot;Consensus&quot;</span>),</span>
+<span id="cb222-12"><a href="network-layout.html#cb222-12" tabindex="-1"></a>  <span class="fu">regions</span>(<span class="st">&quot;consensus_module_equal_gephi&quot;</span>, <span class="dv">50</span>, <span class="st">&quot;Consensus, equal&quot;</span>),</span>
+<span id="cb222-13"><a href="network-layout.html#cb222-13" tabindex="-1"></a>  <span class="at">ncol =</span> <span class="dv">2</span></span>
+<span id="cb222-14"><a href="network-layout.html#cb222-14" tabindex="-1"></a>)</span></code></pre></div>
 <p><img src="ggNetView-manual_files/figure-html/module-placement-1.png" alt="Circular and consensus Gephi layouts with ordinary and equal-sized module regions." width="100%" /></p>
 </div>
 </div>
-<div id="sub-graph-layout" class="section level2 hasAnchor" number="6.6">
-<h2><span class="header-section-number">6.6</span> Subgraph layouts<a href="network-layout.html#sub-graph-layout" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="sub-graph-layout" class="section level2 hasAnchor" number="6.9">
+<h2><span class="header-section-number">6.9</span> Subgraph layouts<a href="network-layout.html#sub-graph-layout" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Use one function to extract two to five modules, then choose a matching partition. This changes the displayed subset. Edges inside each module remain, so a two-block layout alone does not establish that the graph is bipartite.</p>
-<div class="sourceCode" id="cb205"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb205-1"><a href="network-layout.html#cb205-1" tabindex="-1"></a>subset_view <span class="ot">&lt;-</span> <span class="cf">function</span>(ids, layout, spacing, title) {</span>
-<span id="cb205-2"><a href="network-layout.html#cb205-2" tabindex="-1"></a>  sub <span class="ot">&lt;-</span> <span class="fu">get_subgraph</span>(graph_obj, <span class="at">select_module =</span> ids)<span class="sc">$</span>sub_graph_select</span>
-<span id="cb205-3"><a href="network-layout.html#cb205-3" tabindex="-1"></a>  <span class="fu">ggNetView</span>(</span>
-<span id="cb205-4"><a href="network-layout.html#cb205-4" tabindex="-1"></a>    sub, <span class="at">layout =</span> layout, <span class="at">layout_module =</span> <span class="st">&quot;order&quot;</span>,</span>
-<span id="cb205-5"><a href="network-layout.html#cb205-5" tabindex="-1"></a>    <span class="at">node_add =</span> <span class="dv">14</span>, <span class="at">anchor_dist =</span> spacing, <span class="at">r =</span> <span class="dv">1</span>, <span class="at">scale =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb205-6"><a href="network-layout.html#cb205-6" tabindex="-1"></a>    <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="fl">0.6</span>, <span class="fl">2.6</span>), <span class="at">edge_alpha =</span> <span class="fl">0.2</span>, <span class="at">seed =</span> <span class="dv">1115</span></span>
-<span id="cb205-7"><a href="network-layout.html#cb205-7" tabindex="-1"></a>  ) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> title) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span>
-<span id="cb205-8"><a href="network-layout.html#cb205-8" tabindex="-1"></a>}</span>
-<span id="cb205-9"><a href="network-layout.html#cb205-9" tabindex="-1"></a>ids <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;1&quot;</span>, <span class="st">&quot;7&quot;</span>, <span class="st">&quot;6&quot;</span>, <span class="st">&quot;9&quot;</span>, <span class="st">&quot;4&quot;</span>, <span class="st">&quot;2&quot;</span>, <span class="st">&quot;11&quot;</span>)</span>
-<span id="cb205-10"><a href="network-layout.html#cb205-10" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(</span>
-<span id="cb205-11"><a href="network-layout.html#cb205-11" tabindex="-1"></a>  <span class="fu">subset_view</span>(ids[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], <span class="st">&quot;bipartite_gephi_layout&quot;</span>, <span class="dv">10</span>, <span class="st">&quot;Two modules&quot;</span>),</span>
-<span id="cb205-12"><a href="network-layout.html#cb205-12" tabindex="-1"></a>  <span class="fu">subset_view</span>(ids[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>], <span class="st">&quot;tripartite_gephi_layout&quot;</span>, <span class="dv">12</span>, <span class="st">&quot;Three modules&quot;</span>),</span>
-<span id="cb205-13"><a href="network-layout.html#cb205-13" tabindex="-1"></a>  <span class="fu">subset_view</span>(ids[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>], <span class="st">&quot;quadripartite_gephi_layout&quot;</span>, <span class="dv">12</span>, <span class="st">&quot;Four modules&quot;</span>),</span>
-<span id="cb205-14"><a href="network-layout.html#cb205-14" tabindex="-1"></a>  <span class="fu">subset_view</span>(ids[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>], <span class="st">&quot;pentapartite_gephi_layout&quot;</span>, <span class="dv">15</span>, <span class="st">&quot;Five modules&quot;</span>),</span>
-<span id="cb205-15"><a href="network-layout.html#cb205-15" tabindex="-1"></a>  <span class="at">ncol =</span> <span class="dv">2</span></span>
-<span id="cb205-16"><a href="network-layout.html#cb205-16" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb223"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb223-1"><a href="network-layout.html#cb223-1" tabindex="-1"></a>subset_view <span class="ot">&lt;-</span> <span class="cf">function</span>(ids, layout, spacing, title) {</span>
+<span id="cb223-2"><a href="network-layout.html#cb223-2" tabindex="-1"></a>  sub <span class="ot">&lt;-</span> <span class="fu">get_subgraph</span>(graph_obj, <span class="at">select_module =</span> ids)<span class="sc">$</span>sub_graph_select</span>
+<span id="cb223-3"><a href="network-layout.html#cb223-3" tabindex="-1"></a>  <span class="fu">ggNetView</span>(</span>
+<span id="cb223-4"><a href="network-layout.html#cb223-4" tabindex="-1"></a>    sub, <span class="at">layout =</span> layout, <span class="at">layout_module =</span> <span class="st">&quot;order&quot;</span>,</span>
+<span id="cb223-5"><a href="network-layout.html#cb223-5" tabindex="-1"></a>    <span class="at">node_add =</span> <span class="dv">14</span>, <span class="at">anchor_dist =</span> spacing, <span class="at">r =</span> <span class="dv">1</span>, <span class="at">scale =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb223-6"><a href="network-layout.html#cb223-6" tabindex="-1"></a>    <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="fl">0.6</span>, <span class="fl">2.6</span>), <span class="at">edge_alpha =</span> <span class="fl">0.2</span>, <span class="at">seed =</span> <span class="dv">1115</span></span>
+<span id="cb223-7"><a href="network-layout.html#cb223-7" tabindex="-1"></a>  ) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title =</span> title) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span>
+<span id="cb223-8"><a href="network-layout.html#cb223-8" tabindex="-1"></a>}</span>
+<span id="cb223-9"><a href="network-layout.html#cb223-9" tabindex="-1"></a>ids <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;1&quot;</span>, <span class="st">&quot;7&quot;</span>, <span class="st">&quot;6&quot;</span>, <span class="st">&quot;9&quot;</span>, <span class="st">&quot;4&quot;</span>, <span class="st">&quot;2&quot;</span>, <span class="st">&quot;11&quot;</span>)</span>
+<span id="cb223-10"><a href="network-layout.html#cb223-10" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(</span>
+<span id="cb223-11"><a href="network-layout.html#cb223-11" tabindex="-1"></a>  <span class="fu">subset_view</span>(ids[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], <span class="st">&quot;bipartite_gephi_layout&quot;</span>, <span class="dv">10</span>, <span class="st">&quot;Two modules&quot;</span>),</span>
+<span id="cb223-12"><a href="network-layout.html#cb223-12" tabindex="-1"></a>  <span class="fu">subset_view</span>(ids[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>], <span class="st">&quot;tripartite_gephi_layout&quot;</span>, <span class="dv">12</span>, <span class="st">&quot;Three modules&quot;</span>),</span>
+<span id="cb223-13"><a href="network-layout.html#cb223-13" tabindex="-1"></a>  <span class="fu">subset_view</span>(ids[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>], <span class="st">&quot;quadripartite_gephi_layout&quot;</span>, <span class="dv">12</span>, <span class="st">&quot;Four modules&quot;</span>),</span>
+<span id="cb223-14"><a href="network-layout.html#cb223-14" tabindex="-1"></a>  <span class="fu">subset_view</span>(ids[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>], <span class="st">&quot;pentapartite_gephi_layout&quot;</span>, <span class="dv">15</span>, <span class="st">&quot;Five modules&quot;</span>),</span>
+<span id="cb223-15"><a href="network-layout.html#cb223-15" tabindex="-1"></a>  <span class="at">ncol =</span> <span class="dv">2</span></span>
+<span id="cb223-16"><a href="network-layout.html#cb223-16" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##    Module Number
 ## 1       1    357
 ## 2       4    268
@@ -709,12 +967,94 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## 16 Others    311</code></pre>
 <p><img src="ggNetView-manual_files/figure-html/partition-views-1.png" alt="Selected subnetworks with two, three, four and five module regions." width="100%" /></p>
 <p>Use circular modules for six or seven groups. The same helper also accepts an equal-sized variant.</p>
-<div class="sourceCode" id="cb207"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb207-1"><a href="network-layout.html#cb207-1" tabindex="-1"></a><span class="fu">subset_view</span>(ids[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>], <span class="st">&quot;circular_modules_gephi_layout&quot;</span>, <span class="dv">15</span>, <span class="st">&quot;Six modules&quot;</span>)</span>
-<span id="cb207-2"><a href="network-layout.html#cb207-2" tabindex="-1"></a><span class="fu">subset_view</span>(ids, <span class="st">&quot;circular_modules_equal_gephi_layout&quot;</span>, <span class="dv">15</span>, <span class="st">&quot;Seven modules&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb225"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb225-1"><a href="network-layout.html#cb225-1" tabindex="-1"></a><span class="fu">subset_view</span>(ids[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>], <span class="st">&quot;circular_modules_gephi_layout&quot;</span>, <span class="dv">15</span>, <span class="st">&quot;Six modules&quot;</span>)</span>
+<span id="cb225-2"><a href="network-layout.html#cb225-2" tabindex="-1"></a><span class="fu">subset_view</span>(ids, <span class="st">&quot;circular_modules_equal_gephi_layout&quot;</span>, <span class="dv">15</span>, <span class="st">&quot;Seven modules&quot;</span>)</span></code></pre></div>
 </div>
-<div id="layout-index" class="section level2 hasAnchor" number="6.7">
-<h2><span class="header-section-number">6.7</span> Layout index<a href="network-layout.html#layout-index" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>See the <a href="gallery-of-reproducible-examples.html#gallery-layouts">five-step examples</a> for the visual comparison. The following 65 strings are case-sensitive values of <code>layout</code>. Each group uses the same spelling in <code>ggNetView()</code> and <code>ggNetView_multi_link()</code>. Match the graph to the selected layout before adjusting its appearance.</p>
+<div id="dendrogram" class="section level2 hasAnchor" number="6.10">
+<h2><span class="header-section-number">6.10</span> Draw a circular dendrogram<a href="network-layout.html#dendrogram" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Use <code>ggNetView(tree, layout = "dendrogram")</code> to show a hierarchy. Start with a directed tree if you already have one. To show which ASVs belong to each module of a correlation network, <a href="network-layout.html#module-tree">build a separate membership tree</a> first.</p>
+<div id="tree-input" class="section level3 hasAnchor" number="6.10.1">
+<h3><span class="header-section-number">6.10.1</span> Start with a parent–child table<a href="network-layout.html#tree-input" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Each row gives a parent in <code>from</code> and a child in <code>to</code>. The root has no parent. Every other node has exactly one parent and can be reached from that root. Use distinct IDs for the root, modules and ASVs.</p>
+<div class="sourceCode" id="cb226"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb226-1"><a href="network-layout.html#cb226-1" tabindex="-1"></a><span class="fu">library</span>(ggNetView)</span>
+<span id="cb226-2"><a href="network-layout.html#cb226-2" tabindex="-1"></a></span>
+<span id="cb226-3"><a href="network-layout.html#cb226-3" tabindex="-1"></a>links <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb226-4"><a href="network-layout.html#cb226-4" tabindex="-1"></a>  <span class="at">from =</span> <span class="fu">c</span>(<span class="st">&quot;Root&quot;</span>, <span class="st">&quot;Root&quot;</span>, <span class="st">&quot;M1&quot;</span>, <span class="st">&quot;M1&quot;</span>, <span class="st">&quot;M2&quot;</span>, <span class="st">&quot;M2&quot;</span>),</span>
+<span id="cb226-5"><a href="network-layout.html#cb226-5" tabindex="-1"></a>  <span class="at">to   =</span> <span class="fu">c</span>(<span class="st">&quot;M1&quot;</span>, <span class="st">&quot;M2&quot;</span>, <span class="st">&quot;ASV1&quot;</span>, <span class="st">&quot;ASV2&quot;</span>, <span class="st">&quot;ASV3&quot;</span>, <span class="st">&quot;ASV4&quot;</span>)</span>
+<span id="cb226-6"><a href="network-layout.html#cb226-6" tabindex="-1"></a>)</span>
+<span id="cb226-7"><a href="network-layout.html#cb226-7" tabindex="-1"></a>tree <span class="ot">&lt;-</span> tidygraph<span class="sc">::</span><span class="fu">as_tbl_graph</span>(links, <span class="at">directed =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb226-8"><a href="network-layout.html#cb226-8" tabindex="-1"></a><span class="fu">stopifnot</span>(igraph<span class="sc">::</span><span class="fu">is_tree</span>(tree, <span class="at">mode =</span> <span class="st">&quot;out&quot;</span>))</span>
+<span id="cb226-9"><a href="network-layout.html#cb226-9" tabindex="-1"></a><span class="fu">ggNetView</span>(</span>
+<span id="cb226-10"><a href="network-layout.html#cb226-10" tabindex="-1"></a>  tree, <span class="at">layout =</span> <span class="st">&quot;dendrogram&quot;</span>, <span class="at">node_alpha =</span> <span class="fl">0.16</span>, <span class="at">edge_alpha =</span> <span class="fl">0.7</span>,</span>
+<span id="cb226-11"><a href="network-layout.html#cb226-11" tabindex="-1"></a>  <span class="at">node_color_values =</span> <span class="fu">c</span>(<span class="st">&quot;#0F5470&quot;</span>, <span class="st">&quot;#C0663C&quot;</span>, <span class="st">&quot;#2D7C76&quot;</span>)</span>
+<span id="cb226-12"><a href="network-layout.html#cb226-12" tabindex="-1"></a>) <span class="sc">+</span> ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>,</span>
+<span id="cb226-13"><a href="network-layout.html#cb226-13" tabindex="-1"></a>                   <span class="at">plot.margin =</span> ggplot2<span class="sc">::</span><span class="fu">margin</span>(<span class="dv">15</span>, <span class="dv">15</span>, <span class="dv">15</span>, <span class="dv">15</span>))</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/layout-tree-small-1.png" alt="One root branches into modules M1 and M2, each with two ASV leaves." width="60%" style="display: block; margin: auto;" /></p>
+<p>Read the tree from the center outward. For example, the path <code>Root</code> to <code>M1</code> to <code>ASV2</code> places ASV2 in module M1. The two edge columns are enough to draw this example. A low <code>node_alpha</code> keeps labels visible over the points. If the check fails, look for reversed edges, a child with multiple parents, cycles or disconnected groups.</p>
+</div>
+<div id="module-tree" class="section level3 hasAnchor" number="6.10.2">
+<h3><span class="header-section-number">6.10.2</span> Turn network modules into a tree<a href="network-layout.html#module-tree" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>This example runs independently with the Nature Water data shipped with ggNetView. Divide each sample by its total before selecting the 100 ASVs with the highest mean relative abundance. The correlation thresholds below are for illustration.</p>
+<div class="sourceCode" id="cb227"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb227-1"><a href="network-layout.html#cb227-1" tabindex="-1"></a><span class="fu">library</span>(ggNetView)</span>
+<span id="cb227-2"><a href="network-layout.html#cb227-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;otu_NatureWater&quot;</span>, <span class="at">package =</span> <span class="st">&quot;ggNetView&quot;</span>)</span>
+<span id="cb227-3"><a href="network-layout.html#cb227-3" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(otu_NatureWater)</span>
+<span id="cb227-4"><a href="network-layout.html#cb227-4" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">colSums</span>(counts) <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
+<span id="cb227-5"><a href="network-layout.html#cb227-5" tabindex="-1"></a>relative <span class="ot">&lt;-</span> <span class="fu">sweep</span>(counts, <span class="dv">2</span>, <span class="fu">colSums</span>(counts), <span class="st">&quot;/&quot;</span>)</span>
+<span id="cb227-6"><a href="network-layout.html#cb227-6" tabindex="-1"></a>top <span class="ot">&lt;-</span> <span class="fu">order</span>(<span class="fu">rowMeans</span>(relative), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)[<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>]</span>
+<span id="cb227-7"><a href="network-layout.html#cb227-7" tabindex="-1"></a></span>
+<span id="cb227-8"><a href="network-layout.html#cb227-8" tabindex="-1"></a>water <span class="ot">&lt;-</span> <span class="fu">build_graph_from_mat</span>(</span>
+<span id="cb227-9"><a href="network-layout.html#cb227-9" tabindex="-1"></a>  <span class="at">mat =</span> relative[top, , <span class="at">drop =</span> <span class="cn">FALSE</span>], <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,</span>
+<span id="cb227-10"><a href="network-layout.html#cb227-10" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;WGCNA&quot;</span>, <span class="at">cor.method =</span> <span class="st">&quot;spearman&quot;</span>, <span class="at">proc =</span> <span class="st">&quot;BH&quot;</span>,</span>
+<span id="cb227-11"><a href="network-layout.html#cb227-11" tabindex="-1"></a>  <span class="at">r.threshold =</span> <span class="fl">0.35</span>, <span class="at">p.threshold =</span> <span class="fl">0.05</span>,</span>
+<span id="cb227-12"><a href="network-layout.html#cb227-12" tabindex="-1"></a>  <span class="at">module.method =</span> <span class="st">&quot;Fast_greedy&quot;</span>, <span class="at">seed =</span> <span class="dv">1115</span></span>
+<span id="cb227-13"><a href="network-layout.html#cb227-13" tabindex="-1"></a>)</span>
+<span id="cb227-14"><a href="network-layout.html#cb227-14" tabindex="-1"></a><span class="fu">c</span>(<span class="at">nodes =</span> igraph<span class="sc">::</span><span class="fu">vcount</span>(water), <span class="at">edges =</span> igraph<span class="sc">::</span><span class="fu">ecount</span>(water))</span></code></pre></div>
+<pre><code>## nodes edges
+##    91   309</code></pre>
+<p>The network has 91 ASVs and 309 undirected correlations. Nine ASVs have no edges after filtering. If you already have a ggNetView network with a <code>Modularity</code> column, substitute it for <code>water</code> below. The new edges connect the root to each module and each module to its members.</p>
+<div class="sourceCode" id="cb229"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb229-1"><a href="network-layout.html#cb229-1" tabindex="-1"></a>members <span class="ot">&lt;-</span> <span class="fu">get_graph_nodes</span>(water)</span>
+<span id="cb229-2"><a href="network-layout.html#cb229-2" tabindex="-1"></a>parent <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">&quot;M&quot;</span>, members<span class="sc">$</span>Modularity)</span>
+<span id="cb229-3"><a href="network-layout.html#cb229-3" tabindex="-1"></a>modules <span class="ot">&lt;-</span> <span class="fu">unique</span>(parent)</span>
+<span id="cb229-4"><a href="network-layout.html#cb229-4" tabindex="-1"></a>branches <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb229-5"><a href="network-layout.html#cb229-5" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">from =</span> <span class="st">&quot;Root&quot;</span>, <span class="at">to =</span> modules),</span>
+<span id="cb229-6"><a href="network-layout.html#cb229-6" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">from =</span> parent, <span class="at">to =</span> members<span class="sc">$</span>name)</span>
+<span id="cb229-7"><a href="network-layout.html#cb229-7" tabindex="-1"></a>)</span>
+<span id="cb229-8"><a href="network-layout.html#cb229-8" tabindex="-1"></a></span>
+<span id="cb229-9"><a href="network-layout.html#cb229-9" tabindex="-1"></a>vertices <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb229-10"><a href="network-layout.html#cb229-10" tabindex="-1"></a>  <span class="at">name =</span> <span class="fu">c</span>(<span class="st">&quot;Root&quot;</span>, modules, members<span class="sc">$</span>name),</span>
+<span id="cb229-11"><a href="network-layout.html#cb229-11" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">c</span>(<span class="st">&quot;Root&quot;</span>, modules, parent),</span>
+<span id="cb229-12"><a href="network-layout.html#cb229-12" tabindex="-1"></a>  <span class="at">node_size =</span> <span class="fu">c</span>(<span class="fu">nrow</span>(members), <span class="fu">as.numeric</span>(<span class="fu">table</span>(parent)[modules]), members<span class="sc">$</span>Degree)</span>
+<span id="cb229-13"><a href="network-layout.html#cb229-13" tabindex="-1"></a>)</span>
+<span id="cb229-14"><a href="network-layout.html#cb229-14" tabindex="-1"></a>module_tree <span class="ot">&lt;-</span> tidygraph<span class="sc">::</span><span class="fu">tbl_graph</span>(</span>
+<span id="cb229-15"><a href="network-layout.html#cb229-15" tabindex="-1"></a>  <span class="at">nodes =</span> vertices, <span class="at">edges =</span> branches, <span class="at">node_key =</span> <span class="st">&quot;name&quot;</span>, <span class="at">directed =</span> <span class="cn">TRUE</span></span>
+<span id="cb229-16"><a href="network-layout.html#cb229-16" tabindex="-1"></a>)</span>
+<span id="cb229-17"><a href="network-layout.html#cb229-17" tabindex="-1"></a><span class="fu">stopifnot</span>(igraph<span class="sc">::</span><span class="fu">is_tree</span>(module_tree, <span class="at">mode =</span> <span class="st">&quot;out&quot;</span>))</span>
+<span id="cb229-18"><a href="network-layout.html#cb229-18" tabindex="-1"></a><span class="fu">c</span>(<span class="at">nodes =</span> igraph<span class="sc">::</span><span class="fu">vcount</span>(module_tree), <span class="at">edges =</span> igraph<span class="sc">::</span><span class="fu">ecount</span>(module_tree))</span></code></pre></div>
+<pre><code>## nodes edges
+##    97    96</code></pre>
+<p>Here <code>type</code> assigns each ASV its module color. The root and module sizes reflect how many ASVs they contain. Leaf sizes use the ASV degrees in the original network. The named palette below matches the five modules in this example.</p>
+<div class="sourceCode" id="cb231"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb231-1"><a href="network-layout.html#cb231-1" tabindex="-1"></a>tree_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb231-2"><a href="network-layout.html#cb231-2" tabindex="-1"></a>  <span class="at">Root =</span> <span class="st">&quot;#304358&quot;</span>, <span class="at">M1 =</span> <span class="st">&quot;#E05B67&quot;</span>, <span class="at">M2 =</span> <span class="st">&quot;#18A383&quot;</span>,</span>
+<span id="cb231-3"><a href="network-layout.html#cb231-3" tabindex="-1"></a>  <span class="at">M3 =</span> <span class="st">&quot;#EF8832&quot;</span>, <span class="at">M4 =</span> <span class="st">&quot;#147BBC&quot;</span>, <span class="at">M5 =</span> <span class="st">&quot;#8666C9&quot;</span></span>
+<span id="cb231-4"><a href="network-layout.html#cb231-4" tabindex="-1"></a>)</span>
+<span id="cb231-5"><a href="network-layout.html#cb231-5" tabindex="-1"></a><span class="fu">ggNetView</span>(</span>
+<span id="cb231-6"><a href="network-layout.html#cb231-6" tabindex="-1"></a>  module_tree, <span class="at">layout =</span> <span class="st">&quot;dendrogram&quot;</span>,</span>
+<span id="cb231-7"><a href="network-layout.html#cb231-7" tabindex="-1"></a>  <span class="at">node_color_values =</span> tree_colors, <span class="at">node_alpha =</span> <span class="fl">0.17</span>, <span class="at">edge_alpha =</span> <span class="fl">0.44</span></span>
+<span id="cb231-8"><a href="network-layout.html#cb231-8" tabindex="-1"></a>) <span class="sc">+</span> ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/layout-water-dendrogram-1.png" alt="Circular membership tree with one central root, five colored modules and 91 ASV leaves." width="100%" style="display: block; margin: auto;" /></p>
+<p>The tree contains 97 nodes and 96 membership edges. It preserves module assignments but omits the 309 correlations. Neighboring leaves need not be correlated. To inspect those connections, plot <code>ggNetView(water, layout = "forceatlas2")</code> instead.</p>
+<p>If you see the error “<code>graph</code> must be directed”, check which object you passed. Giving correlations arbitrary directions would change their meaning. Build the hierarchy from known parent–child relationships as above.</p>
+</div>
+</div>
+<div id="layout-index" class="section level2 hasAnchor" number="6.11">
+<h2><span class="header-section-number">6.11</span> Layout index<a href="network-layout.html#layout-index" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>See the <a href="gallery-of-reproducible-examples.html#gallery-layouts">five-step examples</a> for the visual comparison. The following 68 strings are case-sensitive values of <code>layout</code>. Each group uses the same spelling in <code>ggNetView()</code> and <code>ggNetView_multi_link()</code>. Match the graph to the selected layout before adjusting its appearance.</p>
+<p><strong>Grouped layouts in 0.5.0 (3)</strong></p>
+<ul>
+<li><a href="layout-atlas.html?layout=multipartite_linear" title="View the five steps for multipartite_linear"><code>multipartite_linear</code></a> for <a href="network-layout.html#linear-columns">columns</a>, with optional <code>node_order</code>.</li>
+<li><a href="layout-atlas.html?layout=circular_modules_centered" title="View the five steps for circular_modules_centered"><code>circular_modules_centered</code></a> for <a href="network-layout.html#centered-modules">a focal module</a>, with optional <code>center_module</code>.</li>
+<li><a href="layout-atlas.html?layout=core_periphery" title="View the five steps for core_periphery"><code>core_periphery</code></a> for <a href="network-layout.html#core-periphery">radial ranking</a>, with optional <code>core_by</code>.</li>
+</ul>
 <p><strong>Force and automatic layouts (9)</strong></p>
 <ul>
 <li><a href="layout-atlas.html?layout=forceatlas2" title="View the five steps for forceatlas2"><code>forceatlas2</code></a>, <a href="layout-atlas.html?layout=fr" title="View the five steps for fr"><code>fr</code></a>, <a href="layout-atlas.html?layout=fr1" title="View the five steps for fr1"><code>fr1</code></a>, <a href="layout-atlas.html?layout=fr2" title="View the five steps for fr2"><code>fr2</code></a>, <a href="layout-atlas.html?layout=kk" title="View the five steps for kk"><code>kk</code></a>, <a href="layout-atlas.html?layout=stress" title="View the five steps for stress"><code>stress</code></a></li>
@@ -730,7 +1070,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p><strong>Modules, trees and rings (6)</strong></p>
 <ul>
 <li><a href="layout-atlas.html?layout=WGCNA" title="View the five steps for WGCNA"><code>WGCNA</code></a> and <a href="layout-atlas.html?layout=circlepack" title="View the five steps for circlepack"><code>circlepack</code></a> pack modules into separate disks. <code>circlepack</code> keeps its own vertex positions. Use <code>layout_module = "order"</code> with <code>WGCNA</code> and <a href="layout-atlas.html?layout=multirings" title="View the five steps for multirings"><code>multirings</code></a>.</li>
-<li><code>multirings</code> places modules on rings. <a href="layout-atlas.html?layout=dendrogram" title="View the five steps for dendrogram"><code>dendrogram</code></a> expects a tree. GO trees can use <code>type</code> when <code>Modularity</code> is absent.</li>
+<li><code>multirings</code> places modules on rings. <a href="layout-atlas.html?layout=dendrogram" title="View the five steps for dendrogram"><code>dendrogram</code></a> uses a <a href="network-layout.html#tree-input">directed tree</a>. GO trees can use <code>type</code> when <code>Modularity</code> is absent.</li>
 <li><a href="layout-atlas.html?layout=consensus_module_gephi" title="View the five steps for consensus_module_gephi"><code>consensus_module_gephi</code></a>, <a href="layout-atlas.html?layout=consensus_module_equal_gephi" title="View the five steps for consensus_module_equal_gephi"><code>consensus_module_equal_gephi</code></a></li>
 </ul>
 <p><strong>Two to five groups (11)</strong></p>

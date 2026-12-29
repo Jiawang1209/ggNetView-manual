@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 8 Network stability | ggNetView user manual</title>
+  <meta name="description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts." />
+  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 8 Network stability | ggNetView user manual" />
+  <meta property="og:type" content="book" />
+
+  <meta property="og:description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts." />
+  <meta name="github-repo" content="Jiawang1209/ggNetView-manual" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 8 Network stability | ggNetView user manual" />
+
+  <meta name="twitter:description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts." />
+
+
+<meta name="author" content="Yue Liu" />
+
+
+<meta name="date" content="2026-12-29" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+<link rel="prev" href="network-topology-information.html"/>
+<link rel="next" href="network-perturbation.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">ggNetView user manual</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Getting started with ggNetView</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#analysis-guide"><i class="fa fa-check"></i><b>1.1</b> Choose an analysis</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#layout-preview"><i class="fa fa-check"></i><b>1.2</b> One network, two layouts</a></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#installation"><i class="fa fa-check"></i><b>1.3</b> Installation</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#first-network"><i class="fa fa-check"></i><b>1.4</b> Your first network</a></li>
+<li class="chapter" data-level="1.5" data-path="index.html"><a href="index.html#citation"><i class="fa fa-check"></i><b>1.5</b> Citation</a></li>
+<li class="chapter" data-level="1.6" data-path="index.html"><a href="index.html#source-code"><i class="fa fa-check"></i><b>1.6</b> Source code and contact</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="build-graph-object.html"><a href="build-graph-object.html"><i class="fa fa-check"></i><b>2</b> Build graph object</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="build-graph-object.html"><a href="build-graph-object.html#builder-guide"><i class="fa fa-check"></i><b>2.1</b> Choose a graph builder</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="build-graph-object.html"><a href="build-graph-object.html#load-the-packages"><i class="fa fa-check"></i><b>2.1.1</b> Load the packages</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-matrix"><i class="fa fa-check"></i><b>2.2</b> Build graph from matrix</a></li>
+<li class="chapter" data-level="2.3" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame"><i class="fa fa-check"></i><b>2.3</b> Build graph from data frame</a></li>
+<li class="chapter" data-level="2.4" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-data-frame-with-module"><i class="fa fa-check"></i><b>2.4</b> Build graph from data frame with module</a></li>
+<li class="chapter" data-level="2.5" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix"><i class="fa fa-check"></i><b>2.5</b> Build graph from adjacency matrix</a></li>
+<li class="chapter" data-level="2.6" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-adjacency-matrix-with-module-information"><i class="fa fa-check"></i><b>2.6</b> Build graph from adjacency matrix with module information</a></li>
+<li class="chapter" data-level="2.7" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-double-matrix"><i class="fa fa-check"></i><b>2.7</b> Build graph from double matrix</a></li>
+<li class="chapter" data-level="2.8" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-igraph-object"><i class="fa fa-check"></i><b>2.8</b> Build graph from igraph object</a></li>
+<li class="chapter" data-level="2.9" data-path="build-graph-object.html"><a href="build-graph-object.html#build-graph-from-wgcna"><i class="fa fa-check"></i><b>2.9</b> Build graph from WGCNA</a></li>
+<li class="chapter" data-level="2.10" data-path="build-graph-object.html"><a href="build-graph-object.html#build-a-consensus-graph"><i class="fa fa-check"></i><b>2.10</b> Build a consensus graph</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html"><i class="fa fa-check"></i><b>3</b> Random Matrix Theory (RMT)–based random network</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#load-the-packages-1"><i class="fa fa-check"></i><b>3.1</b> Load the packages</a></li>
+<li class="chapter" data-level="3.2" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#example-data"><i class="fa fa-check"></i><b>3.2</b> Example data</a></li>
+<li class="chapter" data-level="3.3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#compute-the-rmt-threshold"><i class="fa fa-check"></i><b>3.3</b> Compute the RMT threshold</a></li>
+<li class="chapter" data-level="3.4" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#rmt-score"><i class="fa fa-check"></i><b>3.4</b> How the scan selects a cutoff</a></li>
+<li class="chapter" data-level="3.5" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#build-graph-from-matrix-based-on-rmt-threshold"><i class="fa fa-check"></i><b>3.5</b> Build graph from matrix based on RMT-threshold</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="get-network-information.html"><a href="get-network-information.html"><i class="fa fa-check"></i><b>4</b> Get network information</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="get-network-information.html"><a href="get-network-information.html#full-network-information"><i class="fa fa-check"></i><b>4.1</b> Full-network information</a></li>
+<li class="chapter" data-level="4.2" data-path="get-network-information.html"><a href="get-network-information.html#edge-statistics"><i class="fa fa-check"></i><b>4.2</b> Retain the evidence for an edge</a></li>
+<li class="chapter" data-level="4.3" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-modularity-information"><i class="fa fa-check"></i><b>4.3</b> Sub-network (modularity) information</a></li>
+<li class="chapter" data-level="4.4" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-sample-information"><i class="fa fa-check"></i><b>4.4</b> Sub-network (sample) information</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="extract-subgraph.html"><a href="extract-subgraph.html"><i class="fa fa-check"></i><b>5</b> Extract subgraph</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-module"><i class="fa fa-check"></i><b>5.1</b> Extract subgraph by module</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#select-subgraph-by-modularity"><i class="fa fa-check"></i><b>5.1.1</b> select subgraph by modularity</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="extract-subgraph.html"><a href="extract-subgraph.html#zoom-module"><i class="fa fa-check"></i><b>5.2</b> Magnify a module with ForceAtlas2</a></li>
+<li class="chapter" data-level="5.3" data-path="extract-subgraph.html"><a href="extract-subgraph.html#extract-subgraph-by-sample"><i class="fa fa-check"></i><b>5.3</b> Extract subgraph by sample</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="extract-subgraph.html"><a href="extract-subgraph.html#select-subgraph-by-sample-name"><i class="fa fa-check"></i><b>5.3.1</b> select subgraph by sample name</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="network-layout.html"><a href="network-layout.html"><i class="fa fa-check"></i><b>6</b> Network layout</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="network-layout.html"><a href="network-layout.html#layout-data"><i class="fa fa-check"></i><b>6.1</b> Build the comparison graph</a>
+<ul>
+<li class="chapter" data-level="6.1.1" data-path="network-layout.html"><a href="network-layout.html#layout-palette"><i class="fa fa-check"></i><b>6.1.1</b> Keep colors comparable</a></li>
+</ul></li>
+<li class="chapter" data-level="6.2" data-path="network-layout.html"><a href="network-layout.html#forceatlas2"><i class="fa fa-check"></i><b>6.2</b> ForceAtlas2 and ordered WGCNA</a>
+<ul>
+<li class="chapter" data-level="6.2.1" data-path="network-layout.html"><a href="network-layout.html#forceatlas2-network"><i class="fa fa-check"></i><b>6.2.1</b> Follow edges with ForceAtlas2</a></li>
+<li class="chapter" data-level="6.2.2" data-path="network-layout.html"><a href="network-layout.html#ordered-wgcna"><i class="fa fa-check"></i><b>6.2.2</b> Compare module sizes with WGCNA</a></li>
+</ul></li>
+<li class="chapter" data-level="6.3" data-path="network-layout.html"><a href="network-layout.html#layout-controls"><i class="fa fa-check"></i><b>6.3</b> Shared layout controls</a>
+<ul>
+<li class="chapter" data-level="6.3.1" data-path="network-layout.html"><a href="network-layout.html#grouping-and-spacing-across-layouts"><i class="fa fa-check"></i><b>6.3.1</b> Grouping and spacing across layouts</a></li>
+<li class="chapter" data-level="6.3.2" data-path="network-layout.html"><a href="network-layout.html#iterations-and-forceatlas2-settings"><i class="fa fa-check"></i><b>6.3.2</b> Iterations and ForceAtlas2 settings</a></li>
+<li class="chapter" data-level="6.3.3" data-path="network-layout.html"><a href="network-layout.html#how-the-controls-interact"><i class="fa fa-check"></i><b>6.3.3</b> How the controls interact</a></li>
+<li class="chapter" data-level="6.3.4" data-path="network-layout.html"><a href="network-layout.html#module-attraction"><i class="fa fa-check"></i><b>6.3.4</b> Compare module attraction and LinLog</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="network-layout.html"><a href="network-layout.html#node-spacing"><i class="fa fa-check"></i><b>6.4</b> Separate crowded nodes</a>
+<ul>
+<li class="chapter" data-level="6.4.1" data-path="network-layout.html"><a href="network-layout.html#export-sizes"><i class="fa fa-check"></i><b>6.4.1</b> Export the same plot at two sizes</a></li>
+<li class="chapter" data-level="6.4.2" data-path="network-layout.html"><a href="network-layout.html#fixed-coordinates"><i class="fa fa-check"></i><b>6.4.2</b> Retrieve fixed coordinates</a></li>
+</ul></li>
+<li class="chapter" data-level="6.5" data-path="network-layout.html"><a href="network-layout.html#grouped-layouts"><i class="fa fa-check"></i><b>6.5</b> Three ways to position the same groups</a>
+<ul>
+<li class="chapter" data-level="6.5.1" data-path="network-layout.html"><a href="network-layout.html#linear-columns"><i class="fa fa-check"></i><b>6.5.1</b> Compare groups in columns</a></li>
+<li class="chapter" data-level="6.5.2" data-path="network-layout.html"><a href="network-layout.html#centered-modules"><i class="fa fa-check"></i><b>6.5.2</b> Focus on one module</a></li>
+<li class="chapter" data-level="6.5.3" data-path="network-layout.html"><a href="network-layout.html#core-periphery"><i class="fa fa-check"></i><b>6.5.3</b> Rank nodes by distance from the center</a></li>
+</ul></li>
+<li class="chapter" data-level="6.6" data-path="network-layout.html"><a href="network-layout.html#network-density"><i class="fa fa-check"></i><b>6.6</b> Map node density at saved positions</a>
+<ul>
+<li class="chapter" data-level="6.6.1" data-path="network-layout.html"><a href="network-layout.html#what-the-color-scale-measures"><i class="fa fa-check"></i><b>6.6.1</b> What the color scale measures</a></li>
+</ul></li>
+<li class="chapter" data-level="6.7" data-path="network-layout.html"><a href="network-layout.html#layout-reference"><i class="fa fa-check"></i><b>6.7</b> Compare networks at fixed coordinates</a></li>
+<li class="chapter" data-level="6.8" data-path="network-layout.html"><a href="network-layout.html#full-graph-layout"><i class="fa fa-check"></i><b>6.8</b> Choose how to place modules</a>
+<ul>
+<li class="chapter" data-level="6.8.1" data-path="network-layout.html"><a href="network-layout.html#gephi-layout"><i class="fa fa-check"></i><b>6.8.1</b> Gephi and Pack</a>
+<ul>
+<li class="chapter" data-level="6.8.1.1" data-path="network-layout.html"><a href="network-layout.html#pack-layout"><i class="fa fa-check"></i><b>6.8.1.1</b> Compare rings and a disk</a></li>
+</ul></li>
+<li class="chapter" data-level="6.8.2" data-path="network-layout.html"><a href="network-layout.html#circular-and-consensus-modules"><i class="fa fa-check"></i><b>6.8.2</b> Circular and consensus modules</a></li>
+</ul></li>
+<li class="chapter" data-level="6.9" data-path="network-layout.html"><a href="network-layout.html#sub-graph-layout"><i class="fa fa-check"></i><b>6.9</b> Subgraph layouts</a></li>
+<li class="chapter" data-level="6.10" data-path="network-layout.html"><a href="network-layout.html#dendrogram"><i class="fa fa-check"></i><b>6.10</b> Draw a circular dendrogram</a>
+<ul>
+<li class="chapter" data-level="6.10.1" data-path="network-layout.html"><a href="network-layout.html#tree-input"><i class="fa fa-check"></i><b>6.10.1</b> Start with a parent–child table</a></li>
+<li class="chapter" data-level="6.10.2" data-path="network-layout.html"><a href="network-layout.html#module-tree"><i class="fa fa-check"></i><b>6.10.2</b> Turn network modules into a tree</a></li>
+</ul></li>
+<li class="chapter" data-level="6.11" data-path="network-layout.html"><a href="network-layout.html#layout-index"><i class="fa fa-check"></i><b>6.11</b> Layout index</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="network-topology-information.html"><a href="network-topology-information.html"><i class="fa fa-check"></i><b>7</b> Network topology information</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information"><i class="fa fa-check"></i><b>7.1</b> Get network topology information</a></li>
+<li class="chapter" data-level="7.2" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-formulas"><i class="fa fa-check"></i><b>7.2</b> Formulas for all 24 topology rows</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="network-topology-information.html"><a href="network-topology-information.html#size-distances"><i class="fa fa-check"></i><b>7.2.1</b> Size, distances and density</a></li>
+<li class="chapter" data-level="7.2.2" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-triangles"><i class="fa fa-check"></i><b>7.2.2</b> Global and local transitivity</a></li>
+<li class="chapter" data-level="7.2.3" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-centralities"><i class="fa fa-check"></i><b>7.2.3</b> Mean centralities</a></li>
+<li class="chapter" data-level="7.2.4" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-modules"><i class="fa fa-check"></i><b>7.2.4</b> Modularity and k-cores</a></li>
+<li class="chapter" data-level="7.2.5" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-efficiency"><i class="fa fa-check"></i><b>7.2.5</b> Efficiency, information centrality and vulnerability</a></li>
+<li class="chapter" data-level="7.2.6" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-directed"><i class="fa fa-check"></i><b>7.2.6</b> How directed graphs differ</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-with-matrix"><i class="fa fa-check"></i><b>7.3</b> Get network topology information with matrix</a>
+<ul>
+<li class="chapter" data-level="7.3.1" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-cohesion"><i class="fa fa-check"></i><b>7.3.1</b> Positive and negative cohesion</a></li>
+<li class="chapter" data-level="7.3.2" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-stability"><i class="fa fa-check"></i><b>7.3.2</b> What the Stability row measures</a></li>
+</ul></li>
+<li class="chapter" data-level="7.4" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-check"><i class="fa fa-check"></i><b>7.4</b> Reproduce the 24 rows from the matrix</a></li>
+<li class="chapter" data-level="7.5" data-path="network-topology-information.html"><a href="network-topology-information.html#sample-level-topology"><i class="fa fa-check"></i><b>7.5</b> Sample-level topology</a></li>
+<li class="chapter" data-level="7.6" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-without-an-abundance-matrix"><i class="fa fa-check"></i><b>7.6</b> Parallel analysis without an abundance matrix</a></li>
+<li class="chapter" data-level="7.7" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-with-an-abundance-matrix"><i class="fa fa-check"></i><b>7.7</b> Parallel analysis with an abundance matrix</a></li>
+<li class="chapter" data-level="7.8" data-path="network-topology-information.html"><a href="network-topology-information.html#integrated-value-of-influence-ivi"><i class="fa fa-check"></i><b>7.8</b> Integrated Value of Influence (IVI)</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="network-stability.html"><a href="network-stability.html"><i class="fa fa-check"></i><b>8</b> Network stability</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="network-stability.html"><a href="network-stability.html#threshold-sensitivity"><i class="fa fa-check"></i><b>8.1</b> Hold the data fixed and vary the cutoff</a></li>
+<li class="chapter" data-level="8.2" data-path="network-stability.html"><a href="network-stability.html#sample-stability"><i class="fa fa-check"></i><b>8.2</b> Refit on sampled columns</a></li>
+<li class="chapter" data-level="8.3" data-path="network-stability.html"><a href="network-stability.html#edge-frequencies"><i class="fa fa-check"></i><b>8.3</b> Three frequencies for one edge</a>
+<ul>
+<li class="chapter" data-level="8.3.1" data-path="network-stability.html"><a href="network-stability.html#stability-replay"><i class="fa fa-check"></i><b>8.3.1</b> Check one edge from the original samples</a></li>
+</ul></li>
+<li class="chapter" data-level="8.4" data-path="network-stability.html"><a href="network-stability.html#hub-stability"><i class="fa fa-check"></i><b>8.4</b> How often does a hub return?</a></li>
+<li class="chapter" data-level="8.5" data-path="network-stability.html"><a href="network-stability.html#topology-ranges"><i class="fa fa-check"></i><b>8.5</b> Topology across fits</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="network-perturbation.html"><a href="network-perturbation.html"><i class="fa fa-check"></i><b>9</b> Perturbation and node removal</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="network-perturbation.html"><a href="network-perturbation.html#node-removal"><i class="fa fa-check"></i><b>9.1</b> Which node holds the graph together?</a></li>
+<li class="chapter" data-level="9.2" data-path="network-perturbation.html"><a href="network-perturbation.html#removal-metrics"><i class="fa fa-check"></i><b>9.2</b> What changes after deletion?</a></li>
+<li class="chapter" data-level="9.3" data-path="network-perturbation.html"><a href="network-perturbation.html#attack-curves"><i class="fa fa-check"></i><b>9.3</b> Random and targeted attack curves</a>
+<ul>
+<li class="chapter" data-level="9.3.1" data-path="network-perturbation.html"><a href="network-perturbation.html#attack-area"><i class="fa fa-check"></i><b>9.3.1</b> Area under the curve</a></li>
+<li class="chapter" data-level="9.3.2" data-path="network-perturbation.html"><a href="network-perturbation.html#attack-critical"><i class="fa fa-check"></i><b>9.3.2</b> Locate a change along the curve</a></li>
+</ul></li>
+<li class="chapter" data-level="9.4" data-path="network-perturbation.html"><a href="network-perturbation.html#family-removal"><i class="fa fa-check"></i><b>9.4</b> Remove one family at a time</a>
+<ul>
+<li class="chapter" data-level="9.4.1" data-path="network-perturbation.html"><a href="network-perturbation.html#removal-survivors"><i class="fa fa-check"></i><b>9.4.1</b> Inspect the survivors</a></li>
+</ul></li>
+<li class="chapter" data-level="9.5" data-path="network-perturbation.html"><a href="network-perturbation.html#matched-removal"><i class="fa fa-check"></i><b>9.5</b> Is the observed loss unusual?</a></li>
+<li class="chapter" data-level="9.6" data-path="network-perturbation.html"><a href="network-perturbation.html#press-response"><i class="fa fa-check"></i><b>9.6</b> Influence and sustained pressure</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="zi-pi.html"><a href="zi-pi.html"><i class="fa fa-check"></i><b>10</b> Zi-Pi</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="zi-pi.html"><a href="zi-pi.html#zipi-definition"><i class="fa fa-check"></i><b>10.1</b> How the role scores are calculated</a></li>
+<li class="chapter" data-level="10.2" data-path="zi-pi.html"><a href="zi-pi.html#zi-pi-analysis-and-plot"><i class="fa fa-check"></i><b>10.2</b> Zi-Pi analysis and plot</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html"><i class="fa fa-check"></i><b>11</b> Multi-Network and comparison</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#comparison-of-multi-sample-networks"><i class="fa fa-check"></i><b>11.1</b> Comparison of multi-sample networks</a>
+<ul>
+<li class="chapter" data-level="11.1.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-false"><i class="fa fa-check"></i><b>11.1.1</b> layout = “gephi”, scale_groups = FALSE</a></li>
+<li class="chapter" data-level="11.1.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-true"><i class="fa fa-check"></i><b>11.1.2</b> layout = “gephi”, scale_groups = TRUE</a>
+<ul>
+<li class="chapter" data-level="11.1.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#gephi-with-a-network-outline"><i class="fa fa-check"></i><b>11.1.2.1</b> Gephi with a network outline</a></li>
+</ul></li>
+<li class="chapter" data-level="11.1.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-pack"><i class="fa fa-check"></i><b>11.1.3</b> Pack with adjacent modules</a></li>
+<li class="chapter" data-level="11.1.4" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-forceatlas2"><i class="fa fa-check"></i><b>11.1.4</b> ForceAtlas2 for linked networks</a></li>
+<li class="chapter" data-level="11.1.5" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#circular-modules-with-node-links"><i class="fa fa-check"></i><b>11.1.5</b> Circular modules with node links</a></li>
+<li class="chapter" data-level="11.1.6" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#combine-node-and-module-links"><i class="fa fa-check"></i><b>11.1.6</b> Combine node and module links</a></li>
+<li class="chapter" data-level="11.1.7" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#select-pairs-of-groups-to-compare"><i class="fa fa-check"></i><b>11.1.7</b> Select pairs of groups to compare</a></li>
+</ul></li>
+<li class="chapter" data-level="11.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-4-groups"><i class="fa fa-check"></i><b>11.2</b> multi network (4 groups)</a>
+<ul>
+<li class="chapter" data-level="11.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-row"><i class="fa fa-check"></i><b>11.2.1</b> group_layout = “row”</a></li>
+<li class="chapter" data-level="11.2.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-square"><i class="fa fa-check"></i><b>11.2.2</b> group_layout = “square”</a></li>
+</ul></li>
+<li class="chapter" data-level="11.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-8-groups"><i class="fa fa-check"></i><b>11.3</b> multi network (8 groups)</a>
+<ul>
+<li class="chapter" data-level="11.3.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-triangle_down"><i class="fa fa-check"></i><b>11.3.1</b> group_layout = “triangle_down”</a></li>
+<li class="chapter" data-level="11.3.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-snake_vertical"><i class="fa fa-check"></i><b>11.3.2</b> group_layout = “snake_vertical”</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="network-turnover.html"><a href="network-turnover.html"><i class="fa fa-check"></i><b>12</b> Network overlap and rewiring</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="network-turnover.html"><a href="network-turnover.html#graph-alignment"><i class="fa fa-check"></i><b>12.1</b> Align the graphs by node name</a></li>
+<li class="chapter" data-level="12.2" data-path="network-turnover.html"><a href="network-turnover.html#network-overlap"><i class="fa fa-check"></i><b>12.2</b> Core, exclusive edges and sign reversals</a></li>
+<li class="chapter" data-level="12.3" data-path="network-turnover.html"><a href="network-turnover.html#network-rewiring"><i class="fa fa-check"></i><b>12.3</b> Separate rewiring from node turnover</a></li>
+<li class="chapter" data-level="12.4" data-path="network-turnover.html"><a href="network-turnover.html#module-preservation"><i class="fa fa-check"></i><b>12.4</b> Match modules by membership</a></li>
+<li class="chapter" data-level="12.5" data-path="network-turnover.html"><a href="network-turnover.html#role-transition"><i class="fa fa-check"></i><b>12.5</b> Follow a node’s role</a></li>
+<li class="chapter" data-level="12.6" data-path="network-turnover.html"><a href="network-turnover.html#turnover-asvs"><i class="fa fa-check"></i><b>12.6</b> Compare WT, KO and OE</a></li>
+</ul></li>
+<li class="chapter" data-level="13" data-path="differential-analysis.html"><a href="differential-analysis.html"><i class="fa fa-check"></i><b>13</b> Differential networks and topology</a>
+<ul>
+<li class="chapter" data-level="13.1" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-edges"><i class="fa fa-check"></i><b>13.1</b> Compare individual correlations</a></li>
+<li class="chapter" data-level="13.2" data-path="differential-analysis.html"><a href="differential-analysis.html#permutation-design"><i class="fa fa-check"></i><b>13.2</b> Check the permutation calculation</a></li>
+<li class="chapter" data-level="13.3" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-plots"><i class="fa fa-check"></i><b>13.3</b> Intervals and exploratory networks</a></li>
+<li class="chapter" data-level="13.4" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-topology"><i class="fa fa-check"></i><b>13.4</b> Refit networks to compare topology</a>
+<ul>
+<li class="chapter" data-level="13.4.1" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-valid"><i class="fa fa-check"></i><b>13.4.1</b> Why are there fewer valid assignments for degree?</a></li>
+</ul></li>
+<li class="chapter" data-level="13.5" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-multigroup"><i class="fa fa-check"></i><b>13.5</b> Three groups, blocks and paired samples</a></li>
+</ul></li>
+<li class="chapter" data-level="14" data-path="network-environment.html"><a href="network-environment.html"><i class="fa fa-check"></i><b>14</b> Network &amp; Environment</a>
+<ul>
+<li class="chapter" data-level="14.1" data-path="network-environment.html"><a href="network-environment.html#module-heatmap"><i class="fa fa-check"></i><b>14.1</b> Module associations with the environment</a></li>
+<li class="chapter" data-level="14.2" data-path="network-environment.html"><a href="network-environment.html#one-central-group-and-four-environmental-tables"><i class="fa fa-check"></i><b>14.2</b> One central group and four environmental tables</a></li>
+<li class="chapter" data-level="14.3" data-path="network-environment.html"><a href="network-environment.html#network-environment-one-core-with-3-environment-matrix"><i class="fa fa-check"></i><b>14.3</b> Network Environment (one core with 3 Environment matrix)</a></li>
+<li class="chapter" data-level="14.4" data-path="network-environment.html"><a href="network-environment.html#adjust-the-four-heatmaps"><i class="fa fa-check"></i><b>14.4</b> Adjust the four heatmaps</a></li>
+<li class="chapter" data-level="14.5" data-path="network-environment.html"><a href="network-environment.html#network-environment-two-core"><i class="fa fa-check"></i><b>14.5</b> Network Environment (two core)</a></li>
+<li class="chapter" data-level="14.6" data-path="network-environment.html"><a href="network-environment.html#network-environment-three-core"><i class="fa fa-check"></i><b>14.6</b> Network Environment (three core)</a></li>
+<li class="chapter" data-level="14.7" data-path="network-environment.html"><a href="network-environment.html#column-mantel"><i class="fa fa-check"></i><b>14.7</b> Mantel tests for individual columns</a></li>
+<li class="chapter" data-level="14.8" data-path="network-environment.html"><a href="network-environment.html#ten-networks"><i class="fa fa-check"></i><b>14.8</b> Show the ten networks</a></li>
+<li class="chapter" data-level="14.9" data-path="network-environment.html"><a href="network-environment.html#block-mantel"><i class="fa fa-check"></i><b>14.9</b> Mantel tests for whole blocks</a>
+<ul>
+<li class="chapter" data-level="14.9.1" data-path="network-environment.html"><a href="network-environment.html#change-group-angle"><i class="fa fa-check"></i><b>14.9.1</b> Rotate the groups into an arc</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="15" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html"><i class="fa fa-check"></i><b>15</b> Multi-omics network analysis</a>
+<ul>
+<li class="chapter" data-level="15.1" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#align-the-two-tables"><i class="fa fa-check"></i><b>15.1</b> Align the two tables</a></li>
+<li class="chapter" data-level="15.2" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-cross"><i class="fa fa-check"></i><b>15.2</b> Keep supplied groups</a></li>
+<li class="chapter" data-level="15.3" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-views"><i class="fa fa-check"></i><b>15.3</b> Compare the two views</a></li>
+<li class="chapter" data-level="15.4" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-multi"><i class="fa fa-check"></i><b>15.4</b> Add more matrices</a></li>
+</ul></li>
+<li class="chapter" data-level="16" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html"><i class="fa fa-check"></i><b>16</b> Gallery of Reproducible Examples</a>
+<ul>
+<li class="chapter" data-level="16.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-layouts"><i class="fa fa-check"></i><b>16.1</b> Five steps across 68 layouts</a>
+<ul>
+<li class="chapter" data-level="16.1.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#rebuild-atlas"><i class="fa fa-check"></i><b>16.1.1</b> Rebuild the examples</a></li>
+<li class="chapter" data-level="16.1.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#read-one-row-from-left-to-right"><i class="fa fa-check"></i><b>16.1.2</b> Read one row from left to right</a></li>
+<li class="chapter" data-level="16.1.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-changes-at-each-step"><i class="fa fa-check"></i><b>16.1.3</b> What changes at each step?</a></li>
+</ul></li>
+<li class="chapter" data-level="16.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-full"><i class="fa fa-check"></i><b>16.2</b> Six layouts on the full microbial network</a></li>
+<li class="chapter" data-level="16.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-fa"><i class="fa fa-check"></i><b>16.3</b> Four settings for ForceAtlas2</a></li>
+<li class="chapter" data-level="16.4" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-size"><i class="fa fa-check"></i><b>16.4</b> Point size, panel size and node separation</a>
+<ul>
+<li class="chapter" data-level="16.4.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-if-points-still-overlap"><i class="fa fa-check"></i><b>16.4.1</b> What if points still overlap?</a></li>
+</ul></li>
+<li class="chapter" data-level="16.5" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-two"><i class="fa fa-check"></i><b>16.5</b> Attraction and separation on five other layouts</a></li>
+<li class="chapter" data-level="16.6" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#microbial-community-network"><i class="fa fa-check"></i><b>16.6</b> Microbial Community Network</a></li>
+<li class="chapter" data-level="16.7" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#wgcna-network"><i class="fa fa-check"></i><b>16.7</b> WGCNA network</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/Jiawang1209/ggNetView" target="_blank">ggNetView package</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">ggNetView user manual</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="network-stability" class="section level1 hasAnchor" number="8">
+<h1><span class="header-section-number">Chapter 8</span> Network stability<a href="network-stability.html#network-stability" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>An edge can have the same sign every time it appears and still disappear from most fits. We will follow one such edge from the original matrix through 30 refits. Keep the questions separate when reporting the results.</p>
+<table>
+<colgroup>
+<col width="42%" />
+<col width="57%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">What changes?</th>
+<th align="left">What to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Only the absolute correlation cutoff</td>
+<td align="left"><a href="network-stability.html#threshold-sensitivity">Sensitivity</a> of graph size, components and hub ranks</td>
+</tr>
+<tr class="even">
+<td align="left">The sampled columns of the matrix</td>
+<td align="left"><a href="network-stability.html#edge-frequencies">Selection, sign and co-membership</a> after refitting</td>
+</tr>
+<tr class="odd">
+<td align="left">The sampled columns and the fitted topology</td>
+<td align="left"><a href="network-stability.html#topology-ranges">Empirical ranges</a> for 24 network statistics</td>
+</tr>
+<tr class="even">
+<td align="left">Nodes removed from one fitted network</td>
+<td align="left"><a href="network-topology-information.html#topology-stability">Abundance-weighted survival</a> or <a href="network-perturbation.html#network-perturbation">targeted attacks</a></td>
+</tr>
+</tbody>
+</table>
+<div id="threshold-sensitivity" class="section level2 hasAnchor" number="8.1">
+<h2><span class="header-section-number">8.1</span> Hold the data fixed and vary the cutoff<a href="network-stability.html#threshold-sensitivity" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Use the first 40 rows of the bundled abundance table so we can examine all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>40</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>780</mn></mrow><annotation encoding="application/x-tex">\binom{40}{2}=780</annotation></semantics></math> pairs. The 18 columns pool three experimental groups. This example studies the pooled association pattern. Between-group differences can contribute to it. For a within-group question, subset columns by group before running the procedure.</p>
+<div class="sourceCode" id="cb266"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb266-1"><a href="network-stability.html#cb266-1" tabindex="-1"></a><span class="fu">library</span>(ggNetView)</span>
+<span id="cb266-2"><a href="network-stability.html#cb266-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;otu_rare_relative&quot;</span>)</span>
+<span id="cb266-3"><a href="network-stability.html#cb266-3" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(otu_rare_relative[<span class="dv">1</span><span class="sc">:</span><span class="dv">40</span>, ])</span>
+<span id="cb266-4"><a href="network-stability.html#cb266-4" tabindex="-1"></a>cuts <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.5</span>, <span class="fl">0.6</span>, <span class="fl">0.7</span>, <span class="fl">0.8</span>, <span class="fl">0.9</span>)</span>
+<span id="cb266-5"><a href="network-stability.html#cb266-5" tabindex="-1"></a>sweep_r <span class="ot">&lt;-</span> <span class="fu">get_network_sensitivity</span>(</span>
+<span id="cb266-6"><a href="network-stability.html#cb266-6" tabindex="-1"></a>  x, <span class="at">r.threshold =</span> cuts, <span class="at">p.threshold =</span> <span class="fl">0.05</span>, <span class="at">proc =</span> <span class="st">&quot;BH&quot;</span>,</span>
+<span id="cb266-7"><a href="network-stability.html#cb266-7" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;WGCNA&quot;</span>, <span class="at">cor.method =</span> <span class="st">&quot;pearson&quot;</span>, <span class="at">seed =</span> <span class="dv">1115</span></span>
+<span id="cb266-8"><a href="network-stability.html#cb266-8" tabindex="-1"></a>)</span>
+<span id="cb266-9"><a href="network-stability.html#cb266-9" tabindex="-1"></a>sweep_r<span class="sc">$</span>summary[, <span class="fu">c</span>(<span class="st">&quot;r.threshold&quot;</span>, <span class="st">&quot;nodes&quot;</span>, <span class="st">&quot;edges&quot;</span>, <span class="st">&quot;modules&quot;</span>,</span>
+<span id="cb266-10"><a href="network-stability.html#cb266-10" tabindex="-1"></a>                    <span class="st">&quot;components&quot;</span>, <span class="st">&quot;highest_degree&quot;</span>, <span class="st">&quot;highest_nodes&quot;</span>)]</span></code></pre></div>
+<pre><code>##   r.threshold nodes edges modules components highest_degree highest_nodes
+## 1         0.4    20    22       5          4              5 ASV_10, ASV_2
+## 2         0.5    20    22       5          4              5 ASV_10, ASV_2
+## 3         0.6    20    22       5          4              5 ASV_10, ASV_2
+## 4         0.7    20    22       5          4              5 ASV_10, ASV_2
+## 5         0.8     9     7       3          3              3         ASV_6
+## 6         0.9     0     0       0          0              0          &lt;NA&gt;</code></pre>
+<div class="sourceCode" id="cb268"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb268-1"><a href="network-stability.html#cb268-1" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(</span>
+<span id="cb268-2"><a href="network-stability.html#cb268-2" tabindex="-1"></a>  <span class="fu">ggnetview_stability</span>(sweep_r, <span class="st">&quot;edges&quot;</span>),</span>
+<span id="cb268-3"><a href="network-stability.html#cb268-3" tabindex="-1"></a>  <span class="fu">ggnetview_stability</span>(sweep_r, <span class="st">&quot;rank&quot;</span>, <span class="at">top_n =</span> <span class="dv">3</span>),</span>
+<span id="cb268-4"><a href="network-stability.html#cb268-4" tabindex="-1"></a>  <span class="at">nrow =</span> <span class="dv">1</span></span>
+<span id="cb268-5"><a href="network-stability.html#cb268-5" tabindex="-1"></a>) <span class="sc">&amp;</span> ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>)</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/stability-scan-1.png" alt="Edge counts decline sharply beyond a correlation cutoff of 0.7. Node degree ranks change with the cutoff." width="100%" /></p>
+<p>From 0.4 through 0.7 the BH filter already limits the graph to 22 edges. At 0.8 just seven remain. At 0.9 there are no edges or hubs. A flat segment can therefore reflect a second filter. The scan does not select an optimal cutoff.</p>
+<p>The function transforms the data and estimates correlations once. It applies <code>stats::p.adjust()</code> to the vector of raw pairwise p-values before filtering. Missing entries stay missing and the default adjustment counts the nonmissing p-values. <a href="differential-analysis.html#permutation-design">Differential tests</a> explicitly retain the full family size. For a pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i,j</annotation></semantics></math> with finite correlation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">r_{ij}</annotation></semantics></math> and adjusted value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">q_{ij}</annotation></semantics></math>, at cutoff <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> it uses</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="prefix">{</mo><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≠</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>t</mi><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&lt;</mo><mi>α</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S_{ij}(t) = \mathbf{1}\{r_{ij}\ne 0,\ |r_{ij}|\ge t,\ q_{ij}&lt;\alpha\}.
+</annotation></semantics></math></p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> is <code>p.threshold</code>. Equality passes the magnitude filter and fails the p-value filter. Undefined pairs never enter the graph. At each cutoff the code drops isolates from the graph, recomputes communities using absolute weights, and ranks by decreasing degree. Ties take the smallest rank. In <code>node_info</code> an isolate still has a row, degree zero and missing rank and membership. Module labels apply only within that fit.</p>
+<div class="sourceCode" id="cb269"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb269-1"><a href="network-stability.html#cb269-1" tabindex="-1"></a>pairs_full <span class="ot">&lt;-</span> sweep_r<span class="sc">$</span>edge_info</span>
+<span id="cb269-2"><a href="network-stability.html#cb269-2" tabindex="-1"></a>recount <span class="ot">&lt;-</span> <span class="fu">vapply</span>(cuts, <span class="cf">function</span>(t) {</span>
+<span id="cb269-3"><a href="network-stability.html#cb269-3" tabindex="-1"></a>  <span class="fu">with</span>(pairs_full, <span class="fu">sum</span>(<span class="fu">is.finite</span>(correlation) <span class="sc">&amp;</span> correlation <span class="sc">!=</span> <span class="dv">0</span> <span class="sc">&amp;</span></span>
+<span id="cb269-4"><a href="network-stability.html#cb269-4" tabindex="-1"></a>    <span class="fu">abs</span>(correlation) <span class="sc">&gt;=</span> t <span class="sc">&amp;</span> <span class="fu">is.finite</span>(p_adjusted) <span class="sc">&amp;</span> p_adjusted <span class="sc">&lt;</span> <span class="fl">0.05</span>))</span>
+<span id="cb269-5"><a href="network-stability.html#cb269-5" tabindex="-1"></a>}, <span class="fu">integer</span>(<span class="dv">1</span>))</span>
+<span id="cb269-6"><a href="network-stability.html#cb269-6" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(recount <span class="sc">==</span> sweep_r<span class="sc">$</span>summary<span class="sc">$</span>edges),</span>
+<span id="cb269-7"><a href="network-stability.html#cb269-7" tabindex="-1"></a>          <span class="fu">sum</span>(pairs_full<span class="sc">$</span>n_selected) <span class="sc">==</span> <span class="fu">sum</span>(recount))</span></code></pre></div>
+<p>Here <code>n_selected</code> counts <strong>cutoffs</strong>. In the next analysis the same field counts <strong>draws</strong>. Use <code>metric = "nodes"</code>, <code>"components"</code> or <code>"modules"</code> to inspect changes in those counts.</p>
+</div>
+<div id="sample-stability" class="section level2 hasAnchor" number="8.2">
+<h2><span class="header-section-number">8.2</span> Refit on sampled columns<a href="network-stability.html#sample-stability" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Use a finite numeric matrix with unique row and column names. Both analyses support <code>"WGCNA"</code>, <code>"cor"</code> and <code>"Hmisc"</code>. Choose Pearson, Spearman or Kendall, with Kendall unavailable for Hmisc. Supply at least two features and draw at least three columns per fit (five for Hmisc). Plan the feature set before fitting. The pair table grows quadratically with the number of features.</p>
+<div class="sourceCode" id="cb270"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb270-1"><a href="network-stability.html#cb270-1" tabindex="-1"></a>stable <span class="ot">&lt;-</span> <span class="fu">get_network_stability</span>(</span>
+<span id="cb270-2"><a href="network-stability.html#cb270-2" tabindex="-1"></a>  x, <span class="at">r.threshold =</span> <span class="fl">0.7</span>, <span class="at">p.threshold =</span> <span class="fl">0.05</span>, <span class="at">proc =</span> <span class="st">&quot;BH&quot;</span>,</span>
+<span id="cb270-3"><a href="network-stability.html#cb270-3" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;WGCNA&quot;</span>, <span class="at">cor.method =</span> <span class="st">&quot;pearson&quot;</span>,</span>
+<span id="cb270-4"><a href="network-stability.html#cb270-4" tabindex="-1"></a>  <span class="at">bootstrap =</span> <span class="dv">30</span>, <span class="at">replace =</span> <span class="cn">FALSE</span>, <span class="at">fraction =</span> <span class="fl">0.8</span>, <span class="at">seed =</span> <span class="dv">1115</span>,</span>
+<span id="cb270-5"><a href="network-stability.html#cb270-5" tabindex="-1"></a>  <span class="at">topology =</span> <span class="cn">TRUE</span>, <span class="at">topology.bootstrap =</span> <span class="dv">5</span>, <span class="at">conf.level =</span> <span class="fl">0.90</span></span>
+<span id="cb270-6"><a href="network-stability.html#cb270-6" tabindex="-1"></a>)</span>
+<span id="cb270-7"><a href="network-stability.html#cb270-7" tabindex="-1"></a>stable<span class="sc">$</span>reference</span></code></pre></div>
+<pre><code>##   r.threshold nodes edges modules components highest_degree highest_nodes n_valid
+## 1         0.7    20    22       5          4              5 ASV_10, ASV_2     780</code></pre>
+<div class="sourceCode" id="cb272"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb272-1"><a href="network-stability.html#cb272-1" tabindex="-1"></a><span class="fu">dim</span>(stable<span class="sc">$</span>sample_index)</span></code></pre></div>
+<pre><code>## [1] 14 30</code></pre>
+<div class="sourceCode" id="cb274"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb274-1"><a href="network-stability.html#cb274-1" tabindex="-1"></a><span class="fu">colnames</span>(x)[stable<span class="sc">$</span>sample_index[, <span class="dv">1</span>]]</span></code></pre></div>
+<pre><code>##  [1] &quot;OE5&quot; &quot;WT1&quot; &quot;WT6&quot; &quot;OE6&quot; &quot;KO4&quot; &quot;OE2&quot; &quot;OE4&quot; &quot;KO5&quot; &quot;KO3&quot; &quot;WT5&quot; &quot;WT3&quot; &quot;OE3&quot; &quot;KO1&quot;
+## [14] &quot;OE1&quot;</code></pre>
+<p>Each column of <code>sample_index</code> identifies the original samples used for one row of <code>summary</code>. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> columns and fraction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>, the draw size is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>f</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor nf\rfloor</annotation></semantics></math>, here 14. The default is 80% without replacement. For an ordinary bootstrap set <code>replace = TRUE</code> and omit <code>fraction</code> so the draw size defaults to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. The reference fit uses all samples and contributes no votes to the draw counts.</p>
+<p>Each draw repeats feature screening, <code>transfrom.method</code> (the API spelling), estimation, adjustment, filtering and clustering. A draw with fewer than three distinct original sample IDs supplies no valid pairs. A feature that becomes constant or drops out can invalidate only the pairs involving it. Repeated columns count as sampled copies during estimation.</p>
+<p><strong>Sampling unit.</strong> This function draws columns as independent observations. Repeated visits from one subject need a design that resamples the independent units together. The <code>block</code> option in <a href="differential-analysis.html#permutation-design">differential analysis</a> controls a different procedure. For a study, report the sampling scheme and check that estimates settle as the draw count increases. The small counts here keep the example quick.</p>
+</div>
+<div id="edge-frequencies" class="section level2 hasAnchor" number="8.3">
+<h2><span class="header-section-number">8.3</span> Three frequencies for one edge<a href="network-stability.html#edge-frequencies" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Across draws, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> count finite estimates of both <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> count selections, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> count positive selections. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> count draws with both endpoints assigned to modules and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> count those in which the two modules agree. Each fraction is <code>NA</code> when its denominator is zero.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mfrac><mi>S</mi><mi>V</mi></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>f</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo>,</mo><mi>S</mi><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>S</mi></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>f</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mfrac><mi>M</mi><mi>C</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f_{\mathrm{select}}=\frac{S}{V},\quad
+f_{\mathrm{sign}}=\frac{\max(P,S-P)}{S},\quad
+f_{\mathrm{module}}=\frac{M}{C}.
+</annotation></semantics></math></p>
+<div class="sourceCode" id="cb276"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb276-1"><a href="network-stability.html#cb276-1" tabindex="-1"></a>edges <span class="ot">&lt;-</span> stable<span class="sc">$</span>edge_info</span>
+<span id="cb276-2"><a href="network-stability.html#cb276-2" tabindex="-1"></a>one <span class="ot">&lt;-</span> <span class="fu">subset</span>(edges, from <span class="sc">==</span> <span class="st">&quot;ASV_2&quot;</span> <span class="sc">&amp;</span> to <span class="sc">==</span> <span class="st">&quot;ASV_33&quot;</span>)</span>
+<span id="cb276-3"><a href="network-stability.html#cb276-3" tabindex="-1"></a>one[, <span class="fu">c</span>(<span class="st">&quot;correlation&quot;</span>, <span class="st">&quot;selected&quot;</span>, <span class="st">&quot;n_valid&quot;</span>, <span class="st">&quot;n_selected&quot;</span>, <span class="st">&quot;n_positive&quot;</span>)]</span></code></pre></div>
+<pre><code>##    correlation selected n_valid n_selected n_positive
+## 58  -0.7300156     TRUE      30          8          0</code></pre>
+<div class="sourceCode" id="cb278"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb278-1"><a href="network-stability.html#cb278-1" tabindex="-1"></a>one[, <span class="fu">c</span>(<span class="st">&quot;n_comparable&quot;</span>, <span class="st">&quot;n_same_module&quot;</span>, <span class="st">&quot;module_frequency&quot;</span>)]</span></code></pre></div>
+<pre><code>##    n_comparable n_same_module module_frequency
+## 58           28             6        0.2142857</code></pre>
+<div class="sourceCode" id="cb280"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb280-1"><a href="network-stability.html#cb280-1" tabindex="-1"></a><span class="fu">with</span>(one, <span class="fu">c</span>(<span class="at">selection =</span> selection_frequency, <span class="at">sign =</span> sign_consistency))</span></code></pre></div>
+<pre><code>## selection      sign
+## 0.2666667 1.0000000</code></pre>
+<div class="sourceCode" id="cb282"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb282-1"><a href="network-stability.html#cb282-1" tabindex="-1"></a><span class="fu">ggnetview_stability</span>(stable, <span class="st">&quot;edges&quot;</span>) <span class="sc">+</span></span>
+<span id="cb282-2"><a href="network-stability.html#cb282-2" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> one, <span class="at">shape =</span> <span class="dv">21</span>, <span class="at">size =</span> <span class="dv">4</span>,</span>
+<span id="cb282-3"><a href="network-stability.html#cb282-3" tabindex="-1"></a>                      <span class="at">fill =</span> <span class="st">&quot;#E59A38&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;#503719&quot;</span>)</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/stability-one-edge-1.png" alt="Full-sample correlation versus resampled selection frequency. Dashed lines mark both signed cutoffs." width="94%" /></p>
+<p>The highlighted pair has full-sample <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> near <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.73</mn></mrow><annotation encoding="application/x-tex">-0.73</annotation></semantics></math>. It passes the filters in <strong>8 of 30</strong> valid draws. All eight selected estimates are negative, so <code>sign_consistency</code> is 1. The endpoints occur together in <strong>28</strong> networks and fall in the same module in <strong>6</strong>. An edge need not connect the two nodes for them to share a module. The plot includes pairs selected at least once or in the reference with finite coordinates. The table retains every input pair.</p>
+<p>Sign consistency measures agreement with the <strong>majority sign among selections</strong>. Even a majority opposite to the reference can yield a high value. Selection frequency describes this particular pipeline. It gives neither a permutation p-value nor the probability of a biological interaction.</p>
+<div id="stability-replay" class="section level3 hasAnchor" number="8.3.1">
+<h3><span class="header-section-number">8.3.1</span> Check one edge from the original samples<a href="network-stability.html#stability-replay" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>For this complete Pearson example we can reconstruct the decisions independently. Recompute the two-sided Student test for every unordered pair so the <a href="get-network-information.html#edge-statistics">BH adjustment</a> uses the same family. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> sampled columns and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\nu=n-2</annotation></semantics></math> degrees of freedom, use</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>r</mi><mo stretchy="false" form="prefix">|</mo><msqrt><mfrac><mi>ν</mi><mrow><mn>1</mn><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac></msqrt><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>=</mo><mn>2</mn><mrow><mi mathvariant="normal">Pr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>T</mi><mi>ν</mi></msub><mo>≥</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+t=|r|\sqrt{\frac{\nu}{1-r^2}},\qquad p=2\Pr(T_\nu\ge t).
+</annotation></semantics></math></p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>ν</mi></msub><annotation encoding="application/x-tex">T_\nu</annotation></semantics></math> follows Student’s t distribution and 14 sampled columns give 12 degrees of freedom. The code assumes the complete, variable rows of this example.</p>
+<div class="sourceCode" id="cb283"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb283-1"><a href="network-stability.html#cb283-1" tabindex="-1"></a>replay_pair <span class="ot">&lt;-</span> <span class="cf">function</span>(idx) {</span>
+<span id="cb283-2"><a href="network-stability.html#cb283-2" tabindex="-1"></a>  r <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">cor</span>(<span class="fu">t</span>(x[, idx, <span class="at">drop =</span> <span class="cn">FALSE</span>]))</span>
+<span id="cb283-3"><a href="network-stability.html#cb283-3" tabindex="-1"></a>  df <span class="ot">&lt;-</span> <span class="fu">length</span>(idx) <span class="sc">-</span> <span class="dv">2</span></span>
+<span id="cb283-4"><a href="network-stability.html#cb283-4" tabindex="-1"></a>  z <span class="ot">&lt;-</span> <span class="fu">abs</span>(r) <span class="sc">*</span> <span class="fu">sqrt</span>(df <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> r<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb283-5"><a href="network-stability.html#cb283-5" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> stats<span class="sc">::</span><span class="fu">pt</span>(z, <span class="at">df =</span> df, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb283-6"><a href="network-stability.html#cb283-6" tabindex="-1"></a>  upper <span class="ot">&lt;-</span> <span class="fu">upper.tri</span>(r)</span>
+<span id="cb283-7"><a href="network-stability.html#cb283-7" tabindex="-1"></a>  q <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA_real_</span>, <span class="fu">nrow</span>(x), <span class="fu">nrow</span>(x), <span class="at">dimnames =</span> <span class="fu">dimnames</span>(r))</span>
+<span id="cb283-8"><a href="network-stability.html#cb283-8" tabindex="-1"></a>  q[upper] <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">p.adjust</span>(p[upper], <span class="st">&quot;BH&quot;</span>)</span>
+<span id="cb283-9"><a href="network-stability.html#cb283-9" tabindex="-1"></a>  value <span class="ot">&lt;-</span> r[<span class="st">&quot;ASV_2&quot;</span>, <span class="st">&quot;ASV_33&quot;</span>]</span>
+<span id="cb283-10"><a href="network-stability.html#cb283-10" tabindex="-1"></a>  keep <span class="ot">&lt;-</span> <span class="fu">abs</span>(value) <span class="sc">&gt;=</span> <span class="fl">0.7</span> <span class="sc">&amp;&amp;</span> q[<span class="st">&quot;ASV_2&quot;</span>, <span class="st">&quot;ASV_33&quot;</span>] <span class="sc">&lt;</span> <span class="fl">0.05</span></span>
+<span id="cb283-11"><a href="network-stability.html#cb283-11" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">used =</span> keep, <span class="at">positive =</span> keep <span class="sc">&amp;&amp;</span> value <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb283-12"><a href="network-stability.html#cb283-12" tabindex="-1"></a>}</span>
+<span id="cb283-13"><a href="network-stability.html#cb283-13" tabindex="-1"></a>votes <span class="ot">&lt;-</span> <span class="fu">apply</span>(stable<span class="sc">$</span>sample_index, <span class="dv">2</span>, replay_pair)</span>
+<span id="cb283-14"><a href="network-stability.html#cb283-14" tabindex="-1"></a><span class="fu">rowSums</span>(votes)</span></code></pre></div>
+<pre><code>##     used positive
+##        8        0</code></pre>
+<div class="sourceCode" id="cb285"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb285-1"><a href="network-stability.html#cb285-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">sum</span>(votes[<span class="st">&quot;used&quot;</span>, ]) <span class="sc">==</span> one<span class="sc">$</span>n_selected,</span>
+<span id="cb285-2"><a href="network-stability.html#cb285-2" tabindex="-1"></a>          <span class="fu">sum</span>(votes[<span class="st">&quot;positive&quot;</span>, ]) <span class="sc">==</span> one<span class="sc">$</span>n_positive)</span></code></pre></div>
+</div>
+</div>
+<div id="hub-stability" class="section level2 hasAnchor" number="8.4">
+<h2><span class="header-section-number">8.4</span> How often does a hub return?<a href="network-stability.html#hub-stability" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb286"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb286-1"><a href="network-stability.html#cb286-1" tabindex="-1"></a>hubs <span class="ot">&lt;-</span> stable<span class="sc">$</span>node_info</span>
+<span id="cb286-2"><a href="network-stability.html#cb286-2" tabindex="-1"></a><span class="fu">head</span>(hubs[<span class="fu">order</span>(hubs<span class="sc">$</span>rank), <span class="fu">c</span>(<span class="st">&quot;name&quot;</span>, <span class="st">&quot;Degree&quot;</span>, <span class="st">&quot;rank&quot;</span>, <span class="st">&quot;n_present&quot;</span>,</span>
+<span id="cb286-3"><a href="network-stability.html#cb286-3" tabindex="-1"></a>                               <span class="st">&quot;degree_median&quot;</span>, <span class="st">&quot;rank_median&quot;</span>)])</span></code></pre></div>
+<pre><code>##      name Degree rank n_present degree_median rank_median
+## 2   ASV_2      5    1        29           3.0         1.0
+## 9  ASV_10      5    1        28           3.0         1.5
+## 5   ASV_6      4    3        30           3.0         1.0
+## 21 ASV_33      4    3        29           2.0         3.0
+## 16 ASV_17      3    5        30           2.0         5.0
+## 33 ASV_34      3    5        22           1.5         4.0</code></pre>
+<div class="sourceCode" id="cb288"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb288-1"><a href="network-stability.html#cb288-1" tabindex="-1"></a><span class="fu">ggnetview_stability</span>(stable, <span class="st">&quot;rank&quot;</span>, <span class="at">top_n =</span> <span class="dv">8</span>)</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/stability-hubs-1.png" alt="Ranks for eight nodes. An open circle marks the full-sample rank and a filled circle marks the conditional median." width="92%" /></p>
+<p><code>presence_frequency</code> divides the number of positive degrees by <strong>all</strong> draws. Absent nodes contribute zero to <code>degree_median</code>. Ranks use <strong>only</strong> draws where the node is present. A node can rank first whenever detected but rarely occur. Report both quantities. The rank bars always span the 2.5th to 97.5th percentiles, even when <code>conf.level</code> changes. The scan chooses nodes by their best rank across cutoffs. The resampling plot chooses by reference rank among nodes with an observed median.</p>
+</div>
+<div id="topology-ranges" class="section level2 hasAnchor" number="8.5">
+<h2><span class="header-section-number">8.5</span> Topology across fits<a href="network-stability.html#topology-ranges" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>With <code>topology = TRUE</code>, each refit supplies its own retained edges, signs and transformed abundances to the <a href="network-topology-information.html#topology-stability">topology calculation</a>. <code>bootstrap</code> controls the <strong>outer</strong> sample draws. <code>topology.bootstrap</code> controls the <strong>inner</strong> removals per fraction and weighting in each fit. Set the latter to zero to skip both robustness scores and their mean, <code>Stability</code>. Random reference graphs are omitted. For reproducible inner simulations the code resets the seed or resumes the post-rarefaction state.</p>
+<div class="sourceCode" id="cb289"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb289-1"><a href="network-stability.html#cb289-1" tabindex="-1"></a>metrics <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Node&quot;</span>, <span class="st">&quot;Edge&quot;</span>, <span class="st">&quot;Modularity&quot;</span>, <span class="st">&quot;Cohension_Negative&quot;</span>,</span>
+<span id="cb289-2"><a href="network-stability.html#cb289-2" tabindex="-1"></a>             <span class="st">&quot;Robustness_weight&quot;</span>, <span class="st">&quot;Stability&quot;</span>)</span>
+<span id="cb289-3"><a href="network-stability.html#cb289-3" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(stable<span class="sc">$</span>topology) <span class="sc">==</span> <span class="dv">24</span><span class="dt">L</span>,</span>
+<span id="cb289-4"><a href="network-stability.html#cb289-4" tabindex="-1"></a>          <span class="fu">all</span>(stable<span class="sc">$</span>topology_draws<span class="sc">$</span>Edge <span class="sc">==</span> stable<span class="sc">$</span>summary<span class="sc">$</span>edges))</span>
+<span id="cb289-5"><a href="network-stability.html#cb289-5" tabindex="-1"></a><span class="fu">ggnetview_stability</span>(stable, <span class="at">metric =</span> <span class="st">&quot;topology&quot;</span>, <span class="at">topology =</span> metrics)</span></code></pre></div>
+<p><img src="ggNetView-manual_files/figure-html/stability-topology-1.png" alt="Reference values and mean refitted topology with central 90 percent empirical ranges and metric-specific valid counts." width="100%" /></p>
+<p>Each panel uses its own vertical scale. <code>Target_network</code> is the full-data result. For each metric, keep finite draws <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">x_1,\ldots,x_m</annotation></semantics></math>. The table reports <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> as <code>n_valid</code>, their mean, sample SD and the central empirical range</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>Q</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.167em"></mspace><msub><mi>Q</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>c</mi><mo>=</mo><mtext mathvariant="normal">conf.level</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\left[Q_{(1-c)/2}(x),\,Q_{(1+c)/2}(x)\right],\qquad c=\text{conf.level}.
+</annotation></semantics></math></p>
+<p>The code uses R’s default sample quantiles. With fewer than two finite values the SD and both bounds are missing. In this run only <strong>9 of 30</strong> draws have defined negative cohesion. Its interval describes those nine draws. These bars describe variability under resampling and do not establish a population confidence interval.</p>
+<div class="sourceCode" id="cb290"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb290-1"><a href="network-stability.html#cb290-1" tabindex="-1"></a>d <span class="ot">&lt;-</span> stable<span class="sc">$</span>topology_draws<span class="sc">$</span>Edge</span>
+<span id="cb290-2"><a href="network-stability.html#cb290-2" tabindex="-1"></a>row <span class="ot">&lt;-</span> <span class="fu">subset</span>(stable<span class="sc">$</span>topology, Topology <span class="sc">==</span> <span class="st">&quot;Edge&quot;</span>)</span>
+<span id="cb290-3"><a href="network-stability.html#cb290-3" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(</span>
+<span id="cb290-4"><a href="network-stability.html#cb290-4" tabindex="-1"></a>  <span class="fu">unname</span>(<span class="fu">quantile</span>(d, <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.95</span>))), <span class="fu">c</span>(row<span class="sc">$</span>lower, row<span class="sc">$</span>upper)</span>
+<span id="cb290-5"><a href="network-stability.html#cb290-5" tabindex="-1"></a>)))</span></code></pre></div>
+<p><strong>Implementation guide.</strong> In the ggNetView 0.5.0 source, <code>R/get_network_stability.R</code> defines the pair filters, draw counts and ranks. <code>R/topology_resampling.R</code> reconstructs the signed matrix and summarizes finite draws. <code>R/topology_metrics.R</code> computes the 24 targets. <code>R/ggnetview_stability.R</code> selects the rows shown in each plot.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="network-topology-information.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="network-perturbation.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/Jiawang1209/ggNetView-manual/edit/main/06b-stability.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["ggNetView-manual.pdf", "ggNetView-manual.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "none"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>

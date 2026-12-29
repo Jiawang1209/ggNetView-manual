@@ -4,15 +4,15 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Chapter 11 Multi-omics network analysis | ggNetView user manual</title>
+<title>Chapter 15 Multi-omics network analysis | ggNetView user manual</title>
 <meta name="author" content="Yue Liu">
 <meta name="description" content="Two assays on the same samples can be represented in one graph. The example uses bundled bacterial and fungal feature tables as two data blocks. Replace them with your own assays only after...">
 <meta name="generator" content="bookdown 0.47 with bs4_book()">
-<meta property="og:title" content="Chapter 11 Multi-omics network analysis | ggNetView user manual">
+<meta property="og:title" content="Chapter 15 Multi-omics network analysis | ggNetView user manual">
 <meta property="og:type" content="book">
 <meta property="og:description" content="Two assays on the same samples can be represented in one graph. The example uses bundled bacterial and fungal feature tables as two data blocks. Replace them with your own assays only after...">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Chapter 11 Multi-omics network analysis | ggNetView user manual">
+<meta name="twitter:title" content="Chapter 15 Multi-omics network analysis | ggNetView user manual">
 <meta name="twitter:description" content="Two assays on the same samples can be represented in one graph. The example uses bundled bacterial and fungal feature tables as two data blocks. Replace them with your own assays only after...">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -50,11 +50,15 @@
 <li><a class="" href="extract-subgraph.html"><span class="header-section-number">5</span> Extract subgraph</a></li>
 <li><a class="" href="network-layout.html"><span class="header-section-number">6</span> Network layout</a></li>
 <li><a class="" href="network-topology-information.html"><span class="header-section-number">7</span> Network topology information</a></li>
-<li><a class="" href="zi-pi.html"><span class="header-section-number">8</span> Zi-Pi</a></li>
-<li><a class="" href="multi-network-and-comparison.html"><span class="header-section-number">9</span> Multi-Network and comparison</a></li>
-<li><a class="" href="network-environment.html"><span class="header-section-number">10</span> Network &amp; Environment</a></li>
-<li><a class="active" href="multi-omics-network-analysis.html"><span class="header-section-number">11</span> Multi-omics network analysis</a></li>
-<li><a class="" href="gallery-of-reproducible-examples.html"><span class="header-section-number">12</span> Gallery of Reproducible Examples</a></li>
+<li><a class="" href="network-stability.html"><span class="header-section-number">8</span> Network stability</a></li>
+<li><a class="" href="network-perturbation.html"><span class="header-section-number">9</span> Perturbation and node removal</a></li>
+<li><a class="" href="zi-pi.html"><span class="header-section-number">10</span> Zi-Pi</a></li>
+<li><a class="" href="multi-network-and-comparison.html"><span class="header-section-number">11</span> Multi-Network and comparison</a></li>
+<li><a class="" href="network-turnover.html"><span class="header-section-number">12</span> Network overlap and rewiring</a></li>
+<li><a class="" href="differential-analysis.html"><span class="header-section-number">13</span> Differential networks and topology</a></li>
+<li><a class="" href="network-environment.html"><span class="header-section-number">14</span> Network &amp; Environment</a></li>
+<li><a class="active" href="multi-omics-network-analysis.html"><span class="header-section-number">15</span> Multi-omics network analysis</a></li>
+<li><a class="" href="gallery-of-reproducible-examples.html"><span class="header-section-number">16</span> Gallery of Reproducible Examples</a></li>
 </ul>
 
         <div class="book-extra">
@@ -62,17 +66,17 @@
         </div>
       </nav>
 </div>
-  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="multi-omics-network-analysis" class="section level1" number="11">
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="multi-omics-network-analysis" class="section level1" number="15">
 <h1>
-<span class="header-section-number">11</span> Multi-omics network analysis<a class="anchor" aria-label="anchor" href="#multi-omics-network-analysis"><i class="fas fa-link"></i></a>
+<span class="header-section-number">15</span> Multi-omics network analysis<a class="anchor" aria-label="anchor" href="#multi-omics-network-analysis"><i class="fas fa-link"></i></a>
 </h1>
 <p>Two assays on the same samples can be represented in one graph. The example uses bundled bacterial and fungal feature tables as two data blocks. Replace them with your own assays only after checking the sample IDs, feature names and transformations.</p>
-<div id="align-the-two-tables" class="section level2" number="11.1">
+<div id="align-the-two-tables" class="section level2" number="15.1">
 <h2>
-<span class="header-section-number">11.1</span> Align the two tables<a class="anchor" aria-label="anchor" href="#align-the-two-tables"><i class="fas fa-link"></i></a>
+<span class="header-section-number">15.1</span> Align the two tables<a class="anchor" aria-label="anchor" href="#align-the-two-tables"><i class="fas fa-link"></i></a>
 </h2>
 <p>Each table contains 50 features and 10 samples. Give every feature a distinct name across both tables. If a name occurs in both assays, prefix the IDs and update the first column of the annotation table to match.</p>
-<div class="sourceCode" id="cb363"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb504"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"BASV_tab"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"FASV_tab"</span><span class="op">)</span></span>
@@ -91,25 +95,37 @@
 ## Bacterial    Fungal
 ##        50        50</code></pre>
 </div>
-<div id="omics-cross" class="section level2" number="11.2">
+<div id="omics-cross" class="section level2" number="15.2">
 <h2>
-<span class="header-section-number">11.2</span> Keep supplied groups<a class="anchor" aria-label="anchor" href="#omics-cross"><i class="fas fa-link"></i></a>
+<span class="header-section-number">15.2</span> Keep supplied groups<a class="anchor" aria-label="anchor" href="#omics-cross"><i class="fas fa-link"></i></a>
 </h2>
 <p><code><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_double_mat_with_module.html">build_graph_from_double_mat_with_module()</a></code> reads <code>Modularity</code> from the annotation table. Here it identifies two assay groups. Use <code><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_double_mat.html">build_graph_from_double_mat()</a></code> instead to detect communities from the retained edges.</p>
 <p>The two-matrix builders default to cross-matrix Pearson correlations with both filters off. This example keeps absolute correlations of at least 0.6 to make a readable figure. It leaves <code>p.threshold = NULL</code>, so the edges do <strong>not</strong> represent a significance screen.</p>
-<div class="sourceCode" id="cb365"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb506"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cross</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_double_mat_with_module.html">build_graph_from_double_mat_with_module</a></span><span class="op">(</span></span>
 <span>  mat1 <span class="op">=</span> <span class="va">BASV_tab</span>, mat2 <span class="op">=</span> <span class="va">fungi</span>,</span>
 <span>  node_annotation <span class="op">=</span> <span class="va">annotation</span>,</span>
 <span>  transfrom.method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"none"</span>, <span class="st">"none"</span><span class="op">)</span>, edge_scope <span class="op">=</span> <span class="st">"cross"</span>,</span>
 <span>  method <span class="op">=</span> <span class="st">"cor"</span>, cor.method <span class="op">=</span> <span class="st">"pearson"</span>, proc <span class="op">=</span> <span class="st">"BH"</span>,</span>
-<span>  r.threshold <span class="op">=</span> <span class="fl">0.6</span>, p.threshold <span class="op">=</span> <span class="cn">NULL</span>, seed <span class="op">=</span> <span class="fl">1115</span></span>
+<span>  r.threshold <span class="op">=</span> <span class="fl">0.6</span>, p.threshold <span class="op">=</span> <span class="cn">NULL</span>, seed <span class="op">=</span> <span class="fl">1115</span>, keep_stats <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
+<span><span class="va">cross_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_info_from_graph.html">get_info_from_graph</a></span><span class="op">(</span><span class="va">cross</span><span class="op">)</span></span>
+<span><span class="va">cross_info</span><span class="op">$</span><span class="va">settings</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"sample_size"</span>, <span class="st">"candidate_pairs"</span>, <span class="st">"tested_pairs"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<pre><code>## $sample_size
+## [1] 10
+##
+## $candidate_pairs
+## [1] 2500
+##
+## $tested_pairs
+## [1] 2500</code></pre>
+<div class="sourceCode" id="cb508"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="va">cross_info</span><span class="op">$</span><span class="va">settings</span><span class="op">$</span><span class="va">candidate_pairs</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">BASV_tab</span><span class="op">)</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">fungi</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="fu">igraph</span><span class="fu">::</span><span class="fu"><a href="https://r.igraph.org/reference/V.html">V</a></span><span class="op">(</span><span class="va">cross</span><span class="op">)</span><span class="op">$</span><span class="va">matrix_source</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##
 ## mat1 mat2
 ##   48   48</code></pre>
-<div class="sourceCode" id="cb367"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb510"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">links</span> <span class="op">&lt;-</span> <span class="fu">igraph</span><span class="fu">::</span><span class="fu"><a href="https://r.igraph.org/reference/graph_from_data_frame.html">as_data_frame</a></span><span class="op">(</span><span class="va">cross</span>, what <span class="op">=</span> <span class="st">"edges"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">links</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"from"</span>, <span class="st">"to"</span>, <span class="st">"correlation"</span>, <span class="st">"p_value"</span>, <span class="st">"p_adjusted"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##    from     to correlation    p_value p_adjusted
@@ -119,17 +135,17 @@
 ## 4 BASV2  FASV1   0.6366521 0.04777890  0.9554388
 ## 5 BASV2 FASV10  -0.6841906 0.02909881  0.9554388
 ## 6 BASV2 FASV42   0.7116329 0.02098991  0.9554388</code></pre>
-<div class="sourceCode" id="cb369"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb512"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">links</span><span class="op">$</span><span class="va">p_adjusted</span> <span class="op">&lt;</span> <span class="fl">0.05</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 0</code></pre>
-<p><code>proc</code> adjusts p-values over all unique tested pairs in scope before filtering. The last line counts retained edges that also pass the strict adjusted p-value cutoff. Setting <code>p.threshold = 0.05</code> here would produce an empty graph. Inspect the edge count before plotting.</p>
+<p>With <code>keep_stats = TRUE</code>, the <a href="get-network-information.html#edge-statistics">edge metadata</a> records all 2,500 eligible bacterial-fungal pairs. <code>proc</code> adjusts p-values over all unique tested pairs in scope before filtering. The last line counts retained edges that also pass the strict adjusted p-value cutoff. Setting <code>p.threshold = 0.05</code> here would produce an empty graph. Inspect the edge count before plotting.</p>
 </div>
-<div id="omics-views" class="section level2" number="11.3">
+<div id="omics-views" class="section level2" number="15.3">
 <h2>
-<span class="header-section-number">11.3</span> Compare the two views<a class="anchor" aria-label="anchor" href="#omics-views"><i class="fas fa-link"></i></a>
+<span class="header-section-number">15.3</span> Compare the two views<a class="anchor" aria-label="anchor" href="#omics-views"><i class="fas fa-link"></i></a>
 </h2>
 <p>The left panel fixes the two assay groups in separate regions. The right panel uses the same edges without extra attraction to the assay groups. Node colors retain their meaning in both views.</p>
-<div class="sourceCode" id="cb371"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb514"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">view_assays</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">layout</span>, <span class="va">...</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
 <span>    <span class="va">cross</span>, layout <span class="op">=</span> <span class="va">layout</span>, seed <span class="op">=</span> <span class="fl">1115</span>,</span>
@@ -146,12 +162,12 @@
 <span><span class="op">)</span> <span class="op">&amp;</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div>
 <div class="inline-figure"><img src="ggNetView-manual_files/figure-html/omics-views-plot-1.png" alt="Bacterial and fungal features in two blocks compared with ForceAtlas2 using the same cross-assay edges." width="100%"></div>
 </div>
-<div id="omics-multi" class="section level2" number="11.4">
+<div id="omics-multi" class="section level2" number="15.4">
 <h2>
-<span class="header-section-number">11.4</span> Add more matrices<a class="anchor" aria-label="anchor" href="#omics-multi"><i class="fas fa-link"></i></a>
+<span class="header-section-number">15.4</span> Add more matrices<a class="anchor" aria-label="anchor" href="#omics-multi"><i class="fas fa-link"></i></a>
 </h2>
 <p><code><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_multi_mat.html">build_graph_from_multi_mat()</a></code> keeps shared sample IDs in the order of the first matrix. Here we split the fungal table into two blocks solely to demonstrate the third input. The split changes which pairs count as cross-block pairs. It does not create a new assay.</p>
-<div class="sourceCode" id="cb372"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb515"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">three</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_multi_mat.html">build_graph_from_multi_mat</a></span><span class="op">(</span></span>
 <span>  <span class="va">BASV_tab</span>, <span class="va">fungi</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">25</span>, <span class="op">]</span>, fungi_b <span class="op">=</span> <span class="va">fungi</span><span class="op">[</span><span class="fl">26</span><span class="op">:</span><span class="fl">50</span>, <span class="op">]</span>,</span>
 <span>  transfrom.method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"none"</span>, <span class="st">"none"</span>, <span class="st">"none"</span><span class="op">)</span>,</span>
@@ -167,16 +183,16 @@
 </div>
 </div>
   <div class="chapter-nav">
-<div class="prev"><a href="network-environment.html"><span class="header-section-number">10</span> Network &amp; Environment</a></div>
-<div class="next"><a href="gallery-of-reproducible-examples.html"><span class="header-section-number">12</span> Gallery of Reproducible Examples</a></div>
+<div class="prev"><a href="network-environment.html"><span class="header-section-number">14</span> Network &amp; Environment</a></div>
+<div class="next"><a href="gallery-of-reproducible-examples.html"><span class="header-section-number">16</span> Gallery of Reproducible Examples</a></div>
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
-<li><a class="nav-link" href="#multi-omics-network-analysis"><span class="header-section-number">11</span> Multi-omics network analysis</a></li>
-<li><a class="nav-link" href="#align-the-two-tables"><span class="header-section-number">11.1</span> Align the two tables</a></li>
-<li><a class="nav-link" href="#omics-cross"><span class="header-section-number">11.2</span> Keep supplied groups</a></li>
-<li><a class="nav-link" href="#omics-views"><span class="header-section-number">11.3</span> Compare the two views</a></li>
-<li><a class="nav-link" href="#omics-multi"><span class="header-section-number">11.4</span> Add more matrices</a></li>
+<li><a class="nav-link" href="#multi-omics-network-analysis"><span class="header-section-number">15</span> Multi-omics network analysis</a></li>
+<li><a class="nav-link" href="#align-the-two-tables"><span class="header-section-number">15.1</span> Align the two tables</a></li>
+<li><a class="nav-link" href="#omics-cross"><span class="header-section-number">15.2</span> Keep supplied groups</a></li>
+<li><a class="nav-link" href="#omics-views"><span class="header-section-number">15.3</span> Compare the two views</a></li>
+<li><a class="nav-link" href="#omics-multi"><span class="header-section-number">15.4</span> Add more matrices</a></li>
 </ul>
 
       <div class="book-extra">
@@ -194,7 +210,7 @@
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>ggNetView user manual</strong>" was written by Yue Liu. It was last built on 2026-12-28.</p>
+    <p>"<strong>ggNetView user manual</strong>" was written by Yue Liu. It was last built on 2026-12-29.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

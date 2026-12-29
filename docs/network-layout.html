@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Chapter 6 Network layout | ggNetView user manual</title>
 <meta name="author" content="Yue Liu">
-<meta name="description" content="Use ForceAtlas2 to see how edges connect groups, WGCNA to compare the sizes of modules, Gephi for concentric rings or Pack for a filled disk. In ggNetView v0.4.0, all 65 layouts support module...">
+<meta name="description" content="Use ForceAtlas2 to see how edges connect groups, WGCNA to compare the sizes of modules, Gephi for concentric rings or Pack for a filled disk. In ggNetView v0.5.0 all 68 layouts support module...">
 <meta name="generator" content="bookdown 0.47 with bs4_book()">
 <meta property="og:title" content="Chapter 6 Network layout | ggNetView user manual">
 <meta property="og:type" content="book">
-<meta property="og:description" content="Use ForceAtlas2 to see how edges connect groups, WGCNA to compare the sizes of modules, Gephi for concentric rings or Pack for a filled disk. In ggNetView v0.4.0, all 65 layouts support module...">
+<meta property="og:description" content="Use ForceAtlas2 to see how edges connect groups, WGCNA to compare the sizes of modules, Gephi for concentric rings or Pack for a filled disk. In ggNetView v0.5.0 all 68 layouts support module...">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Chapter 6 Network layout | ggNetView user manual">
-<meta name="twitter:description" content="Use ForceAtlas2 to see how edges connect groups, WGCNA to compare the sizes of modules, Gephi for concentric rings or Pack for a filled disk. In ggNetView v0.4.0, all 65 layouts support module...">
+<meta name="twitter:description" content="Use ForceAtlas2 to see how edges connect groups, WGCNA to compare the sizes of modules, Gephi for concentric rings or Pack for a filled disk. In ggNetView v0.5.0 all 68 layouts support module...">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
@@ -50,11 +50,15 @@
 <li><a class="" href="extract-subgraph.html"><span class="header-section-number">5</span> Extract subgraph</a></li>
 <li><a class="active" href="network-layout.html"><span class="header-section-number">6</span> Network layout</a></li>
 <li><a class="" href="network-topology-information.html"><span class="header-section-number">7</span> Network topology information</a></li>
-<li><a class="" href="zi-pi.html"><span class="header-section-number">8</span> Zi-Pi</a></li>
-<li><a class="" href="multi-network-and-comparison.html"><span class="header-section-number">9</span> Multi-Network and comparison</a></li>
-<li><a class="" href="network-environment.html"><span class="header-section-number">10</span> Network &amp; Environment</a></li>
-<li><a class="" href="multi-omics-network-analysis.html"><span class="header-section-number">11</span> Multi-omics network analysis</a></li>
-<li><a class="" href="gallery-of-reproducible-examples.html"><span class="header-section-number">12</span> Gallery of Reproducible Examples</a></li>
+<li><a class="" href="network-stability.html"><span class="header-section-number">8</span> Network stability</a></li>
+<li><a class="" href="network-perturbation.html"><span class="header-section-number">9</span> Perturbation and node removal</a></li>
+<li><a class="" href="zi-pi.html"><span class="header-section-number">10</span> Zi-Pi</a></li>
+<li><a class="" href="multi-network-and-comparison.html"><span class="header-section-number">11</span> Multi-Network and comparison</a></li>
+<li><a class="" href="network-turnover.html"><span class="header-section-number">12</span> Network overlap and rewiring</a></li>
+<li><a class="" href="differential-analysis.html"><span class="header-section-number">13</span> Differential networks and topology</a></li>
+<li><a class="" href="network-environment.html"><span class="header-section-number">14</span> Network &amp; Environment</a></li>
+<li><a class="" href="multi-omics-network-analysis.html"><span class="header-section-number">15</span> Multi-omics network analysis</a></li>
+<li><a class="" href="gallery-of-reproducible-examples.html"><span class="header-section-number">16</span> Gallery of Reproducible Examples</a></li>
 </ul>
 
         <div class="book-extra">
@@ -66,14 +70,15 @@
 <h1>
 <span class="header-section-number">6</span> Network layout<a class="anchor" aria-label="anchor" href="#network-layout"><i class="fas fa-link"></i></a>
 </h1>
-<p>Use <strong>ForceAtlas2</strong> to see how edges connect groups, <strong>WGCNA</strong> to compare the sizes of modules, <strong>Gephi</strong> for concentric rings or <strong>Pack</strong> for a filled disk. In ggNetView v0.4.0, all 65 layouts support module attraction and node separation. By default both are off.</p>
-<p>Start with the <a href="network-layout.html#forceatlas2">comparison</a>, explore <a href="network-layout.html#layout-controls">all nine new arguments</a>, <a href="network-layout.html#dendrogram">draw a dendrogram</a> or use the <a href="network-layout.html#layout-index">layout index</a> to find the exact spelling of a layout.</p>
+<p>Use <strong>ForceAtlas2</strong> to see how edges connect groups, <strong>WGCNA</strong> to compare the sizes of modules, <strong>Gephi</strong> for concentric rings or <strong>Pack</strong> for a filled disk. In ggNetView v0.5.0 all 68 layouts support module attraction and node separation. Both are off by default.</p>
+<p>In version 0.5.0 you can <a href="network-layout.html#linear-columns">align groups in columns</a>, <a href="network-layout.html#centered-modules">center one module</a>, <a href="network-layout.html#core-periphery">rank nodes by distance from the center</a>, <a href="network-layout.html#network-density">draw a density map</a> or <a href="network-layout.html#layout-reference">compare graphs in the same frame</a>.</p>
+<p>For the original layouts, start with the <a href="network-layout.html#forceatlas2">ForceAtlas2 and WGCNA comparison</a>, adjust <a href="network-layout.html#layout-controls">spacing and attraction</a>, <a href="network-layout.html#dendrogram">draw a dendrogram</a> or use the <a href="network-layout.html#layout-index">layout index</a> to find an exact name.</p>
 <div id="layout-data" class="section level2" number="6.1">
 <h2>
 <span class="header-section-number">6.1</span> Build the comparison graph<a class="anchor" aria-label="anchor" href="#layout-data"><i class="fas fa-link"></i></a>
 </h2>
 <p>Run these blocks in order. The comparisons below use the same microbial abundance table, thresholds and module assignments as the opening figures. The dendrogram example uses a separate tree. A layout changes its drawing coordinates, leaving the edges and group assignments intact.</p>
-<div class="sourceCode" id="cb190"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb196"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_rare_relative"</span><span class="op">)</span></span>
@@ -95,7 +100,7 @@
 <span class="header-section-number">6.1.1</span> Keep colors comparable<a class="anchor" aria-label="anchor" href="#layout-palette"><i class="fas fa-link"></i></a>
 </h3>
 <p>Use a named palette for the 15 largest modules plus <code>Others</code>. Give each edge the color of its shared group, or gray-blue if its endpoints belong to different groups. The <code>Others</code> category pools smaller modules.</p>
-<div class="sourceCode" id="cb192"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb198"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">module_colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html">setNames</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2367AB"</span>, <span class="st">"#EF8F20"</span>, <span class="st">"#009C8D"</span>, <span class="st">"#DB4662"</span>, <span class="st">"#785BB9"</span>,</span>
 <span>    <span class="st">"#28ACCE"</span>, <span class="st">"#BF509D"</span>, <span class="st">"#67A03D"</span>, <span class="st">"#F0693C"</span>, <span class="st">"#98664C"</span>,</span>
@@ -135,7 +140,7 @@
 <span class="header-section-number">6.2.1</span> Follow edges with ForceAtlas2<a class="anchor" aria-label="anchor" href="#forceatlas2-network"><i class="fas fa-link"></i></a>
 </h3>
 <p>Set <code>layout = "forceatlas2"</code>. Each edge attracts both endpoints using the absolute weight, so a negative correlation also pulls its endpoints together. Unweighted edges have weight one. Every pair of nodes repels, with mass equal to degree plus one. Edges between modules remain active. Pairwise repulsion makes each iteration more expensive as the square of the node count.</p>
-<div class="sourceCode" id="cb193"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb199"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_fa2</span> <span class="op">&lt;-</span> <span class="fu">draw_network</span><span class="op">(</span></span>
 <span>  <span class="st">"forceatlas2"</span>, seed <span class="op">=</span> <span class="fl">28</span>, iterations <span class="op">=</span> <span class="fl">800</span>,</span>
 <span>  strong_gravity <span class="op">=</span> <span class="cn">TRUE</span>, gravity <span class="op">=</span> <span class="fl">0.125</span>,</span>
@@ -151,7 +156,7 @@
 <span class="header-section-number">6.2.2</span> Compare module sizes with WGCNA<a class="anchor" aria-label="anchor" href="#ordered-wgcna"><i class="fas fa-link"></i></a>
 </h3>
 <p>Use the case-sensitive name <code>"WGCNA"</code> and <code>layout_module = "order"</code>. Each module gets a disk with area proportional to its node count. The largest modules come first and <code>Others</code> comes last. Within a disk, the layout uses local Fruchterman–Reingold coordinates when internal edges are available. Links between disks do not set the distance between their centers.</p>
-<div class="sourceCode" id="cb194"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb200"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_wgcna</span> <span class="op">&lt;-</span> <span class="fu">draw_network</span><span class="op">(</span></span>
 <span>  <span class="st">"WGCNA"</span>, layout_module <span class="op">=</span> <span class="st">"order"</span>, seed <span class="op">=</span> <span class="fl">1115</span>,</span>
 <span>  inner_shrink <span class="op">=</span> <span class="fl">0.95</span>, angle <span class="op">=</span> <span class="fl">38</span>,</span>
@@ -164,9 +169,9 @@
 </div>
 <div id="layout-controls" class="section level2" number="6.3">
 <h2>
-<span class="header-section-number">6.3</span> New layout arguments<a class="anchor" aria-label="anchor" href="#layout-controls"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.3</span> Shared layout controls<a class="anchor" aria-label="anchor" href="#layout-controls"><i class="fas fa-link"></i></a>
 </h2>
-<p><code><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView()</a></code> and <code><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView_multi_link.html">ggNetView_multi_link()</a></code> accept the same nine new arguments. The defaults preserve the earlier behavior of existing layouts. A numeric argument must be finite.</p>
+<p><code><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView()</a></code> and <code><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView_multi_link.html">ggNetView_multi_link()</a></code> accept the following controls. Numeric values must be finite.</p>
 <div id="grouping-and-spacing-across-layouts" class="section level3" number="6.3.1">
 <h3>
 <span class="header-section-number">6.3.1</span> Grouping and spacing across layouts<a class="anchor" aria-label="anchor" href="#grouping-and-spacing-across-layouts"><i class="fas fa-link"></i></a>
@@ -249,7 +254,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>An explicit <code>iterations</code> limit works with <code>"forceatlas2"</code>, <code>"fr"</code>, <code>"fr1"</code>, <code>"fr2"</code>, <code>"kk"</code>, <code>"stress"</code> and the local runs in <code>"WGCNA"</code>. Leave it at <code>NULL</code> elsewhere. Only ForceAtlas2 accepts changes to the last four settings. The <code>group_by = "pie"</code> renderer does not support ForceAtlas2, module attraction, iteration limits or node separation.</p>
+<p>An explicit <code>iterations</code> limit works with <code>"forceatlas2"</code>, <code>"fr"</code>, <code>"fr1"</code>, <code>"fr2"</code>, <code>"kk"</code>, <code>"stress"</code> and the local runs in <code>"WGCNA"</code> and <code>"circular_modules_centered"</code>. Leave it at <code>NULL</code> elsewhere. Only ForceAtlas2 accepts changes to the last four settings. The <code>group_by = "pie"</code> renderer does not support ForceAtlas2, the three <a href="network-layout.html#grouped-layouts">grouped layouts</a>, coordinate references, module attraction, iteration limits or node separation.</p>
 </div>
 <div id="how-the-controls-interact" class="section level3" number="6.3.3">
 <h3>
@@ -280,7 +285,7 @@
 <span class="header-section-number">6.4</span> Separate crowded nodes<a class="anchor" aria-label="anchor" href="#node-spacing"><i class="fas fa-link"></i></a>
 </h2>
 <p>Use the first 100 features to keep this comparison small. The example deliberately shrinks the groups on a packed disk. The right panel adds separation with a requested gap of 0.25 mm. Both panels use the same node sizes and jitter.</p>
-<div class="sourceCode" id="cb195"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb201"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">small</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_mat.html">build_graph_from_mat</a></span><span class="op">(</span></span>
 <span>  <span class="va">otu_rare_relative</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">100</span>, <span class="op">]</span>, method <span class="op">=</span> <span class="st">"WGCNA"</span>, proc <span class="op">=</span> <span class="st">"BH"</span>,</span>
 <span>  r.threshold <span class="op">=</span> <span class="fl">0.7</span>, p.threshold <span class="op">=</span> <span class="fl">0.05</span>, seed <span class="op">=</span> <span class="fl">1115</span></span>
@@ -310,7 +315,7 @@
 <span class="header-section-number">6.4.1</span> Export the same plot at two sizes<a class="anchor" aria-label="anchor" href="#export-sizes"><i class="fas fa-link"></i></a>
 </h3>
 <p>With <code>prevent_overlap = TRUE</code> and <code>overlap_span_mm = NULL</code>, ggNetView measures the Cartesian panel after titles, margins and legends on every redraw. Reuse the same plot object to recalculate spacing without rerunning the simulation. Scaling an existing image preserves its old positions.</p>
-<div class="sourceCode" id="cb196"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb202"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave</a></span><span class="op">(</span><span class="st">"network-12cm.pdf"</span>, plot <span class="op">=</span> <span class="va">p_fa2</span>, width <span class="op">=</span> <span class="fl">12</span>, height <span class="op">=</span> <span class="fl">12</span>,</span>
 <span>       units <span class="op">=</span> <span class="st">"cm"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave</a></span><span class="op">(</span><span class="st">"network-18cm.pdf"</span>, plot <span class="op">=</span> <span class="va">p_fa2</span>, width <span class="op">=</span> <span class="fl">18</span>, height <span class="op">=</span> <span class="fl">18</span>,</span>
@@ -321,14 +326,14 @@
 <span class="header-section-number">6.4.2</span> Retrieve fixed coordinates<a class="anchor" aria-label="anchor" href="#fixed-coordinates"><i class="fas fa-link"></i></a>
 </h3>
 <p><code>return_layout = TRUE</code> returns <code>$plot</code> and <code>$layout_data</code>. Automatic spacing keeps the stored coordinates <strong>after jitter and before device-specific separation</strong>. This check returns <code>TRUE</code> even when the two drawings above differ.</p>
-<div class="sourceCode" id="cb197"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb203"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">positions</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">result</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">result</span><span class="op">$</span><span class="va">layout_data</span><span class="op">$</span><span class="va">graph_ly_final</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"name"</span>, <span class="st">"x"</span>, <span class="st">"y"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="op">}</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/identical.html">identical</a></span><span class="op">(</span><span class="fu">positions</span><span class="op">(</span><span class="va">raw</span><span class="op">)</span>, <span class="fu">positions</span><span class="op">(</span><span class="va">auto</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] TRUE</code></pre>
 <p>For a custom layer that must align with the returned points, request separation once using a fixed span. Here <code>180</code> represents an estimated 18 cm along the longer network axis. Set the output file dimensions separately with <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave()</a></code>.</p>
-<div class="sourceCode" id="cb199"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb205"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fixed</span> <span class="op">&lt;-</span> <span class="fu">packed</span><span class="op">(</span><span class="cn">TRUE</span>, span <span class="op">=</span> <span class="fl">180</span><span class="op">)</span></span>
 <span><span class="va">xy</span> <span class="op">&lt;-</span> <span class="fu">positions</span><span class="op">(</span><span class="va">fixed</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">xy</span><span class="op">)</span></span></code></pre></div>
@@ -339,28 +344,232 @@
 ## 4 ASV_96 1.3286806 -1.3381028
 ## 5 ASV_62 0.9586304 -0.5823713
 ## 6 ASV_77 0.7397557 -2.4234949</code></pre>
-<div class="sourceCode" id="cb201"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb207"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/write.table.html">write.csv</a></span><span class="op">(</span><span class="va">xy</span>, <span class="st">"network-coordinates.csv"</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave</a></span><span class="op">(</span><span class="st">"network-fixed.pdf"</span>, plot <span class="op">=</span> <span class="va">fixed</span><span class="op">$</span><span class="va">plot</span>, width <span class="op">=</span> <span class="fl">18</span>, height <span class="op">=</span> <span class="fl">18</span>,</span>
 <span>       units <span class="op">=</span> <span class="st">"cm"</span><span class="op">)</span></span></code></pre></div>
 <p>Match coordinates to annotations by <code>name</code>. Fixed positions stay the same when the figure is resized, so the physical gap can change. For linked networks, see <a href="multi-network-and-comparison.html#multi-forceatlas2">within-network and between-network spacing</a>.</p>
 </div>
 </div>
-<div id="full-graph-layout" class="section level2" number="6.5">
+<div id="grouped-layouts" class="section level2" number="6.5">
 <h2>
-<span class="header-section-number">6.5</span> Choose how to place modules<a class="anchor" aria-label="anchor" href="#full-graph-layout"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.5</span> Three ways to position the same groups<a class="anchor" aria-label="anchor" href="#grouped-layouts"><i class="fas fa-link"></i></a>
 </h2>
-<div id="gephi-layout" class="section level3" number="6.5.1">
+<p>What changes if a drawing emphasizes group size, the neighbors of one module or the strongest nodes? Start with the <a href="network-layout.html#node-spacing">100-feature example</a>. Keep its five largest modules and recompute degree and weighted degree on the retained edges. The same 52 ASVs appear in every drawing below.</p>
+<div class="sourceCode" id="cb208"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sort.html">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="fu">igraph</span><span class="fu">::</span><span class="fu"><a href="https://r.igraph.org/reference/V.html">V</a></span><span class="op">(</span><span class="va">small</span><span class="op">)</span><span class="op">$</span><span class="va">Modularity</span><span class="op">)</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">chosen</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">counts</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span>
+<span><span class="va">five</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_subgraph.html">get_subgraph</a></span><span class="op">(</span><span class="va">small</span>, select_module <span class="op">=</span> <span class="va">chosen</span><span class="op">)</span><span class="op">$</span><span class="va">sub_graph_select</span></span>
+<span><span class="va">five</span> <span class="op">&lt;-</span> <span class="va">five</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">tidygraph</span><span class="fu">::</span><span class="fu"><a href="https://tidygraph.data-imaginist.com/reference/activate.html">activate</a></span><span class="op">(</span><span class="va">nodes</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>Degree <span class="op">=</span> <span class="fu">tidygraph</span><span class="fu">::</span><span class="fu"><a href="https://tidygraph.data-imaginist.com/reference/centrality.html">centrality_degree</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>         Strength <span class="op">=</span> <span class="fu">tidygraph</span><span class="fu">::</span><span class="fu"><a href="https://tidygraph.data-imaginist.com/reference/centrality.html">centrality_degree</a></span><span class="op">(</span>weights <span class="op">=</span> <span class="va">weight</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">counts</span><span class="op">[</span><span class="va">chosen</span><span class="op">]</span></span></code></pre></div>
+<pre><code>##
+##  1  9  2  5  6
+## 21 15  7  5  4</code></pre>
+<div class="sourceCode" id="cb210"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">five_colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html">setNames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#2763A0"</span>, <span class="st">"#B94623"</span>, <span class="st">"#006E6A"</span>,</span>
+<span>                          <span class="st">"#78529B"</span>, <span class="st">"#557234"</span><span class="op">)</span>, <span class="va">chosen</span><span class="op">)</span></span></code></pre></div>
+<p>In all three layouts, <code>group_by</code> sets the groups. Factor levels set their order. Other columns follow first appearance. Empty levels drop out and <code>"Others"</code> comes last. Use a column without missing or blank entries. To group by a taxon, for example, supply a network with that annotation and set <code>group_by = "Phylum"</code>. Match <code>node_fill</code> to it if colors should show the same groups.</p>
+<div id="linear-columns" class="section level3" number="6.5.1">
 <h3>
-<span class="header-section-number">6.5.1</span> Gephi and Pack<a class="anchor" aria-label="anchor" href="#gephi-layout"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.5.1</span> Compare groups in columns<a class="anchor" aria-label="anchor" href="#linear-columns"><i class="fas fa-link"></i></a>
+</h3>
+<p>With <code>layout = "multipartite_linear"</code>, every group gets a column. The left panel stretches the four members of M6 to the height of the 21 members of M1. On the right, all columns use the same step so the difference in group sizes is visible. Curved edges reveal links within columns.</p>
+<div class="sourceCode" id="cb211"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">columns</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">equal_height</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
+<span>    <span class="va">five</span>, layout <span class="op">=</span> <span class="st">"multipartite_linear"</span>, layout_module <span class="op">=</span> <span class="st">"order"</span>,</span>
+<span>    group_by <span class="op">=</span> <span class="st">"Modularity"</span>, scale <span class="op">=</span> <span class="va">equal_height</span>, r <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>    anchor_dist <span class="op">=</span> <span class="fl">5</span>, node_size_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1.5</span>, <span class="fl">4</span><span class="op">)</span>,</span>
+<span>    node_fill_values <span class="op">=</span> <span class="va">five_colors</span>, node_color <span class="op">=</span> <span class="st">"white"</span>,</span>
+<span>    module_label <span class="op">=</span> <span class="st">"M"</span>, module_label_layout <span class="op">=</span> <span class="st">"above"</span>,</span>
+<span>    module_label_pad <span class="op">=</span> <span class="fl">0.32</span>, module_label_size <span class="op">=</span> <span class="fl">3.5</span>,</span>
+<span>    edge_curve <span class="op">=</span> <span class="cn">TRUE</span>, edge_color <span class="op">=</span> <span class="st">"#365875"</span>, edge_width <span class="op">=</span> <span class="fl">0.25</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html">wrap_plots</a></span><span class="op">(</span></span>
+<span>  <span class="fu">columns</span><span class="op">(</span><span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Equal height"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">columns</span><span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Equal step"</span><span class="op">)</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="fl">1</span></span>
+<span><span class="op">)</span> <span class="op">&amp;</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/layout-grouped-columns-1.png" alt="The same five modules at equal height and equal vertical spacing. M1 has 21 members and M6 has four." width="100%" style="display: block; margin: auto;"></div>
+<ul>
+<li>
+<code>anchor_dist</code> sets the distance between columns. With <code>scale = TRUE</code>, the common height is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mi mathvariant="normal">max</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">(n_{\max} - 1)r</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi mathvariant="normal">max</mi></msub><annotation encoding="application/x-tex">n_{\max}</annotation></semantics></math> is the largest group size. With <code>FALSE</code>, consecutive points are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> units apart. A singleton sits at mid-height.</li>
+<li>
+<code>layout_module = "order"</code> puts high-degree nodes first. Supply <code>node_order = "name"</code> to sort by name instead. Explicit values increase from top to bottom, with ties resolved in vertex order.</li>
+<li>For crowded columns, try <code>prevent_overlap = TRUE</code> without jitter. When space permits, points separate along the column axis. Increase the plot height if the largest group still overlaps.</li>
+</ul>
+<p>Here <code>module_label = "M"</code> supplies a prefix and <code>module_label_layout = "above"</code> puts a boxed title over each group except <code>"Others"</code>. Increase <code>module_label_pad</code> for more clearance. The default title size for this placement is 4 mm.</p>
+</div>
+<div id="centered-modules" class="section level3" number="6.5.2">
+<h3>
+<span class="header-section-number">6.5.2</span> Focus on one module<a class="anchor" aria-label="anchor" href="#centered-modules"><i class="fas fa-link"></i></a>
+</h3>
+<p>Set <code>center_module</code> to the <strong>group name</strong>. The second largest group here is M9, so <code>chosen[2]</code> selects <code>"9"</code>. Passing <code>2</code> would select M2. With the default <code>NULL</code>, the largest group other than <code>"Others"</code> takes the center when available. Ties follow group order.</p>
+<div class="sourceCode" id="cb212"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">disks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
+<span>  <span class="va">five</span>, layout <span class="op">=</span> <span class="st">"circular_modules_centered"</span>,</span>
+<span>  center_module <span class="op">=</span> <span class="va">chosen</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, layout_module <span class="op">=</span> <span class="st">"order"</span>,</span>
+<span>  inner_shrink <span class="op">=</span> <span class="fl">0.8</span>, seed <span class="op">=</span> <span class="fl">1115</span>, iterations <span class="op">=</span> <span class="fl">500</span>,</span>
+<span>  module_label <span class="op">=</span> <span class="st">"M"</span>, module_label_layout <span class="op">=</span> <span class="st">"above"</span>,</span>
+<span>  module_label_pad <span class="op">=</span> <span class="fl">0.45</span>, module_outline <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  module_outline_width <span class="op">=</span> <span class="fl">0.35</span>, node_fill_values <span class="op">=</span> <span class="va">five_colors</span>,</span>
+<span>  node_size_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">5</span><span class="op">)</span>, edge_color <span class="op">=</span> <span class="st">"#365875"</span>,</span>
+<span>  prevent_overlap <span class="op">=</span> <span class="cn">TRUE</span>, overlap_span_mm <span class="op">=</span> <span class="fl">130</span>,</span>
+<span>  return_layout <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">disks</span><span class="op">$</span><span class="va">plot</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/layout-grouped-centered-1.png" alt="Module 9 is in the center with modules 1, 2, 5 and 6 arranged clockwise from the top." width="78%" style="display: block; margin: auto;"></div>
+<p>The outer groups run clockwise from the top. A group of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>g</mi></msub><annotation encoding="application/x-tex">n_g</annotation></semantics></math> nodes receives a disk of radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><msqrt><msub><mi>n</mi><mi>g</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">r\sqrt{n_g}</annotation></semantics></math>, or the largest disk radius for every group when <code>scale = FALSE</code>. The ring expands beyond <code>anchor_dist</code> if necessary to fit the disks with a 15% margin. The outlines trace the plotted groups and can differ from those disks.</p>
+<p>The largest connected component inside each group uses a local Fruchterman–Reingold layout with absolute weights. Zero-weight edges are omitted from this calculation. Other members use a seeded disk fill. With <code>layout_module = "order"</code>, high-degree nodes receive the inner positions. Use <code>inner_shrink</code> to adjust the spread around each anchor. Changing which group sits in the center changes none of its connections.</p>
+</div>
+<div id="core-periphery" class="section level3" number="6.5.3">
+<h3>
+<span class="header-section-number">6.5.3</span> Rank nodes by distance from the center<a class="anchor" aria-label="anchor" href="#core-periphery"><i class="fas fa-link"></i></a>
+</h3>
+<p>Use <code>core_by</code> to choose a finite numeric score. The default uses <code>Degree</code>. Here the radius and point size both encode <code>Strength</code>. A node near the center therefore has high weighted degree <strong>by construction</strong>. This drawing alone cannot establish a core–periphery structure.</p>
+<div class="sourceCode" id="cb213"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">radial</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
+<span>  <span class="va">five</span>, layout <span class="op">=</span> <span class="st">"core_periphery"</span>, core_by <span class="op">=</span> <span class="st">"Strength"</span>,</span>
+<span>  node_size <span class="op">=</span> <span class="st">"Strength"</span>, node_size_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">5</span><span class="op">)</span>,</span>
+<span>  node_fill_values <span class="op">=</span> <span class="va">five_colors</span>, node_label <span class="op">=</span> <span class="st">"top1"</span>,</span>
+<span>  node_label_size <span class="op">=</span> <span class="st">"Degree"</span>, node_label_size_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">4.6</span><span class="op">)</span>,</span>
+<span>  node_label_check_overlap <span class="op">=</span> <span class="cn">TRUE</span>, edge_color <span class="op">=</span> <span class="st">"#365875"</span>,</span>
+<span>  edge_width <span class="op">=</span> <span class="fl">0.35</span>, node_alpha <span class="op">=</span> <span class="fl">0.5</span>, node_color <span class="op">=</span> <span class="st">"white"</span>,</span>
+<span>  return_layout <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">radial</span><span class="op">$</span><span class="va">plot</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/layout-grouped-core-1.png" alt="ASV_2 lies at the origin. Radius increases with descending strength rank. Labels mark degree leaders." width="82%" style="display: block; margin: auto;"></div>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n&gt;1</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math> be the descending rank of score <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> with ties averaged, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math> when <code>center = TRUE</code> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c=0</annotation></semantics></math> otherwise, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> the positive integer <code>node_add</code>. Before jitter or separation, the radius is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>−</mo><mi>c</mi></mrow><mrow><mi>n</mi><mo>−</mo><mi>c</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>R</mi><mi>i</mi></msub><mo>=</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">⌈</mo><msqrt><mrow><mn>2</mn><mi>n</mi><mi>/</mi><mi>a</mi></mrow></msqrt><mo stretchy="true" form="postfix">⌉</mo></mrow><msqrt><mrow><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_i = \frac{q_i-c}{n-c}, \qquad
+R_i = r \left\lceil\sqrt{2n/a}\right\rceil
+      \sqrt{p_i(2-p_i)}.
+</annotation></semantics></math></p>
+<p>Equal scores share a radius. A unique highest score reaches the origin when <code>center = TRUE</code>. Within a radial band, members of a group occupy adjacent angles. The following check reconstructs every radius with the defaults <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">a=7</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math>.</p>
+<div class="sourceCode" id="cb214"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">radial</span><span class="op">$</span><span class="va">layout_data</span><span class="op">$</span><span class="va">graph_ly_final</span></span>
+<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rank.html">rank</a></span><span class="op">(</span><span class="op">-</span><span class="va">d</span><span class="op">$</span><span class="va">Strength</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="va">n</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">radius</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">ceiling</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fl">2</span> <span class="op">*</span> <span class="va">n</span> <span class="op">/</span> <span class="fl">7</span><span class="op">)</span><span class="op">)</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">p</span> <span class="op">*</span> <span class="op">(</span><span class="fl">2</span> <span class="op">-</span> <span class="va">p</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">x</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> <span class="va">d</span><span class="op">$</span><span class="va">y</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">-</span> <span class="va">radius</span><span class="op">)</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">1e-8</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">d</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">radius</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"name"</span>, <span class="st">"Degree"</span>, <span class="st">"Strength"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##      name Degree Strength
+## 22  ASV_2     19 15.31635
+## 1  ASV_10     18 14.66776
+## 23  ASV_6     16 13.26144
+## 24 ASV_39     15 12.43440
+## 2  ASV_44     15 11.90296
+## 25 ASV_60     14 11.57921</code></pre>
+<p><strong>Label selection and text size are separate choices.</strong> <code>node_label = "top1"</code> selects one degree leader per group, even if radius uses strength. <code>node_label_size = "Degree"</code> scales text over the full visible network before selecting labels. You can also use a fixed size in mm and a font in <code>node_label_family</code>. With <code>node_label_check_overlap = TRUE</code>, larger mapped labels have priority and conflicting text disappears at draw time. Node positions stay fixed.</p>
+<p>All three layouts also work with <code><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView_multi_link.html">ggNetView_multi_link()</a></code>. Use <code>layout_anchor_dist</code> to control spacing within a network and <code>anchor_dist</code> to move whole networks apart. In these layouts, <code>drop_others = TRUE</code> removes the <code>"Others"</code> group from <code>group_by</code> before placement. Use <code>hide_others = TRUE</code> to hide it after placement. Module outlines follow the same grouping, including small groups.</p>
+</div>
+</div>
+<div id="network-density" class="section level2" number="6.6">
+<h2>
+<span class="header-section-number">6.6</span> Map node density at saved positions<a class="anchor" aria-label="anchor" href="#network-density"><i class="fas fa-link"></i></a>
+</h2>
+<p>Are the most crowded parts of a drawing also where the high-degree nodes concentrate? Reuse the <a href="network-layout.html#centered-modules">centered layout</a> twice. The white points mark the same positions in both maps. The only change is how much weight each ASV contributes.</p>
+<div class="sourceCode" id="cb216"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">map_view</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">weight</span> <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggnetview_density.html">ggnetview_density</a></span><span class="op">(</span></span>
+<span>    <span class="va">disks</span>, weight <span class="op">=</span> <span class="va">weight</span>, grid_size <span class="op">=</span> <span class="fl">256</span>, bandwidth <span class="op">=</span> <span class="fl">1.5</span>,</span>
+<span>    colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#F3F7FA"</span>, <span class="st">"#8CD5CD"</span>, <span class="st">"#138687"</span>, <span class="st">"#143C67"</span><span class="op">)</span>,</span>
+<span>    node_size <span class="op">=</span> <span class="fl">1.2</span>, node_fill <span class="op">=</span> <span class="st">"white"</span>, node_color <span class="op">=</span> <span class="st">"#375169"</span>,</span>
+<span>    node_stroke <span class="op">=</span> <span class="fl">0.15</span>, return_layout <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">equal</span> <span class="op">&lt;-</span> <span class="fu">map_view</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">weighted</span> <span class="op">&lt;-</span> <span class="fu">map_view</span><span class="op">(</span><span class="st">"Degree"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/identical.html">identical</a></span><span class="op">(</span><span class="fu">positions</span><span class="op">(</span><span class="va">disks</span><span class="op">)</span>, <span class="fu">positions</span><span class="op">(</span><span class="va">weighted</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">peak</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">map</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">z</span> <span class="op">&lt;-</span> <span class="va">map</span><span class="op">$</span><span class="va">density_data</span></span>
+<span>  <span class="va">z</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.max</a></span><span class="op">(</span><span class="va">z</span><span class="op">$</span><span class="va">density</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"density"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span>equal <span class="op">=</span> <span class="fu">peak</span><span class="op">(</span><span class="va">equal</span><span class="op">)</span>, weighted <span class="op">=</span> <span class="fu">peak</span><span class="op">(</span><span class="va">weighted</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##                    x           y density
+## equal     0.07401764  9.71070560       1
+## weighted -0.28092771 -0.03829333       1</code></pre>
+<div class="sourceCode" id="cb218"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html">wrap_plots</a></span><span class="op">(</span></span>
+<span>  <span class="va">equal</span><span class="op">$</span><span class="va">plot</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Equal weights"</span><span class="op">)</span>,</span>
+<span>  <span class="va">weighted</span><span class="op">$</span><span class="va">plot</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Degree weights"</span><span class="op">)</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="fl">1</span>, guides <span class="op">=</span> <span class="st">"collect"</span></span>
+<span><span class="op">)</span> <span class="op">&amp;</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/layout-grouped-density-1.png" alt="The highest density moves from the upper group with equal weights to the central group with degree weights." width="100%" style="display: block; margin: auto;"></div>
+<p>Here the peak moves from M1 at the top to M9 in the middle. Both peaks equal one because each grid uses <strong>its own maximum</strong>. A dark region indicates a local concentration of node weights in the drawing. Graph density, the fraction of possible edges present, is a separate quantity.</p>
+<div id="what-the-color-scale-measures" class="section level3" number="6.6.1">
+<h3>
+<span class="header-section-number">6.6.1</span> What the color scale measures<a class="anchor" aria-label="anchor" href="#what-the-color-scale-measures"><i class="fas fa-link"></i></a>
+</h3>
+<p>For a grid point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z=(x,y)</annotation></semantics></math>, node coordinates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>i</mi></msub><annotation encoding="application/x-tex">z_i</annotation></semantics></math>, weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math> and bandwidth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>, the code sums Gaussian contributions and divides by the largest sum on the grid <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mfrac><msup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><msup><mi>h</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><munder><mi mathvariant="normal">max</mi><mrow><mi>u</mi><mo>∈</mo><mi>G</mi></mrow></munder><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S(z) = \sum_i w_i \exp\left(-\frac{\lVert z-z_i\rVert^2}{2h^2}\right),
+\qquad
+D(z) = \frac{S(z)}{\max_{u\in G} S(u)}.
+</annotation></semantics></math></p>
+<ul>
+<li>
+<code>weight = NULL</code> assigns one to every node. A named numeric column must have finite, non-negative values with at least one positive weight. A zero-weight node can still be drawn.</li>
+<li>
+<code>bandwidth</code> is in layout units. It defaults to one twentieth of the longer span, or one for coincident points. Increasing it smooths the map. The grid extends three bandwidths beyond each axis range.</li>
+<li>
+<code>grid_size</code> sets the number of points per axis, from 2 to 1,024. The default 256 gives 65,536 rows in <code>$density_data</code>, containing <code>x</code>, <code>y</code> and <code>density</code>.</li>
+</ul>
+<p>To draw a map directly, use <code>ggnetview_density(five, layout = "pack")</code>. Saved results and their <code>$layout_data</code> retain grouping and node label settings. Omit layout arguments when passing either. Set <code>node_label = NULL</code> to clear inherited text. Request <code>node_size</code> to overlay points, <code>show_edges = TRUE</code> to overlay edges, or supply module title and outline settings. With automatic separation, <strong>draw the network first</strong> so the map uses its most recent positions. A fixed <code>overlap_span_mm</code> as in <code>disks</code> avoids this dependency.</p>
+</div>
+</div>
+<div id="layout-reference" class="section level2" number="6.7">
+<h2>
+<span class="header-section-number">6.7</span> Compare networks at fixed coordinates<a class="anchor" aria-label="anchor" href="#layout-reference"><i class="fas fa-link"></i></a>
+</h2>
+<p>Raising the correlation cutoff can remove edges and leave some ASVs without neighbors. To see exactly where this happens, compare the <a href="network-layout.html#node-spacing">small network</a> at cutoffs 0.7 and 0.8. The lower cutoff retains all nodes needed for both panels. A common fill avoids treating module numbers from independent fits as matching communities.</p>
+<div class="sourceCode" id="cb219"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">strict</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_mat.html">build_graph_from_mat</a></span><span class="op">(</span></span>
+<span>  <span class="va">otu_rare_relative</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">100</span>, <span class="op">]</span>, method <span class="op">=</span> <span class="st">"WGCNA"</span>, proc <span class="op">=</span> <span class="st">"BH"</span>,</span>
+<span>  r.threshold <span class="op">=</span> <span class="fl">0.8</span>, p.threshold <span class="op">=</span> <span class="fl">0.05</span>, seed <span class="op">=</span> <span class="fl">1115</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">baseline</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
+<span>  <span class="va">small</span>, layout <span class="op">=</span> <span class="st">"pack"</span>, layout_module <span class="op">=</span> <span class="st">"adjacent"</span>, k_nn <span class="op">=</span> <span class="fl">52</span>,</span>
+<span>  seed <span class="op">=</span> <span class="fl">1115</span>, node_fill <span class="op">=</span> <span class="st">"#087F83"</span>, node_size_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">6</span><span class="op">)</span>,</span>
+<span>  edge_color <span class="op">=</span> <span class="st">"#385979"</span>, return_layout <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">target</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
+<span>  <span class="va">strict</span>, layout_reference <span class="op">=</span> <span class="va">baseline</span>, node_fill <span class="op">=</span> <span class="st">"#087F83"</span>,</span>
+<span>  edge_color <span class="op">=</span> <span class="st">"#385979"</span>, return_layout <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu">positions</span><span class="op">(</span><span class="va">baseline</span><span class="op">)</span></span>
+<span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu">positions</span><span class="op">(</span><span class="va">target</span><span class="op">)</span></span>
+<span><span class="va">i</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/match.html">match</a></span><span class="op">(</span><span class="va">b</span><span class="op">$</span><span class="va">name</span>, <span class="va">a</span><span class="op">$</span><span class="va">name</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">anyNA</a></span><span class="op">(</span><span class="va">i</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/all.html">all</a></span><span class="op">(</span><span class="va">a</span><span class="op">$</span><span class="va">x</span><span class="op">[</span><span class="va">i</span><span class="op">]</span> <span class="op">==</span> <span class="va">b</span><span class="op">$</span><span class="va">x</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/all.html">all</a></span><span class="op">(</span><span class="va">a</span><span class="op">$</span><span class="va">y</span><span class="op">[</span><span class="va">i</span><span class="op">]</span> <span class="op">==</span> <span class="va">b</span><span class="op">$</span><span class="va">y</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html">wrap_plots</a></span><span class="op">(</span></span>
+<span>  <span class="va">baseline</span><span class="op">$</span><span class="va">plot</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Cutoff 0.7"</span><span class="op">)</span>,</span>
+<span>  <span class="va">target</span><span class="op">$</span><span class="va">plot</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Cutoff 0.8"</span><span class="op">)</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="fl">1</span></span>
+<span><span class="op">)</span> <span class="op">&amp;</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/layout-grouped-reference-1.png" alt="The network at 0.8 has fewer nodes and edges than at 0.7. Shared ASVs occupy identical coordinates." width="100%" style="display: block; margin: auto;"></div>
+<p>The stricter graph retains 43 of 66 nodes and 73 of 172 edges. The check pairs nodes by <code>name</code> and verifies both coordinates for every retained node. Each panel uses its own edges and degree values. Missing nodes leave gaps. If both graphs contain the same numeric size field, the reference sets its limits. Out-of-range values are capped with a warning.</p>
+<p>For your own data, choose a reference covering the <strong>union of node names</strong>. Pass a complete saved result to keep the trained panel bounds, its <code>$layout_data</code> to reuse the node positions, or a table such as <code>a</code> with unique, nonblank <code>name</code> and finite numeric <code>x</code> and <code>y</code>. Missing target IDs cause an error. Apply jitter, separation and other adjustments to the reference only. Omit <code>layout</code> on the target. Export both panels at the same dimensions.</p>
+<p>With <code><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView_multi_link.html">ggNetView_multi_link()</a></code>, <code>scale_groups = TRUE</code> uses common reference bounds before translating groups to their anchors. With <code>FALSE</code> only the translation applies. For a map, <code>ggnetview_density(strict, layout_reference = baseline)</code> uses the reference extent and only the target nodes contribute. Each map still has its own peak.</p>
+</div>
+<div id="full-graph-layout" class="section level2" number="6.8">
+<h2>
+<span class="header-section-number">6.8</span> Choose how to place modules<a class="anchor" aria-label="anchor" href="#full-graph-layout"><i class="fas fa-link"></i></a>
+</h2>
+<div id="gephi-layout" class="section level3" number="6.8.1">
+<h3>
+<span class="header-section-number">6.8.1</span> Gephi and Pack<a class="anchor" aria-label="anchor" href="#gephi-layout"><i class="fas fa-link"></i></a>
 </h3>
 <p>Use <code>layout_module = "adjacent"</code> to place members of the same module close to one another. The default <code>"random"</code> changes their starting placement. Use <code>"order"</code> to assign positions by module order. For Gephi, <code>node_add</code> controls the increase in the number of positions on successive rings.</p>
-<div id="pack-layout" class="section level4" number="6.5.1.1">
+<div id="pack-layout" class="section level4" number="6.8.1.1">
 <h4>
-<span class="header-section-number">6.5.1.1</span> Compare rings and a disk<a class="anchor" aria-label="anchor" href="#pack-layout"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.8.1.1</span> Compare rings and a disk<a class="anchor" aria-label="anchor" href="#pack-layout"><i class="fas fa-link"></i></a>
 </h4>
 <p>Only <code>layout</code> changes between these two calls. Gephi uses concentric rings. Pack uses the centers of tightly packed circles in a disk.</p>
-<div class="sourceCode" id="cb202"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb220"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">place_modules</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">layout</span>, <span class="va">placement</span> <span class="op">=</span> <span class="st">"adjacent"</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
 <span>    <span class="va">graph_obj</span>, layout <span class="op">=</span> <span class="va">layout</span>, layout_module <span class="op">=</span> <span class="va">placement</span>,</span>
@@ -377,7 +586,7 @@
 <span><span class="op">)</span></span></code></pre></div>
 <div class="inline-figure"><img src="ggNetView-manual_files/figure-html/gephi-pack-1.png" alt="Gephi rings on the left and the packed disk on the right with the same module colors." width="100%" style="display: block; margin: auto;"></div>
 <p>Use the same helper to explore alternative placements. Check the <a href="network-layout.html#layout-index">layout index</a> for other names. For costly force layouts, try a smaller graph first.</p>
-<div class="sourceCode" id="cb203"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb221"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">place_modules</span><span class="op">(</span><span class="st">"gephi"</span>, <span class="st">"random"</span><span class="op">)</span></span>
 <span><span class="fu">place_modules</span><span class="op">(</span><span class="st">"gephi"</span>, <span class="st">"order"</span><span class="op">)</span></span>
 <span><span class="fu">place_modules</span><span class="op">(</span><span class="st">"diamond"</span><span class="op">)</span></span>
@@ -385,12 +594,12 @@
 <span><span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span><span class="va">small</span>, layout <span class="op">=</span> <span class="st">"kk"</span>, iterations <span class="op">=</span> <span class="fl">300</span>, seed <span class="op">=</span> <span class="fl">1115</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
-<div id="circular-and-consensus-modules" class="section level3" number="6.5.2">
+<div id="circular-and-consensus-modules" class="section level3" number="6.8.2">
 <h3>
-<span class="header-section-number">6.5.2</span> Circular and consensus modules<a class="anchor" aria-label="anchor" href="#circular-and-consensus-modules"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.8.2</span> Circular and consensus modules<a class="anchor" aria-label="anchor" href="#circular-and-consensus-modules"><i class="fas fa-link"></i></a>
 </h3>
 <p>Compare a circular arrangement with a grid of modules. The equal-sized variants give small modules more room. For circular layouts, increase <code>anchor_dist</code> when adjacent groups touch. The outline and labels can be enabled independently.</p>
-<div class="sourceCode" id="cb204"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb222"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">regions</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">layout</span>, <span class="va">spacing</span>, <span class="va">title</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
 <span>    <span class="va">graph_obj</span>, layout <span class="op">=</span> <span class="va">layout</span>, layout_module <span class="op">=</span> <span class="st">"order"</span>,</span>
@@ -408,12 +617,12 @@
 <div class="inline-figure"><img src="ggNetView-manual_files/figure-html/module-placement-1.png" alt="Circular and consensus Gephi layouts with ordinary and equal-sized module regions." width="100%"></div>
 </div>
 </div>
-<div id="sub-graph-layout" class="section level2" number="6.6">
+<div id="sub-graph-layout" class="section level2" number="6.9">
 <h2>
-<span class="header-section-number">6.6</span> Subgraph layouts<a class="anchor" aria-label="anchor" href="#sub-graph-layout"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.9</span> Subgraph layouts<a class="anchor" aria-label="anchor" href="#sub-graph-layout"><i class="fas fa-link"></i></a>
 </h2>
 <p>Use one function to extract two to five modules, then choose a matching partition. This changes the displayed subset. Edges inside each module remain, so a two-block layout alone does not establish that the graph is bipartite.</p>
-<div class="sourceCode" id="cb205"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb223"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">subset_view</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">ids</span>, <span class="va">layout</span>, <span class="va">spacing</span>, <span class="va">title</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">sub</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_subgraph.html">get_subgraph</a></span><span class="op">(</span><span class="va">graph_obj</span>, select_module <span class="op">=</span> <span class="va">ids</span><span class="op">)</span><span class="op">$</span><span class="va">sub_graph_select</span></span>
 <span>  <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView</a></span><span class="op">(</span></span>
@@ -500,21 +709,21 @@
 ## 16 Others    311</code></pre>
 <div class="inline-figure"><img src="ggNetView-manual_files/figure-html/partition-views-1.png" alt="Selected subnetworks with two, three, four and five module regions." width="100%"></div>
 <p>Use circular modules for six or seven groups. The same helper also accepts an equal-sized variant.</p>
-<div class="sourceCode" id="cb207"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb225"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">subset_view</span><span class="op">(</span><span class="va">ids</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span>, <span class="st">"circular_modules_gephi_layout"</span>, <span class="fl">15</span>, <span class="st">"Six modules"</span><span class="op">)</span></span>
 <span><span class="fu">subset_view</span><span class="op">(</span><span class="va">ids</span>, <span class="st">"circular_modules_equal_gephi_layout"</span>, <span class="fl">15</span>, <span class="st">"Seven modules"</span><span class="op">)</span></span></code></pre></div>
 </div>
-<div id="dendrogram" class="section level2" number="6.7">
+<div id="dendrogram" class="section level2" number="6.10">
 <h2>
-<span class="header-section-number">6.7</span> Draw a circular dendrogram<a class="anchor" aria-label="anchor" href="#dendrogram"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.10</span> Draw a circular dendrogram<a class="anchor" aria-label="anchor" href="#dendrogram"><i class="fas fa-link"></i></a>
 </h2>
 <p>Use <code>ggNetView(tree, layout = "dendrogram")</code> to show a hierarchy. Start with a directed tree if you already have one. To show which ASVs belong to each module of a correlation network, <a href="network-layout.html#module-tree">build a separate membership tree</a> first.</p>
-<div id="tree-input" class="section level3" number="6.7.1">
+<div id="tree-input" class="section level3" number="6.10.1">
 <h3>
-<span class="header-section-number">6.7.1</span> Start with a parent–child table<a class="anchor" aria-label="anchor" href="#tree-input"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.10.1</span> Start with a parent–child table<a class="anchor" aria-label="anchor" href="#tree-input"><i class="fas fa-link"></i></a>
 </h3>
 <p>Each row gives a parent in <code>from</code> and a child in <code>to</code>. The root has no parent. Every other node has exactly one parent and can be reached from that root. Use distinct IDs for the root, modules and ASVs.</p>
-<div class="sourceCode" id="cb208"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb226"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">links</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
@@ -531,12 +740,12 @@
 <div class="inline-figure"><img src="ggNetView-manual_files/figure-html/layout-tree-small-1.png" alt="One root branches into modules M1 and M2, each with two ASV leaves." width="60%" style="display: block; margin: auto;"></div>
 <p>Read the tree from the center outward. For example, the path <code>Root</code> to <code>M1</code> to <code>ASV2</code> places ASV2 in module M1. The two edge columns are enough to draw this example. A low <code>node_alpha</code> keeps labels visible over the points. If the check fails, look for reversed edges, a child with multiple parents, cycles or disconnected groups.</p>
 </div>
-<div id="module-tree" class="section level3" number="6.7.2">
+<div id="module-tree" class="section level3" number="6.10.2">
 <h3>
-<span class="header-section-number">6.7.2</span> Turn network modules into a tree<a class="anchor" aria-label="anchor" href="#module-tree"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.10.2</span> Turn network modules into a tree<a class="anchor" aria-label="anchor" href="#module-tree"><i class="fas fa-link"></i></a>
 </h3>
 <p>This example runs independently with the Nature Water data shipped with ggNetView. Divide each sample by its total before selecting the 100 ASVs with the highest mean relative abundance. The correlation thresholds below are for illustration.</p>
-<div class="sourceCode" id="cb209"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb227"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_NatureWater"</span>, package <span class="op">=</span> <span class="st">"ggNetView"</span><span class="op">)</span></span>
 <span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">otu_NatureWater</span><span class="op">)</span></span>
@@ -554,7 +763,7 @@
 <pre><code>## nodes edges
 ##    91   309</code></pre>
 <p>The network has 91 ASVs and 309 undirected correlations. Nine ASVs have no edges after filtering. If you already have a ggNetView network with a <code>Modularity</code> column, substitute it for <code>water</code> below. The new edges connect the root to each module and each module to its members.</p>
-<div class="sourceCode" id="cb211"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb229"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">members</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_graph_nodes.html">get_graph_nodes</a></span><span class="op">(</span><span class="va">water</span><span class="op">)</span></span>
 <span><span class="va">parent</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"M"</span>, <span class="va">members</span><span class="op">$</span><span class="va">Modularity</span><span class="op">)</span></span>
 <span><span class="va">modules</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">parent</span><span class="op">)</span></span>
@@ -576,7 +785,7 @@
 <pre><code>## nodes edges
 ##    97    96</code></pre>
 <p>Here <code>type</code> assigns each ASV its module color. The root and module sizes reflect how many ASVs they contain. Leaf sizes use the ASV degrees in the original network. The named palette below matches the five modules in this example.</p>
-<div class="sourceCode" id="cb213"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb231"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tree_colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
 <span>  Root <span class="op">=</span> <span class="st">"#304358"</span>, M1 <span class="op">=</span> <span class="st">"#E05B67"</span>, M2 <span class="op">=</span> <span class="st">"#18A383"</span>,</span>
 <span>  M3 <span class="op">=</span> <span class="st">"#EF8832"</span>, M4 <span class="op">=</span> <span class="st">"#147BBC"</span>, M5 <span class="op">=</span> <span class="st">"#8666C9"</span></span>
@@ -590,11 +799,20 @@
 <p>If you see the error “<code>graph</code> must be directed”, check which object you passed. Giving correlations arbitrary directions would change their meaning. Build the hierarchy from known parent–child relationships as above.</p>
 </div>
 </div>
-<div id="layout-index" class="section level2" number="6.8">
+<div id="layout-index" class="section level2" number="6.11">
 <h2>
-<span class="header-section-number">6.8</span> Layout index<a class="anchor" aria-label="anchor" href="#layout-index"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6.11</span> Layout index<a class="anchor" aria-label="anchor" href="#layout-index"><i class="fas fa-link"></i></a>
 </h2>
-<p>See the <a href="gallery-of-reproducible-examples.html#gallery-layouts">five-step examples</a> for the visual comparison. The following 65 strings are case-sensitive values of <code>layout</code>. Each group uses the same spelling in <code><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView()</a></code> and <code><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView_multi_link.html">ggNetView_multi_link()</a></code>. Match the graph to the selected layout before adjusting its appearance.</p>
+<p>See the <a href="gallery-of-reproducible-examples.html#gallery-layouts">five-step examples</a> for the visual comparison. The following 68 strings are case-sensitive values of <code>layout</code>. Each group uses the same spelling in <code><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView.html">ggNetView()</a></code> and <code><a href="https://jiawang1209.github.io/ggNetView/reference/ggNetView_multi_link.html">ggNetView_multi_link()</a></code>. Match the graph to the selected layout before adjusting its appearance.</p>
+<p><strong>Grouped layouts in 0.5.0 (3)</strong></p>
+<ul>
+<li>
+<a href="layout-atlas.html?layout=multipartite_linear" title="View the five steps for multipartite_linear"><code>multipartite_linear</code></a> for <a href="network-layout.html#linear-columns">columns</a>, with optional <code>node_order</code>.</li>
+<li>
+<a href="layout-atlas.html?layout=circular_modules_centered" title="View the five steps for circular_modules_centered"><code>circular_modules_centered</code></a> for <a href="network-layout.html#centered-modules">a focal module</a>, with optional <code>center_module</code>.</li>
+<li>
+<a href="layout-atlas.html?layout=core_periphery" title="View the five steps for core_periphery"><code>core_periphery</code></a> for <a href="network-layout.html#core-periphery">radial ranking</a>, with optional <code>core_by</code>.</li>
+</ul>
 <p><strong>Force and automatic layouts (9)</strong></p>
 <ul>
 <li>
@@ -701,7 +919,7 @@
 </ul>
 </li>
 <li>
-<a class="nav-link" href="#layout-controls"><span class="header-section-number">6.3</span> New layout arguments</a><ul class="nav navbar-nav">
+<a class="nav-link" href="#layout-controls"><span class="header-section-number">6.3</span> Shared layout controls</a><ul class="nav navbar-nav">
 <li><a class="nav-link" href="#grouping-and-spacing-across-layouts"><span class="header-section-number">6.3.1</span> Grouping and spacing across layouts</a></li>
 <li><a class="nav-link" href="#iterations-and-forceatlas2-settings"><span class="header-section-number">6.3.2</span> Iterations and ForceAtlas2 settings</a></li>
 <li><a class="nav-link" href="#how-the-controls-interact"><span class="header-section-number">6.3.3</span> How the controls interact</a></li>
@@ -715,19 +933,30 @@
 </ul>
 </li>
 <li>
-<a class="nav-link" href="#full-graph-layout"><span class="header-section-number">6.5</span> Choose how to place modules</a><ul class="nav navbar-nav">
-<li><a class="nav-link" href="#gephi-layout"><span class="header-section-number">6.5.1</span> Gephi and Pack</a></li>
-<li><a class="nav-link" href="#circular-and-consensus-modules"><span class="header-section-number">6.5.2</span> Circular and consensus modules</a></li>
+<a class="nav-link" href="#grouped-layouts"><span class="header-section-number">6.5</span> Three ways to position the same groups</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#linear-columns"><span class="header-section-number">6.5.1</span> Compare groups in columns</a></li>
+<li><a class="nav-link" href="#centered-modules"><span class="header-section-number">6.5.2</span> Focus on one module</a></li>
+<li><a class="nav-link" href="#core-periphery"><span class="header-section-number">6.5.3</span> Rank nodes by distance from the center</a></li>
 </ul>
 </li>
-<li><a class="nav-link" href="#sub-graph-layout"><span class="header-section-number">6.6</span> Subgraph layouts</a></li>
 <li>
-<a class="nav-link" href="#dendrogram"><span class="header-section-number">6.7</span> Draw a circular dendrogram</a><ul class="nav navbar-nav">
-<li><a class="nav-link" href="#tree-input"><span class="header-section-number">6.7.1</span> Start with a parent–child table</a></li>
-<li><a class="nav-link" href="#module-tree"><span class="header-section-number">6.7.2</span> Turn network modules into a tree</a></li>
+<a class="nav-link" href="#network-density"><span class="header-section-number">6.6</span> Map node density at saved positions</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#what-the-color-scale-measures"><span class="header-section-number">6.6.1</span> What the color scale measures</a></li></ul>
+</li>
+<li><a class="nav-link" href="#layout-reference"><span class="header-section-number">6.7</span> Compare networks at fixed coordinates</a></li>
+<li>
+<a class="nav-link" href="#full-graph-layout"><span class="header-section-number">6.8</span> Choose how to place modules</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#gephi-layout"><span class="header-section-number">6.8.1</span> Gephi and Pack</a></li>
+<li><a class="nav-link" href="#circular-and-consensus-modules"><span class="header-section-number">6.8.2</span> Circular and consensus modules</a></li>
 </ul>
 </li>
-<li><a class="nav-link" href="#layout-index"><span class="header-section-number">6.8</span> Layout index</a></li>
+<li><a class="nav-link" href="#sub-graph-layout"><span class="header-section-number">6.9</span> Subgraph layouts</a></li>
+<li>
+<a class="nav-link" href="#dendrogram"><span class="header-section-number">6.10</span> Draw a circular dendrogram</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#tree-input"><span class="header-section-number">6.10.1</span> Start with a parent–child table</a></li>
+<li><a class="nav-link" href="#module-tree"><span class="header-section-number">6.10.2</span> Turn network modules into a tree</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#layout-index"><span class="header-section-number">6.11</span> Layout index</a></li>
 </ul>
 
       <div class="book-extra">

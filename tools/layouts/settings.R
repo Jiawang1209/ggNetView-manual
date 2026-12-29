@@ -37,5 +37,8 @@ base_settings <- function(id, full) {
   } else if (id != "circlepack") {
     p$layout_module <- "order"
   }
+  if (id == "multipartite_linear") p$anchor_dist <- 14
+  if (id == "circular_modules_centered") p$center_module <- "4"
+  if (id == "core_periphery") p$core_by <- "Degree"
   p
 }

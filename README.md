@@ -1,10 +1,27 @@
 # ggNetView user manual <img src="man/figures/logo.png" align="right" width="146" alt="ggNetView logo" />
 
-**ggNetView v0.4.0** · Build a biological network in R, inspect its modules and choose how to draw it. The nine examples below use data included with the package.
+**ggNetView v0.5.0** · Build a biological network in R, check its topology, measure stability and test differences between groups. The walkthroughs use data included with the package.
 
 [**Read online**](https://jiawang1209.github.io/ggNetView-manual/) · [PDF](docs/ggNetView-manual.pdf) · [EPUB](docs/ggNetView-manual.epub) · [Package source](https://github.com/Jiawang1209/ggNetView) · [Release notes](https://github.com/Jiawang1209/ggNetView/blob/main/NEWS.md) · [Zenodo](https://doi.org/10.5281/zenodo.20175075)
 
-[**Reproduce the layout experiments**](https://jiawang1209.github.io/ggNetView-manual/gallery-of-reproducible-examples.html#gallery-layouts) · [Interactive atlas of 65 layouts](https://jiawang1209.github.io/ggNetView-manual/layout-atlas.html) · [R examples](examples/layout-examples.R) · [Measurements](examples/layout-metrics.csv)
+[**Reproduce the layout experiments**](https://jiawang1209.github.io/ggNetView-manual/gallery-of-reproducible-examples.html#gallery-layouts) · [Interactive atlas of 68 layouts](https://jiawang1209.github.io/ggNetView-manual/layout-atlas.html) · [R examples](examples/layout-examples.R) · [Measurements](examples/layout-metrics.csv)
+
+## Network analysis in 0.5.0
+
+| Question | Manual | Reproduce it |
+|:--|:--|:--|
+| How does one network produce 24 statistics? | [Topology formulas](https://jiawang1209.github.io/ggNetView-manual/network-topology-information.html#topology-formulas) and [an interactive node removal experiment](https://jiawang1209.github.io/ggNetView-manual/topology-lab.html) | [Check all 24 values](examples/topology-check.R) |
+| Which edges and hubs return when samples change? | [Threshold scans, resampling and topology ranges](https://jiawang1209.github.io/ggNetView-manual/network-stability.html) | [stability.R](examples/stability.R) |
+| What changes when a node or a family is removed? | [Attack curves, critical points and matched nulls](https://jiawang1209.github.io/ggNetView-manual/network-perturbation.html) | [perturbation.R](examples/perturbation.R) |
+| Which changes involve nodes found in both groups? | [Overlap, rewiring, module preservation and role transitions](https://jiawang1209.github.io/ggNetView-manual/network-turnover.html) | [turnover.R](examples/turnover.R) |
+| Do correlations or network properties differ between groups? | [Exact, sampled and restricted permutations](https://jiawang1209.github.io/ggNetView-manual/differential-analysis.html) | [differential.R](examples/differential.R) |
+| How can groups share positions and scales? | [Three grouped layouts](https://jiawang1209.github.io/ggNetView-manual/network-layout.html#grouped-layouts), [fixed coordinates](https://jiawang1209.github.io/ggNetView-manual/network-layout.html#layout-reference) and [density maps](https://jiawang1209.github.io/ggNetView-manual/network-layout.html#network-density) | [Explore the new layouts](https://jiawang1209.github.io/ggNetView-manual/layout-atlas.html?family=recent) |
+
+Run each analysis script in a fresh R session with ggNetView 0.5.0. The [build guide](tools/README.md) explains how to regenerate the scripts, diagrams and [RMT score table](examples/rmt-scores.csv).
+
+[![Two seven-edge networks share four links. One shared link changes sign.](docs/ggNetView-manual_files/figure-html/turnover-diagram-1.png)](https://jiawang1209.github.io/ggNetView-manual/network-turnover.html#network-rewiring)
+
+Each network has seven edges. Four connections are shared, including one with a sign reversal. Of the six edges found in only one network, four connect shared nodes and two involve a change in node membership. The [worked example](https://jiawang1209.github.io/ggNetView-manual/network-turnover.html#network-rewiring) separates these contributions to dissimilarity, giving **6/14 = 4/14 + 2/14**.
 
 ## One network, two layouts
 
@@ -14,9 +31,9 @@
 
 Both views use **1,951 nodes and 8,732 edges**. On the left, edges and a small pull toward assigned modules shape the layout. On the right, each module occupies a disk sized by its node count. The colors mean the same thing in both views.
 
-**New in v0.4.0** · [Tune module attraction](https://jiawang1209.github.io/ggNetView-manual/network-layout.html#module-attraction) · [Separate crowded nodes](https://jiawang1209.github.io/ggNetView-manual/network-layout.html#node-spacing) · [Export fixed coordinates](https://jiawang1209.github.io/ggNetView-manual/network-layout.html#fixed-coordinates) · [Check all nine new arguments](https://jiawang1209.github.io/ggNetView-manual/network-layout.html#layout-controls) · [Browse 65 layouts](https://jiawang1209.github.io/ggNetView-manual/network-layout.html#layout-index)
+**Layout controls** · [Tune module attraction](https://jiawang1209.github.io/ggNetView-manual/network-layout.html#module-attraction) · [Separate crowded nodes](https://jiawang1209.github.io/ggNetView-manual/network-layout.html#node-spacing) · [Export fixed coordinates](https://jiawang1209.github.io/ggNetView-manual/network-layout.html#fixed-coordinates) · [Check all nine new arguments](https://jiawang1209.github.io/ggNetView-manual/network-layout.html#layout-controls) · [Browse 68 layouts](https://jiawang1209.github.io/ggNetView-manual/network-layout.html#layout-index)
 
-**Try one comparison** · Run this from the manual repository with ggNetView 0.4.0 installed. The two plots use the same 210 nodes and 716 edges. The second adds node separation after attraction, shrink and jitter.
+**Try one comparison** · Run this from the manual repository with ggNetView 0.5.0 installed. The two plots use the same 210 nodes and 716 edges. The second adds node separation after attraction, shrink and jitter.
 
 ``` r
 source("examples/layout-examples.R")
@@ -45,7 +62,7 @@ Run `citation("ggNetView")` in R for the reference and BibTeX entry.
 
 ## Installation
 
-Use **R 4.2 or later** and a C++ toolchain for source installation. These examples use ggNetView 0.4.0. For a local install, run `R CMD INSTALL .` in the **ggNetView package** directory containing [DESCRIPTION](https://github.com/Jiawang1209/ggNetView/blob/main/DESCRIPTION) after installing its dependencies. This repository contains the manual.
+Use **R 4.2 or later** and a C++ toolchain for source installation. These examples use ggNetView 0.5.0. For a local install, run `R CMD INSTALL .` in the **ggNetView package** directory containing [DESCRIPTION](https://github.com/Jiawang1209/ggNetView/blob/main/DESCRIPTION) after installing its dependencies. This repository contains the manual.
 
 To install from GitHub, run the following in R. Restart R after upgrading and check `packageVersion("ggNetView")` and `find.package("ggNetView")` if the new arguments are unavailable.
 
@@ -110,6 +127,8 @@ Arrange **features in rows** and **samples in columns**. Give each feature a uni
 | Two or more matrices | `build_graph_from_multi_mat()` | Align shared samples and detect communities across feature sets |
 
 The two-matrix and multi-matrix builders default to Pearson correlations between matrices with both filters off. Set `edge_scope = "all"` to include within-matrix pairs. Set `r.threshold` for absolute correlation and `p.threshold` for adjusted p-values. The adjustment specified by `proc` applies to all unique pairs in scope before filtering.
+
+Use `keep_stats = TRUE` in any of the four matrix builders to retain the construction settings and observation counts. With correlation methods, use `get_info_from_graph()` to [check raw and adjusted p-values](https://jiawang1209.github.io/ggNetView-manual/get-network-information.html#edge-statistics).
 
 These four builders support `"cor"`, `"WGCNA"`, `"Hmisc"`, `"SPARCC"` and `"SpiecEasi"`. SPIEC-EASI keeps nonzero model estimates and ignores `r.threshold`, `p.threshold` and `proc`. It returns no pairwise p-values. For multiple inputs, use `transfrom.method` to specify one transformation per matrix. Inspect `matrix_source` on nodes and `p_value` and `p_adjusted` on edges. See [Example 1](#example-1-building-and-plotting-a-network) for a single matrix and the [network construction guide](https://jiawang1209.github.io/ggNetView-manual/multi-omics-network-analysis.html) for multiple matrices.
 
@@ -957,66 +976,37 @@ topology_with_mat <- get_network_topology(
   bootstrap = 100             # Run 100 robustness and random-network trials
 )
 
-topology_with_mat
-#> $topology
+print(topology_with_mat$topology, n = 24, width = 78)
 #> # A tibble: 24 × 3
-#>    Topology            Target_network Random_nerwork
-#>    <chr>                        <dbl>          <dbl>
-#>  1 Node                      236            236
-#>  2 Edge                      924            924
-#>  3 Degree                      7.83           7.83
-#>  4 Distance                    1.53           2.87
-#>  5 Diameter                    5              5.11
-#>  6 Density                     0.0333         0.0333
-#>  7 Transitivity_global         0.849          0.0330
-#>  8 Transitivity_local          0.809          0.0336
-#>  9 Betweenness                 3.56         220.
-#> 10 Betweenness_edge            2.63          86.1
-#> # ℹ 14 more rows
-#>
-#> $Robustness
-#>    Proportion.removed remain.mean   remain.sd    remain.se   weighted
-#> 1                0.05  0.93894068 0.006736051 0.0006736051   weighted
-#> 2                0.10  0.87703390 0.008235367 0.0008235367   weighted
-#> 3                0.15  0.82266949 0.010712392 0.0010712392   weighted
-#> 4                0.20  0.76203390 0.013052837 0.0013052837   weighted
-#> 5                0.25  0.70402542 0.013048043 0.0013048043   weighted
-#> 6                0.30  0.64381356 0.013068112 0.0013068112   weighted
-#> 7                0.35  0.58542373 0.015351419 0.0015351419   weighted
-#> 8                0.40  0.53025424 0.014862819 0.0014862819   weighted
-#> 9                0.45  0.47394068 0.017006569 0.0017006569   weighted
-#> 10               0.50  0.42279661 0.017083231 0.0017083231   weighted
-#> 11               0.55  0.36605932 0.019139188 0.0019139188   weighted
-#> 12               0.60  0.31377119 0.018934170 0.0018934170   weighted
-#> 13               0.65  0.26504237 0.016164591 0.0016164591   weighted
-#> 14               0.70  0.21809322 0.016388331 0.0016388331   weighted
-#> 15               0.75  0.16758475 0.015323690 0.0015323690   weighted
-#> 16               0.80  0.12334746 0.014364862 0.0014364862   weighted
-#> 17               0.85  0.07881356 0.015843037 0.0015843037   weighted
-#> 18               0.90  0.04635593 0.011675496 0.0011675496   weighted
-#> 19               0.95  0.01347458 0.008588939 0.0008588939   weighted
-#> 20               1.00  0.00000000 0.000000000 0.0000000000   weighted
-#> 21               0.05  0.93877119 0.007084582 0.0007084582 unweighted
-#> 22               0.10  0.87728814 0.009894707 0.0009894707 unweighted
-#> 23               0.15  0.82177966 0.009911189 0.0009911189 unweighted
-#> 24               0.20  0.76169492 0.013495506 0.0013495506 unweighted
-#> 25               0.25  0.70389831 0.013212479 0.0013212479 unweighted
-#> 26               0.30  0.64474576 0.014223075 0.0014223075 unweighted
-#> 27               0.35  0.58618644 0.014962542 0.0014962542 unweighted
-#> 28               0.40  0.53211864 0.015718690 0.0015718690 unweighted
-#> 29               0.45  0.47762712 0.018078695 0.0018078695 unweighted
-#> 30               0.50  0.42050847 0.015057993 0.0015057993 unweighted
-#> 31               0.55  0.36686441 0.018069664 0.0018069664 unweighted
-#> 32               0.60  0.31233051 0.017058956 0.0017058956 unweighted
-#> 33               0.65  0.26661017 0.019761901 0.0019761901 unweighted
-#> 34               0.70  0.21406780 0.018331729 0.0018331729 unweighted
-#> 35               0.75  0.17063559 0.018374961 0.0018374961 unweighted
-#> 36               0.80  0.12317797 0.017838089 0.0017838089 unweighted
-#> 37               0.85  0.08114407 0.015429840 0.0015429840 unweighted
-#> 38               0.90  0.04597458 0.010593220 0.0010593220 unweighted
-#> 39               0.95  0.01440678 0.008602021 0.0008602021 unweighted
-#> 40               1.00  0.00000000 0.000000000 0.0000000000 unweighted
+#>    Topology                Target_network Random_nerwork
+#>    <chr>                            <dbl>          <dbl>
+#>  1 Node                        236             236
+#>  2 Edge                        924             924
+#>  3 Degree                        7.83            7.83
+#>  4 Distance                      1.53            2.87
+#>  5 Diameter                      5               5.11
+#>  6 Density                       0.0333          0.0333
+#>  7 Transitivity_global           0.849           0.0330
+#>  8 Transitivity_local            0.809           0.0336
+#>  9 Betweenness                   3.56          220.
+#> 10 Betweenness_edge              2.63           86.1
+#> 11 Closeness                     0.172           0.00149
+#> 12 Eigen_centrality              0.107           0.420
+#> 13 Modularity                    0.806           0.318
+#> 14 K_core_mean                   6.25            4.80
+#> 15 K_core_max                   19               5
+#> 16 K_core_min                    1               1.45
+#> 17 Network_efficiency            0.0445          0.379
+#> 18 Network_info.centrality       0.126           0.203
+#> 19 Cohension_Positive            0.000448       NA
+#> 20 Cohension_Negative           NA              NA
+#> 21 Robustness_weight             0.418          NA
+#> 22 Robustness_unweight           0.418          NA
+#> 23 Vulenrability                 0.0255          0.00608
+#> 24 Stability                     0.418          NA
 ```
+
+The mean path length of 1.53 counts only connected pairs. Efficiency also includes disconnected pairs, which contribute zero. The two summaries describe different aspects of this fragmented network. The [formula guide](https://jiawang1209.github.io/ggNetView-manual/network-topology-information.html#topology-formulas) walks through the denominators on a smaller graph. Use `topology_with_mat$Robustness` to inspect the 40 removal means.
 
 ## Example 8. Zi-Pi node roles
 
@@ -1126,7 +1116,7 @@ sessionInfo()  # Record the R session and package versions
 #> [1] stats     graphics  grDevices utils     datasets  methods   base
 #>
 #> other attached packages:
-#> [1] future_1.70.0    ggNetView_0.4.0  ggnewscale_0.5.2 ggplot2_4.0.3
+#> [1] future_1.70.0    ggNetView_0.5.0  ggnewscale_0.5.2 ggplot2_4.0.3
 #>
 #> loaded via a namespace (and not attached):
 #>   [1] mnormt_2.1.2           deldir_2.0-4           gridExtra_2.3.1
@@ -1147,25 +1137,24 @@ sessionInfo()  # Record the R session and package versions
 #>  [46] WGCNA_1.74             base64enc_0.1-6        FNN_1.1.4.1
 #>  [49] Matrix_1.7-5           splines_4.6.1          nnet_7.3-20
 #>  [52] igraph_2.3.3           tidyselect_1.2.1       rstudioapi_0.19.0
-#>  [55] dichromat_2.0-0.1      abind_1.4-8            yaml_2.3.12
-#>  [58] viridis_0.6.5          vegan_2.7-5            doParallel_1.0.17
-#>  [61] codetools_0.2-20       spatstat.random_3.5-0  spatstat.explore_3.8-1
-#>  [64] listenv_1.0.0          lattice_0.22-9         tibble_3.3.1
-#>  [67] withr_3.0.3            S7_0.2.2               evaluate_1.0.5
-#>  [70] foreign_0.8-91         survival_3.8-6         polyclip_1.10-7
-#>  [73] pillar_1.11.1          checkmate_2.3.4        foreach_1.5.2
-#>  [76] generics_0.1.4         scales_1.4.0           globals_0.19.1
-#>  [79] glue_1.8.1             Hmisc_5.2-6            tools_4.6.1
-#>  [82] data.table_1.18.4      fastcluster_1.3.0      graphlayouts_1.2.4
-#>  [85] tidygraph_1.3.1        grid_4.6.1             impute_1.86.0
-#>  [88] tidyr_1.3.2            colorspace_2.1-3       nlme_3.1-169
-#>  [91] ggforce_0.5.0          htmlTable_2.5.0        Formula_1.2-5
-#>  [94] cli_3.6.6              spatstat.sparse_3.2-0  textshaping_1.0.5
-#>  [97] mascarade_0.4.4        viridisLite_0.4.3      dplyr_1.2.1
-#> [100] gtable_0.3.6           dynamicTreeCut_1.63-1  digest_0.6.39
-#> [103] ggrepel_0.9.8          htmlwidgets_1.6.4      farver_2.1.2
-#> [106] memoise_2.0.1          htmltools_0.5.9        lifecycle_1.0.5
-#> [109] MASS_7.3-65
+#>  [55] dichromat_2.0-0.1      abind_1.4-8            viridis_0.6.5
+#>  [58] vegan_2.7-5            doParallel_1.0.17      codetools_0.2-20
+#>  [61] spatstat.random_3.5-0  spatstat.explore_3.8-1 listenv_1.0.0
+#>  [64] lattice_0.22-9         tibble_3.3.1           withr_3.0.3
+#>  [67] S7_0.2.2               evaluate_1.0.5         foreign_0.8-91
+#>  [70] survival_3.8-6         polyclip_1.10-7        pillar_1.11.1
+#>  [73] checkmate_2.3.4        foreach_1.5.2          generics_0.1.4
+#>  [76] scales_1.4.0           globals_0.19.1         glue_1.8.1
+#>  [79] Hmisc_5.2-6            tools_4.6.1            data.table_1.18.4
+#>  [82] fastcluster_1.3.0      graphlayouts_1.2.4     tidygraph_1.3.1
+#>  [85] grid_4.6.1             impute_1.86.0          tidyr_1.3.2
+#>  [88] colorspace_2.1-3       nlme_3.1-169           ggforce_0.5.0
+#>  [91] htmlTable_2.5.0        Formula_1.2-5          cli_3.6.6
+#>  [94] spatstat.sparse_3.2-0  textshaping_1.0.5      mascarade_0.4.4
+#>  [97] viridisLite_0.4.3      dplyr_1.2.1            gtable_0.3.6
+#> [100] dynamicTreeCut_1.63-1  digest_0.6.39          ggrepel_0.9.8
+#> [103] htmlwidgets_1.6.4      farver_2.1.2           memoise_2.0.1
+#> [106] htmltools_0.5.9        lifecycle_1.0.5        MASS_7.3-65
 ```
 
 </details>

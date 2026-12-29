@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Chapter 1 Getting started with ggNetView | ggNetView user manual</title>
 <meta name="author" content="Yue Liu">
-<meta name="description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures.">
+<meta name="description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts.">
 <meta name="generator" content="bookdown 0.47 with bs4_book()">
 <meta property="og:title" content="Chapter 1 Getting started with ggNetView | ggNetView user manual">
 <meta property="og:type" content="book">
-<meta property="og:description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures.">
+<meta property="og:description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Chapter 1 Getting started with ggNetView | ggNetView user manual">
-<meta name="twitter:description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures.">
+<meta name="twitter:description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts.">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
@@ -50,11 +50,15 @@
 <li><a class="" href="extract-subgraph.html"><span class="header-section-number">5</span> Extract subgraph</a></li>
 <li><a class="" href="network-layout.html"><span class="header-section-number">6</span> Network layout</a></li>
 <li><a class="" href="network-topology-information.html"><span class="header-section-number">7</span> Network topology information</a></li>
-<li><a class="" href="zi-pi.html"><span class="header-section-number">8</span> Zi-Pi</a></li>
-<li><a class="" href="multi-network-and-comparison.html"><span class="header-section-number">9</span> Multi-Network and comparison</a></li>
-<li><a class="" href="network-environment.html"><span class="header-section-number">10</span> Network &amp; Environment</a></li>
-<li><a class="" href="multi-omics-network-analysis.html"><span class="header-section-number">11</span> Multi-omics network analysis</a></li>
-<li><a class="" href="gallery-of-reproducible-examples.html"><span class="header-section-number">12</span> Gallery of Reproducible Examples</a></li>
+<li><a class="" href="network-stability.html"><span class="header-section-number">8</span> Network stability</a></li>
+<li><a class="" href="network-perturbation.html"><span class="header-section-number">9</span> Perturbation and node removal</a></li>
+<li><a class="" href="zi-pi.html"><span class="header-section-number">10</span> Zi-Pi</a></li>
+<li><a class="" href="multi-network-and-comparison.html"><span class="header-section-number">11</span> Multi-Network and comparison</a></li>
+<li><a class="" href="network-turnover.html"><span class="header-section-number">12</span> Network overlap and rewiring</a></li>
+<li><a class="" href="differential-analysis.html"><span class="header-section-number">13</span> Differential networks and topology</a></li>
+<li><a class="" href="network-environment.html"><span class="header-section-number">14</span> Network &amp; Environment</a></li>
+<li><a class="" href="multi-omics-network-analysis.html"><span class="header-section-number">15</span> Multi-omics network analysis</a></li>
+<li><a class="" href="gallery-of-reproducible-examples.html"><span class="header-section-number">16</span> Gallery of Reproducible Examples</a></li>
 </ul>
 
         <div class="book-extra">
@@ -66,11 +70,72 @@
 <h1>
 <span class="header-section-number">1</span> Getting started with ggNetView<a class="anchor" aria-label="anchor" href="#getting-started"><i class="fas fa-link"></i></a>
 </h1>
-<p><strong>ggNetView v0.4.0</strong> brings ForceAtlas2 to R and adds controls for grouping and spacing nodes. Start with a feature table, an edge list or a graph. You can use the same network to compare layouts, measure topology and explore environmental associations.</p>
-<p><a href="ggNetView-manual.pdf">Download PDF</a> · <a href="ggNetView-manual.epub">Download EPUB</a> · <a href="layout-atlas.html">Interactive layout atlas</a> · <a href="https://github.com/Jiawang1209/ggNetView-manual">Example code and data</a></p>
-<div id="layout-preview" class="section level2" number="1.1">
+<p><strong>ggNetView v0.5.0</strong> lets you ask how much a biological network changes when you vary a cutoff, resample the observations, remove a taxon or compare experimental groups. This edition works through each question with runnable R examples and checks the calculations against the underlying data.</p>
+<p><a href="ggNetView-manual.pdf">Download PDF</a> · <a href="ggNetView-manual.epub">Download EPUB</a> · <a href="topology-lab.html">Try node removal</a> · <a href="layout-atlas.html">Interactive layout atlas</a> · <a href="https://github.com/Jiawang1209/ggNetView-manual">Example code and data</a></p>
+<div id="analysis-guide" class="section level2" number="1.1">
 <h2>
-<span class="header-section-number">1.1</span> One network, two layouts<a class="anchor" aria-label="anchor" href="#layout-preview"><i class="fas fa-link"></i></a>
+<span class="header-section-number">1.1</span> Choose an analysis<a class="anchor" aria-label="anchor" href="#analysis-guide"><i class="fas fa-link"></i></a>
+</h2>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="51%">
+<col width="48%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Your question</th>
+<th align="left">Start here</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Why did this edge pass the filters?</td>
+<td align="left">
+<a href="get-network-information.html#edge-statistics">Recover p-values and counts</a> and <a href="network-stability.html#threshold-sensitivity">scan cutoffs</a>
+</td>
+</tr>
+<tr class="even">
+<td align="left">How are the 24 topology rows calculated?</td>
+<td align="left">
+<a href="network-topology-information.html#topology-formulas">Read the formulas</a> and <a href="network-topology-information.html#topology-check">reproduce each value</a>
+</td>
+</tr>
+<tr class="odd">
+<td align="left">Does an edge or a hub return in new samples?</td>
+<td align="left">
+<a href="network-stability.html#network-stability">Refit networks</a> and <a href="network-stability.html#topology-ranges">summarize topology</a>
+</td>
+</tr>
+<tr class="even">
+<td align="left">What happens if a node or family disappears?</td>
+<td align="left">
+<a href="network-perturbation.html#network-perturbation">Compare removals</a>, <a href="network-perturbation.html#matched-removal">matched nulls</a> and <a href="network-perturbation.html#attack-critical">critical points</a>
+</td>
+</tr>
+<tr class="odd">
+<td align="left">Which connections or roles changed?</td>
+<td align="left">
+<a href="network-turnover.html#network-turnover">Separate rewiring and turnover</a>, <a href="network-turnover.html#module-preservation">match modules</a> and <a href="network-turnover.html#role-transition">track roles</a>
+</td>
+</tr>
+<tr class="even">
+<td align="left">Do groups differ beyond sampling variation?</td>
+<td align="left">
+<a href="differential-analysis.html#differential-edges">Test correlations</a> or <a href="differential-analysis.html#differential-topology">whole networks</a>, including <a href="differential-analysis.html#differential-multigroup">blocked and paired designs</a>
+</td>
+</tr>
+<tr class="odd">
+<td align="left">How do I keep figures comparable?</td>
+<td align="left">
+<a href="network-layout.html#grouped-layouts">Try three new layouts</a>, <a href="network-layout.html#layout-reference">reuse positions</a> and <a href="network-layout.html#network-density">map density</a>
+</td>
+</tr>
+</tbody>
+</table></div>
+<p>A graph list is enough to count changes. Keep the original feature matrix and sample metadata for resampling or permutation tests. A change in which edges pass a filter is a reason to investigate a pair. Test the difference directly before drawing conclusions.</p>
+<p><strong>Download the R scripts</strong> · <a href="examples/topology-check.R">Topology</a> · <a href="examples/stability.R">Stability</a> · <a href="examples/perturbation.R">Removal</a> · <a href="examples/turnover.R">Overlap and rewiring</a> · <a href="examples/differential.R">Differential tests</a></p>
+</div>
+<div id="layout-preview" class="section level2" number="1.2">
+<h2>
+<span class="header-section-number">1.2</span> One network, two layouts<a class="anchor" aria-label="anchor" href="#layout-preview"><i class="fas fa-link"></i></a>
 </h2>
 <p><img src="man/figures/README-forceatlas2-1.png" style="width:48.0%" alt="ForceAtlas2 with module attraction"><img src="man/figures/README-wgcna-order-1.png" style="width:48.0%" alt="WGCNA with ordered modules"></p>
 <p><strong><a href="network-layout.html#forceatlas2">ForceAtlas2</a></strong> (left) uses edges and a gentle pull toward existing groups. <strong><a href="network-layout.html#ordered-wgcna">Ordered WGCNA</a></strong> (right) gives each module its own disk. Both show the same 1,951 nodes and 8,732 edges. Colors identify modules, and gray-blue lines connect groups.</p>
@@ -78,7 +143,7 @@
 <li>
 <strong>New to ggNetView?</strong> <a href="index.html#installation">Install the package</a>, <a href="index.html#first-network">draw your first network</a> or <a href="build-graph-object.html#builder-guide">choose a graph builder</a>.</li>
 <li>
-<strong>Upgrading from 0.3?</strong> Look up the <a href="network-layout.html#layout-controls">nine new arguments</a>, <a href="network-layout.html#module-attraction">compare module attraction</a> or <a href="network-layout.html#layout-index">browse all 65 layouts</a>.</li>
+<strong>Choosing a layout?</strong> Check <a href="network-layout.html#layout-controls">shared controls</a>, <a href="network-layout.html#module-attraction">compare module attraction</a> or <a href="network-layout.html#layout-index">browse all 68 layouts</a>.</li>
 <li>
 <strong>Reproducing the layout experiments?</strong> Start with <a href="gallery-of-reproducible-examples.html#gallery-layouts">the five steps</a>, <a href="gallery-of-reproducible-examples.html#gallery-full">the full network</a> or <a href="gallery-of-reproducible-examples.html#gallery-size">the size test</a>.</li>
 <li>
@@ -89,26 +154,26 @@
 <strong>Working with multiple datasets?</strong> <a href="multi-network-and-comparison.html#multi-forceatlas2">Compare networks</a>, <a href="network-environment.html#module-heatmap">link modules to the environment</a> or <a href="multi-omics-network-analysis.html#multi-omics-network-analysis">combine feature tables</a>.</li>
 </ul>
 </div>
-<div id="installation" class="section level2" number="1.2">
+<div id="installation" class="section level2" number="1.3">
 <h2>
-<span class="header-section-number">1.2</span> Installation<a class="anchor" aria-label="anchor" href="#installation"><i class="fas fa-link"></i></a>
+<span class="header-section-number">1.3</span> Installation<a class="anchor" aria-label="anchor" href="#installation"><i class="fas fa-link"></i></a>
 </h2>
-<p>Use <strong>R 4.2 or later</strong> and a C++ toolchain for installation from source. The examples use ggNetView <strong>0.4.0</strong>. The GitHub development branch may change.</p>
+<p>Use <strong>R 4.2 or later</strong> and a C++ toolchain for installation from source. The examples use ggNetView <strong>0.5.0</strong>. For exact reproduction, install the 0.5.0 package source. The GitHub command below follows the development branch, whose version can differ.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"remotes"</span>, <span class="st">"tidyverse"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html">install_github</a></span><span class="op">(</span><span class="st">"Jiawang1209/ggNetView"</span>, upgrade <span class="op">=</span> <span class="st">"never"</span><span class="op">)</span></span></code></pre></div>
 <p>With a local copy, run <code>R CMD INSTALL .</code> in the ggNetView <strong>package</strong> directory containing <code>DESCRIPTION</code>. Install any missing <a href="https://github.com/Jiawang1209/ggNetView/blob/main/DESCRIPTION">package dependencies</a> first, including <code>mascarade</code> 0.3.2 or later. If WGCNA needs <code>impute</code> or <code>preprocessCore</code>, install them with BiocManager. The IVI example requires <code>influential</code>.</p>
-<p>Restart R after an upgrade. If a call reports an unused argument such as <code>prevent_overlap</code>, check which copy the session loads.</p>
+<p>Restart R after an upgrade. If a call reports an unused argument such as <code>keep_stats</code>, check which copy the session loads.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html">packageVersion</a></span><span class="op">(</span><span class="st">"ggNetView"</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## [1] '0.4.0'</code></pre>
+<pre><code>## [1] '0.5.0'</code></pre>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/find.package.html">find.package</a></span><span class="op">(</span><span class="st">"ggNetView"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/libPaths.html">.libPaths</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
-<div id="first-network" class="section level2" number="1.3">
+<div id="first-network" class="section level2" number="1.4">
 <h2>
-<span class="header-section-number">1.3</span> Your first network<a class="anchor" aria-label="anchor" href="#first-network"><i class="fas fa-link"></i></a>
+<span class="header-section-number">1.4</span> Your first network<a class="anchor" aria-label="anchor" href="#first-network"><i class="fas fa-link"></i></a>
 </h2>
 <p>Run this example in a fresh R session. The first 100 rows of the bundled table keep the simulation small. Rows are microbial features and columns are samples. The graph keeps pairs with absolute Pearson correlation of at least 0.7 and a BH-adjusted p-value below 0.05.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
@@ -131,9 +196,9 @@
 <div class="inline-figure"><img src="ggNetView-manual_files/figure-html/first-network-plot-1.png" alt="ForceAtlas2 view of a network built from the first 100 microbial features. Node size represents degree." width="92%" style="display: block; margin: auto;"></div>
 <p>Node size shows degree. Color shows the module assigned during graph construction. Set <code>module_strength = 0</code> to see how the same edges arrange these nodes without a pull toward their assigned modules. See <a href="network-layout.html#layout-data">the full dataset</a> to reproduce the opening figures.</p>
 </div>
-<div id="citation" class="section level2" number="1.4">
+<div id="citation" class="section level2" number="1.5">
 <h2>
-<span class="header-section-number">1.4</span> Citation<a class="anchor" aria-label="anchor" href="#citation"><i class="fas fa-link"></i></a>
+<span class="header-section-number">1.5</span> Citation<a class="anchor" aria-label="anchor" href="#citation"><i class="fas fa-link"></i></a>
 </h2>
 <p>If you use ggNetView in your research, please cite the following article.</p>
 <blockquote>
@@ -142,9 +207,9 @@
 </blockquote>
 <p>Run <code>citation("ggNetView")</code> in R for the reference and its BibTeX entry.</p>
 </div>
-<div id="source-code" class="section level2" number="1.5">
+<div id="source-code" class="section level2" number="1.6">
 <h2>
-<span class="header-section-number">1.5</span> Source code and contact<a class="anchor" aria-label="anchor" href="#source-code"><i class="fas fa-link"></i></a>
+<span class="header-section-number">1.6</span> Source code and contact<a class="anchor" aria-label="anchor" href="#source-code"><i class="fas fa-link"></i></a>
 </h2>
 <p><a href="https://github.com/Jiawang1209/ggNetView">Package source</a> · <a href="https://github.com/Jiawang1209/ggNetView/blob/main/NEWS.md">Release notes</a> · <a href="https://doi.org/10.5281/zenodo.20175075">Software archive</a> · <a href="https://github.com/Jiawang1209/ggNetView/issues">Report an issue</a></p>
 <p>Contact <a href="mailto:Jiawang1209@163.com">Yue Liu</a> or visit the <a href="https://jiawang1209.github.io/ggNetView-manual/">online manual</a>.</p>
@@ -158,11 +223,12 @@
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#getting-started"><span class="header-section-number">1</span> Getting started with ggNetView</a></li>
-<li><a class="nav-link" href="#layout-preview"><span class="header-section-number">1.1</span> One network, two layouts</a></li>
-<li><a class="nav-link" href="#installation"><span class="header-section-number">1.2</span> Installation</a></li>
-<li><a class="nav-link" href="#first-network"><span class="header-section-number">1.3</span> Your first network</a></li>
-<li><a class="nav-link" href="#citation"><span class="header-section-number">1.4</span> Citation</a></li>
-<li><a class="nav-link" href="#source-code"><span class="header-section-number">1.5</span> Source code and contact</a></li>
+<li><a class="nav-link" href="#analysis-guide"><span class="header-section-number">1.1</span> Choose an analysis</a></li>
+<li><a class="nav-link" href="#layout-preview"><span class="header-section-number">1.2</span> One network, two layouts</a></li>
+<li><a class="nav-link" href="#installation"><span class="header-section-number">1.3</span> Installation</a></li>
+<li><a class="nav-link" href="#first-network"><span class="header-section-number">1.4</span> Your first network</a></li>
+<li><a class="nav-link" href="#citation"><span class="header-section-number">1.5</span> Citation</a></li>
+<li><a class="nav-link" href="#source-code"><span class="header-section-number">1.6</span> Source code and contact</a></li>
 </ul>
 
       <div class="book-extra">

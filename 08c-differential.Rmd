@@ -1,0 +1,243 @@
+# Differential networks and topology {#differential-analysis}
+
+Suppose a pair of ASVs has a positive correlation in KO and a negative correlation in WT. How often would a change this large arise if the group labels were exchangeable? Now suppose the KO network has more edges. How often would relabelling the same samples give a difference of that size after rebuilding both networks?
+
+Use `get_differential_network()` for the first question and `get_differential_topology()` for the second. Both start from **sample measurements**. A significant association in one group and a nonsignificant association in another do not establish a difference between groups.
+
+## Compare individual correlations {#differential-edges}
+
+Choose the features before examining group differences. Here we use the first eight rows of the bundled table so we can check the calculation by hand. The matrix needs unique feature IDs in rows, unique sample IDs in columns and finite values in the selected samples. Each selected `Sample` in the metadata must match a column. The functions align samples by ID and ignore unselected columns.
+
+```{r diff-edge-fit, message=FALSE}
+library(ggNetView)
+data("otu_rare_relative")
+data("otu_sample")
+dx <- otu_rare_relative[1:8, , drop = FALSE]
+de <- get_differential_network(
+  dx, otu_sample, groups = c("WT", "KO"),
+  cor.method = "spearman", transfrom.method = "none",
+  proc = "BH", p.threshold = 0.05,
+  permutations = 999, bootstrap = 199, seed = 1115
+)
+de$sample_counts
+de$settings[c("permutation_type", "permutations")]
+```
+
+The order in `groups` defines the direction. For each unordered pair $i,j$, let $r_{ij,g}$ denote its correlation in group $g$. The columns `r1` and `r2` follow this order. The signed effect and two-sided test statistic are
+
+$$
+  \Delta_{ij} = r_{ij,2} - r_{ij,1}, \qquad T_{ij} = |\Delta_{ij}|.
+$$
+
+The function applies `transfrom.method` **once** to the pooled selected samples. It then calls `stats::cor()` within each group. Choose Pearson, Kendall or Spearman correlation. Spearman ranks are recalculated within each group for every assignment. All $\binom{8}{2}=28$ pairs enter the analysis without a within-group correlation cutoff.
+
+```{r diff-edge-table}
+et <- de$edge_info
+largest <- head(order(abs(et$delta), decreasing = TRUE), 4)
+cols <- c("from", "to", "r1", "r2", "delta", "p_value", "p_adjusted")
+print(et[largest, cols], digits = 3, row.names = FALSE)
+c(features = igraph::vcount(de$graph), hits = igraph::ecount(de$graph))
+```
+
+For `ASV_1` and `ASV_9`, the Spearman correlation changes from $-0.600$ in WT to $0.771$ in KO. The increase is $1.371$. In general, an increase means the signed correlation is higher. A change from $-0.8$ to $-0.2$ would also be an increase, even though the association weakens in magnitude.
+
+```{r diff-scatter, fig.align='center', fig.width=6.5, fig.height=4.8, out.width='94%', fig.alt='WT and KO Spearman correlations for all 28 pairs. ASV_1 and ASV_9 lie far above the diagonal.'}
+ggnetview_differential(de, type = "scatter", top_n = 3) +
+  ggplot2::theme(legend.key.width = grid::unit(1.2, "cm"))
+```
+
+Above the diagonal, KO has the higher correlation. The scatter plot labels the three largest absolute differences and keeps all estimable pairs. Black rings mark discoveries after adjustment. This example has none.
+
+## Check the permutation calculation {#permutation-design}
+
+The test moves a sample's entire feature vector together and preserves group sizes. It requires **exchangeable labels under the null**. Equal correlations alone do not guarantee exchangeability if the groups differ in their distributions. This example treats the twelve samples as independent for illustration. Use the [restricted designs](#differential-multigroup) below when appropriate.
+
+There are $\binom{12}{6}=924$ assignments. Since 999 covers them all, ggNetView counts each once, including the observed assignment. A smaller budget draws assignments independently with replacement. For each statistic, let $V$ count assignments with a finite test statistic and $E$ count those with $T_{\mathrm{perm}} \ge T_{\mathrm{obs}} - \epsilon$. Ties count towards the tail. The raw P value is
+
+$$
+  P_{\mathrm{exact}} = \frac{E}{V}, \qquad
+  P_{\mathrm{MC}} = \frac{E+1}{V+1}.
+$$
+
+Recompute the largest difference with base R. The tolerance for correlation differences is $\epsilon=10^{-12}$.
+
+```{r diff-check-exact}
+xy <- as.matrix(dx[c("ASV_1", "ASV_9"), de$group_info$Sample])
+rho <- function(k) stats::cor(xy[1, k], xy[2, k], method = "spearman")
+ko <- which(de$group_info$Group == "KO")
+observed <- rho(ko) - rho(-ko)
+null <- utils::combn(12, 6, function(k) abs(rho(k) - rho(-k)))
+valid <- sum(is.finite(null))
+extreme <- sum(null >= abs(observed) - 1e-12, na.rm = TRUE)
+one <- subset(et, from == "ASV_1" & to == "ASV_9")
+stopifnot(abs(observed - one$delta) < 1e-12,
+          valid == one$valid_permutations,
+          abs(extreme / valid - one$p_value) < 1e-12)
+c(extreme = extreme, valid = valid, raw = extreme / valid,
+  adjusted = one$p_adjusted)
+```
+
+The raw P value is $30/924 \approx 0.0325$. After Benjamini–Hochberg (BH) adjustment across the 28 pairs it is about $0.227$. The graph retains all eight features and only edges with `p_adjusted < p.threshold`. An empty edge set is a valid outcome.
+
+**Check the denominator for each row.** A constant feature in one observed group makes the correlation undefined, so the difference and P value are missing. Undefined assignments drop out of `valid_permutations`. If an estimable pair has no valid Monte Carlo assignments, the plus-one formula returns 1. A topology metric with no valid assignments returns `NA`. Both procedures keep unavailable tests in the adjustment family.
+
+## Intervals and exploratory networks {#differential-plots}
+
+For independent groups the bootstrap samples columns with replacement separately within each group. With confidence level $1-\alpha$, the endpoints are the empirical $\alpha/2$ and $1-\alpha/2$ quantiles of finite bootstrap differences. Each pair needs at least two finite replicates. Inspect `valid_bootstrap`, especially with sparse features. These intervals are pointwise and can be unreliable with only six samples per group.
+
+```{r diff-intervals, fig.align='center', fig.width=6.5, fig.height=3.1, out.width='96%', fig.alt='Pointwise 95 percent bootstrap intervals for the six largest absolute KO minus WT correlation differences.'}
+ggnetview_differential(de, type = "interval", top_n = 6)
+```
+
+The `ASV_6` and `ASV_8` interval excludes zero in this run. The adjusted permutation test still gives no discovery for that pair. The interval describes uncertainty for one effect, while the BH decision accounts for testing the full family.
+
+Set `bootstrap = 0` to skip intervals. For $m$ features and $B$ bootstrap replicates, the function rejects requests with $8\binom{m}{2}B > 2^{30}$ bytes of potential bootstrap storage.
+
+The network view defaults to significant edges. Here we deliberately display the seven largest nonzero changes for exploration. Line width represents `weight = abs(delta)`. The edge field `change` records an increase or decrease in correlation. This display leaves `de$graph` and the test results unchanged.
+
+```{r diff-network, message=FALSE, fig.align='center', fig.width=6.5, fig.height=4.8, out.width='96%', fig.alt='Exploratory network with seven large differences. Orange marks increases and blue marks decreases from WT to KO.'}
+ggnetview_differential(
+  de, type = "network", significant_only = FALSE, top_n = 7,
+  node_label = "ALL", node_size = 14
+) +
+  ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = 0.10)) +
+  ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0.10))
+```
+
+## Refit networks to compare topology {#differential-topology}
+
+For a metric $h$ on fitted networks $G_1,G_2$, `difference` is $h(G_2)-h(G_1)$. The permutation test uses its absolute value. The computation repeats these steps **within each group for every assignment**.
+
+1. Remove all-zero rows, apply the transformation within that group and exclude rows without finite variation. Estimate associations with `method = "WGCNA"`, `"cor"` or `"Hmisc"`. Both differential functions need at least three samples per group. Hmisc requires five and supports Pearson and Spearman.
+2. Apply `proc` to association P values within the fit. For cutoff $t$ (`r.threshold`), keep finite, nonzero correlations with $|r| \ge t$ and adjusted P below `p.threshold`. Use the same cutoffs throughout. Drop isolated vertices.
+3. Compute [the 24 target metrics](#topology-formulas) using the fitted edges and transformed data. Empty networks have zero nodes and edges. Metrics such as mean degree can be undefined. The refits omit random reference graphs.
+4. Compare each absolute difference with its permutation distribution. Apply `topology.proc` across the 24 permutation tests. A metric passes when `p_adjusted < topology.p.threshold`.
+
+The following example uses unadjusted association P values to build small networks and BH adjustment for the topology tests. The low simulation budgets keep the example quick.
+
+```{r diff-topology-fit}
+dt <- get_differential_topology(
+  dx, otu_sample, groups = c("WT", "KO"),
+  method = "WGCNA", cor.method = "spearman",
+  r.threshold = 0.7, p.threshold = 0.05, proc = "none",
+  topology.proc = "BH", topology.p.threshold = 0.05,
+  permutations = 99, topology.bootstrap = 2, seed = 1115
+)
+tt <- dt$topology
+stopifnot(nrow(tt) == 24,
+          isTRUE(all.equal(tt$p_adjusted,
+                           stats::p.adjust(tt$p_value, "BH", n = 24))))
+show <- c("Node", "Edge", "Degree", "Density")
+print(tt[tt$Topology %in% show,
+         c("Topology", "difference", "valid_permutations",
+           "p_value", "p_adjusted")], digits = 3, row.names = FALSE)
+```
+
+```{r diff-topology-plot, fig.align='center', fig.width=6.5, fig.height=4.2, out.width='96%', fig.alt='WT and KO each retain four nodes. The edge count increases from two to five, with fewer usable assignments for degree and density.'}
+ggnetview_differential(dt, topology = show)
+```
+
+Both graphs retain four nodes. KO has five edges versus two in WT, so mean degree increases by $2(5-2)/4 = 1.5$. The panels have separate scales. The header's `n` counts valid assignments for that metric. Displaying four panels leaves all 24 tests in the adjustment.
+
+### Why are there fewer valid assignments for degree? {#differential-valid}
+
+Reproduce the 99 draws in the sample order returned by the function. Here every feature varies in each group, the transformation is `"none"` and the edge P values are unadjusted. We can therefore reconstruct mean degree from a logical adjacency matrix. Summing its entries counts each edge twice. The denominator counts only vertices incident to an edge. An empty graph gives $0/0$.
+
+```{r diff-mc-check}
+mx <- as.matrix(dx[, dt$group_info$Sample])
+avg_degree <- function(j) {
+  r <- stats::cor(t(mx[, j]), method = "spearman")
+  p <- WGCNA::corPvalueStudent(r, 6)
+  adj <- abs(r) >= 0.7 & p < 0.05
+  diag(adj) <- FALSE
+  sum(adj) / sum(rowSums(adj) > 0)
+}
+set.seed(1115)
+degrees <- replicate(99, {
+  j <- sort(sample.int(12, 6))
+  abs(avg_degree(j) - avg_degree(-j))
+})
+target <- subset(tt, Topology == "Degree")
+v <- sum(is.finite(degrees))
+cutoff <- abs(target$difference) - 1.5e-12
+e <- sum(degrees >= cutoff, na.rm = TRUE)
+stopifnot(v == target$valid_permutations,
+          abs((e + 1) / (v + 1) - target$p_value) < 1e-12)
+c(extreme = e, valid = v, raw = (e + 1) / (v + 1))
+```
+
+In this run 12 assignments yield an empty graph in at least one group. Three of the 87 usable assignments reach the observed difference, giving $(3+1)/(87+1) \approx 0.0455$. The BH-adjusted value is about $0.682$. For degree the tie tolerance is $10^{-12}\max(1,T_{\mathrm{obs}})$, hence $1.5 \times 10^{-12}$ here.
+
+For a general topology statistic $T$, the tolerance is $10^{-12}\max(1,T_{\mathrm{obs}})$. For the two cohesion rows, unless the transformation is `"center"` or `"scale"`, it is $10^{-12}\max(T_{\mathrm{obs}},\max_g |\theta_g|)$, where $\theta_g$ is the observed value in group $g$. This keeps tiny abundance units from turning all differences into ties.
+
+The outer `permutations` control label assignments. The inner `topology.bootstrap` controls [node removals](#topology-stability) per fraction and weighting scheme in each fit. Set it to zero to omit the simulations. Then `Robustness_weight`, `Robustness_unweight` and their mean `Stability` are missing. Each fit resets the local seed so the inner simulations do not advance the label draws. Increase both budgets when these measures matter.
+
+## Three groups, blocks and paired samples {#differential-multigroup}
+
+With more than two groups, supply `groups` or `comparisons` explicitly. For either a correlation or a topology estimate $\theta_g$, the overall statistic is
+
+$$
+  T_{\mathrm{overall}} = \max_g \theta_g - \min_g \theta_g .
+$$
+
+Every selected group must have a finite estimate. The range identifies heterogeneity without specifying which contrast drives it. Use `comparisons = "overall"` for the range alone, `"all"` for every pair, or a list for planned contrasts. Each pair permutes its two groups only. The second member minus the first gives the signed effect. Correlation contrasts share the original pooled transformation.
+
+For a blocked experiment, supply the name of a metadata column to `block`. Each block $b$ keeps its number $n_{bg}$ of samples in each group. The number of possible assignments is
+
+$$
+  M = \prod_b \frac{n_b!}{\prod_g n_{bg}!}, \qquad
+  n_b = \sum_g n_{bg}.
+$$
+
+The groups must be connected through shared blocks, and each requested pair must share at least one block. A time trend or dependence among technical replicates can invalidate within-block shuffling. Specify `paired = TRUE` only with exactly one observation per subject per selected group. Bootstrap intervals then resample whole subjects. Other blocked designs require `bootstrap = 0` for correlations.
+
+Here four simulated subjects each receive three conditions. Only B versus A and C versus A were planned.
+
+```{r diff-paired}
+set.seed(42)
+xm <- matrix(rexp(36), nrow = 3,
+             dimnames = list(letters[1:3], paste0("s", 1:12)))
+subjects <- data.frame(
+  Sample = colnames(xm), Group = rep(c("A", "B", "C"), 4),
+  Subject = rep(1:4, each = 3)
+)
+contrasts_ab_ac <- list(c("A", "B"), c("A", "C"))
+dm <- get_differential_network(
+  xm, subjects, groups = c("A", "B", "C"),
+  comparisons = contrasts_ab_ac, block = "Subject", paired = TRUE,
+  permutations = 199, bootstrap = 199, seed = 1115
+)
+print(dm$overall, digits = 3, row.names = FALSE)
+dm$comparisons
+dm$settings[c("permutation_type", "permutations")]
+dm$pairwise[[1]]$settings[c("permutation_type", "permutations")]
+```
+
+The overall test has $(3!)^4=1296$ assignments, so 199 gives a Monte Carlo test. Each pair has just $2^4=16$ assignments, so both contrasts are exact. Inspect `dm$estimates` for each group and use `ggnetview_differential(dm$pairwise[[1]])` for the first contrast. With `comparisons = "overall"`, omit the bootstrap and expect an empty `pairwise` list.
+
+The three overall tests form one adjustment family. The two requested contrasts form another family of $2 \times 3 = 6$ tests. Check this directly by stacking the pairwise results.
+
+```{r diff-pairwise-check}
+all_pairs <- do.call(rbind, lapply(dm$pairwise, function(z) z$edge_info))
+bh <- stats::p.adjust(all_pairs$p_value, "BH", n = 6)
+stopifnot(isTRUE(all.equal(bh, all_pairs$p_adjusted)))
+print(all_pairs[, c("from", "to", "delta", "p_value", "p_adjusted")],
+      digits = 3)
+```
+
+The same design works for topology. The two families contain 24 overall tests and $2 \times 24 = 48$ pairwise tests. We allow all association P values below 1 to illustrate the effect of the correlation cutoff alone. The small permutation budget is for demonstration.
+
+```{r diff-paired-topology}
+tm <- get_differential_topology(
+  xm, subjects, groups = c("A", "B", "C"),
+  comparisons = contrasts_ab_ac, block = "Subject", paired = TRUE,
+  r.threshold = 0.7, p.threshold = 1, proc = "none",
+  permutations = 16, topology.bootstrap = 0, seed = 1115
+)
+subset(tm$estimates, Topology == "Edge")
+subset(tm$overall, Topology == "Edge")
+```
+
+When reporting a comparison, give the sample counts and pairing or blocking structure, feature selection, transformation, contrast order, estimator and any graph cutoffs. Report the effect, valid assignment count, exact or Monte Carlo method, adjustment family and adjusted P value. For a bootstrap interval include the resampling unit and finite replicate count. Save `settings` for the overall test and for each reported pair.
+
+**Implementation guide.** In ggNetView 0.5.0, `R/differential_internals.R` and `R/differential_multigroup.R` define permutation counts and adjustment families. See `R/get_differential_network.R` for bootstrap intervals and `R/get_differential_topology.R` for refits and numerical tolerances.

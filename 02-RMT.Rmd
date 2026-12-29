@@ -3,7 +3,7 @@
 
 Random matrix theory (RMT) provides a data-driven candidate for the absolute correlation threshold. The scan scores the eigenvalue spacing distribution and the effective matrix size. Inspect the score table and check sensitivity to nearby cutoffs before interpreting the network. A selected cutoff alone cannot establish biological interactions.
 
-## Random Matrix Theory (RMT) 
+## Load the packages
 
 
 
@@ -36,10 +36,12 @@ tax_tab[1:5, 1:5]
 ```
 
 
-## Compute RMT threshold 
+## Compute the RMT threshold
+
+These two scans can take several minutes each. Use the first call to compute the cutoff with WGCNA, or skip to the [recorded scores](#rmt-score) to inspect both runs. The examples use the full table and the default grid of 51 candidate values.
 
 
-```{r message=FALSE}
+```{r rmt-wgcna, eval=FALSE}
 # ---- RMT threshold scan #1: WGCNA correlation backend ----
 # `ggNetView_RMT()` scans a series of candidate |r| thresholds, builds the
 # thresholded correlation matrix at each, computes its eigenvalue spacing
@@ -68,10 +70,9 @@ out$chosen_threshold
 
 
 
-```{r message=FALSE}
+```{r rmt-cor, eval=FALSE}
 # ---- RMT threshold scan #2: plain `cor()` backend for comparison ----
-# Same parameters as `out` above, but with `method = "cor"` (base stats::cor /
-# psych::corr.test) instead of WGCNA. Useful as a sanity check — the chosen
+# Same parameters as `out` above, but with `method = "cor"` (base stats::cor) instead of WGCNA. Useful as a sanity check — the chosen
 # threshold should be very close across the two backends
 out2 <- ggNetView_RMT(
   mat              = otu_rare_relative,
@@ -97,6 +98,72 @@ out2$chosen_threshold
 
 
 
+## How the scan selects a cutoff {#rmt-score}
+
+The two full scans above start with 2,859 features and the same grid of 51 candidate thresholds. To inspect the results without repeating the eigendecompositions, use the score table included with the manual. The book reads the saved output of both calls. Run the following from the manual root. If you ran the two scans directly, you can also use `out$scores` and `out2$scores` to inspect each method separately.
+
+```{r rmt-download, echo=FALSE, results="asis"}
+if (knitr::is_html_output() && !knitr::pandoc_to(c("epub", "epub2", "epub3"))) {
+  cat("[Download the score table](examples/rmt-scores.csv)\n\n")
+} else {
+  cat("[Download the score table](https://github.com/Jiawang1209/ggNetView-manual/blob/main/examples/rmt-scores.csv)\n\n")
+}
+```
+
+```{r rmt-table, message=FALSE}
+scores <- read.csv("examples/rmt-scores.csv")
+scores[scores$chosen, c("method", "threshold", "eff_dim", "auto_score")]
+```
+
+For a threshold $t$, set associations with $|r|<t$ to zero and restore the diagonal. Drop rows and columns with no off-diagonal links. The scan stops before scoring a matrix with fewer than `min.mat.dim` features. The retained dimension is `eff_dim`.
+
+With `discard.outliers = TRUE` the Gaussian example removes values beyond the $1.5\,\mathrm{IQR}$ fences and keeps distinct eigenvalues. Sort them and divide by their largest absolute magnitude to obtain $u_i$. Evaluate a Gaussian kernel density estimate $\hat f$ at each gap midpoint. The normalized spacings are
+
+$$
+a_i=(u_{i+1}-u_i)\,\hat f\left(\frac{u_i+u_{i+1}}2\right),
+\qquad s_i=a_i/\bar a.
+$$
+
+The score uses finite positive spacings through `max.ev.spacing`, here 3. For each component $x$ write $z(x)$ for standardization over finite cutoff results using the sample SD. A missing value or a component with no variation contributes zero. The composite score implemented in `R/ggNetView_RMT.R` is
+
+$$
+\begin{aligned}
+S(t)&=0.35z(P)-0.25z(D)-0.20z(E)\\
+    &\quad -0.10z(F)+0.10z(N).
+\end{aligned}
+$$
+
+- $P$ is the Kolmogorov–Smirnov p-value comparing unique retained spacings with an exponential distribution of rate one.
+- $D$ is the discrete KL divergence from the observed histogram to the exponential density at bin midpoints, after normalizing both to unit sum.
+- $E$ sums squared differences between the estimated and exponential probability masses in 20 equal-exponential-mass intervals over the observed range.
+- $F$ is the fraction below `max.ev.spacing / 1000`. $N$ is the effective dimension.
+
+The highest score determines the cutoff. If it lies within $10^{-8}$ of the minimum-divergence candidate, the code returns that candidate, favouring a larger effective dimension in a divergence tie. The Wigner divergence is reported separately and has no term in $S$.
+
+```{r rmt-recompute, fig.width=6.5, fig.height=3.25, out.width="94%", fig.alt="Composite score across absolute correlation cutoffs for the bundled abundance matrix. The selected cutoff is highlighted."}
+z <- function(x) {
+  ok <- is.finite(x)
+  ans <- numeric(length(x))
+  if (sum(ok) > 1 && sd(x[ok]) > 0) ans[ok] <- as.numeric(scale(x[ok]))
+  ans
+}
+for (d in split(scores, scores$method)) {
+  check <- with(d, 0.35 * z(ks_p) - 0.25 * z(kld_exp) -
+    0.20 * z(sse_exp) - 0.10 * z(frac_small) + 0.10 * z(eff_dim))
+  stopifnot(max(abs(check - d$auto_score)) < 1e-8)
+}
+scan_w <- subset(scores, method == "WGCNA")
+cut_rmt <- scan_w$threshold[scan_w$chosen]
+ggplot(scan_w, aes(threshold, auto_score)) +
+  geom_line(colour = "#126C73", linewidth = 0.8) +
+  geom_point(data = subset(scan_w, chosen), size = 3, colour = "#B74C22") +
+  labs(x = "Absolute correlation threshold", y = "Composite score") +
+  theme_classic()
+```
+
+The scan scored `r nrow(scan_w)` WGCNA candidates before the size limit stopped it. The best WGCNA score occurs at **`r cut_rmt`**. The base R backend selects **`r scores$threshold[scores$chosen & scores$method == "cor"]`**. Each cutoff applies to this matrix, preprocessing and scan range. The subsequent graph builder also applies a p-value filter. Use [threshold sensitivity](#threshold-sensitivity) to inspect the number of edges that survive both filters.
+
+
 ## Build graph from matrix based on RMT-threshold
 
 > Build graph object
@@ -108,7 +175,7 @@ out2$chosen_threshold
 graph_obj <- build_graph_from_mat(
   mat              = otu_rare_relative,      # variable x sample matrix
   transfrom.method = "none",                 # match the transform used for RMT scan
-  r.threshold      = out$chosen_threshold,   # RMT-derived |r| cutoff
+  r.threshold      = cut_rmt,                # WGCNA cutoff from the score table
   p.threshold      = 0.05,                   # significance cutoff on adjusted p-values
   method           = "WGCNA",                # correlation backend (must match RMT scan)
   cor.method       = "pearson",              # correlation type

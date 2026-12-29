@@ -5,25 +5,25 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 5 Extract subgraph | ggNetView user manual</title>
-  <meta name="description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
+  <meta name="description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts." />
   <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 5 Extract subgraph | ggNetView user manual" />
   <meta property="og:type" content="book" />
 
-  <meta property="og:description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
+  <meta property="og:description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts." />
   <meta name="github-repo" content="Jiawang1209/ggNetView-manual" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Chapter 5 Extract subgraph | ggNetView user manual" />
 
-  <meta name="twitter:description" content="Build and visualize biological networks with ggNetView v0.4.0. Compare ForceAtlas2 and ordered WGCNA, tune node spacing and export reproducible figures." />
+  <meta name="twitter:description" content="Build biological networks in ggNetView v0.5.0. Check edge stability, simulate node removal, compare groups, test differential networks and explore 68 layouts." />
 
 
 <meta name="author" content="Yue Liu" />
 
 
-<meta name="date" content="2026-12-28" />
+<meta name="date" content="2026-12-29" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -143,11 +143,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="divider"></li>
 <li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Getting started with ggNetView</a>
 <ul>
-<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#layout-preview"><i class="fa fa-check"></i><b>1.1</b> One network, two layouts</a></li>
-<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#installation"><i class="fa fa-check"></i><b>1.2</b> Installation</a></li>
-<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#first-network"><i class="fa fa-check"></i><b>1.3</b> Your first network</a></li>
-<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#citation"><i class="fa fa-check"></i><b>1.4</b> Citation</a></li>
-<li class="chapter" data-level="1.5" data-path="index.html"><a href="index.html#source-code"><i class="fa fa-check"></i><b>1.5</b> Source code and contact</a></li>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#analysis-guide"><i class="fa fa-check"></i><b>1.1</b> Choose an analysis</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#layout-preview"><i class="fa fa-check"></i><b>1.2</b> One network, two layouts</a></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#installation"><i class="fa fa-check"></i><b>1.3</b> Installation</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#first-network"><i class="fa fa-check"></i><b>1.4</b> Your first network</a></li>
+<li class="chapter" data-level="1.5" data-path="index.html"><a href="index.html#citation"><i class="fa fa-check"></i><b>1.5</b> Citation</a></li>
+<li class="chapter" data-level="1.6" data-path="index.html"><a href="index.html#source-code"><i class="fa fa-check"></i><b>1.6</b> Source code and contact</a></li>
 </ul></li>
 <li class="chapter" data-level="2" data-path="build-graph-object.html"><a href="build-graph-object.html"><i class="fa fa-check"></i><b>2</b> Build graph object</a>
 <ul>
@@ -167,16 +168,18 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 <li class="chapter" data-level="3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html"><i class="fa fa-check"></i><b>3</b> Random Matrix Theory (RMT)–based random network</a>
 <ul>
-<li class="chapter" data-level="3.1" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#random-matrix-theory-rmt"><i class="fa fa-check"></i><b>3.1</b> Random Matrix Theory (RMT)</a></li>
+<li class="chapter" data-level="3.1" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#load-the-packages-1"><i class="fa fa-check"></i><b>3.1</b> Load the packages</a></li>
 <li class="chapter" data-level="3.2" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#example-data"><i class="fa fa-check"></i><b>3.2</b> Example data</a></li>
-<li class="chapter" data-level="3.3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#compute-rmt-threshold"><i class="fa fa-check"></i><b>3.3</b> Compute RMT threshold</a></li>
-<li class="chapter" data-level="3.4" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#build-graph-from-matrix-based-on-rmt-threshold"><i class="fa fa-check"></i><b>3.4</b> Build graph from matrix based on RMT-threshold</a></li>
+<li class="chapter" data-level="3.3" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#compute-the-rmt-threshold"><i class="fa fa-check"></i><b>3.3</b> Compute the RMT threshold</a></li>
+<li class="chapter" data-level="3.4" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#rmt-score"><i class="fa fa-check"></i><b>3.4</b> How the scan selects a cutoff</a></li>
+<li class="chapter" data-level="3.5" data-path="random-matrix-theory-rmtbased-random-network.html"><a href="random-matrix-theory-rmtbased-random-network.html#build-graph-from-matrix-based-on-rmt-threshold"><i class="fa fa-check"></i><b>3.5</b> Build graph from matrix based on RMT-threshold</a></li>
 </ul></li>
 <li class="chapter" data-level="4" data-path="get-network-information.html"><a href="get-network-information.html"><i class="fa fa-check"></i><b>4</b> Get network information</a>
 <ul>
 <li class="chapter" data-level="4.1" data-path="get-network-information.html"><a href="get-network-information.html#full-network-information"><i class="fa fa-check"></i><b>4.1</b> Full-network information</a></li>
-<li class="chapter" data-level="4.2" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-modularity-information"><i class="fa fa-check"></i><b>4.2</b> Sub-network (modularity) information</a></li>
-<li class="chapter" data-level="4.3" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-sample-information"><i class="fa fa-check"></i><b>4.3</b> Sub-network (sample) information</a></li>
+<li class="chapter" data-level="4.2" data-path="get-network-information.html"><a href="get-network-information.html#edge-statistics"><i class="fa fa-check"></i><b>4.2</b> Retain the evidence for an edge</a></li>
+<li class="chapter" data-level="4.3" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-modularity-information"><i class="fa fa-check"></i><b>4.3</b> Sub-network (modularity) information</a></li>
+<li class="chapter" data-level="4.4" data-path="get-network-information.html"><a href="get-network-information.html#sub-network-sample-information"><i class="fa fa-check"></i><b>4.4</b> Sub-network (sample) information</a></li>
 </ul></li>
 <li class="chapter" data-level="5" data-path="extract-subgraph.html"><a href="extract-subgraph.html"><i class="fa fa-check"></i><b>5</b> Extract subgraph</a>
 <ul>
@@ -201,7 +204,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="6.2.1" data-path="network-layout.html"><a href="network-layout.html#forceatlas2-network"><i class="fa fa-check"></i><b>6.2.1</b> Follow edges with ForceAtlas2</a></li>
 <li class="chapter" data-level="6.2.2" data-path="network-layout.html"><a href="network-layout.html#ordered-wgcna"><i class="fa fa-check"></i><b>6.2.2</b> Compare module sizes with WGCNA</a></li>
 </ul></li>
-<li class="chapter" data-level="6.3" data-path="network-layout.html"><a href="network-layout.html#layout-controls"><i class="fa fa-check"></i><b>6.3</b> New layout arguments</a>
+<li class="chapter" data-level="6.3" data-path="network-layout.html"><a href="network-layout.html#layout-controls"><i class="fa fa-check"></i><b>6.3</b> Shared layout controls</a>
 <ul>
 <li class="chapter" data-level="6.3.1" data-path="network-layout.html"><a href="network-layout.html#grouping-and-spacing-across-layouts"><i class="fa fa-check"></i><b>6.3.1</b> Grouping and spacing across layouts</a></li>
 <li class="chapter" data-level="6.3.2" data-path="network-layout.html"><a href="network-layout.html#iterations-and-forceatlas2-settings"><i class="fa fa-check"></i><b>6.3.2</b> Iterations and ForceAtlas2 settings</a></li>
@@ -213,95 +216,173 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="6.4.1" data-path="network-layout.html"><a href="network-layout.html#export-sizes"><i class="fa fa-check"></i><b>6.4.1</b> Export the same plot at two sizes</a></li>
 <li class="chapter" data-level="6.4.2" data-path="network-layout.html"><a href="network-layout.html#fixed-coordinates"><i class="fa fa-check"></i><b>6.4.2</b> Retrieve fixed coordinates</a></li>
 </ul></li>
-<li class="chapter" data-level="6.5" data-path="network-layout.html"><a href="network-layout.html#full-graph-layout"><i class="fa fa-check"></i><b>6.5</b> Choose how to place modules</a>
+<li class="chapter" data-level="6.5" data-path="network-layout.html"><a href="network-layout.html#grouped-layouts"><i class="fa fa-check"></i><b>6.5</b> Three ways to position the same groups</a>
 <ul>
-<li class="chapter" data-level="6.5.1" data-path="network-layout.html"><a href="network-layout.html#gephi-layout"><i class="fa fa-check"></i><b>6.5.1</b> Gephi and Pack</a>
+<li class="chapter" data-level="6.5.1" data-path="network-layout.html"><a href="network-layout.html#linear-columns"><i class="fa fa-check"></i><b>6.5.1</b> Compare groups in columns</a></li>
+<li class="chapter" data-level="6.5.2" data-path="network-layout.html"><a href="network-layout.html#centered-modules"><i class="fa fa-check"></i><b>6.5.2</b> Focus on one module</a></li>
+<li class="chapter" data-level="6.5.3" data-path="network-layout.html"><a href="network-layout.html#core-periphery"><i class="fa fa-check"></i><b>6.5.3</b> Rank nodes by distance from the center</a></li>
+</ul></li>
+<li class="chapter" data-level="6.6" data-path="network-layout.html"><a href="network-layout.html#network-density"><i class="fa fa-check"></i><b>6.6</b> Map node density at saved positions</a>
 <ul>
-<li class="chapter" data-level="6.5.1.1" data-path="network-layout.html"><a href="network-layout.html#pack-layout"><i class="fa fa-check"></i><b>6.5.1.1</b> Compare rings and a disk</a></li>
+<li class="chapter" data-level="6.6.1" data-path="network-layout.html"><a href="network-layout.html#what-the-color-scale-measures"><i class="fa fa-check"></i><b>6.6.1</b> What the color scale measures</a></li>
 </ul></li>
-<li class="chapter" data-level="6.5.2" data-path="network-layout.html"><a href="network-layout.html#circular-and-consensus-modules"><i class="fa fa-check"></i><b>6.5.2</b> Circular and consensus modules</a></li>
+<li class="chapter" data-level="6.7" data-path="network-layout.html"><a href="network-layout.html#layout-reference"><i class="fa fa-check"></i><b>6.7</b> Compare networks at fixed coordinates</a></li>
+<li class="chapter" data-level="6.8" data-path="network-layout.html"><a href="network-layout.html#full-graph-layout"><i class="fa fa-check"></i><b>6.8</b> Choose how to place modules</a>
+<ul>
+<li class="chapter" data-level="6.8.1" data-path="network-layout.html"><a href="network-layout.html#gephi-layout"><i class="fa fa-check"></i><b>6.8.1</b> Gephi and Pack</a>
+<ul>
+<li class="chapter" data-level="6.8.1.1" data-path="network-layout.html"><a href="network-layout.html#pack-layout"><i class="fa fa-check"></i><b>6.8.1.1</b> Compare rings and a disk</a></li>
 </ul></li>
-<li class="chapter" data-level="6.6" data-path="network-layout.html"><a href="network-layout.html#sub-graph-layout"><i class="fa fa-check"></i><b>6.6</b> Subgraph layouts</a></li>
-<li class="chapter" data-level="6.7" data-path="network-layout.html"><a href="network-layout.html#layout-index"><i class="fa fa-check"></i><b>6.7</b> Layout index</a></li>
+<li class="chapter" data-level="6.8.2" data-path="network-layout.html"><a href="network-layout.html#circular-and-consensus-modules"><i class="fa fa-check"></i><b>6.8.2</b> Circular and consensus modules</a></li>
+</ul></li>
+<li class="chapter" data-level="6.9" data-path="network-layout.html"><a href="network-layout.html#sub-graph-layout"><i class="fa fa-check"></i><b>6.9</b> Subgraph layouts</a></li>
+<li class="chapter" data-level="6.10" data-path="network-layout.html"><a href="network-layout.html#dendrogram"><i class="fa fa-check"></i><b>6.10</b> Draw a circular dendrogram</a>
+<ul>
+<li class="chapter" data-level="6.10.1" data-path="network-layout.html"><a href="network-layout.html#tree-input"><i class="fa fa-check"></i><b>6.10.1</b> Start with a parent–child table</a></li>
+<li class="chapter" data-level="6.10.2" data-path="network-layout.html"><a href="network-layout.html#module-tree"><i class="fa fa-check"></i><b>6.10.2</b> Turn network modules into a tree</a></li>
+</ul></li>
+<li class="chapter" data-level="6.11" data-path="network-layout.html"><a href="network-layout.html#layout-index"><i class="fa fa-check"></i><b>6.11</b> Layout index</a></li>
 </ul></li>
 <li class="chapter" data-level="7" data-path="network-topology-information.html"><a href="network-topology-information.html"><i class="fa fa-check"></i><b>7</b> Network topology information</a>
 <ul>
 <li class="chapter" data-level="7.1" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information"><i class="fa fa-check"></i><b>7.1</b> Get network topology information</a></li>
-<li class="chapter" data-level="7.2" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-with-matrix"><i class="fa fa-check"></i><b>7.2</b> Get network topology information with matrix</a></li>
-<li class="chapter" data-level="7.3" data-path="network-topology-information.html"><a href="network-topology-information.html#sample-level-topology"><i class="fa fa-check"></i><b>7.3</b> Sample-level topology</a></li>
-<li class="chapter" data-level="7.4" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-without-an-abundance-matrix"><i class="fa fa-check"></i><b>7.4</b> Parallel analysis without an abundance matrix</a></li>
-<li class="chapter" data-level="7.5" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-with-an-abundance-matrix"><i class="fa fa-check"></i><b>7.5</b> Parallel analysis with an abundance matrix</a></li>
-<li class="chapter" data-level="7.6" data-path="network-topology-information.html"><a href="network-topology-information.html#integrated-value-of-influence-ivi"><i class="fa fa-check"></i><b>7.6</b> Integrated Value of Influence (IVI)</a></li>
-</ul></li>
-<li class="chapter" data-level="8" data-path="zi-pi.html"><a href="zi-pi.html"><i class="fa fa-check"></i><b>8</b> Zi-Pi</a>
+<li class="chapter" data-level="7.2" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-formulas"><i class="fa fa-check"></i><b>7.2</b> Formulas for all 24 topology rows</a>
 <ul>
-<li class="chapter" data-level="8.1" data-path="zi-pi.html"><a href="zi-pi.html#zi-pi-analysis-and-plot"><i class="fa fa-check"></i><b>8.1</b> Zi-Pi analysis and plot</a></li>
+<li class="chapter" data-level="7.2.1" data-path="network-topology-information.html"><a href="network-topology-information.html#size-distances"><i class="fa fa-check"></i><b>7.2.1</b> Size, distances and density</a></li>
+<li class="chapter" data-level="7.2.2" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-triangles"><i class="fa fa-check"></i><b>7.2.2</b> Global and local transitivity</a></li>
+<li class="chapter" data-level="7.2.3" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-centralities"><i class="fa fa-check"></i><b>7.2.3</b> Mean centralities</a></li>
+<li class="chapter" data-level="7.2.4" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-modules"><i class="fa fa-check"></i><b>7.2.4</b> Modularity and k-cores</a></li>
+<li class="chapter" data-level="7.2.5" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-efficiency"><i class="fa fa-check"></i><b>7.2.5</b> Efficiency, information centrality and vulnerability</a></li>
+<li class="chapter" data-level="7.2.6" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-directed"><i class="fa fa-check"></i><b>7.2.6</b> How directed graphs differ</a></li>
 </ul></li>
-<li class="chapter" data-level="9" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html"><i class="fa fa-check"></i><b>9</b> Multi-Network and comparison</a>
+<li class="chapter" data-level="7.3" data-path="network-topology-information.html"><a href="network-topology-information.html#get-network-topology-information-with-matrix"><i class="fa fa-check"></i><b>7.3</b> Get network topology information with matrix</a>
 <ul>
-<li class="chapter" data-level="9.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#comparison-of-multi-sample-networks"><i class="fa fa-check"></i><b>9.1</b> Comparison of multi-sample networks</a>
-<ul>
-<li class="chapter" data-level="9.1.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-false"><i class="fa fa-check"></i><b>9.1.1</b> layout = “gephi”, scale_groups = FALSE</a></li>
-<li class="chapter" data-level="9.1.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-true"><i class="fa fa-check"></i><b>9.1.2</b> layout = “gephi”, scale_groups = TRUE</a>
-<ul>
-<li class="chapter" data-level="9.1.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#gephi-with-a-network-outline"><i class="fa fa-check"></i><b>9.1.2.1</b> Gephi with a network outline</a></li>
+<li class="chapter" data-level="7.3.1" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-cohesion"><i class="fa fa-check"></i><b>7.3.1</b> Positive and negative cohesion</a></li>
+<li class="chapter" data-level="7.3.2" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-stability"><i class="fa fa-check"></i><b>7.3.2</b> What the Stability row measures</a></li>
 </ul></li>
-<li class="chapter" data-level="9.1.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-pack"><i class="fa fa-check"></i><b>9.1.3</b> Pack with adjacent modules</a></li>
-<li class="chapter" data-level="9.1.4" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-forceatlas2"><i class="fa fa-check"></i><b>9.1.4</b> ForceAtlas2 for linked networks</a></li>
-<li class="chapter" data-level="9.1.5" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#circular-modules-with-node-links"><i class="fa fa-check"></i><b>9.1.5</b> Circular modules with node links</a></li>
-<li class="chapter" data-level="9.1.6" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#combine-node-and-module-links"><i class="fa fa-check"></i><b>9.1.6</b> Combine node and module links</a></li>
-<li class="chapter" data-level="9.1.7" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#select-pairs-of-groups-to-compare"><i class="fa fa-check"></i><b>9.1.7</b> Select pairs of groups to compare</a></li>
+<li class="chapter" data-level="7.4" data-path="network-topology-information.html"><a href="network-topology-information.html#topology-check"><i class="fa fa-check"></i><b>7.4</b> Reproduce the 24 rows from the matrix</a></li>
+<li class="chapter" data-level="7.5" data-path="network-topology-information.html"><a href="network-topology-information.html#sample-level-topology"><i class="fa fa-check"></i><b>7.5</b> Sample-level topology</a></li>
+<li class="chapter" data-level="7.6" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-without-an-abundance-matrix"><i class="fa fa-check"></i><b>7.6</b> Parallel analysis without an abundance matrix</a></li>
+<li class="chapter" data-level="7.7" data-path="network-topology-information.html"><a href="network-topology-information.html#parallel-analysis-with-an-abundance-matrix"><i class="fa fa-check"></i><b>7.7</b> Parallel analysis with an abundance matrix</a></li>
+<li class="chapter" data-level="7.8" data-path="network-topology-information.html"><a href="network-topology-information.html#integrated-value-of-influence-ivi"><i class="fa fa-check"></i><b>7.8</b> Integrated Value of Influence (IVI)</a></li>
 </ul></li>
-<li class="chapter" data-level="9.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-4-groups"><i class="fa fa-check"></i><b>9.2</b> multi network (4 groups)</a>
+<li class="chapter" data-level="8" data-path="network-stability.html"><a href="network-stability.html"><i class="fa fa-check"></i><b>8</b> Network stability</a>
 <ul>
-<li class="chapter" data-level="9.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-row"><i class="fa fa-check"></i><b>9.2.1</b> group_layout = “row”</a></li>
-<li class="chapter" data-level="9.2.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-square"><i class="fa fa-check"></i><b>9.2.2</b> group_layout = “square”</a></li>
-</ul></li>
-<li class="chapter" data-level="9.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-8-groups"><i class="fa fa-check"></i><b>9.3</b> multi network (8 groups)</a>
+<li class="chapter" data-level="8.1" data-path="network-stability.html"><a href="network-stability.html#threshold-sensitivity"><i class="fa fa-check"></i><b>8.1</b> Hold the data fixed and vary the cutoff</a></li>
+<li class="chapter" data-level="8.2" data-path="network-stability.html"><a href="network-stability.html#sample-stability"><i class="fa fa-check"></i><b>8.2</b> Refit on sampled columns</a></li>
+<li class="chapter" data-level="8.3" data-path="network-stability.html"><a href="network-stability.html#edge-frequencies"><i class="fa fa-check"></i><b>8.3</b> Three frequencies for one edge</a>
 <ul>
-<li class="chapter" data-level="9.3.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-triangle_down"><i class="fa fa-check"></i><b>9.3.1</b> group_layout = “triangle_down”</a></li>
-<li class="chapter" data-level="9.3.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-snake_vertical"><i class="fa fa-check"></i><b>9.3.2</b> group_layout = “snake_vertical”</a></li>
+<li class="chapter" data-level="8.3.1" data-path="network-stability.html"><a href="network-stability.html#stability-replay"><i class="fa fa-check"></i><b>8.3.1</b> Check one edge from the original samples</a></li>
 </ul></li>
+<li class="chapter" data-level="8.4" data-path="network-stability.html"><a href="network-stability.html#hub-stability"><i class="fa fa-check"></i><b>8.4</b> How often does a hub return?</a></li>
+<li class="chapter" data-level="8.5" data-path="network-stability.html"><a href="network-stability.html#topology-ranges"><i class="fa fa-check"></i><b>8.5</b> Topology across fits</a></li>
 </ul></li>
-<li class="chapter" data-level="10" data-path="network-environment.html"><a href="network-environment.html"><i class="fa fa-check"></i><b>10</b> Network &amp; Environment</a>
+<li class="chapter" data-level="9" data-path="network-perturbation.html"><a href="network-perturbation.html"><i class="fa fa-check"></i><b>9</b> Perturbation and node removal</a>
 <ul>
-<li class="chapter" data-level="10.1" data-path="network-environment.html"><a href="network-environment.html#module-heatmap"><i class="fa fa-check"></i><b>10.1</b> Module associations with the environment</a></li>
-<li class="chapter" data-level="10.2" data-path="network-environment.html"><a href="network-environment.html#one-central-group-and-four-environmental-tables"><i class="fa fa-check"></i><b>10.2</b> One central group and four environmental tables</a></li>
-<li class="chapter" data-level="10.3" data-path="network-environment.html"><a href="network-environment.html#network-environment-one-core-with-3-environment-matrix"><i class="fa fa-check"></i><b>10.3</b> Network Environment (one core with 3 Environment matrix)</a></li>
-<li class="chapter" data-level="10.4" data-path="network-environment.html"><a href="network-environment.html#adjust-the-four-heatmaps"><i class="fa fa-check"></i><b>10.4</b> Adjust the four heatmaps</a></li>
-<li class="chapter" data-level="10.5" data-path="network-environment.html"><a href="network-environment.html#network-environment-two-core"><i class="fa fa-check"></i><b>10.5</b> Network Environment (two core)</a></li>
-<li class="chapter" data-level="10.6" data-path="network-environment.html"><a href="network-environment.html#network-environment-three-core"><i class="fa fa-check"></i><b>10.6</b> Network Environment (three core)</a></li>
-<li class="chapter" data-level="10.7" data-path="network-environment.html"><a href="network-environment.html#column-mantel"><i class="fa fa-check"></i><b>10.7</b> Mantel tests for individual columns</a></li>
-<li class="chapter" data-level="10.8" data-path="network-environment.html"><a href="network-environment.html#ten-networks"><i class="fa fa-check"></i><b>10.8</b> Show the ten networks</a></li>
-<li class="chapter" data-level="10.9" data-path="network-environment.html"><a href="network-environment.html#block-mantel"><i class="fa fa-check"></i><b>10.9</b> Mantel tests for whole blocks</a>
+<li class="chapter" data-level="9.1" data-path="network-perturbation.html"><a href="network-perturbation.html#node-removal"><i class="fa fa-check"></i><b>9.1</b> Which node holds the graph together?</a></li>
+<li class="chapter" data-level="9.2" data-path="network-perturbation.html"><a href="network-perturbation.html#removal-metrics"><i class="fa fa-check"></i><b>9.2</b> What changes after deletion?</a></li>
+<li class="chapter" data-level="9.3" data-path="network-perturbation.html"><a href="network-perturbation.html#attack-curves"><i class="fa fa-check"></i><b>9.3</b> Random and targeted attack curves</a>
 <ul>
-<li class="chapter" data-level="10.9.1" data-path="network-environment.html"><a href="network-environment.html#change-group-angle"><i class="fa fa-check"></i><b>10.9.1</b> Rotate the groups into an arc</a></li>
+<li class="chapter" data-level="9.3.1" data-path="network-perturbation.html"><a href="network-perturbation.html#attack-area"><i class="fa fa-check"></i><b>9.3.1</b> Area under the curve</a></li>
+<li class="chapter" data-level="9.3.2" data-path="network-perturbation.html"><a href="network-perturbation.html#attack-critical"><i class="fa fa-check"></i><b>9.3.2</b> Locate a change along the curve</a></li>
+</ul></li>
+<li class="chapter" data-level="9.4" data-path="network-perturbation.html"><a href="network-perturbation.html#family-removal"><i class="fa fa-check"></i><b>9.4</b> Remove one family at a time</a>
+<ul>
+<li class="chapter" data-level="9.4.1" data-path="network-perturbation.html"><a href="network-perturbation.html#removal-survivors"><i class="fa fa-check"></i><b>9.4.1</b> Inspect the survivors</a></li>
+</ul></li>
+<li class="chapter" data-level="9.5" data-path="network-perturbation.html"><a href="network-perturbation.html#matched-removal"><i class="fa fa-check"></i><b>9.5</b> Is the observed loss unusual?</a></li>
+<li class="chapter" data-level="9.6" data-path="network-perturbation.html"><a href="network-perturbation.html#press-response"><i class="fa fa-check"></i><b>9.6</b> Influence and sustained pressure</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="zi-pi.html"><a href="zi-pi.html"><i class="fa fa-check"></i><b>10</b> Zi-Pi</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="zi-pi.html"><a href="zi-pi.html#zipi-definition"><i class="fa fa-check"></i><b>10.1</b> How the role scores are calculated</a></li>
+<li class="chapter" data-level="10.2" data-path="zi-pi.html"><a href="zi-pi.html#zi-pi-analysis-and-plot"><i class="fa fa-check"></i><b>10.2</b> Zi-Pi analysis and plot</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html"><i class="fa fa-check"></i><b>11</b> Multi-Network and comparison</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#comparison-of-multi-sample-networks"><i class="fa fa-check"></i><b>11.1</b> Comparison of multi-sample networks</a>
+<ul>
+<li class="chapter" data-level="11.1.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-false"><i class="fa fa-check"></i><b>11.1.1</b> layout = “gephi”, scale_groups = FALSE</a></li>
+<li class="chapter" data-level="11.1.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#layout-gephi-scale_groups-true"><i class="fa fa-check"></i><b>11.1.2</b> layout = “gephi”, scale_groups = TRUE</a>
+<ul>
+<li class="chapter" data-level="11.1.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#gephi-with-a-network-outline"><i class="fa fa-check"></i><b>11.1.2.1</b> Gephi with a network outline</a></li>
+</ul></li>
+<li class="chapter" data-level="11.1.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-pack"><i class="fa fa-check"></i><b>11.1.3</b> Pack with adjacent modules</a></li>
+<li class="chapter" data-level="11.1.4" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-forceatlas2"><i class="fa fa-check"></i><b>11.1.4</b> ForceAtlas2 for linked networks</a></li>
+<li class="chapter" data-level="11.1.5" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#circular-modules-with-node-links"><i class="fa fa-check"></i><b>11.1.5</b> Circular modules with node links</a></li>
+<li class="chapter" data-level="11.1.6" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#combine-node-and-module-links"><i class="fa fa-check"></i><b>11.1.6</b> Combine node and module links</a></li>
+<li class="chapter" data-level="11.1.7" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#select-pairs-of-groups-to-compare"><i class="fa fa-check"></i><b>11.1.7</b> Select pairs of groups to compare</a></li>
+</ul></li>
+<li class="chapter" data-level="11.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-4-groups"><i class="fa fa-check"></i><b>11.2</b> multi network (4 groups)</a>
+<ul>
+<li class="chapter" data-level="11.2.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-row"><i class="fa fa-check"></i><b>11.2.1</b> group_layout = “row”</a></li>
+<li class="chapter" data-level="11.2.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-square"><i class="fa fa-check"></i><b>11.2.2</b> group_layout = “square”</a></li>
+</ul></li>
+<li class="chapter" data-level="11.3" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#multi-network-8-groups"><i class="fa fa-check"></i><b>11.3</b> multi network (8 groups)</a>
+<ul>
+<li class="chapter" data-level="11.3.1" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-triangle_down"><i class="fa fa-check"></i><b>11.3.1</b> group_layout = “triangle_down”</a></li>
+<li class="chapter" data-level="11.3.2" data-path="multi-network-and-comparison.html"><a href="multi-network-and-comparison.html#group_layout-snake_vertical"><i class="fa fa-check"></i><b>11.3.2</b> group_layout = “snake_vertical”</a></li>
 </ul></li>
 </ul></li>
-<li class="chapter" data-level="11" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html"><i class="fa fa-check"></i><b>11</b> Multi-omics network analysis</a>
+<li class="chapter" data-level="12" data-path="network-turnover.html"><a href="network-turnover.html"><i class="fa fa-check"></i><b>12</b> Network overlap and rewiring</a>
 <ul>
-<li class="chapter" data-level="11.1" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#align-the-two-tables"><i class="fa fa-check"></i><b>11.1</b> Align the two tables</a></li>
-<li class="chapter" data-level="11.2" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-cross"><i class="fa fa-check"></i><b>11.2</b> Keep supplied groups</a></li>
-<li class="chapter" data-level="11.3" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-views"><i class="fa fa-check"></i><b>11.3</b> Compare the two views</a></li>
-<li class="chapter" data-level="11.4" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-multi"><i class="fa fa-check"></i><b>11.4</b> Add more matrices</a></li>
+<li class="chapter" data-level="12.1" data-path="network-turnover.html"><a href="network-turnover.html#graph-alignment"><i class="fa fa-check"></i><b>12.1</b> Align the graphs by node name</a></li>
+<li class="chapter" data-level="12.2" data-path="network-turnover.html"><a href="network-turnover.html#network-overlap"><i class="fa fa-check"></i><b>12.2</b> Core, exclusive edges and sign reversals</a></li>
+<li class="chapter" data-level="12.3" data-path="network-turnover.html"><a href="network-turnover.html#network-rewiring"><i class="fa fa-check"></i><b>12.3</b> Separate rewiring from node turnover</a></li>
+<li class="chapter" data-level="12.4" data-path="network-turnover.html"><a href="network-turnover.html#module-preservation"><i class="fa fa-check"></i><b>12.4</b> Match modules by membership</a></li>
+<li class="chapter" data-level="12.5" data-path="network-turnover.html"><a href="network-turnover.html#role-transition"><i class="fa fa-check"></i><b>12.5</b> Follow a node’s role</a></li>
+<li class="chapter" data-level="12.6" data-path="network-turnover.html"><a href="network-turnover.html#turnover-asvs"><i class="fa fa-check"></i><b>12.6</b> Compare WT, KO and OE</a></li>
 </ul></li>
-<li class="chapter" data-level="12" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html"><i class="fa fa-check"></i><b>12</b> Gallery of Reproducible Examples</a>
+<li class="chapter" data-level="13" data-path="differential-analysis.html"><a href="differential-analysis.html"><i class="fa fa-check"></i><b>13</b> Differential networks and topology</a>
 <ul>
-<li class="chapter" data-level="12.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-layouts"><i class="fa fa-check"></i><b>12.1</b> Five steps across 65 layouts</a>
+<li class="chapter" data-level="13.1" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-edges"><i class="fa fa-check"></i><b>13.1</b> Compare individual correlations</a></li>
+<li class="chapter" data-level="13.2" data-path="differential-analysis.html"><a href="differential-analysis.html#permutation-design"><i class="fa fa-check"></i><b>13.2</b> Check the permutation calculation</a></li>
+<li class="chapter" data-level="13.3" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-plots"><i class="fa fa-check"></i><b>13.3</b> Intervals and exploratory networks</a></li>
+<li class="chapter" data-level="13.4" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-topology"><i class="fa fa-check"></i><b>13.4</b> Refit networks to compare topology</a>
 <ul>
-<li class="chapter" data-level="12.1.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#rebuild-atlas"><i class="fa fa-check"></i><b>12.1.1</b> Rebuild the examples</a></li>
-<li class="chapter" data-level="12.1.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#read-one-row-from-left-to-right"><i class="fa fa-check"></i><b>12.1.2</b> Read one row from left to right</a></li>
-<li class="chapter" data-level="12.1.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-changes-at-each-step"><i class="fa fa-check"></i><b>12.1.3</b> What changes at each step?</a></li>
+<li class="chapter" data-level="13.4.1" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-valid"><i class="fa fa-check"></i><b>13.4.1</b> Why are there fewer valid assignments for degree?</a></li>
 </ul></li>
-<li class="chapter" data-level="12.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-full"><i class="fa fa-check"></i><b>12.2</b> Six layouts on the full microbial network</a></li>
-<li class="chapter" data-level="12.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-fa"><i class="fa fa-check"></i><b>12.3</b> Four settings for ForceAtlas2</a></li>
-<li class="chapter" data-level="12.4" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-size"><i class="fa fa-check"></i><b>12.4</b> Point size, panel size and node separation</a>
-<ul>
-<li class="chapter" data-level="12.4.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-if-points-still-overlap"><i class="fa fa-check"></i><b>12.4.1</b> What if points still overlap?</a></li>
+<li class="chapter" data-level="13.5" data-path="differential-analysis.html"><a href="differential-analysis.html#differential-multigroup"><i class="fa fa-check"></i><b>13.5</b> Three groups, blocks and paired samples</a></li>
 </ul></li>
-<li class="chapter" data-level="12.5" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-two"><i class="fa fa-check"></i><b>12.5</b> Attraction and separation on five other layouts</a></li>
-<li class="chapter" data-level="12.6" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#microbial-community-network"><i class="fa fa-check"></i><b>12.6</b> Microbial Community Network</a></li>
-<li class="chapter" data-level="12.7" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#wgcna-network"><i class="fa fa-check"></i><b>12.7</b> WGCNA network</a></li>
+<li class="chapter" data-level="14" data-path="network-environment.html"><a href="network-environment.html"><i class="fa fa-check"></i><b>14</b> Network &amp; Environment</a>
+<ul>
+<li class="chapter" data-level="14.1" data-path="network-environment.html"><a href="network-environment.html#module-heatmap"><i class="fa fa-check"></i><b>14.1</b> Module associations with the environment</a></li>
+<li class="chapter" data-level="14.2" data-path="network-environment.html"><a href="network-environment.html#one-central-group-and-four-environmental-tables"><i class="fa fa-check"></i><b>14.2</b> One central group and four environmental tables</a></li>
+<li class="chapter" data-level="14.3" data-path="network-environment.html"><a href="network-environment.html#network-environment-one-core-with-3-environment-matrix"><i class="fa fa-check"></i><b>14.3</b> Network Environment (one core with 3 Environment matrix)</a></li>
+<li class="chapter" data-level="14.4" data-path="network-environment.html"><a href="network-environment.html#adjust-the-four-heatmaps"><i class="fa fa-check"></i><b>14.4</b> Adjust the four heatmaps</a></li>
+<li class="chapter" data-level="14.5" data-path="network-environment.html"><a href="network-environment.html#network-environment-two-core"><i class="fa fa-check"></i><b>14.5</b> Network Environment (two core)</a></li>
+<li class="chapter" data-level="14.6" data-path="network-environment.html"><a href="network-environment.html#network-environment-three-core"><i class="fa fa-check"></i><b>14.6</b> Network Environment (three core)</a></li>
+<li class="chapter" data-level="14.7" data-path="network-environment.html"><a href="network-environment.html#column-mantel"><i class="fa fa-check"></i><b>14.7</b> Mantel tests for individual columns</a></li>
+<li class="chapter" data-level="14.8" data-path="network-environment.html"><a href="network-environment.html#ten-networks"><i class="fa fa-check"></i><b>14.8</b> Show the ten networks</a></li>
+<li class="chapter" data-level="14.9" data-path="network-environment.html"><a href="network-environment.html#block-mantel"><i class="fa fa-check"></i><b>14.9</b> Mantel tests for whole blocks</a>
+<ul>
+<li class="chapter" data-level="14.9.1" data-path="network-environment.html"><a href="network-environment.html#change-group-angle"><i class="fa fa-check"></i><b>14.9.1</b> Rotate the groups into an arc</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="15" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html"><i class="fa fa-check"></i><b>15</b> Multi-omics network analysis</a>
+<ul>
+<li class="chapter" data-level="15.1" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#align-the-two-tables"><i class="fa fa-check"></i><b>15.1</b> Align the two tables</a></li>
+<li class="chapter" data-level="15.2" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-cross"><i class="fa fa-check"></i><b>15.2</b> Keep supplied groups</a></li>
+<li class="chapter" data-level="15.3" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-views"><i class="fa fa-check"></i><b>15.3</b> Compare the two views</a></li>
+<li class="chapter" data-level="15.4" data-path="multi-omics-network-analysis.html"><a href="multi-omics-network-analysis.html#omics-multi"><i class="fa fa-check"></i><b>15.4</b> Add more matrices</a></li>
+</ul></li>
+<li class="chapter" data-level="16" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html"><i class="fa fa-check"></i><b>16</b> Gallery of Reproducible Examples</a>
+<ul>
+<li class="chapter" data-level="16.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-layouts"><i class="fa fa-check"></i><b>16.1</b> Five steps across 68 layouts</a>
+<ul>
+<li class="chapter" data-level="16.1.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#rebuild-atlas"><i class="fa fa-check"></i><b>16.1.1</b> Rebuild the examples</a></li>
+<li class="chapter" data-level="16.1.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#read-one-row-from-left-to-right"><i class="fa fa-check"></i><b>16.1.2</b> Read one row from left to right</a></li>
+<li class="chapter" data-level="16.1.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-changes-at-each-step"><i class="fa fa-check"></i><b>16.1.3</b> What changes at each step?</a></li>
+</ul></li>
+<li class="chapter" data-level="16.2" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-full"><i class="fa fa-check"></i><b>16.2</b> Six layouts on the full microbial network</a></li>
+<li class="chapter" data-level="16.3" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-fa"><i class="fa fa-check"></i><b>16.3</b> Four settings for ForceAtlas2</a></li>
+<li class="chapter" data-level="16.4" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-size"><i class="fa fa-check"></i><b>16.4</b> Point size, panel size and node separation</a>
+<ul>
+<li class="chapter" data-level="16.4.1" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#what-if-points-still-overlap"><i class="fa fa-check"></i><b>16.4.1</b> What if points still overlap?</a></li>
+</ul></li>
+<li class="chapter" data-level="16.5" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#gallery-two"><i class="fa fa-check"></i><b>16.5</b> Attraction and separation on five other layouts</a></li>
+<li class="chapter" data-level="16.6" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#microbial-community-network"><i class="fa fa-check"></i><b>16.6</b> Microbial Community Network</a></li>
+<li class="chapter" data-level="16.7" data-path="gallery-of-reproducible-examples.html"><a href="gallery-of-reproducible-examples.html#wgcna-network"><i class="fa fa-check"></i><b>16.7</b> WGCNA network</a></li>
 </ul></li>
 <li class="divider"></li>
 <li><a href="https://github.com/Jiawang1209/ggNetView" target="_blank">ggNetView package</a></li>
@@ -328,32 +409,32 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <blockquote>
 <p>Load R Package</p>
 </blockquote>
-<div class="sourceCode" id="cb145"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb145-1"><a href="extract-subgraph.html#cb145-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)   <span class="co"># data manipulation / piping utilities</span></span>
-<span id="cb145-2"><a href="extract-subgraph.html#cb145-2" tabindex="-1"></a><span class="fu">library</span>(ggNetView)   <span class="co"># graph builders + info-extraction helpers</span></span></code></pre></div>
+<div class="sourceCode" id="cb151"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb151-1"><a href="extract-subgraph.html#cb151-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)   <span class="co"># data manipulation / piping utilities</span></span>
+<span id="cb151-2"><a href="extract-subgraph.html#cb151-2" tabindex="-1"></a><span class="fu">library</span>(ggNetView)   <span class="co"># graph builders + info-extraction helpers</span></span></code></pre></div>
 <blockquote>
 <p>Example data</p>
 </blockquote>
-<div class="sourceCode" id="cb146"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb146-1"><a href="extract-subgraph.html#cb146-1" tabindex="-1"></a><span class="co"># Access built-in example datasets in ggNetView</span></span>
-<span id="cb146-2"><a href="extract-subgraph.html#cb146-2" tabindex="-1"></a></span>
-<span id="cb146-3"><a href="extract-subgraph.html#cb146-3" tabindex="-1"></a><span class="co"># ---- Dataset 1: Relative abundance table of rarefied ASVs/OTUs ----</span></span>
-<span id="cb146-4"><a href="extract-subgraph.html#cb146-4" tabindex="-1"></a><span class="co"># Rows = ASVs/OTUs (features / variables), Columns = samples</span></span>
-<span id="cb146-5"><a href="extract-subgraph.html#cb146-5" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;otu_rare_relative&quot;</span>)</span>
-<span id="cb146-6"><a href="extract-subgraph.html#cb146-6" tabindex="-1"></a><span class="fu">dim</span>(otu_rare_relative)  <span class="co"># Check matrix dimensions: n_features x n_samples </span></span></code></pre></div>
+<div class="sourceCode" id="cb152"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb152-1"><a href="extract-subgraph.html#cb152-1" tabindex="-1"></a><span class="co"># Access built-in example datasets in ggNetView</span></span>
+<span id="cb152-2"><a href="extract-subgraph.html#cb152-2" tabindex="-1"></a></span>
+<span id="cb152-3"><a href="extract-subgraph.html#cb152-3" tabindex="-1"></a><span class="co"># ---- Dataset 1: Relative abundance table of rarefied ASVs/OTUs ----</span></span>
+<span id="cb152-4"><a href="extract-subgraph.html#cb152-4" tabindex="-1"></a><span class="co"># Rows = ASVs/OTUs (features / variables), Columns = samples</span></span>
+<span id="cb152-5"><a href="extract-subgraph.html#cb152-5" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;otu_rare_relative&quot;</span>)</span>
+<span id="cb152-6"><a href="extract-subgraph.html#cb152-6" tabindex="-1"></a><span class="fu">dim</span>(otu_rare_relative)  <span class="co"># Check matrix dimensions: n_features x n_samples </span></span></code></pre></div>
 <pre><code>## [1] 2859   18</code></pre>
-<div class="sourceCode" id="cb148"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb148-1"><a href="extract-subgraph.html#cb148-1" tabindex="-1"></a>otu_rare_relative[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>] <span class="co"># Preview first 5 rows x 5 cols to confirm data layout</span></span></code></pre></div>
+<div class="sourceCode" id="cb154"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb154-1"><a href="extract-subgraph.html#cb154-1" tabindex="-1"></a>otu_rare_relative[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>] <span class="co"># Preview first 5 rows x 5 cols to confirm data layout</span></span></code></pre></div>
 <pre><code>##              KO1        KO2        KO3        KO4        KO5
 ## ASV_1 0.03306667 0.05453333 0.02013333 0.03613333 0.02686667
 ## ASV_2 0.05750000 0.03393333 0.06046667 0.05810000 0.07320000
 ## ASV_3 0.01733333 0.01296667 0.02290000 0.02336667 0.03106667
 ## ASV_4 0.04266667 0.01093333 0.01416667 0.01933333 0.03346667
 ## ASV_6 0.02646667 0.01856667 0.02110000 0.02353333 0.03806667</code></pre>
-<div class="sourceCode" id="cb150"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb150-1"><a href="extract-subgraph.html#cb150-1" tabindex="-1"></a><span class="co"># ---- Dataset 2: Taxonomic annotation table for ASVs/OTUs ----</span></span>
-<span id="cb150-2"><a href="extract-subgraph.html#cb150-2" tabindex="-1"></a><span class="co"># Rows = ASVs/OTUs (row names should match the abundance table above)</span></span>
-<span id="cb150-3"><a href="extract-subgraph.html#cb150-3" tabindex="-1"></a><span class="co"># Columns = taxonomic ranks (Kingdom ~ Species, etc.)</span></span>
-<span id="cb150-4"><a href="extract-subgraph.html#cb150-4" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;tax_tab&quot;</span>)</span>
-<span id="cb150-5"><a href="extract-subgraph.html#cb150-5" tabindex="-1"></a><span class="fu">dim</span>(tax_tab)</span></code></pre></div>
+<div class="sourceCode" id="cb156"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb156-1"><a href="extract-subgraph.html#cb156-1" tabindex="-1"></a><span class="co"># ---- Dataset 2: Taxonomic annotation table for ASVs/OTUs ----</span></span>
+<span id="cb156-2"><a href="extract-subgraph.html#cb156-2" tabindex="-1"></a><span class="co"># Rows = ASVs/OTUs (row names should match the abundance table above)</span></span>
+<span id="cb156-3"><a href="extract-subgraph.html#cb156-3" tabindex="-1"></a><span class="co"># Columns = taxonomic ranks (Kingdom ~ Species, etc.)</span></span>
+<span id="cb156-4"><a href="extract-subgraph.html#cb156-4" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;tax_tab&quot;</span>)</span>
+<span id="cb156-5"><a href="extract-subgraph.html#cb156-5" tabindex="-1"></a><span class="fu">dim</span>(tax_tab)</span></code></pre></div>
 <pre><code>## [1] 2859    8</code></pre>
-<div class="sourceCode" id="cb152"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb152-1"><a href="extract-subgraph.html#cb152-1" tabindex="-1"></a>tax_tab[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div>
+<div class="sourceCode" id="cb158"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb158-1"><a href="extract-subgraph.html#cb158-1" tabindex="-1"></a>tax_tab[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div>
 <pre><code>## # A tibble: 5 × 5
 ##   OTUID  Kingdom  Phylum          Class          Order
 ##   &lt;chr&gt;  &lt;chr&gt;    &lt;chr&gt;           &lt;chr&gt;          &lt;chr&gt;
@@ -365,26 +446,26 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <blockquote>
 <p>Build graph object</p>
 </blockquote>
-<div class="sourceCode" id="cb154"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb154-1"><a href="extract-subgraph.html#cb154-1" tabindex="-1"></a><span class="co"># Build a correlation-based graph object (tbl_graph) from the abundance matrix.</span></span>
-<span id="cb154-2"><a href="extract-subgraph.html#cb154-2" tabindex="-1"></a><span class="co"># This graph object is the foundation for downstream subgraph extraction,</span></span>
-<span id="cb154-3"><a href="extract-subgraph.html#cb154-3" tabindex="-1"></a><span class="co"># layout computation, and visualization.</span></span>
-<span id="cb154-4"><a href="extract-subgraph.html#cb154-4" tabindex="-1"></a></span>
-<span id="cb154-5"><a href="extract-subgraph.html#cb154-5" tabindex="-1"></a>graph_obj <span class="ot">&lt;-</span> <span class="fu">build_graph_from_mat</span>(</span>
-<span id="cb154-6"><a href="extract-subgraph.html#cb154-6" tabindex="-1"></a>  <span class="at">mat              =</span> otu_rare_relative, <span class="co"># Input matrix: features (rows) x samples (cols)</span></span>
-<span id="cb154-7"><a href="extract-subgraph.html#cb154-7" tabindex="-1"></a>  <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,            <span class="co"># Data transformation before correlation;  Other options: &quot;scale&quot; / &quot;center&quot; / &quot;log2&quot; / &quot;log10&quot; / &quot;ln&quot; / &quot;rrarefy&quot; / &quot;rrarefy_relative&quot;</span></span>
-<span id="cb154-8"><a href="extract-subgraph.html#cb154-8" tabindex="-1"></a>  <span class="at">r.threshold      =</span> <span class="fl">0.7</span>,               <span class="co"># Correlation cutoff: keep edges only if |r| &gt;= 0.7</span></span>
-<span id="cb154-9"><a href="extract-subgraph.html#cb154-9" tabindex="-1"></a>  <span class="at">p.threshold      =</span> <span class="fl">0.05</span>,              <span class="co"># Significance cutoff: keep edges only if p &lt; 0.05</span></span>
-<span id="cb154-10"><a href="extract-subgraph.html#cb154-10" tabindex="-1"></a>  <span class="at">method           =</span> <span class="st">&quot;WGCNA&quot;</span>,           <span class="co"># Association method: Other options: &quot;SpiecEasi&quot; / &quot;SPARCC&quot; / &quot;cor&quot; / &quot;Hmisc&quot;</span></span>
-<span id="cb154-11"><a href="extract-subgraph.html#cb154-11" tabindex="-1"></a>  <span class="at">cor.method       =</span> <span class="st">&quot;pearson&quot;</span>,         <span class="co"># Correlation type: Pearson (also: &quot;spearman&quot; / &quot;kendall&quot;)</span></span>
-<span id="cb154-12"><a href="extract-subgraph.html#cb154-12" tabindex="-1"></a>  <span class="at">proc             =</span> <span class="st">&quot;bonferroni&quot;</span>,      <span class="co"># Multiple-testing correction for p-values.</span></span>
-<span id="cb154-13"><a href="extract-subgraph.html#cb154-13" tabindex="-1"></a>                                        <span class="co"># Other options: &quot;BH&quot; / &quot;fdr&quot; / &quot;holm&quot; / &quot;hochberg&quot; / ...</span></span>
-<span id="cb154-14"><a href="extract-subgraph.html#cb154-14" tabindex="-1"></a>  <span class="at">module.method    =</span> <span class="st">&quot;Fast_greedy&quot;</span>,     <span class="co"># Community / module detection algorithm.  Other options: &quot;Walktrap&quot; / &quot;Edge_betweenness&quot; / &quot;Spinglass&quot;</span></span>
-<span id="cb154-15"><a href="extract-subgraph.html#cb154-15" tabindex="-1"></a>  <span class="at">node_annotation  =</span> tax_tab,           <span class="co"># Node metadata (taxonomy) attached to each node</span></span>
-<span id="cb154-16"><a href="extract-subgraph.html#cb154-16" tabindex="-1"></a>  <span class="at">top_modules      =</span> <span class="dv">15</span>,                <span class="co"># Keep only the top 15 largest modules for downstream use</span></span>
-<span id="cb154-17"><a href="extract-subgraph.html#cb154-17" tabindex="-1"></a>  <span class="at">seed             =</span> <span class="dv">1115</span>               <span class="co"># Random seed for reproducible module detection</span></span>
-<span id="cb154-18"><a href="extract-subgraph.html#cb154-18" tabindex="-1"></a>)</span>
-<span id="cb154-19"><a href="extract-subgraph.html#cb154-19" tabindex="-1"></a></span>
-<span id="cb154-20"><a href="extract-subgraph.html#cb154-20" tabindex="-1"></a>graph_obj                               <span class="co"># Print the graph object: node/edge counts and attributes</span></span></code></pre></div>
+<div class="sourceCode" id="cb160"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb160-1"><a href="extract-subgraph.html#cb160-1" tabindex="-1"></a><span class="co"># Build a correlation-based graph object (tbl_graph) from the abundance matrix.</span></span>
+<span id="cb160-2"><a href="extract-subgraph.html#cb160-2" tabindex="-1"></a><span class="co"># This graph object is the foundation for downstream subgraph extraction,</span></span>
+<span id="cb160-3"><a href="extract-subgraph.html#cb160-3" tabindex="-1"></a><span class="co"># layout computation, and visualization.</span></span>
+<span id="cb160-4"><a href="extract-subgraph.html#cb160-4" tabindex="-1"></a></span>
+<span id="cb160-5"><a href="extract-subgraph.html#cb160-5" tabindex="-1"></a>graph_obj <span class="ot">&lt;-</span> <span class="fu">build_graph_from_mat</span>(</span>
+<span id="cb160-6"><a href="extract-subgraph.html#cb160-6" tabindex="-1"></a>  <span class="at">mat              =</span> otu_rare_relative, <span class="co"># Input matrix: features (rows) x samples (cols)</span></span>
+<span id="cb160-7"><a href="extract-subgraph.html#cb160-7" tabindex="-1"></a>  <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,            <span class="co"># Data transformation before correlation;  Other options: &quot;scale&quot; / &quot;center&quot; / &quot;log2&quot; / &quot;log10&quot; / &quot;ln&quot; / &quot;rrarefy&quot; / &quot;rrarefy_relative&quot;</span></span>
+<span id="cb160-8"><a href="extract-subgraph.html#cb160-8" tabindex="-1"></a>  <span class="at">r.threshold      =</span> <span class="fl">0.7</span>,               <span class="co"># Correlation cutoff: keep edges only if |r| &gt;= 0.7</span></span>
+<span id="cb160-9"><a href="extract-subgraph.html#cb160-9" tabindex="-1"></a>  <span class="at">p.threshold      =</span> <span class="fl">0.05</span>,              <span class="co"># Significance cutoff: keep edges only if p &lt; 0.05</span></span>
+<span id="cb160-10"><a href="extract-subgraph.html#cb160-10" tabindex="-1"></a>  <span class="at">method           =</span> <span class="st">&quot;WGCNA&quot;</span>,           <span class="co"># Association method: Other options: &quot;SpiecEasi&quot; / &quot;SPARCC&quot; / &quot;cor&quot; / &quot;Hmisc&quot;</span></span>
+<span id="cb160-11"><a href="extract-subgraph.html#cb160-11" tabindex="-1"></a>  <span class="at">cor.method       =</span> <span class="st">&quot;pearson&quot;</span>,         <span class="co"># Correlation type: Pearson (also: &quot;spearman&quot; / &quot;kendall&quot;)</span></span>
+<span id="cb160-12"><a href="extract-subgraph.html#cb160-12" tabindex="-1"></a>  <span class="at">proc             =</span> <span class="st">&quot;bonferroni&quot;</span>,      <span class="co"># Multiple-testing correction for p-values.</span></span>
+<span id="cb160-13"><a href="extract-subgraph.html#cb160-13" tabindex="-1"></a>                                        <span class="co"># Other options: &quot;BH&quot; / &quot;fdr&quot; / &quot;holm&quot; / &quot;hochberg&quot; / ...</span></span>
+<span id="cb160-14"><a href="extract-subgraph.html#cb160-14" tabindex="-1"></a>  <span class="at">module.method    =</span> <span class="st">&quot;Fast_greedy&quot;</span>,     <span class="co"># Community / module detection algorithm.  Other options: &quot;Walktrap&quot; / &quot;Edge_betweenness&quot; / &quot;Spinglass&quot;</span></span>
+<span id="cb160-15"><a href="extract-subgraph.html#cb160-15" tabindex="-1"></a>  <span class="at">node_annotation  =</span> tax_tab,           <span class="co"># Node metadata (taxonomy) attached to each node</span></span>
+<span id="cb160-16"><a href="extract-subgraph.html#cb160-16" tabindex="-1"></a>  <span class="at">top_modules      =</span> <span class="dv">15</span>,                <span class="co"># Keep only the top 15 largest modules for downstream use</span></span>
+<span id="cb160-17"><a href="extract-subgraph.html#cb160-17" tabindex="-1"></a>  <span class="at">seed             =</span> <span class="dv">1115</span>               <span class="co"># Random seed for reproducible module detection</span></span>
+<span id="cb160-18"><a href="extract-subgraph.html#cb160-18" tabindex="-1"></a>)</span>
+<span id="cb160-19"><a href="extract-subgraph.html#cb160-19" tabindex="-1"></a></span>
+<span id="cb160-20"><a href="extract-subgraph.html#cb160-20" tabindex="-1"></a>graph_obj                               <span class="co"># Print the graph object: node/edge counts and attributes</span></span></code></pre></div>
 <pre><code>## # A tbl_graph: 236 nodes and 924 edges
 ## #
 ## # An undirected simple graph with 33 components
@@ -420,15 +501,15 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <blockquote>
 <p>Select one modularity</p>
 </blockquote>
-<div class="sourceCode" id="cb156"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb156-1"><a href="extract-subgraph.html#cb156-1" tabindex="-1"></a><span class="co"># Extract the subgraph corresponding to module &quot;5&quot;.</span></span>
-<span id="cb156-2"><a href="extract-subgraph.html#cb156-2" tabindex="-1"></a><span class="co"># Internally, get_subgraph():</span></span>
-<span id="cb156-3"><a href="extract-subgraph.html#cb156-3" tabindex="-1"></a><span class="co">#   1) splits all nodes by the `Modularity` attribute,</span></span>
-<span id="cb156-4"><a href="extract-subgraph.html#cb156-4" tabindex="-1"></a><span class="co">#   2) builds one subgraph per module and stores them in `sub_graph_all`,</span></span>
-<span id="cb156-5"><a href="extract-subgraph.html#cb156-5" tabindex="-1"></a><span class="co">#   3) if `select_module` is provided, also returns `sub_graph_select`</span></span>
-<span id="cb156-6"><a href="extract-subgraph.html#cb156-6" tabindex="-1"></a><span class="co">#      (the graph filtered to those modules via tidygraph::filter),</span></span>
-<span id="cb156-7"><a href="extract-subgraph.html#cb156-7" tabindex="-1"></a><span class="co">#   4) returns `stat_module`: a table of node counts per module across the full graph.</span></span>
-<span id="cb156-8"><a href="extract-subgraph.html#cb156-8" tabindex="-1"></a>module5_subgraph_info <span class="ot">&lt;-</span> <span class="fu">get_subgraph</span>(<span class="at">graph_obj =</span> graph_obj,</span>
-<span id="cb156-9"><a href="extract-subgraph.html#cb156-9" tabindex="-1"></a>                                      <span class="at">select_module =</span> <span class="st">&quot;5&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb162"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb162-1"><a href="extract-subgraph.html#cb162-1" tabindex="-1"></a><span class="co"># Extract the subgraph corresponding to module &quot;5&quot;.</span></span>
+<span id="cb162-2"><a href="extract-subgraph.html#cb162-2" tabindex="-1"></a><span class="co"># Internally, get_subgraph():</span></span>
+<span id="cb162-3"><a href="extract-subgraph.html#cb162-3" tabindex="-1"></a><span class="co">#   1) splits all nodes by the `Modularity` attribute,</span></span>
+<span id="cb162-4"><a href="extract-subgraph.html#cb162-4" tabindex="-1"></a><span class="co">#   2) builds one subgraph per module and stores them in `sub_graph_all`,</span></span>
+<span id="cb162-5"><a href="extract-subgraph.html#cb162-5" tabindex="-1"></a><span class="co">#   3) if `select_module` is provided, also returns `sub_graph_select`</span></span>
+<span id="cb162-6"><a href="extract-subgraph.html#cb162-6" tabindex="-1"></a><span class="co">#      (the graph filtered to those modules via tidygraph::filter),</span></span>
+<span id="cb162-7"><a href="extract-subgraph.html#cb162-7" tabindex="-1"></a><span class="co">#   4) returns `stat_module`: a table of node counts per module across the full graph.</span></span>
+<span id="cb162-8"><a href="extract-subgraph.html#cb162-8" tabindex="-1"></a>module5_subgraph_info <span class="ot">&lt;-</span> <span class="fu">get_subgraph</span>(<span class="at">graph_obj =</span> graph_obj,</span>
+<span id="cb162-9"><a href="extract-subgraph.html#cb162-9" tabindex="-1"></a>                                      <span class="at">select_module =</span> <span class="st">&quot;5&quot;</span>)</span></code></pre></div>
 <pre><code>##    Module Number
 ## 1       6     32
 ## 2       2     24
@@ -446,11 +527,11 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## 14     11      4
 ## 15     14      4
 ## 16 Others     51</code></pre>
-<div class="sourceCode" id="cb158"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb158-1"><a href="extract-subgraph.html#cb158-1" tabindex="-1"></a><span class="fu">class</span>(module5_subgraph_info) </span></code></pre></div>
+<div class="sourceCode" id="cb164"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb164-1"><a href="extract-subgraph.html#cb164-1" tabindex="-1"></a><span class="fu">class</span>(module5_subgraph_info) </span></code></pre></div>
 <pre><code>## [1] &quot;list&quot;</code></pre>
-<div class="sourceCode" id="cb160"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb160-1"><a href="extract-subgraph.html#cb160-1" tabindex="-1"></a><span class="fu">names</span>(module5_subgraph_info)</span></code></pre></div>
+<div class="sourceCode" id="cb166"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb166-1"><a href="extract-subgraph.html#cb166-1" tabindex="-1"></a><span class="fu">names</span>(module5_subgraph_info)</span></code></pre></div>
 <pre><code>## [1] &quot;sub_graph_all&quot;    &quot;stat_module&quot;      &quot;sub_graph_select&quot;</code></pre>
-<div class="sourceCode" id="cb162"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb162-1"><a href="extract-subgraph.html#cb162-1" tabindex="-1"></a>module5_subgraph_info<span class="sc">$</span>stat_module       <span class="co"># Per-module node count summary (Module, Number)</span></span></code></pre></div>
+<div class="sourceCode" id="cb168"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb168-1"><a href="extract-subgraph.html#cb168-1" tabindex="-1"></a>module5_subgraph_info<span class="sc">$</span>stat_module       <span class="co"># Per-module node count summary (Module, Number)</span></span></code></pre></div>
 <pre><code>##    Module Number
 ## 1       6     32
 ## 2       2     24
@@ -468,9 +549,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## 14     11      4
 ## 15     14      4
 ## 16 Others     51</code></pre>
-<div class="sourceCode" id="cb164"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb164-1"><a href="extract-subgraph.html#cb164-1" tabindex="-1"></a><span class="co"># module5_subgraph_info$sub_graph_all     # Named list of tbl_graphs, one per module</span></span>
-<span id="cb164-2"><a href="extract-subgraph.html#cb164-2" tabindex="-1"></a></span>
-<span id="cb164-3"><a href="extract-subgraph.html#cb164-3" tabindex="-1"></a>module5_subgraph_info<span class="sc">$</span>sub_graph_select  <span class="co"># Single tbl_graph containing only module &quot;5&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb170"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb170-1"><a href="extract-subgraph.html#cb170-1" tabindex="-1"></a><span class="co"># module5_subgraph_info$sub_graph_all     # Named list of tbl_graphs, one per module</span></span>
+<span id="cb170-2"><a href="extract-subgraph.html#cb170-2" tabindex="-1"></a></span>
+<span id="cb170-3"><a href="extract-subgraph.html#cb170-3" tabindex="-1"></a>module5_subgraph_info<span class="sc">$</span>sub_graph_select  <span class="co"># Single tbl_graph containing only module &quot;5&quot;</span></span></code></pre></div>
 <pre><code>## # A tbl_graph: 11 nodes and 39 edges
 ## #
 ## # An undirected simple graph with 1 component
@@ -502,12 +583,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <blockquote>
 <p>Select multi-modularity</p>
 </blockquote>
-<div class="sourceCode" id="cb166"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb166-1"><a href="extract-subgraph.html#cb166-1" tabindex="-1"></a><span class="co"># Extract a combined subgraph for multiple modules at once (modules 5, 2, and 8).</span></span>
-<span id="cb166-2"><a href="extract-subgraph.html#cb166-2" tabindex="-1"></a><span class="co"># `sub_graph_select` will contain all nodes from these three modules</span></span>
-<span id="cb166-3"><a href="extract-subgraph.html#cb166-3" tabindex="-1"></a><span class="co"># plus the edges among them.</span></span>
-<span id="cb166-4"><a href="extract-subgraph.html#cb166-4" tabindex="-1"></a>module5_2_8_subgraph_info <span class="ot">&lt;-</span> <span class="fu">get_subgraph</span>(</span>
-<span id="cb166-5"><a href="extract-subgraph.html#cb166-5" tabindex="-1"></a>  <span class="at">graph_obj     =</span> graph_obj,</span>
-<span id="cb166-6"><a href="extract-subgraph.html#cb166-6" tabindex="-1"></a>  <span class="at">select_module =</span> <span class="fu">c</span>(<span class="st">&quot;5&quot;</span>,<span class="st">&quot;2&quot;</span>,<span class="st">&quot;8&quot;</span>))  <span class="co"># Multiple module IDs</span></span></code></pre></div>
+<div class="sourceCode" id="cb172"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb172-1"><a href="extract-subgraph.html#cb172-1" tabindex="-1"></a><span class="co"># Extract a combined subgraph for multiple modules at once (modules 5, 2, and 8).</span></span>
+<span id="cb172-2"><a href="extract-subgraph.html#cb172-2" tabindex="-1"></a><span class="co"># `sub_graph_select` will contain all nodes from these three modules</span></span>
+<span id="cb172-3"><a href="extract-subgraph.html#cb172-3" tabindex="-1"></a><span class="co"># plus the edges among them.</span></span>
+<span id="cb172-4"><a href="extract-subgraph.html#cb172-4" tabindex="-1"></a>module5_2_8_subgraph_info <span class="ot">&lt;-</span> <span class="fu">get_subgraph</span>(</span>
+<span id="cb172-5"><a href="extract-subgraph.html#cb172-5" tabindex="-1"></a>  <span class="at">graph_obj     =</span> graph_obj,</span>
+<span id="cb172-6"><a href="extract-subgraph.html#cb172-6" tabindex="-1"></a>  <span class="at">select_module =</span> <span class="fu">c</span>(<span class="st">&quot;5&quot;</span>,<span class="st">&quot;2&quot;</span>,<span class="st">&quot;8&quot;</span>))  <span class="co"># Multiple module IDs</span></span></code></pre></div>
 <pre><code>##    Module Number
 ## 1       6     32
 ## 2       2     24
@@ -525,11 +606,11 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## 14     11      4
 ## 15     14      4
 ## 16 Others     51</code></pre>
-<div class="sourceCode" id="cb168"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb168-1"><a href="extract-subgraph.html#cb168-1" tabindex="-1"></a><span class="fu">class</span>(module5_2_8_subgraph_info)</span></code></pre></div>
+<div class="sourceCode" id="cb174"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb174-1"><a href="extract-subgraph.html#cb174-1" tabindex="-1"></a><span class="fu">class</span>(module5_2_8_subgraph_info)</span></code></pre></div>
 <pre><code>## [1] &quot;list&quot;</code></pre>
-<div class="sourceCode" id="cb170"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb170-1"><a href="extract-subgraph.html#cb170-1" tabindex="-1"></a><span class="fu">names</span>(module5_2_8_subgraph_info)</span></code></pre></div>
+<div class="sourceCode" id="cb176"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb176-1"><a href="extract-subgraph.html#cb176-1" tabindex="-1"></a><span class="fu">names</span>(module5_2_8_subgraph_info)</span></code></pre></div>
 <pre><code>## [1] &quot;sub_graph_all&quot;    &quot;stat_module&quot;      &quot;sub_graph_select&quot;</code></pre>
-<div class="sourceCode" id="cb172"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb172-1"><a href="extract-subgraph.html#cb172-1" tabindex="-1"></a>module5_2_8_subgraph_info<span class="sc">$</span>stat_module      <span class="co"># Global module stats (same as before; not affected by selection)</span></span></code></pre></div>
+<div class="sourceCode" id="cb178"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb178-1"><a href="extract-subgraph.html#cb178-1" tabindex="-1"></a>module5_2_8_subgraph_info<span class="sc">$</span>stat_module      <span class="co"># Global module stats (same as before; not affected by selection)</span></span></code></pre></div>
 <pre><code>##    Module Number
 ## 1       6     32
 ## 2       2     24
@@ -547,9 +628,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## 14     11      4
 ## 15     14      4
 ## 16 Others     51</code></pre>
-<div class="sourceCode" id="cb174"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb174-1"><a href="extract-subgraph.html#cb174-1" tabindex="-1"></a><span class="co"># module5_2_8_subgraph_info$sub_graph_all    # Full per-module subgraph list (unchanged)</span></span>
-<span id="cb174-2"><a href="extract-subgraph.html#cb174-2" tabindex="-1"></a></span>
-<span id="cb174-3"><a href="extract-subgraph.html#cb174-3" tabindex="-1"></a>module5_2_8_subgraph_info<span class="sc">$</span>sub_graph_select <span class="co"># Combined subgraph filtered to modules 5, 2, and 8</span></span></code></pre></div>
+<div class="sourceCode" id="cb180"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb180-1"><a href="extract-subgraph.html#cb180-1" tabindex="-1"></a><span class="co"># module5_2_8_subgraph_info$sub_graph_all    # Full per-module subgraph list (unchanged)</span></span>
+<span id="cb180-2"><a href="extract-subgraph.html#cb180-2" tabindex="-1"></a></span>
+<span id="cb180-3"><a href="extract-subgraph.html#cb180-3" tabindex="-1"></a>module5_2_8_subgraph_info<span class="sc">$</span>sub_graph_select <span class="co"># Combined subgraph filtered to modules 5, 2, and 8</span></span></code></pre></div>
 <pre><code>## # A tbl_graph: 41 nodes and 181 edges
 ## #
 ## # An undirected simple graph with 3 components
@@ -583,16 +664,16 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="zoom-module" class="section level2 hasAnchor" number="5.2">
 <h2><span class="header-section-number">5.2</span> Magnify a module with ForceAtlas2<a href="extract-subgraph.html#zoom-module" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Use <code>ggnetview_subgraph()</code> to show where an extracted module lies in the full network. Here <code>sub_layout = "same"</code> starts with the parent coordinates before automatic spacing. Each panel adjusts points using its own dimensions and point sizes.</p>
-<div class="sourceCode" id="cb176"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb176-1"><a href="extract-subgraph.html#cb176-1" tabindex="-1"></a><span class="fu">ggnetview_subgraph</span>(</span>
-<span id="cb176-2"><a href="extract-subgraph.html#cb176-2" tabindex="-1"></a>  graph_obj, <span class="at">select_module =</span> <span class="st">&quot;5&quot;</span>,</span>
-<span id="cb176-3"><a href="extract-subgraph.html#cb176-3" tabindex="-1"></a>  <span class="at">full_layout =</span> <span class="st">&quot;forceatlas2&quot;</span>, <span class="at">sub_layout =</span> <span class="st">&quot;same&quot;</span>, <span class="at">seed =</span> <span class="dv">1115</span>,</span>
-<span id="cb176-4"><a href="extract-subgraph.html#cb176-4" tabindex="-1"></a>  <span class="at">full_args =</span> <span class="fu">list</span>(</span>
-<span id="cb176-5"><a href="extract-subgraph.html#cb176-5" tabindex="-1"></a>    <span class="at">iterations =</span> <span class="dv">400</span>, <span class="at">module_strength =</span> <span class="fl">0.5</span>,</span>
-<span id="cb176-6"><a href="extract-subgraph.html#cb176-6" tabindex="-1"></a>    <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>), <span class="at">prevent_overlap =</span> <span class="cn">TRUE</span></span>
-<span id="cb176-7"><a href="extract-subgraph.html#cb176-7" tabindex="-1"></a>  ),</span>
-<span id="cb176-8"><a href="extract-subgraph.html#cb176-8" tabindex="-1"></a>  <span class="at">sub_node_size_range =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">6</span>),</span>
-<span id="cb176-9"><a href="extract-subgraph.html#cb176-9" tabindex="-1"></a>  <span class="at">sub_args =</span> <span class="fu">list</span>(<span class="at">overlap_padding =</span> <span class="fl">0.3</span>)</span>
-<span id="cb176-10"><a href="extract-subgraph.html#cb176-10" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb182"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb182-1"><a href="extract-subgraph.html#cb182-1" tabindex="-1"></a><span class="fu">ggnetview_subgraph</span>(</span>
+<span id="cb182-2"><a href="extract-subgraph.html#cb182-2" tabindex="-1"></a>  graph_obj, <span class="at">select_module =</span> <span class="st">&quot;5&quot;</span>,</span>
+<span id="cb182-3"><a href="extract-subgraph.html#cb182-3" tabindex="-1"></a>  <span class="at">full_layout =</span> <span class="st">&quot;forceatlas2&quot;</span>, <span class="at">sub_layout =</span> <span class="st">&quot;same&quot;</span>, <span class="at">seed =</span> <span class="dv">1115</span>,</span>
+<span id="cb182-4"><a href="extract-subgraph.html#cb182-4" tabindex="-1"></a>  <span class="at">full_args =</span> <span class="fu">list</span>(</span>
+<span id="cb182-5"><a href="extract-subgraph.html#cb182-5" tabindex="-1"></a>    <span class="at">iterations =</span> <span class="dv">400</span>, <span class="at">module_strength =</span> <span class="fl">0.5</span>,</span>
+<span id="cb182-6"><a href="extract-subgraph.html#cb182-6" tabindex="-1"></a>    <span class="at">node_size_range =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>), <span class="at">prevent_overlap =</span> <span class="cn">TRUE</span></span>
+<span id="cb182-7"><a href="extract-subgraph.html#cb182-7" tabindex="-1"></a>  ),</span>
+<span id="cb182-8"><a href="extract-subgraph.html#cb182-8" tabindex="-1"></a>  <span class="at">sub_node_size_range =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">6</span>),</span>
+<span id="cb182-9"><a href="extract-subgraph.html#cb182-9" tabindex="-1"></a>  <span class="at">sub_args =</span> <span class="fu">list</span>(<span class="at">overlap_padding =</span> <span class="fl">0.3</span>)</span>
+<span id="cb182-10"><a href="extract-subgraph.html#cb182-10" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##    Module Number
 ## 1       6     32
 ## 2       2     24
@@ -615,31 +696,31 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="extract-subgraph-by-sample" class="section level2 hasAnchor" number="5.3">
 <h2><span class="header-section-number">5.3</span> Extract subgraph by sample<a href="extract-subgraph.html#extract-subgraph-by-sample" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<div class="sourceCode" id="cb178"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb178-1"><a href="extract-subgraph.html#cb178-1" tabindex="-1"></a><span class="co"># ---- Load example datasets shipped with ggNetView ----------------------</span></span>
-<span id="cb178-2"><a href="extract-subgraph.html#cb178-2" tabindex="-1"></a><span class="co"># Relative-abundance table of rarefied ASVs/OTUs (rows = features, cols = samples)</span></span>
-<span id="cb178-3"><a href="extract-subgraph.html#cb178-3" tabindex="-1"></a></span>
-<span id="cb178-4"><a href="extract-subgraph.html#cb178-4" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;otu_rare_relative&quot;</span>)</span>
-<span id="cb178-5"><a href="extract-subgraph.html#cb178-5" tabindex="-1"></a><span class="co"># Taxonomic annotation table for those ASVs/OTUs (used as node metadata)</span></span>
-<span id="cb178-6"><a href="extract-subgraph.html#cb178-6" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;tax_tab&quot;</span>)</span>
-<span id="cb178-7"><a href="extract-subgraph.html#cb178-7" tabindex="-1"></a></span>
-<span id="cb178-8"><a href="extract-subgraph.html#cb178-8" tabindex="-1"></a><span class="co"># ---- Build the correlation-based network -------------------------------</span></span>
-<span id="cb178-9"><a href="extract-subgraph.html#cb178-9" tabindex="-1"></a><span class="co"># This produces a tbl_graph that downstream subgraph / layout / plotting</span></span>
-<span id="cb178-10"><a href="extract-subgraph.html#cb178-10" tabindex="-1"></a><span class="co"># functions all consume.</span></span>
-<span id="cb178-11"><a href="extract-subgraph.html#cb178-11" tabindex="-1"></a>graph_obj <span class="ot">&lt;-</span> <span class="fu">build_graph_from_mat</span>(</span>
-<span id="cb178-12"><a href="extract-subgraph.html#cb178-12" tabindex="-1"></a>  <span class="at">mat              =</span> otu_rare_relative, <span class="co"># Feature-by-sample matrix</span></span>
-<span id="cb178-13"><a href="extract-subgraph.html#cb178-13" tabindex="-1"></a>  <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,            <span class="co"># No transform: input is already relative abundance</span></span>
-<span id="cb178-14"><a href="extract-subgraph.html#cb178-14" tabindex="-1"></a>  <span class="at">r.threshold      =</span> <span class="fl">0.7</span>,               <span class="co"># Keep edges with |r| &gt;= 0.7</span></span>
-<span id="cb178-15"><a href="extract-subgraph.html#cb178-15" tabindex="-1"></a>  <span class="at">p.threshold      =</span> <span class="fl">0.05</span>,              <span class="co"># Keep edges with p &lt; 0.05</span></span>
-<span id="cb178-16"><a href="extract-subgraph.html#cb178-16" tabindex="-1"></a>  <span class="at">method           =</span> <span class="st">&quot;WGCNA&quot;</span>,           <span class="co"># WGCNA correlation + p-values</span></span>
-<span id="cb178-17"><a href="extract-subgraph.html#cb178-17" tabindex="-1"></a>  <span class="at">cor.method       =</span> <span class="st">&quot;pearson&quot;</span>,         <span class="co"># Pearson correlation</span></span>
-<span id="cb178-18"><a href="extract-subgraph.html#cb178-18" tabindex="-1"></a>  <span class="at">proc             =</span> <span class="st">&quot;bonferroni&quot;</span>,      <span class="co"># Bonferroni multiple-testing correction</span></span>
-<span id="cb178-19"><a href="extract-subgraph.html#cb178-19" tabindex="-1"></a>  <span class="at">module.method    =</span> <span class="st">&quot;Fast_greedy&quot;</span>,     <span class="co"># Community detection algorithm</span></span>
-<span id="cb178-20"><a href="extract-subgraph.html#cb178-20" tabindex="-1"></a>  <span class="at">node_annotation  =</span> tax_tab,           <span class="co"># Attach taxonomy to each node</span></span>
-<span id="cb178-21"><a href="extract-subgraph.html#cb178-21" tabindex="-1"></a>  <span class="at">top_modules      =</span> <span class="dv">15</span>,                <span class="co"># Keep the 15 largest modules</span></span>
-<span id="cb178-22"><a href="extract-subgraph.html#cb178-22" tabindex="-1"></a>  <span class="at">seed             =</span> <span class="dv">1115</span>               <span class="co"># Reproducible module assignment</span></span>
-<span id="cb178-23"><a href="extract-subgraph.html#cb178-23" tabindex="-1"></a>)</span>
-<span id="cb178-24"><a href="extract-subgraph.html#cb178-24" tabindex="-1"></a></span>
-<span id="cb178-25"><a href="extract-subgraph.html#cb178-25" tabindex="-1"></a>graph_obj</span></code></pre></div>
+<div class="sourceCode" id="cb184"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb184-1"><a href="extract-subgraph.html#cb184-1" tabindex="-1"></a><span class="co"># ---- Load example datasets shipped with ggNetView ----------------------</span></span>
+<span id="cb184-2"><a href="extract-subgraph.html#cb184-2" tabindex="-1"></a><span class="co"># Relative-abundance table of rarefied ASVs/OTUs (rows = features, cols = samples)</span></span>
+<span id="cb184-3"><a href="extract-subgraph.html#cb184-3" tabindex="-1"></a></span>
+<span id="cb184-4"><a href="extract-subgraph.html#cb184-4" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;otu_rare_relative&quot;</span>)</span>
+<span id="cb184-5"><a href="extract-subgraph.html#cb184-5" tabindex="-1"></a><span class="co"># Taxonomic annotation table for those ASVs/OTUs (used as node metadata)</span></span>
+<span id="cb184-6"><a href="extract-subgraph.html#cb184-6" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;tax_tab&quot;</span>)</span>
+<span id="cb184-7"><a href="extract-subgraph.html#cb184-7" tabindex="-1"></a></span>
+<span id="cb184-8"><a href="extract-subgraph.html#cb184-8" tabindex="-1"></a><span class="co"># ---- Build the correlation-based network -------------------------------</span></span>
+<span id="cb184-9"><a href="extract-subgraph.html#cb184-9" tabindex="-1"></a><span class="co"># This produces a tbl_graph that downstream subgraph / layout / plotting</span></span>
+<span id="cb184-10"><a href="extract-subgraph.html#cb184-10" tabindex="-1"></a><span class="co"># functions all consume.</span></span>
+<span id="cb184-11"><a href="extract-subgraph.html#cb184-11" tabindex="-1"></a>graph_obj <span class="ot">&lt;-</span> <span class="fu">build_graph_from_mat</span>(</span>
+<span id="cb184-12"><a href="extract-subgraph.html#cb184-12" tabindex="-1"></a>  <span class="at">mat              =</span> otu_rare_relative, <span class="co"># Feature-by-sample matrix</span></span>
+<span id="cb184-13"><a href="extract-subgraph.html#cb184-13" tabindex="-1"></a>  <span class="at">transfrom.method =</span> <span class="st">&quot;none&quot;</span>,            <span class="co"># No transform: input is already relative abundance</span></span>
+<span id="cb184-14"><a href="extract-subgraph.html#cb184-14" tabindex="-1"></a>  <span class="at">r.threshold      =</span> <span class="fl">0.7</span>,               <span class="co"># Keep edges with |r| &gt;= 0.7</span></span>
+<span id="cb184-15"><a href="extract-subgraph.html#cb184-15" tabindex="-1"></a>  <span class="at">p.threshold      =</span> <span class="fl">0.05</span>,              <span class="co"># Keep edges with p &lt; 0.05</span></span>
+<span id="cb184-16"><a href="extract-subgraph.html#cb184-16" tabindex="-1"></a>  <span class="at">method           =</span> <span class="st">&quot;WGCNA&quot;</span>,           <span class="co"># WGCNA correlation + p-values</span></span>
+<span id="cb184-17"><a href="extract-subgraph.html#cb184-17" tabindex="-1"></a>  <span class="at">cor.method       =</span> <span class="st">&quot;pearson&quot;</span>,         <span class="co"># Pearson correlation</span></span>
+<span id="cb184-18"><a href="extract-subgraph.html#cb184-18" tabindex="-1"></a>  <span class="at">proc             =</span> <span class="st">&quot;bonferroni&quot;</span>,      <span class="co"># Bonferroni multiple-testing correction</span></span>
+<span id="cb184-19"><a href="extract-subgraph.html#cb184-19" tabindex="-1"></a>  <span class="at">module.method    =</span> <span class="st">&quot;Fast_greedy&quot;</span>,     <span class="co"># Community detection algorithm</span></span>
+<span id="cb184-20"><a href="extract-subgraph.html#cb184-20" tabindex="-1"></a>  <span class="at">node_annotation  =</span> tax_tab,           <span class="co"># Attach taxonomy to each node</span></span>
+<span id="cb184-21"><a href="extract-subgraph.html#cb184-21" tabindex="-1"></a>  <span class="at">top_modules      =</span> <span class="dv">15</span>,                <span class="co"># Keep the 15 largest modules</span></span>
+<span id="cb184-22"><a href="extract-subgraph.html#cb184-22" tabindex="-1"></a>  <span class="at">seed             =</span> <span class="dv">1115</span>               <span class="co"># Reproducible module assignment</span></span>
+<span id="cb184-23"><a href="extract-subgraph.html#cb184-23" tabindex="-1"></a>)</span>
+<span id="cb184-24"><a href="extract-subgraph.html#cb184-24" tabindex="-1"></a></span>
+<span id="cb184-25"><a href="extract-subgraph.html#cb184-25" tabindex="-1"></a>graph_obj</span></code></pre></div>
 <pre><code>## # A tbl_graph: 236 nodes and 924 edges
 ## #
 ## # An undirected simple graph with 33 components
@@ -670,26 +751,26 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## # ℹ 921 more rows</code></pre>
 <div id="select-subgraph-by-sample-name" class="section level3 hasAnchor" number="5.3.1">
 <h3><span class="header-section-number">5.3.1</span> select subgraph by sample name<a href="extract-subgraph.html#select-subgraph-by-sample-name" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb180"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb180-1"><a href="extract-subgraph.html#cb180-1" tabindex="-1"></a><span class="co"># ---- Extract sample-level subgraphs ------------------------------------</span></span>
-<span id="cb180-2"><a href="extract-subgraph.html#cb180-2" tabindex="-1"></a><span class="co"># For each sample (column of `mat`), an OTU is treated as &quot;present&quot; when</span></span>
-<span id="cb180-3"><a href="extract-subgraph.html#cb180-3" tabindex="-1"></a><span class="co"># its abundance is &gt; `min_abundance` (default 0). The induced subgraph of</span></span>
-<span id="cb180-4"><a href="extract-subgraph.html#cb180-4" tabindex="-1"></a><span class="co"># `graph_obj` on those present OTUs is returned per sample. With</span></span>
-<span id="cb180-5"><a href="extract-subgraph.html#cb180-5" tabindex="-1"></a><span class="co"># `select_sample` + `combine`, a single merged subgraph is also returned.</span></span>
-<span id="cb180-6"><a href="extract-subgraph.html#cb180-6" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">get_sample_subgraph</span>(</span>
-<span id="cb180-7"><a href="extract-subgraph.html#cb180-7" tabindex="-1"></a>  <span class="at">graph_obj     =</span> graph_obj,                       <span class="co"># The network built above</span></span>
-<span id="cb180-8"><a href="extract-subgraph.html#cb180-8" tabindex="-1"></a>  <span class="at">mat           =</span> otu_rare_relative,               <span class="co"># Same matrix used to judge &quot;presence&quot;</span></span>
-<span id="cb180-9"><a href="extract-subgraph.html#cb180-9" tabindex="-1"></a>  <span class="at">select_sample =</span> <span class="fu">colnames</span>(otu_rare_relative)[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>],<span class="co"># Merge the first 3 samples</span></span>
-<span id="cb180-10"><a href="extract-subgraph.html#cb180-10" tabindex="-1"></a>  <span class="at">combine       =</span> <span class="st">&quot;union&quot;</span>                          <span class="co"># Keep OTUs present in ANY of the 3 samples (use &quot;intersect&quot; for OTUs present in ALL)</span></span>
-<span id="cb180-11"><a href="extract-subgraph.html#cb180-11" tabindex="-1"></a>)</span>
-<span id="cb180-12"><a href="extract-subgraph.html#cb180-12" tabindex="-1"></a></span>
-<span id="cb180-13"><a href="extract-subgraph.html#cb180-13" tabindex="-1"></a><span class="fu">class</span>(res)</span></code></pre></div>
+<div class="sourceCode" id="cb186"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb186-1"><a href="extract-subgraph.html#cb186-1" tabindex="-1"></a><span class="co"># ---- Extract sample-level subgraphs ------------------------------------</span></span>
+<span id="cb186-2"><a href="extract-subgraph.html#cb186-2" tabindex="-1"></a><span class="co"># For each sample (column of `mat`), an OTU is treated as &quot;present&quot; when</span></span>
+<span id="cb186-3"><a href="extract-subgraph.html#cb186-3" tabindex="-1"></a><span class="co"># its abundance is &gt; `min_abundance` (default 0). The induced subgraph of</span></span>
+<span id="cb186-4"><a href="extract-subgraph.html#cb186-4" tabindex="-1"></a><span class="co"># `graph_obj` on those present OTUs is returned per sample. With</span></span>
+<span id="cb186-5"><a href="extract-subgraph.html#cb186-5" tabindex="-1"></a><span class="co"># `select_sample` + `combine`, a single merged subgraph is also returned.</span></span>
+<span id="cb186-6"><a href="extract-subgraph.html#cb186-6" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">get_sample_subgraph</span>(</span>
+<span id="cb186-7"><a href="extract-subgraph.html#cb186-7" tabindex="-1"></a>  <span class="at">graph_obj     =</span> graph_obj,                       <span class="co"># The network built above</span></span>
+<span id="cb186-8"><a href="extract-subgraph.html#cb186-8" tabindex="-1"></a>  <span class="at">mat           =</span> otu_rare_relative,               <span class="co"># Same matrix used to judge &quot;presence&quot;</span></span>
+<span id="cb186-9"><a href="extract-subgraph.html#cb186-9" tabindex="-1"></a>  <span class="at">select_sample =</span> <span class="fu">colnames</span>(otu_rare_relative)[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>],<span class="co"># Merge the first 3 samples</span></span>
+<span id="cb186-10"><a href="extract-subgraph.html#cb186-10" tabindex="-1"></a>  <span class="at">combine       =</span> <span class="st">&quot;union&quot;</span>                          <span class="co"># Keep OTUs present in ANY of the 3 samples (use &quot;intersect&quot; for OTUs present in ALL)</span></span>
+<span id="cb186-11"><a href="extract-subgraph.html#cb186-11" tabindex="-1"></a>)</span>
+<span id="cb186-12"><a href="extract-subgraph.html#cb186-12" tabindex="-1"></a></span>
+<span id="cb186-13"><a href="extract-subgraph.html#cb186-13" tabindex="-1"></a><span class="fu">class</span>(res)</span></code></pre></div>
 <pre><code>## [1] &quot;list&quot;</code></pre>
-<div class="sourceCode" id="cb182"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb182-1"><a href="extract-subgraph.html#cb182-1" tabindex="-1"></a><span class="fu">names</span>(res)</span></code></pre></div>
+<div class="sourceCode" id="cb188"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb188-1"><a href="extract-subgraph.html#cb188-1" tabindex="-1"></a><span class="fu">names</span>(res)</span></code></pre></div>
 <pre><code>## [1] &quot;sub_graph_all&quot;    &quot;stat_sample&quot;      &quot;sub_graph_select&quot;</code></pre>
-<div class="sourceCode" id="cb184"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb184-1"><a href="extract-subgraph.html#cb184-1" tabindex="-1"></a><span class="co"># ---- Inspect outputs ---------------------------------------------------</span></span>
-<span id="cb184-2"><a href="extract-subgraph.html#cb184-2" tabindex="-1"></a><span class="co"># Per-sample summary table: Sample / Node / Edge / Status.</span></span>
-<span id="cb184-3"><a href="extract-subgraph.html#cb184-3" tabindex="-1"></a><span class="co"># Includes every sample in `mat`, even those whose subgraph is empty.</span></span>
-<span id="cb184-4"><a href="extract-subgraph.html#cb184-4" tabindex="-1"></a>res<span class="sc">$</span>stat_sample</span></code></pre></div>
+<div class="sourceCode" id="cb190"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb190-1"><a href="extract-subgraph.html#cb190-1" tabindex="-1"></a><span class="co"># ---- Inspect outputs ---------------------------------------------------</span></span>
+<span id="cb190-2"><a href="extract-subgraph.html#cb190-2" tabindex="-1"></a><span class="co"># Per-sample summary table: Sample / Node / Edge / Status.</span></span>
+<span id="cb190-3"><a href="extract-subgraph.html#cb190-3" tabindex="-1"></a><span class="co"># Includes every sample in `mat`, even those whose subgraph is empty.</span></span>
+<span id="cb190-4"><a href="extract-subgraph.html#cb190-4" tabindex="-1"></a>res<span class="sc">$</span>stat_sample</span></code></pre></div>
 <pre><code>##    Sample Node Edge Status
 ## 1     KO1  131  187     OK
 ## 2     KO2  141  194     OK
@@ -709,11 +790,11 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## 16    WT4  131  250     OK
 ## 17    WT5  106  121     OK
 ## 18    WT6  131  183     OK</code></pre>
-<div class="sourceCode" id="cb186"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb186-1"><a href="extract-subgraph.html#cb186-1" tabindex="-1"></a><span class="co"># Merged subgraph for the 3 selected samples (a single tbl_graph).</span></span>
-<span id="cb186-2"><a href="extract-subgraph.html#cb186-2" tabindex="-1"></a><span class="co"># Its node table carries two extra columns:</span></span>
-<span id="cb186-3"><a href="extract-subgraph.html#cb186-3" tabindex="-1"></a><span class="co">#   - n_present_samples : how many of the 3 selected samples a node appears in</span></span>
-<span id="cb186-4"><a href="extract-subgraph.html#cb186-4" tabindex="-1"></a><span class="co">#   - present_in_samples: comma-separated sample IDs, ordered by `select_sample`</span></span>
-<span id="cb186-5"><a href="extract-subgraph.html#cb186-5" tabindex="-1"></a>res<span class="sc">$</span>sub_graph_select</span></code></pre></div>
+<div class="sourceCode" id="cb192"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb192-1"><a href="extract-subgraph.html#cb192-1" tabindex="-1"></a><span class="co"># Merged subgraph for the 3 selected samples (a single tbl_graph).</span></span>
+<span id="cb192-2"><a href="extract-subgraph.html#cb192-2" tabindex="-1"></a><span class="co"># Its node table carries two extra columns:</span></span>
+<span id="cb192-3"><a href="extract-subgraph.html#cb192-3" tabindex="-1"></a><span class="co">#   - n_present_samples : how many of the 3 selected samples a node appears in</span></span>
+<span id="cb192-4"><a href="extract-subgraph.html#cb192-4" tabindex="-1"></a><span class="co">#   - present_in_samples: comma-separated sample IDs, ordered by `select_sample`</span></span>
+<span id="cb192-5"><a href="extract-subgraph.html#cb192-5" tabindex="-1"></a>res<span class="sc">$</span>sub_graph_select</span></code></pre></div>
 <pre><code>## # A tbl_graph: 201 nodes and 660 edges
 ## #
 ## # An undirected simple graph with 36 components
@@ -742,10 +823,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## 2   151   153  0.941       0.941 Positive
 ## 3   151   154  0.940       0.940 Positive
 ## # ℹ 657 more rows</code></pre>
-<div class="sourceCode" id="cb188"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb188-1"><a href="extract-subgraph.html#cb188-1" tabindex="-1"></a><span class="co"># detail information</span></span>
-<span id="cb188-2"><a href="extract-subgraph.html#cb188-2" tabindex="-1"></a>res<span class="sc">$</span>sub_graph_select <span class="sc">%&gt;%</span> </span>
-<span id="cb188-3"><a href="extract-subgraph.html#cb188-3" tabindex="-1"></a>  tidygraph<span class="sc">::</span><span class="fu">activate</span>(., <span class="st">&quot;nodes&quot;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb188-4"><a href="extract-subgraph.html#cb188-4" tabindex="-1"></a>  tibble<span class="sc">::</span><span class="fu">as_tibble</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb194"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb194-1"><a href="extract-subgraph.html#cb194-1" tabindex="-1"></a><span class="co"># detail information</span></span>
+<span id="cb194-2"><a href="extract-subgraph.html#cb194-2" tabindex="-1"></a>res<span class="sc">$</span>sub_graph_select <span class="sc">%&gt;%</span> </span>
+<span id="cb194-3"><a href="extract-subgraph.html#cb194-3" tabindex="-1"></a>  tidygraph<span class="sc">::</span><span class="fu">activate</span>(., <span class="st">&quot;nodes&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb194-4"><a href="extract-subgraph.html#cb194-4" tabindex="-1"></a>  tibble<span class="sc">::</span><span class="fu">as_tibble</span>()</span></code></pre></div>
 <pre><code>## # A tibble: 201 × 16
 ##    name     modularity modularity2 modularity3 Modularity Degree Strength Kingdom
 ##    &lt;chr&gt;    &lt;fct&gt;      &lt;ord&gt;       &lt;chr&gt;       &lt;ord&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;

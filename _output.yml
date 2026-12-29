@@ -1,5 +1,6 @@
 bookdown::gitbook:
   css: style.css
+  math_method: mathml
   toc_depth: 4
   config:
     toc:
@@ -13,6 +14,7 @@ bookdown::gitbook:
 
 bookdown::bs4_book:
   css: style.css
+  math_method: mathml
   repo:
     base: https://github.com/Jiawang1209/ggNetView-manual
     branch: main

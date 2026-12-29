@@ -1,4 +1,4 @@
-# Recreate the atlas inputs from the data shipped with ggNetView 0.4.0.
+# Recreate the atlas inputs from the data shipped with ggNetView 0.5.0.
 library(ggNetView)
 library(ggplot2)
 data("otu_rare_relative")
@@ -103,6 +103,9 @@ base_settings <- function(id, full) {
   } else if (id != "circlepack") {
     p$layout_module <- "order"
   }
+  if (id == "multipartite_linear") p$anchor_dist <- 14
+  if (id == "circular_modules_centered") p$center_module <- "4"
+  if (id == "core_periphery") p$core_by <- "Degree"
   p
 }
 

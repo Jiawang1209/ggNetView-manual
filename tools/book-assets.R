@@ -1,7 +1,7 @@
 # Link each exact name in Chapter 6 to its five panels. Keep plain code in print.
 metrics <- read.csv("examples/layout-metrics.csv", stringsAsFactors = FALSE)
 layouts <- unique(metrics$layout[metrics$example == metrics$layout])
-stopifnot(length(layouts) == 65L)
+stopifnot(length(layouts) == 68L, nrow(metrics) == 370L)
 for (dir in c("docs", "_book")) {
   path <- file.path(dir, "network-layout.html")
   html <- readLines(path, warn = FALSE)
@@ -50,13 +50,18 @@ fix_epub <- function(path) {
 fix_epub("docs/ggNetView-manual.epub")
 
 # GitBook can also be opened or distributed as a standalone directory.
-files <- c("ggNetView-manual.pdf", "ggNetView-manual.epub", "layout-atlas.html")
+files <- c("ggNetView-manual.pdf", "ggNetView-manual.epub",
+           "layout-atlas.html", "topology-lab.html")
 stopifnot(all(file.copy(file.path("docs", files), "_book", overwrite = TRUE)))
 
 # Console tables often end with padded spaces. Keep them out of generated diffs.
 for (dir in c("docs", "_book")) {
   files <- list.files(dir, pattern = "[.](html|tex)$", full.names = TRUE)
-  for (path in setdiff(files, file.path(dir, "layout-atlas.html"))) {
+  dest <- file.path(dir, "examples")
+  dir.create(dest, showWarnings = FALSE)
+  scripts <- list.files("examples", pattern = "[.](R|csv)$", full.names = TRUE)
+  stopifnot(all(file.copy(scripts, dest, overwrite = TRUE)))
+  for (path in setdiff(files, file.path(dir, c("layout-atlas.html", "topology-lab.html")))) {
     lines <- readLines(path, warn = FALSE)
     if (any(grepl("[ \t]+$", lines))) writeLines(sub("[ \t]+$", "", lines), path)
   }

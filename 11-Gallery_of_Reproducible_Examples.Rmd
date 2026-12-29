@@ -1,16 +1,18 @@
 # Gallery of Reproducible Examples
 
-The first five case studies use data shipped with ggNetView. They cover [all 65 layouts](#gallery-layouts), [six full-network comparisons](#gallery-full), [four ForceAtlas2 settings](#gallery-fa), [point size and spacing](#gallery-size) and [two controls on five other layouts](#gallery-two). The [activated sludge](#microbial-community-network) and [WGCNA](#wgcna-network) studies use files in the manual's `Input` folder.
+The first five case studies use data shipped with ggNetView. They cover [all 68 layouts](#gallery-layouts), [six full-network comparisons](#gallery-full), [four ForceAtlas2 settings](#gallery-fa), [point size and spacing](#gallery-size) and [two controls on five other layouts](#gallery-two). The [activated sludge](#microbial-community-network) and [WGCNA](#wgcna-network) studies use files in the manual's `Input` folder.
 
-## Five steps across 65 layouts {#gallery-layouts}
+## Five steps across 68 layouts {#gallery-layouts}
 
 ```{r gallery-links, results='asis', echo=FALSE}
 if (knitr::is_html_output() && !knitr::pandoc_to(c("epub", "epub2", "epub3"))) {
-  cat("[**Open the interactive layout atlas**](layout-atlas.html) · [R examples](examples/layout-examples.R) · [Measurements (CSV)](examples/layout-metrics.csv)\n\n")
+  cat("[**Open the interactive layout atlas**](layout-atlas.html) · [New in 0.5.0](layout-atlas.html?family=recent) · [R examples](examples/layout-examples.R) · [Measurements (CSV)](examples/layout-metrics.csv)\n\n")
 } else {
   cat("[Interactive atlas](https://jiawang1209.github.io/ggNetView-manual/layout-atlas.html) · [R examples and measurements](https://github.com/Jiawang1209/ggNetView-manual/tree/main/examples)\n\n")
 }
 ```
+
+The atlas contains **370 panels**. Each of the 68 layouts has five stages on a small graph. The six full-network comparisons add 12 panels, followed by 18 individual tests. The three [grouped layouts](#grouped-layouts) in version 0.5.0 follow ForceAtlas2 in the atlas.
 
 ### Rebuild the examples {#rebuild-atlas}
 
@@ -63,7 +65,7 @@ params$prevent_overlap <- TRUE
 separated <- do.call(ggNetView, params)
 ```
 
-Each number under a panel counts **overlapping pairs of nodes**, estimated from the plotted size and stroke as circles at the specified network span. The same node can occur in several pairs. Labels and edges are excluded. Here all 65 final panels have zero estimated overlaps. Different sizes, shapes or spans can give different results. For adaptive redraws, [leave the span unset](#export-sizes).
+Each number under a panel counts **overlapping pairs of nodes**, estimated from the plotted size and stroke as circles at the specified network span. The same node can occur in several pairs. Labels and edges are excluded. Here all 68 final panels have zero estimated overlaps. Different sizes, shapes or spans can give different results. For adaptive redraws, [leave the span unset](#export-sizes).
 
 ### What changes at each step?
 
@@ -74,10 +76,21 @@ In ForceAtlas2 the number of overlapping pairs rises from 261 to 506 after attra
 The interactive atlas and the R script cover every name in the [layout index](#layout-index). For multipartite layouts the script selects the correct number of groups. For the simulated tree, it moves sibling leaves along arcs.
 
 ```{r gallery-blocks, eval=FALSE}
+layout_example("multipartite_linear", stage = 0)
+layout_example("circular_modules_centered", stage = 0)
+layout_example("core_periphery", stage = 0)
 layout_example("bipartite_gephi_layout")
 layout_example("cross_quadripartite_equal_gephi_layout")
 layout_example("circular_modules_petal_layout")
 ```
+
+For the three new layouts, begin at stage 0 to see straight columns, module 4 at the center or the original degree-based radii. Jitter and separation can change those positions. With the same 210 nodes and 716 edges, the estimated overlapping pairs for these layouts change as follows.
+
+| Layout | Original | Attraction | Shrink | Jitter | Separation |
+|:---------------------------|---------:|-----------:|-------:|-------:|-----------:|
+| Columns | 156 | 295 | 334 | 325 | 0 |
+| Centered modules | 722 | 842 | 940 | 921 | 0 |
+| Core and periphery | 14 | 44 | 63 | 72 | 0 |
 
 ## Six layouts on the full microbial network {#gallery-full}
 

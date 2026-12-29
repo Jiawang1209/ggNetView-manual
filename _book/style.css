@@ -172,3 +172,17 @@ main #layout-controls .table td:nth-child(1) code {
 #layout-index li a[href*="layout-atlas.html"]:hover code {
   background: #dbefec;
 }
+
+/* Let readers scroll a long equation without moving the entire chapter. */
+p:has(> math[display="block"]) {
+  max-width: 100%;
+  overflow-x: auto;
+  padding-block: .35em;
+}
+math[display="block"] {
+  width: max-content;
+  min-width: 100%;
+}
+@media (max-width: 600px) {
+  math[display="block"] { font-size: .91em; }
+}

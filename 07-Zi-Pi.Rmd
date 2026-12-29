@@ -56,8 +56,27 @@ graph_obj   # tbl_graph with Modularity / Degree / Strength + taxonomy columns
 
 ```{r}
 nodes_bulk <- get_graph_nodes(graph_obj)      # node table (module + degree cols)
-adj_mat    <- get_graph_adjacency(graph_obj)  # adjacency / correlation matrix
+adj_mat    <- get_graph_adjacency(graph_obj)  # weight if present, otherwise edge presence
 ```
+
+
+## How the role scores are calculated {#zipi-definition}
+
+The package aligns adjacency rows and columns to node IDs. It counts finite, nonzero off-diagonal entries regardless of sign or magnitude. For a directed graph it counts outgoing connections. Write $k_{is}$ for the number from node $i$ to module $s$, $k_i=\sum_s k_{is}$, and $m$ for the module of $i$.
+
+$$
+Z_i=\frac{k_{im}-\bar{k}_{m}}{s_m},\qquad
+P_i=1-\sum_s\left(\frac{k_{is}}{k_i}\right)^2 .
+$$
+
+Here $\bar{k}_m$ and $s_m$ are the mean and **sample** standard deviation of internal degrees among all members of $m$. The function sets $Z_i=0$ for a singleton or a module with constant internal degree, and $P_i=0$ for a node with no neighbours. It validates `degree_col` but computes $k_i$ directly from the same adjacency as the numerator.
+
+| Within-module score | $P_i < 0.62$ | $P_i \ge 0.62$ |
+|:--------------------------|:--------------------|:--------------------|
+| $Z_i < 2.5$ | Peripherals | Connectors |
+| $Z_i \ge 2.5$ | Module hubs | Network hubs |
+
+These defaults are classification cutoffs. Change `zi_threshold` and `pi_threshold` to study sensitivity. With `Modularity`, nodes pooled as `"Others"` count as one module. Choose an unpooled label column when the distinction matters. For an example of a node changing role at fixed degree, see [role transitions](#role-transition).
 
 
 ## Zi-Pi analysis and plot
@@ -162,7 +181,7 @@ final_plot
 
 
 ```{r}
-# Pull out the most structurally important nodes (Network hubs):
+# List nodes meeting both cutoffs. None do in this example.
 subset(
   zp$data,
   type == "Network hubs",

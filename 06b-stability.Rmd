@@ -1,0 +1,171 @@
+# Network stability {#network-stability}
+
+An edge can have the same sign every time it appears and still disappear from most fits. We will follow one such edge from the original matrix through 30 refits. Keep the questions separate when reporting the results.
+
+| What changes? | What to inspect |
+|:-------------------------------|:-------------------------------------------|
+| Only the absolute correlation cutoff | [Sensitivity](#threshold-sensitivity) of graph size, components and hub ranks |
+| The sampled columns of the matrix | [Selection, sign and co-membership](#edge-frequencies) after refitting |
+| The sampled columns and the fitted topology | [Empirical ranges](#topology-ranges) for 24 network statistics |
+| Nodes removed from one fitted network | [Abundance-weighted survival](#topology-stability) or [targeted attacks](#network-perturbation) |
+
+## Hold the data fixed and vary the cutoff {#threshold-sensitivity}
+
+Use the first 40 rows of the bundled abundance table so we can examine all $\binom{40}{2}=780$ pairs. The 18 columns pool three experimental groups. This example studies the pooled association pattern. Between-group differences can contribute to it. For a within-group question, subset columns by group before running the procedure.
+
+```{r stability-scan, message=FALSE, fig.width=7, fig.height=3.25, out.width="100%", fig.alt="Edge counts decline sharply beyond a correlation cutoff of 0.7. Node degree ranks change with the cutoff."}
+library(ggNetView)
+data("otu_rare_relative")
+x <- as.matrix(otu_rare_relative[1:40, ])
+cuts <- c(0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
+sweep_r <- get_network_sensitivity(
+  x, r.threshold = cuts, p.threshold = 0.05, proc = "BH",
+  method = "WGCNA", cor.method = "pearson", seed = 1115
+)
+sweep_r$summary[, c("r.threshold", "nodes", "edges", "modules",
+                    "components", "highest_degree", "highest_nodes")]
+patchwork::wrap_plots(
+  ggnetview_stability(sweep_r, "edges"),
+  ggnetview_stability(sweep_r, "rank", top_n = 3),
+  nrow = 1
+) & ggplot2::theme(legend.position = "bottom")
+```
+
+From 0.4 through 0.7 the BH filter already limits the graph to 22 edges. At 0.8 just seven remain. At 0.9 there are no edges or hubs. A flat segment can therefore reflect a second filter. The scan does not select an optimal cutoff.
+
+The function transforms the data and estimates correlations once. It applies `stats::p.adjust()` to the vector of raw pairwise p-values before filtering. Missing entries stay missing and the default adjustment counts the nonmissing p-values. [Differential tests](#permutation-design) explicitly retain the full family size. For a pair $i,j$ with finite correlation $r_{ij}$ and adjusted value $q_{ij}$, at cutoff $t$ it uses
+
+$$
+S_{ij}(t) = \mathbf{1}\{r_{ij}\ne 0,\ |r_{ij}|\ge t,\ q_{ij}<\alpha\}.
+$$
+
+Here $\alpha$ is `p.threshold`. Equality passes the magnitude filter and fails the p-value filter. Undefined pairs never enter the graph. At each cutoff the code drops isolates from the graph, recomputes communities using absolute weights, and ranks by decreasing degree. Ties take the smallest rank. In `node_info` an isolate still has a row, degree zero and missing rank and membership. Module labels apply only within that fit.
+
+```{r stability-scan-check}
+pairs_full <- sweep_r$edge_info
+recount <- vapply(cuts, function(t) {
+  with(pairs_full, sum(is.finite(correlation) & correlation != 0 &
+    abs(correlation) >= t & is.finite(p_adjusted) & p_adjusted < 0.05))
+}, integer(1))
+stopifnot(all(recount == sweep_r$summary$edges),
+          sum(pairs_full$n_selected) == sum(recount))
+```
+
+Here `n_selected` counts **cutoffs**. In the next analysis the same field counts **draws**. Use `metric = "nodes"`, `"components"` or `"modules"` to inspect changes in those counts.
+
+## Refit on sampled columns {#sample-stability}
+
+Use a finite numeric matrix with unique row and column names. Both analyses support `"WGCNA"`, `"cor"` and `"Hmisc"`. Choose Pearson, Spearman or Kendall, with Kendall unavailable for Hmisc. Supply at least two features and draw at least three columns per fit (five for Hmisc). Plan the feature set before fitting. The pair table grows quadratically with the number of features.
+
+```{r stability-refits, message=FALSE}
+stable <- get_network_stability(
+  x, r.threshold = 0.7, p.threshold = 0.05, proc = "BH",
+  method = "WGCNA", cor.method = "pearson",
+  bootstrap = 30, replace = FALSE, fraction = 0.8, seed = 1115,
+  topology = TRUE, topology.bootstrap = 5, conf.level = 0.90
+)
+stable$reference
+dim(stable$sample_index)
+colnames(x)[stable$sample_index[, 1]]
+```
+
+Each column of `sample_index` identifies the original samples used for one row of `summary`. With $n$ columns and fraction $f$, the draw size is $\lfloor nf\rfloor$, here 14. The default is 80% without replacement. For an ordinary bootstrap set `replace = TRUE` and omit `fraction` so the draw size defaults to $n$. The reference fit uses all samples and contributes no votes to the draw counts.
+
+Each draw repeats feature screening, `transfrom.method` (the API spelling), estimation, adjustment, filtering and clustering. A draw with fewer than three distinct original sample IDs supplies no valid pairs. A feature that becomes constant or drops out can invalidate only the pairs involving it. Repeated columns count as sampled copies during estimation.
+
+**Sampling unit.** This function draws columns as independent observations. Repeated visits from one subject need a design that resamples the independent units together. The `block` option in [differential analysis](#permutation-design) controls a different procedure. For a study, report the sampling scheme and check that estimates settle as the draw count increases. The small counts here keep the example quick.
+
+## Three frequencies for one edge {#edge-frequencies}
+
+Across draws, let $V$ count finite estimates of both $r$ and $q$, $S$ count selections, and $P$ count positive selections. Let $C$ count draws with both endpoints assigned to modules and $M$ count those in which the two modules agree. Each fraction is `NA` when its denominator is zero.
+
+$$
+f_{\mathrm{select}}=\frac{S}{V},\quad
+f_{\mathrm{sign}}=\frac{\max(P,S-P)}{S},\quad
+f_{\mathrm{module}}=\frac{M}{C}.
+$$
+
+```{r stability-one-edge, fig.width=6.4, fig.height=3.6, out.width="94%", fig.alt="Full-sample correlation versus resampled selection frequency. Dashed lines mark both signed cutoffs."}
+edges <- stable$edge_info
+one <- subset(edges, from == "ASV_2" & to == "ASV_33")
+one[, c("correlation", "selected", "n_valid", "n_selected", "n_positive")]
+one[, c("n_comparable", "n_same_module", "module_frequency")]
+with(one, c(selection = selection_frequency, sign = sign_consistency))
+ggnetview_stability(stable, "edges") +
+  ggplot2::geom_point(data = one, shape = 21, size = 4,
+                      fill = "#E59A38", colour = "#503719")
+```
+
+The highlighted pair has full-sample $r$ near $-0.73$. It passes the filters in **8 of 30** valid draws. All eight selected estimates are negative, so `sign_consistency` is 1. The endpoints occur together in **28** networks and fall in the same module in **6**. An edge need not connect the two nodes for them to share a module. The plot includes pairs selected at least once or in the reference with finite coordinates. The table retains every input pair.
+
+Sign consistency measures agreement with the **majority sign among selections**. Even a majority opposite to the reference can yield a high value. Selection frequency describes this particular pipeline. It gives neither a permutation p-value nor the probability of a biological interaction.
+
+### Check one edge from the original samples {#stability-replay}
+
+For this complete Pearson example we can reconstruct the decisions independently. Recompute the two-sided Student test for every unordered pair so the [BH adjustment](#edge-statistics) uses the same family. With $n$ sampled columns and $\nu=n-2$ degrees of freedom, use
+
+$$
+t=|r|\sqrt{\frac{\nu}{1-r^2}},\qquad p=2\Pr(T_\nu\ge t).
+$$
+
+Here $T_\nu$ follows Student's t distribution and 14 sampled columns give 12 degrees of freedom. The code assumes the complete, variable rows of this example.
+
+```{r stability-replay-pair}
+replay_pair <- function(idx) {
+  r <- stats::cor(t(x[, idx, drop = FALSE]))
+  df <- length(idx) - 2
+  z <- abs(r) * sqrt(df / (1 - r^2))
+  p <- 2 * stats::pt(z, df = df, lower.tail = FALSE)
+  upper <- upper.tri(r)
+  q <- matrix(NA_real_, nrow(x), nrow(x), dimnames = dimnames(r))
+  q[upper] <- stats::p.adjust(p[upper], "BH")
+  value <- r["ASV_2", "ASV_33"]
+  keep <- abs(value) >= 0.7 && q["ASV_2", "ASV_33"] < 0.05
+  c(used = keep, positive = keep && value > 0)
+}
+votes <- apply(stable$sample_index, 2, replay_pair)
+rowSums(votes)
+stopifnot(sum(votes["used", ]) == one$n_selected,
+          sum(votes["positive", ]) == one$n_positive)
+```
+
+## How often does a hub return? {#hub-stability}
+
+```{r stability-hubs, fig.width=6.3, fig.height=3.15, out.width="92%", fig.alt="Ranks for eight nodes. An open circle marks the full-sample rank and a filled circle marks the conditional median."}
+hubs <- stable$node_info
+head(hubs[order(hubs$rank), c("name", "Degree", "rank", "n_present",
+                               "degree_median", "rank_median")])
+ggnetview_stability(stable, "rank", top_n = 8)
+```
+
+`presence_frequency` divides the number of positive degrees by **all** draws. Absent nodes contribute zero to `degree_median`. Ranks use **only** draws where the node is present. A node can rank first whenever detected but rarely occur. Report both quantities. The rank bars always span the 2.5th to 97.5th percentiles, even when `conf.level` changes. The scan chooses nodes by their best rank across cutoffs. The resampling plot chooses by reference rank among nodes with an observed median.
+
+## Topology across fits {#topology-ranges}
+
+With `topology = TRUE`, each refit supplies its own retained edges, signs and transformed abundances to the [topology calculation](#topology-stability). `bootstrap` controls the **outer** sample draws. `topology.bootstrap` controls the **inner** removals per fraction and weighting in each fit. Set the latter to zero to skip both robustness scores and their mean, `Stability`. Random reference graphs are omitted. For reproducible inner simulations the code resets the seed or resumes the post-rarefaction state.
+
+```{r stability-topology, fig.width=7.5, fig.height=4.7, out.width="100%", fig.alt="Reference values and mean refitted topology with central 90 percent empirical ranges and metric-specific valid counts."}
+metrics <- c("Node", "Edge", "Modularity", "Cohension_Negative",
+             "Robustness_weight", "Stability")
+stopifnot(nrow(stable$topology) == 24L,
+          all(stable$topology_draws$Edge == stable$summary$edges))
+ggnetview_stability(stable, metric = "topology", topology = metrics)
+```
+
+Each panel uses its own vertical scale. `Target_network` is the full-data result. For each metric, keep finite draws $x_1,\ldots,x_m$. The table reports $m$ as `n_valid`, their mean, sample SD and the central empirical range
+
+$$
+\left[Q_{(1-c)/2}(x),\,Q_{(1+c)/2}(x)\right],\qquad c=\text{conf.level}.
+$$
+
+The code uses R's default sample quantiles. With fewer than two finite values the SD and both bounds are missing. In this run only **9 of 30** draws have defined negative cohesion. Its interval describes those nine draws. These bars describe variability under resampling and do not establish a population confidence interval.
+
+```{r stability-topology-check}
+d <- stable$topology_draws$Edge
+row <- subset(stable$topology, Topology == "Edge")
+stopifnot(isTRUE(all.equal(
+  unname(quantile(d, c(0.05, 0.95))), c(row$lower, row$upper)
+)))
+```
+
+**Implementation guide.** In the ggNetView 0.5.0 source, `R/get_network_stability.R` defines the pair filters, draw counts and ranks. `R/topology_resampling.R` reconstructs the signed matrix and summarizes finite draws. `R/topology_metrics.R` computes the 24 targets. `R/ggnetview_stability.R` selects the rows shown in each plot.

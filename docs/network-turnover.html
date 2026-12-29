@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Chapter 12 Network overlap and rewiring | ggNetView user manual</title>
+<meta name="author" content="Yue Liu">
+<meta name="description" content="A network can keep the same size while its neighbours, modules and node roles change. We will track those changes in two small graphs, then repeat the analysis for WT, KO and OE. These comparisons...">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
+<meta property="og:title" content="Chapter 12 Network overlap and rewiring | ggNetView user manual">
+<meta property="og:type" content="book">
+<meta property="og:description" content="A network can keep the same size while its neighbours, modules and node roles change. We will track those changes in two small graphs, then repeat the analysis for WT, KO and OE. These comparisons...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chapter 12 Network overlap and rewiring | ggNetView user manual">
+<meta name="twitter:description" content="A network can keep the same size while its neighbours, modules and node roles change. We will track those changes in two small graphs, then repeat the analysis for WT, KO and OE. These comparisons...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">ggNetView user manual</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Getting started with ggNetView</a></li>
+<li><a class="" href="build-graph-object.html"><span class="header-section-number">2</span> Build graph object</a></li>
+<li><a class="" href="random-matrix-theory-rmtbased-random-network.html"><span class="header-section-number">3</span> Random Matrix Theory (RMT)–based random network</a></li>
+<li><a class="" href="get-network-information.html"><span class="header-section-number">4</span> Get network information</a></li>
+<li><a class="" href="extract-subgraph.html"><span class="header-section-number">5</span> Extract subgraph</a></li>
+<li><a class="" href="network-layout.html"><span class="header-section-number">6</span> Network layout</a></li>
+<li><a class="" href="network-topology-information.html"><span class="header-section-number">7</span> Network topology information</a></li>
+<li><a class="" href="network-stability.html"><span class="header-section-number">8</span> Network stability</a></li>
+<li><a class="" href="network-perturbation.html"><span class="header-section-number">9</span> Perturbation and node removal</a></li>
+<li><a class="" href="zi-pi.html"><span class="header-section-number">10</span> Zi-Pi</a></li>
+<li><a class="" href="multi-network-and-comparison.html"><span class="header-section-number">11</span> Multi-Network and comparison</a></li>
+<li><a class="active" href="network-turnover.html"><span class="header-section-number">12</span> Network overlap and rewiring</a></li>
+<li><a class="" href="differential-analysis.html"><span class="header-section-number">13</span> Differential networks and topology</a></li>
+<li><a class="" href="network-environment.html"><span class="header-section-number">14</span> Network &amp; Environment</a></li>
+<li><a class="" href="multi-omics-network-analysis.html"><span class="header-section-number">15</span> Multi-omics network analysis</a></li>
+<li><a class="" href="gallery-of-reproducible-examples.html"><span class="header-section-number">16</span> Gallery of Reproducible Examples</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/Jiawang1209/ggNetView-manual">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="network-turnover" class="section level1" number="12">
+<h1>
+<span class="header-section-number">12</span> Network overlap and rewiring<a class="anchor" aria-label="anchor" href="#network-turnover"><i class="fas fa-link"></i></a>
+</h1>
+<p>A network can keep the same size while its neighbours, modules and node roles change. We will track those changes in two small graphs, then repeat the analysis for WT, KO and OE. These comparisons describe the supplied graphs. To test whether the underlying correlations differ, return to the <a href="differential-analysis.html#differential-analysis">sample measurements</a>.</p>
+<div id="graph-alignment" class="section level2" number="12.1">
+<h2>
+<span class="header-section-number">12.1</span> Align the graphs by node name<a class="anchor" aria-label="anchor" href="#graph-alignment"><i class="fas fa-link"></i></a>
+</h2>
+<p>Supply a named list of at least two simple <code>igraph</code> or <code>tbl_graph</code> objects. Use unique, nonempty graph names and unique vertex <code>name</code> values within each graph. Check that each name refers to the same entity in all groups. All graphs must have the same directedness, with no loops or parallel edges. Isolates are allowed. Vertex order can differ.</p>
+<p>Here <code>"ab"</code> is shorthand for the undirected edge between <code>a</code> and <code>b</code>. The example helper uses single letters only. For real data keep complete IDs in separate endpoint columns. Each graph has seven nodes and seven edges. The node <code>x</code> disappears, <code>y</code> appears, and <code>ab</code> changes from positive to negative.</p>
+<div class="sourceCode" id="cb398"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jiawang1209/ggNetView">ggNetView</a></span><span class="op">)</span></span>
+<span><span class="va">make_example</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">edges</span>, <span class="va">signs</span>, <span class="va">ids</span>, <span class="va">modules</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">vertices</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>name <span class="op">=</span> <span class="va">ids</span>, Modularity <span class="op">=</span> <span class="va">modules</span><span class="op">)</span></span>
+<span>  <span class="fu">igraph</span><span class="fu">::</span><span class="fu"><a href="https://r.igraph.org/reference/graph_from_data_frame.html">graph_from_data_frame</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>from <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/substr.html">substr</a></span><span class="op">(</span><span class="va">edges</span>, <span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>, to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/substr.html">substr</a></span><span class="op">(</span><span class="va">edges</span>, <span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span>,</span>
+<span>               correlation <span class="op">=</span> <span class="fl">0.8</span> <span class="op">*</span> <span class="va">signs</span><span class="op">)</span>,</span>
+<span>    directed <span class="op">=</span> <span class="cn">FALSE</span>, vertices <span class="op">=</span> <span class="va">vertices</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">before</span> <span class="op">&lt;-</span> <span class="fu">make_example</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"ab"</span>, <span class="st">"bc"</span>, <span class="st">"cd"</span>, <span class="st">"ad"</span>, <span class="st">"ef"</span>, <span class="st">"ex"</span>, <span class="st">"be"</span><span class="op">)</span>,</span>
+<span>                       <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">7</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span>, <span class="st">"x"</span><span class="op">)</span>,</span>
+<span>                       <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"North"</span>, <span class="st">"South"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">after</span> <span class="op">&lt;-</span> <span class="fu">make_example</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"ab"</span>, <span class="st">"ac"</span>, <span class="st">"cd"</span>, <span class="st">"bd"</span>, <span class="st">"ef"</span>, <span class="st">"ey"</span>, <span class="st">"be"</span><span class="op">)</span>,</span>
+<span>                      <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">6</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span>, <span class="st">"y"</span><span class="op">)</span>,</span>
+<span>                      <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"I"</span>, <span class="st">"II"</span>, <span class="st">"III"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">pair</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Before <span class="op">=</span> <span class="va">before</span>, After <span class="op">=</span> <span class="va">after</span><span class="op">)</span></span>
+<span><span class="va">overlap</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_network_overlap.html">get_network_overlap</a></span><span class="op">(</span><span class="va">pair</span><span class="op">)</span></span>
+<span><span class="va">rw</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_network_rewiring.html">get_network_rewiring</a></span><span class="op">(</span><span class="va">pair</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/turnover-diagram-1.png" alt="Before and after networks with the same positions. Edge ab reverses sign. At node e the edge to x is replaced by one to y." width="100%"></div>
+</div>
+<div id="network-overlap" class="section level2" number="12.2">
+<h2>
+<span class="header-section-number">12.2</span> Core, exclusive edges and sign reversals<a class="anchor" aria-label="anchor" href="#network-overlap"><i class="fas fa-link"></i></a>
+</h2>
+<p>For item <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> (a node or edge), <code>frequency</code> is the number of input graphs containing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> divided by the number of graphs. <code>core</code> means present in <strong>every</strong> graph. <code>unique_to</code> identifies an item present in exactly one. For two graphs A and B, the node and edge Jaccard indices are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>V</mi></msub><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>V</mi><mi>A</mi></msub><mo>∩</mo><msub><mi>V</mi><mi>B</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>V</mi><mi>A</mi></msub><mo>∪</mo><msub><mi>V</mi><mi>B</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>J</mi><mi>E</mi></msub><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>E</mi><mi>A</mi></msub><mo>∩</mo><msub><mi>E</mi><mi>B</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>E</mi><mi>A</mi></msub><mo>∪</mo><msub><mi>E</mi><mi>B</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+J_V=\frac{|V_A\cap V_B|}{|V_A\cup V_B|},\qquad
+J_E=\frac{|E_A\cap E_B|}{|E_A\cup E_B|}.
+</annotation></semantics></math></p>
+<p>An empty union gives <code>NA</code>. An undirected edge is identified by its two endpoints. A directed arc also depends on orientation. Reversing an arc loses one connection and gains another. Reversing only its sign preserves the connection.</p>
+<div class="sourceCode" id="cb399"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">overlap</span><span class="op">$</span><span class="va">similarity</span></span></code></pre></div>
+<pre><code>##   group_a group_b nodes_a nodes_b shared_nodes edges_a edges_b shared_edges
+## 1  Before   After       7       7            6       7       7            4
+##   node_jaccard edge_jaccard signed_shared sign_flips
+## 1         0.75          0.4             4          1</code></pre>
+<div class="sourceCode" id="cb401"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">overlap</span><span class="op">$</span><span class="va">edge_info</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"from"</span>, <span class="st">"to"</span>, <span class="st">"core"</span>, <span class="st">"unique_to"</span>, <span class="st">"sign_changed"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<pre><code>##    from to  core unique_to sign_changed
+## 1     a  b  TRUE      &lt;NA&gt;         TRUE
+## 2     a  c FALSE     After           NA
+## 3     a  d FALSE    Before           NA
+## 4     b  c FALSE    Before           NA
+## 5     b  d FALSE     After           NA
+## 6     b  e  TRUE      &lt;NA&gt;        FALSE
+## 7     c  d  TRUE      &lt;NA&gt;        FALSE
+## 8     e  f  TRUE      &lt;NA&gt;        FALSE
+## 9     e  x FALSE    Before           NA
+## 10    e  y FALSE     After           NA</code></pre>
+<div class="sourceCode" id="cb403"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="va">overlap</span><span class="op">$</span><span class="va">similarity</span><span class="op">$</span><span class="va">node_jaccard</span> <span class="op">==</span> <span class="fl">6</span><span class="op">/</span><span class="fl">8</span>,</span>
+<span>          <span class="va">overlap</span><span class="op">$</span><span class="va">similarity</span><span class="op">$</span><span class="va">edge_jaccard</span> <span class="op">==</span> <span class="fl">4</span><span class="op">/</span><span class="fl">10</span>,</span>
+<span>          <span class="va">overlap</span><span class="op">$</span><span class="va">similarity</span><span class="op">$</span><span class="va">sign_flips</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="fu">igraph</span><span class="fu">::</span><span class="fu"><a href="https://r.igraph.org/reference/V.html">V</a></span><span class="op">(</span><span class="va">overlap</span><span class="op">$</span><span class="va">unique_graph</span><span class="op">$</span><span class="va">Before</span><span class="op">)</span><span class="op">$</span><span class="va">name</span></span></code></pre></div>
+<pre><code>## [1] "a" "b" "c" "d" "e" "x"</code></pre>
+<p>Both <code>a</code> and <code>d</code> appear in both graphs, yet <code>ad</code> belongs only to Before. An exclusive graph includes exclusive nodes <strong>and</strong> the endpoints of exclusive edges. <code>core_graph</code> keeps shared nodes even if they become isolated. The first graph (or <code>reference</code>) supplies core annotations and edge attributes. The function updates degree and strength, using outgoing edges for directed graphs, and retains the supplied modules. It sums absolute numeric <code>weight</code> values for strength. With only <code>correlation</code>, as here, strength defaults to degree.</p>
+<p>Use <code>node_presence</code> and <code>edge_presence</code> to check membership and <code>edge_sign</code> to inspect signs. Recognized <code>corr_direction</code> labels take precedence over the numeric <code>correlation</code>. A zero or nonfinite numeric correlation makes the sign unknown. If both attributes are absent the function interprets numeric <code>weight</code> as signed. Avoid relying on that fallback if your weights are unsigned magnitudes. A missing sign contributes to overlap but cannot establish a flip. <code>signed_shared</code> counts retained edges with two known signs. Across a list, <code>sign_changed</code> is missing with fewer than two known signs.</p>
+</div>
+<div id="network-rewiring" class="section level2" number="12.3">
+<h2>
+<span class="header-section-number">12.3</span> Separate rewiring from node turnover<a class="anchor" aria-label="anchor" href="#network-rewiring"><i class="fas fa-link"></i></a>
+</h2>
+<p>Read a comparison from <code>group_a</code> to <code>group_b</code>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><msub><mi>E</mi><mi>A</mi></msub><mo>\</mo><msub><mi>E</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">L=E_A\setminus E_B</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><msub><mi>E</mi><mi>B</mi></msub><mo>\</mo><msub><mi>E</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">G=E_B\setminus E_A</annotation></semantics></math> denote lost and gained edges. Partition <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>∪</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">L\cup G</annotation></semantics></math> into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>, the changes <strong>between two shared nodes</strong>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>, changes involving a node present on only one side. The three reported contributions share a denominator <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>E</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>E</mi><mi>B</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">D=|E_A|+|E_B|</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><mi>L</mi><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="prefix">|</mo></mrow><mi>D</mi></mfrac><mo>=</mo><munder><munder><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><mi>W</mi><mo stretchy="false" form="prefix">|</mo></mrow><mi>D</mi></mfrac><mo accent="true">⏟</mo></munder><msub><mi>β</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub></munder><mo>+</mo><munder><munder><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><mi>T</mi><mo stretchy="false" form="prefix">|</mo></mrow><mi>D</mi></mfrac><mo accent="true">⏟</mo></munder><msub><mi>β</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></msub></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\beta_{\mathrm{total}}=\frac{|L|+|G|}{D}
+=\underbrace{\frac{|W|}{D}}_{\beta_{\mathrm{rewiring}}}
++\underbrace{\frac{|T|}{D}}_{\beta_{\mathrm{turnover}}}.
+</annotation></semantics></math></p>
+<p>This is a decomposition of Sørensen dissimilarity. If both graphs are edgeless, all three values are <code>NA</code>. Here <code>ad</code> and <code>bc</code> are lost and <code>ac</code> and <code>bd</code> are gained among the six shared nodes. The change from <code>ex</code> to <code>ey</code> contributes two turnover edges. The total is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>/</mi><mn>14</mn><mo>=</mo><mn>4</mn><mi>/</mi><mn>14</mn><mo>+</mo><mn>2</mn><mi>/</mi><mn>14</mn></mrow><annotation encoding="application/x-tex">6/14=4/14+2/14</annotation></semantics></math>.</p>
+<div class="sourceCode" id="cb405"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">rw</span><span class="op">$</span><span class="va">edge_info</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"from"</span>, <span class="st">"to"</span>, <span class="st">"status"</span>, <span class="st">"change"</span>, <span class="st">"sign_flip"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<pre><code>##    from to   status   change sign_flip
+## 1     a  b retained retained      TRUE
+## 2     a  c   gained rewiring        NA
+## 3     a  d     lost rewiring        NA
+## 4     b  c     lost rewiring        NA
+## 5     b  d   gained rewiring        NA
+## 6     b  e retained retained     FALSE
+## 7     c  d retained retained     FALSE
+## 8     e  f retained retained     FALSE
+## 9     e  x     lost turnover        NA
+## 10    e  y   gained turnover        NA</code></pre>
+<div class="sourceCode" id="cb407"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="va">rw</span><span class="op">$</span><span class="va">summary</span>, <span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="va">beta_total</span> <span class="op">==</span> <span class="fl">6</span><span class="op">/</span><span class="fl">14</span>, <span class="va">beta_rewiring</span> <span class="op">==</span> <span class="fl">4</span><span class="op">/</span><span class="fl">14</span>,</span>
+<span>                           <span class="va">beta_turnover</span> <span class="op">==</span> <span class="fl">2</span><span class="op">/</span><span class="fl">14</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">rw</span><span class="op">$</span><span class="va">node_info</span>, <span class="va">name</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"b"</span>, <span class="st">"e"</span><span class="op">)</span>,</span>
+<span>       select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">name</span>, <span class="va">retained</span>, <span class="va">gained</span>, <span class="va">lost</span>, <span class="va">neighbor_jaccard</span>, <span class="va">rewiring</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##   name retained gained lost neighbor_jaccard rewiring
+## 2    b        2      1    1              0.5      0.5
+## 5    e        2      1    1              0.5      0.0</code></pre>
+<p>For a shared node <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, count incident retained, lost, gained and rewired connections as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>,</mo><msub><mi>l</mi><mi>i</mi></msub><mo>,</mo><msub><mi>g</mi><mi>i</mi></msub><mo>,</mo><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">h_i,l_i,g_i,w_i</annotation></semantics></math>. Incoming and outgoing arcs are distinct. The two local ratios are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>h</mi><mi>i</mi></msub><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>+</mo><msub><mi>l</mi><mi>i</mi></msub><mo>+</mo><msub><mi>g</mi><mi>i</mi></msub></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>w</mi><mi>i</mi></msub><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>+</mo><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+J_i=\frac{h_i}{h_i+l_i+g_i},\qquad
+\mathrm{rewiring}_i=\frac{w_i}{h_i+w_i}.
+</annotation></semantics></math></p>
+<p>Both <code>b</code> and <code>e</code> keep two connections out of four in the union. Node <code>b</code> exchanges one shared neighbour for another, giving local rewiring <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">2/4</annotation></semantics></math>. Node <code>e</code> only exchanges an absent neighbour for a newly present one, giving zero. A missing node or a zero denominator gives <code>NA</code>. Always report whether a rewiring statistic is for a node or the whole graph.</p>
+</div>
+<div id="module-preservation" class="section level2" number="12.4">
+<h2>
+<span class="header-section-number">12.4</span> Match modules by membership<a class="anchor" aria-label="anchor" href="#module-preservation"><i class="fas fa-link"></i></a>
+</h2>
+<p>Matching module numbers or colours across graphs can be misleading. <code><a href="https://jiawang1209.github.io/ggNetView/reference/get_module_preservation.html">get_module_preservation()</a></code> aligns members by name. Use <code>module_col</code> to choose a node attribute with complete labels. In the two graphs, North contains <code>a,b,c,d</code> and splits into I and II. South contains <code>e,f,x</code> and matches III containing <code>e,f,y</code>.</p>
+<div class="sourceCode" id="cb409"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_module_preservation.html">get_module_preservation</a></span><span class="op">(</span><span class="va">pair</span>, min_shared <span class="op">=</span> <span class="fl">2</span>, min_overlap <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
+<span><span class="va">mp</span><span class="op">$</span><span class="va">module_info</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"side"</span>, <span class="st">"module"</span>, <span class="st">"n_nodes"</span>, <span class="st">"n_shared"</span>,</span>
+<span>                   <span class="st">"n_matches"</span>, <span class="st">"event_id"</span>, <span class="st">"status"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<pre><code>##   side module n_nodes n_shared n_matches event_id    status
+## 1    A  North       4        4         2        1     split
+## 2    A  South       3        2         1        2 preserved
+## 3    B      I       2        2         1        1     split
+## 4    B     II       2        2         1        1     split
+## 5    B    III       3        2         1        2 preserved</code></pre>
+<div class="sourceCode" id="cb411"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">mp</span><span class="op">$</span><span class="va">overlap</span>, <span class="va">matched</span>,</span>
+<span>       select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">modA</span>, <span class="va">modB</span>, <span class="va">overlap</span>, <span class="va">overlap_coef</span>, <span class="va">retention_a</span>,</span>
+<span>                  <span class="va">retention_b</span>, <span class="va">FDR</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##    modA modB overlap overlap_coef retention_a retention_b FDR
+## 1 North    I       2            1   0.5000000   1.0000000 0.8
+## 3 North   II       2            1   0.5000000   1.0000000 0.8
+## 6 South  III       2            1   0.6666667   0.6666667 0.4</code></pre>
+<p>The overlap test uses the shared universe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><msub><mi>V</mi><mi>A</mi></msub><mo>∩</mo><msub><mi>V</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">U=V_A\cap V_B</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">N=|U|</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>A</mi><mi>i</mi></msub><mo>∩</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">a=|A_i\cap U|</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>B</mi><mi>j</mi></msub><mo>∩</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">b=|B_j\cap U|</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>A</mi><mi>i</mi></msub><mo>∩</mo><msub><mi>B</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">k=|A_i\cap B_j|</annotation></semantics></math> for modules <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>,</mo><msub><mi>B</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">A_i,B_j</annotation></semantics></math>. Only modules represented in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> enter the test. The overlap coefficient and the one-sided hypergeometric probability are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mi>k</mi><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mi>k</mi></mrow><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></munderover><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>a</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>N</mi><mo>−</mo><mi>a</mi></mrow><mrow><mi>b</mi><mo>−</mo><mi>t</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mi>b</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+O_{ij}=\frac{k}{\min(a,b)},\qquad
+p_{ij}=\sum_{t=k}^{\min(a,b)}
+\frac{\binom{a}{t}\binom{N-a}{b-t}}{\binom{N}{b}}.
+</annotation></semantics></math></p>
+<p>The BH adjustment includes <strong>all tested module pairs within that graph pair</strong>, including zero overlaps and <code>"Others"</code> before it is hidden. A match needs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo></mrow><annotation encoding="application/x-tex">k\ge</annotation></semantics></math><code>min_shared</code> (default 1) and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≥</mo></mrow><annotation encoding="application/x-tex">O_{ij}\ge</annotation></semantics></math><code>min_overlap</code> (default 0.5). With <code>alpha = NULL</code>, FDR does not filter matches. Supply <code>alpha</code> to require <code>FDR &lt;= alpha</code> as well.</p>
+<div class="sourceCode" id="cb413"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">south</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">mp</span><span class="op">$</span><span class="va">overlap</span>, <span class="va">modA</span> <span class="op">==</span> <span class="st">"South"</span> <span class="op">&amp;</span> <span class="va">modB</span> <span class="op">==</span> <span class="st">"III"</span><span class="op">)</span></span>
+<span><span class="va">p_south</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Hypergeometric.html">phyper</a></span><span class="op">(</span><span class="fl">2</span> <span class="op">-</span> <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">6</span> <span class="op">-</span> <span class="fl">2</span>, <span class="fl">2</span>, lower.tail <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">south</span><span class="op">$</span><span class="va">pvalue</span> <span class="op">-</span> <span class="va">p_south</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">1e-12</span>,</span>
+<span>          <span class="fu"><a href="https://rdrr.io/r/base/Logic.html">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html">all.equal</a></span><span class="op">(</span><span class="va">mp</span><span class="op">$</span><span class="va">overlap</span><span class="op">$</span><span class="va">FDR</span>, <span class="fu"><a href="https://rdrr.io/r/stats/p.adjust.html">p.adjust</a></span><span class="op">(</span><span class="va">mp</span><span class="op">$</span><span class="va">overlap</span><span class="op">$</span><span class="va">pvalue</span>, <span class="st">"BH"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>p <span class="op">=</span> <span class="va">p_south</span>, adjusted <span class="op">=</span> <span class="va">south</span><span class="op">$</span><span class="va">FDR</span>, hub_retention <span class="op">=</span> <span class="va">south</span><span class="op">$</span><span class="va">hub_retention</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##             p      adjusted hub_retention
+##    0.06666667    0.40000000    1.00000000</code></pre>
+<div class="sourceCode" id="cb415"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_module_preservation.html">get_module_preservation</a></span><span class="op">(</span><span class="va">pair</span>, min_shared <span class="op">=</span> <span class="fl">2</span>, alpha <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span><span class="op">$</span><span class="va">summary</span></span></code></pre></div>
+<pre><code>##   group_a group_b n_common preserved split merged reorganized disappeared emerged
+## 1  Before   After        6         0     0      0           0           0       0
+##   unmatched
+## 1         5</code></pre>
+<p>South and III have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">O=1</annotation></semantics></math> but each retains only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math> of its <strong>full</strong> membership. The probability is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">1/15</annotation></semantics></math> and the adjusted value is 0.4. Requiring <code>alpha = 0.05</code> leaves no matches here. Even an accepted membership match does not establish conservation of internal edges.</p>
+<p>Each connected component of the bipartite graph of accepted module pairs defines one event. <code>summary</code> counts events. <code>module_info</code> lists the modules involved. Use <code>event_id</code> within a graph pair only.</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="45%">
+<col width="54%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Modules on the two sides</th>
+<th align="left">Event</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">One to one</td>
+<td align="left"><code>preserved</code></td>
+</tr>
+<tr class="even">
+<td align="left">One to many or many to one</td>
+<td align="left">
+<code>split</code> or <code>merged</code>
+</td>
+</tr>
+<tr class="odd">
+<td align="left">Many to many</td>
+<td align="left"><code>reorganized</code></td>
+</tr>
+<tr class="even">
+<td align="left">No shared members</td>
+<td align="left">
+<code>disappeared</code> in A or <code>emerged</code> in B</td>
+</tr>
+<tr class="odd">
+<td align="left">Shared members without an accepted match</td>
+<td align="left"><code>unmatched</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Density uses the full module’s internal edge count divided by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>s</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\binom{s}{2}</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> undirected members or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s(s-1)</annotation></semantics></math> for directed members. A singleton has undefined density. <code>delta_density</code> is B minus A. The default hubs are <strong>all</strong> nodes tied for the highest positive internal degree, counting both directions. Pass a logical <code>hub_col</code> to use a predefined set. <code>hub_retention</code> divides the number of shared hubs of this module pair by the full A module’s hub count, giving <code>NA</code> if A has none. These hubs use a different criterion from Zi-Pi.</p>
+</div>
+<div id="role-transition" class="section level2" number="12.5">
+<h2>
+<span class="header-section-number">12.5</span> Follow a node’s role<a class="anchor" aria-label="anchor" href="#role-transition"><i class="fas fa-link"></i></a>
+</h2>
+<p><code><a href="https://jiawang1209.github.io/ggNetView/reference/get_node_role_transition.html">get_node_role_transition()</a></code> computes <a href="zi-pi.html#zipi-definition">Zi and Pi</a> separately in each <strong>full</strong> graph, then aligns the names. The three neighbours of <code>b</code> initially span two modules in counts of 2 and 1, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>b</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><msup><mn>1</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo><mn>4</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">P_b=1-(2^2+1^2)/3^2=4/9</annotation></semantics></math>. After the split they span three modules, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>b</mi></msub><mo>=</mo><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">P_b=2/3</annotation></semantics></math>. Degree stays at three, while the role changes from peripheral to connector at the default cutoff of 0.62.</p>
+<div class="sourceCode" id="cb417"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">roles</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_node_role_transition.html">get_node_role_transition</a></span><span class="op">(</span><span class="va">pair</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">roles</span><span class="op">$</span><span class="va">transitions</span>, <span class="va">status</span> <span class="op">!=</span> <span class="st">"retained"</span>,</span>
+<span>       select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">name</span>, <span class="va">role_a</span>, <span class="va">role_b</span>, <span class="va">status</span>, <span class="va">pi_a</span>, <span class="va">pi_b</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##   name      role_a      role_b  status      pi_a      pi_b
+## 2    b Peripherals  Connectors changed 0.4444444 0.6666667
+## 7    x Peripherals        &lt;NA&gt;    lost 0.0000000        NA
+## 8    y        &lt;NA&gt; Peripherals  gained        NA 0.0000000</code></pre>
+<div class="sourceCode" id="cb419"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">roles</span><span class="op">$</span><span class="va">counts</span><span class="op">$</span><span class="va">n</span><span class="op">)</span> <span class="op">==</span> <span class="fl">8</span>, <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">roles</span><span class="op">$</span><span class="va">counts</span><span class="op">$</span><span class="va">fraction</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">1e-12</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggnetview_role_transition.html">ggnetview_role_transition</a></span><span class="op">(</span><span class="va">roles</span>, type <span class="op">=</span> <span class="st">"flow"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/turnover-roles-1.png" alt="Node b changes from peripheral to connector. One peripheral is lost and another is gained." width="92%"></div>
+<p>Each ribbon represents the number with that transition divided by the <strong>node union</strong>, including losses and gains. An isolate still has a role. A missing node has <code>NA</code> on the absent side. Supply <code>role_col</code> for a custom classification such as a functional guild. That route leaves <code>zi</code>, <code>pi</code> and <code>module</code> missing in <code>node_info</code>.</p>
+</div>
+<div id="turnover-asvs" class="section level2" number="12.6">
+<h2>
+<span class="header-section-number">12.6</span> Compare WT, KO and OE<a class="anchor" aria-label="anchor" href="#turnover-asvs"><i class="fas fa-link"></i></a>
+</h2>
+<p>Use the same 80 most abundant ASVs across groups as in <a href="network-perturbation.html#family-removal">family removal</a>. The three networks each use six samples. The raw p-value filter here is deliberately permissive (<code>proc = "none"</code>) to illustrate membership calculations. It provides no multiple-testing control.</p>
+<div class="sourceCode" id="cb420"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_rare_relative"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"otu_sample"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"tax_tab"</span><span class="op">)</span></span>
+<span><span class="va">ab</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">otu_rare_relative</span><span class="op">)</span></span>
+<span><span class="va">ab</span> <span class="op">&lt;-</span> <span class="va">ab</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html">rowSums</a></span><span class="op">(</span><span class="va">ab</span><span class="op">)</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">80</span><span class="op">]</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
+<span><span class="va">taxa</span> <span class="op">&lt;-</span> <span class="va">tax_tab</span><span class="op">[</span><span class="va">tax_tab</span><span class="op">$</span><span class="va">OTUID</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">ab</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="va">groups</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"WT"</span>, <span class="st">"KO"</span>, <span class="st">"OE"</span><span class="op">)</span></span>
+<span><span class="va">nets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html">setNames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="va">groups</span>, <span class="kw">function</span><span class="op">(</span><span class="va">group</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">ids</span> <span class="op">&lt;-</span> <span class="va">otu_sample</span><span class="op">$</span><span class="va">Sample</span><span class="op">[</span><span class="va">otu_sample</span><span class="op">$</span><span class="va">Group</span> <span class="op">==</span> <span class="va">group</span><span class="op">]</span></span>
+<span>  <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/build_graph_from_mat.html">build_graph_from_mat</a></span><span class="op">(</span></span>
+<span>    <span class="va">ab</span><span class="op">[</span>, <span class="va">ids</span>, drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span>, method <span class="op">=</span> <span class="st">"cor"</span>, cor.method <span class="op">=</span> <span class="st">"spearman"</span>,</span>
+<span>    r.threshold <span class="op">=</span> <span class="fl">0.6</span>, p.threshold <span class="op">=</span> <span class="fl">0.05</span>, proc <span class="op">=</span> <span class="st">"none"</span>,</span>
+<span>    node_annotation <span class="op">=</span> <span class="va">taxa</span>, module.method <span class="op">=</span> <span class="st">"Fast_greedy"</span>,</span>
+<span>    keep_stats <span class="op">=</span> <span class="cn">TRUE</span>, seed <span class="op">=</span> <span class="fl">1115</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span>, <span class="va">groups</span><span class="op">)</span></span>
+<span><span class="va">three_way</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_network_overlap.html">get_network_overlap</a></span><span class="op">(</span><span class="va">nets</span>, reference <span class="op">=</span> <span class="st">"WT"</span><span class="op">)</span></span>
+<span><span class="va">three_way</span><span class="op">$</span><span class="va">similarity</span></span></code></pre></div>
+<pre><code>##   group_a group_b nodes_a nodes_b shared_nodes edges_a edges_b shared_edges
+## 1      WT      KO      79      80           79     264     347           40
+## 2      WT      OE      79      80           79     264     245           25
+##   node_jaccard edge_jaccard signed_shared sign_flips
+## 1       0.9875   0.07005254            40         12
+## 2       0.9875   0.05165289            25          4</code></pre>
+<div class="sourceCode" id="cb422"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>nodes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">three_way</span><span class="op">$</span><span class="va">node_info</span><span class="op">$</span><span class="va">core</span><span class="op">)</span>, edges <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">three_way</span><span class="op">$</span><span class="va">edge_info</span><span class="op">$</span><span class="va">core</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## nodes edges
+##    79    10</code></pre>
+<div class="sourceCode" id="cb424"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_network_rewiring.html">get_network_rewiring</a></span><span class="op">(</span><span class="va">nets</span>, reference <span class="op">=</span> <span class="st">"WT"</span><span class="op">)</span><span class="op">$</span><span class="va">summary</span></span></code></pre></div>
+<pre><code>##   group_a group_b shared_nodes retained gained lost signed_shared sign_flips
+## 1      WT      KO           79       40    307  224            40         12
+## 2      WT      OE           79       25    220  239            25          4
+##   beta_total beta_rewiring beta_turnover
+## 1  0.8690671     0.8592471   0.009819967
+## 2  0.9017682     0.8821218   0.019646365</code></pre>
+<p>WT and KO share 79 nodes and 40 edges. Of those 40 edges, 12 have opposite signs. Only 10 edges occur in <strong>all three</strong> networks. <code>reference = "WT"</code> changes the pairwise comparisons and the source of core attributes. It leaves the three-way intersection intact.</p>
+<div class="sourceCode" id="cb426"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">wt_roles</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_node_role_transition.html">get_node_role_transition</a></span><span class="op">(</span><span class="va">nets</span>, reference <span class="op">=</span> <span class="st">"WT"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/ggnetview_role_transition.html">ggnetview_role_transition</a></span><span class="op">(</span><span class="va">wt_roles</span>, type <span class="op">=</span> <span class="st">"heatmap"</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="ggNetView-manual_files/figure-html/turnover-role-matrix-1.png" alt="Transition counts from WT to KO and WT to OE. Blank cells represent zero nodes." width="100%"></div>
+<div class="sourceCode" id="cb427"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://jiawang1209.github.io/ggNetView/reference/get_module_preservation.html">get_module_preservation</a></span><span class="op">(</span><span class="va">nets</span>, reference <span class="op">=</span> <span class="st">"WT"</span>, min_shared <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">$</span><span class="va">summary</span></span></code></pre></div>
+<pre><code>##   group_a group_b n_common preserved split merged reorganized disappeared emerged
+## 1      WT      KO       79         2     0      1           0           0       0
+## 2      WT      OE       79         2     0      0           0           0       0
+##   unmatched
+## 1         6
+## 2         9</code></pre>
+<p>Omit <code>reference</code> for all pairs in list order. For an ordered series, module preservation and role transitions also accept <code>comparisons = "adjacent"</code> without a reference. Record the input order, construction filters and number of samples. A node missing after isolate removal may still occur in the abundance table. Follow a surprising loss with a <a href="network-stability.html#sample-stability">sampling check</a> and a <a href="differential-analysis.html#differential-edges">direct test of the correlation difference</a>.</p>
+<p><strong>Implementation guide.</strong> See <code>R/overlap_inputs.R</code> and <code>R/network_overlap.R</code> for the alignment and signs, <code>R/network_rewiring.R</code> for the decomposition, <code>R/compare_modules_info.R</code> and <code>R/module_preservation.R</code> for overlap tests and events, and <code>R/node_role_transition.R</code> for transition counts.</p>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="multi-network-and-comparison.html"><span class="header-section-number">11</span> Multi-Network and comparison</a></div>
+<div class="next"><a href="differential-analysis.html"><span class="header-section-number">13</span> Differential networks and topology</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#network-turnover"><span class="header-section-number">12</span> Network overlap and rewiring</a></li>
+<li><a class="nav-link" href="#graph-alignment"><span class="header-section-number">12.1</span> Align the graphs by node name</a></li>
+<li><a class="nav-link" href="#network-overlap"><span class="header-section-number">12.2</span> Core, exclusive edges and sign reversals</a></li>
+<li><a class="nav-link" href="#network-rewiring"><span class="header-section-number">12.3</span> Separate rewiring from node turnover</a></li>
+<li><a class="nav-link" href="#module-preservation"><span class="header-section-number">12.4</span> Match modules by membership</a></li>
+<li><a class="nav-link" href="#role-transition"><span class="header-section-number">12.5</span> Follow a node’s role</a></li>
+<li><a class="nav-link" href="#turnover-asvs"><span class="header-section-number">12.6</span> Compare WT, KO and OE</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/Jiawang1209/ggNetView-manual/blob/main/08b-turnover.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/Jiawang1209/ggNetView-manual/edit/main/08b-turnover.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>ggNetView user manual</strong>" was written by Yue Liu. It was last built on 2026-12-29.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
+</body>
+</html>

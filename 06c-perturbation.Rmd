@@ -1,0 +1,339 @@
+# Perturbation and node removal {#network-perturbation}
+
+Two nodes can have the same number of neighbours and play very different roles. Removing one may leave every other node connected. Removing the other may split the network in half. We will check that difference by hand, follow a sequence of deletions and then remove whole taxonomic families from three microbial networks.
+
+These experiments hold the inferred edges fixed. Deleting a node also deletes its incident edges. No correlations are re-estimated and no new edges can appear. To study which edges recur when the sample columns change, see [network stability](#sample-stability). To model a sustained input to a node that stays in the graph, see [press responses](#press-response).
+
+## Which node holds the graph together? {#node-removal}
+
+```{r removal-interactive, results='asis', echo=FALSE, purl=FALSE}
+if (knitr::is_html_output() && !knitr::pandoc_to(c("epub", "epub2", "epub3"))) {
+  cat("[**Try removing a node**](topology-lab.html) · Compare the eight metrics for each of the nine possible deletions.\n\n")
+} else {
+  cat("[Open the interactive removal example](https://jiawang1209.github.io/ggNetView-manual/topology-lab.html) to compare all nine deletions.\n\n")
+}
+```
+
+Start with two triangles joined by a path. Nodes `a` and `e` both have degree two. The path between the triangles passes through `e`. Node `a` sits inside the left triangle.
+
+```{r removal-example, message=FALSE}
+library(ggNetView)
+library(ggplot2)
+
+vertices9 <- data.frame(
+  name = letters[1:9],
+  guild = c("Rim", "Rim", "Gate", "Span", "Center",
+            "Span", "Gate", "Rim", "Rim"),
+  x = c(0, 0, 1:5, 6, 6),
+  y = c(1, -1, 0, 0, 0, 0, 0, 1, -1)
+)
+links9 <- data.frame(
+  from = c("a", "a", "b", "c", "d", "e", "f", "g", "g", "h"),
+  to   = c("b", "c", "c", "d", "e", "f", "g", "h", "i", "i"),
+  weight = 1
+)
+g9 <- tidygraph::tbl_graph(vertices9, links9, directed = FALSE)
+```
+
+```{r removal-diagram, fig.width=6.5, fig.height=2.4, out.width='92%', fig.align='center', fig.alt='Triangles abc and ghi are joined by the path c-d-e-f-g. Vertex e is highlighted.'}
+start9 <- match(links9$from, vertices9$name)
+end9 <- match(links9$to, vertices9$name)
+ggplot(vertices9, aes(x, y)) +
+  geom_segment(
+    data = links9, colour = "#556B7E",
+    aes(x = vertices9$x[start9], y = vertices9$y[start9],
+        xend = vertices9$x[end9], yend = vertices9$y[end9])
+  ) +
+  geom_point(size = 9, colour = ifelse(vertices9$name == "e",
+                                       "#C54C1F", "#245574")) +
+  geom_text(aes(label = name), colour = "white", size = 4.5) +
+  coord_equal(clip = "off") + theme_void()
+```
+
+`get_node_robustness()` starts from the intact graph for **each** node. Omit `target` to test all nodes. On a large network, start with a shortlist because each deletion requires shortest paths and a dense eigenvalue decomposition.
+
+```{r removal-individual}
+single9 <- get_node_robustness(g9, target = c("a", "c", "e"))
+single9$node_info[, c("name", "delta_lcc", "delta_components",
+                      "delta_connectivity", "delta_efficiency")]
+```
+
+The largest connected component (LCC) is measured against the **original** nine nodes. After removing `a`, all eight survivors are connected. Removing `e` leaves two components of four nodes each. The losses are $1-8/9=1/9$ and $1-4/9=5/9$. The component count goes from one to two in the second case, so `delta_components` is $1-2=-1$. A negative value here signals **more** fragmentation.
+
+Inspect `single9$topology` for all eight before and after values. The original graph in `single9$graph` carries the eight `delta_*` attributes, with missing values for untested nodes. A separate manual deletion reproduces the same losses and lets us inspect the survivors.
+
+```{r removal-check}
+cut9 <- get_network_perturbation(
+  g9, strategy = "manual", target = "e", return_graph = TRUE
+)
+stopifnot(
+  isTRUE(all.equal(subset(single9$topology, name == "e")$loss,
+                   cut9$topology$loss)),
+  isTRUE(all.equal(sort(igraph::components(cut9$graph)$csize), c(4, 4)))
+)
+cut9$removed_edges[, c("from", "to")]
+```
+
+## What changes after deletion? {#removal-metrics}
+
+For a metric $M$ on the original graph $G$ and the surviving graph $H$, ggNetView reports
+
+$$
+L_M=M(G)-M(H), \qquad L_{M,\mathrm{rel}}=\frac{L_M}{|M(G)|}.
+$$
+
+`loss` is positive when the metric falls. `relative_loss` is missing when the baseline is zero. Different metrics can rank the same nodes differently. In the example, deleting `c` has a larger effect on natural connectivity than deleting `e`, even though deleting `e` causes a larger LCC loss.
+
+`get_network_perturbation()` always returns `curve`, `robustness_index` and `plot`. The long `topology` table with losses and the `settings` list appear for group scans, graph lists, matched references, adaptive attacks, isolate filtering or `return_graph = TRUE`. The last option also saves the survivors.
+
+Let $n$ be the original node count, $m$ the number of survivors and $q$ the number of surviving edges. For a simple undirected graph, the eight `metric` names have the following meanings.
+
+- **`LCC_fraction` and `N_components`** give the largest component size divided by $n$ and the count of components, including retained isolates. A disconnected input starts below one on the LCC curve.
+- **`Mean_degree` and `Density`** are $2q/m$ and $2q/[m(m-1)]$. Fewer edges can still yield a denser graph when the number of possible pairs falls faster.
+- **`Transitivity_global`** is three times the triangle count divided by the number of connected triples. The code replaces an undefined `NaN` here with zero.
+- **`Modularity`** uses a fresh fast-greedy partition and measures its modularity, using edge weights when present. A fitting error gives a missing value. Saved node labels can still describe the original modules.
+- **`Efficiency`** averages reciprocal unweighted path lengths over distinct ordered pairs of survivors. Unreachable pairs contribute zero.
+
+$$
+E(H)=\frac{1}{m(m-1)}\sum_{i\ne j}\frac{1}{d_H(i,j)}.
+$$
+
+- **`Natural_connectivity`** uses the eigenvalues $\lambda_i$ of the unweighted adjacency matrix. The implementation subtracts $\lambda_*=\max_i\lambda_i$ before exponentiation to avoid overflow.
+
+$$
+\begin{aligned}
+\eta(H)&=\log\left(\frac{1}{m}\sum_i e^{\lambda_i}\right)\\
+       &=\lambda_*+\log\left(\frac{1}{m}\sum_i e^{\lambda_i-\lambda_*}\right).
+\end{aligned}
+$$
+
+For directed input, components are weak and distances ignore arrow direction. Natural connectivity uses the undirected union of arcs. The modularity fit on that projection sums reciprocal edge weights. Mean degree counts incoming and outgoing edges, and density uses $m(m-1)$ possible directed edges.
+
+If no vertices remain, the implementation returns zero for all eight metrics. With a single survivor some statistics, including efficiency, can be undefined. Check non-finite values before ranking losses.
+
+## Random and targeted attack curves {#attack-curves}
+
+Use `strategy = "random"` for failures sampled without replacement at each fraction. The draws at one fraction need not contain the nodes removed at the previous fraction. For `strategy = "targeted"`, the removal sets are successive prefixes of a ranked list.
+
+- **Fixed ranking** sorts the original graph once. The highest scores go first unless `decreasing = FALSE`.
+- **Adaptive ranking** uses `adaptive = TRUE` to recompute scores after every deliberate deletion. Ties retain vertex order.
+
+`centrality` accepts `"degree"`, `"strength"`, `"betweenness"`, `"closeness"`, `"eigenvector"` and `"ivi"`. Degree and strength use total degree and total edge weight. Betweenness and closeness use unweighted paths. Eigenvector centrality uses edge weights when available. IVI requires the `influential` package.
+
+Each requested fraction $f$ in $(0,1]$ selects `round(n * f)` nodes. The curve keeps the requested $f$ even if the rounded count is zero. Choose fractions $1/n,2/n,\ldots,1$ to see every deletion exactly once. The function adds the intact graph at $f=0$.
+
+```{r removal-attacks}
+attack9 <- function(strategy, adaptive = FALSE) {
+  get_network_perturbation(
+    g9, strategy = strategy, fractions = (1:9) / 9,
+    centrality = "degree", adaptive = adaptive,
+    bootstrap = 39, seed = 1115, return_graph = TRUE, plot = FALSE
+  )
+}
+random9 <- attack9("random")
+fixed9 <- attack9("targeted")
+adaptive9 <- attack9("targeted", adaptive = TRUE)
+
+subset(fixed9$removed_nodes, n_removed == 3)$name
+subset(adaptive9$removed_nodes, n_removed == 3)$name
+```
+
+Both degree attacks first select `c` and `g`. Fixed ranking then selects `a`, the first node among the original degree-two ties. Reranking selects `e`, the only remaining degree-two node. The largest component after three deletions has three nodes under fixed ranking and two under adaptive ranking.
+
+```{r removal-curve, fig.width=6.5, fig.height=4, out.width='94%', fig.align='center', fig.alt='The fixed and adaptive degree attacks diverge after the third removal. The random mean has a narrow standard error band.'}
+# Label the two targeted series separately in the plotting copy.
+curves9 <- rbind(
+  transform(random9$curve, strategy = "Random"),
+  transform(fixed9$curve, strategy = "Fixed degree"),
+  transform(adaptive9$curve, strategy = "Adaptive degree")
+)
+# Draw a ribbon only for the simulated series.
+curves9$value_se[curves9$strategy != "Random"] <- 0
+cols9 <- c(Random = "#127E74", "Fixed degree" = "#315EAA",
+           "Adaptive degree" = "#C54C1F")
+ggnetview_perturbation_curve(curves9, metric = "LCC_fraction") +
+  scale_colour_manual(values = cols9) + scale_fill_manual(values = cols9) +
+  scale_x_continuous(breaks = (0:9) / 9, labels = 0:9) +
+  labs(x = "Number of nodes selected for removal",
+       y = "Largest component / 9", colour = NULL, fill = NULL) +
+  theme(aspect.ratio = 0.52, legend.position = "top")
+```
+
+The band shows the random mean plus or minus one simulation standard error, $s/\sqrt{B}$ for $B$ draws. The graph returned for each random fraction is the **first draw**. Its metrics can differ from the plotted mean. Increase `bootstrap` for more precise simulation averages.
+
+### Area under the curve {#attack-area}
+
+For increasing sampled fractions $0=f_0<\cdots<f_k$ with LCC values $y_j$, `robustness_index$R_index` is the trapezoidal area
+
+$$
+R=\sum_{j=1}^{k}(f_j-f_{j-1})\,\frac{y_{j-1}+y_j}{2}.
+$$
+
+```{r removal-area}
+lcc9 <- subset(adaptive9$curve, metric == "LCC_fraction")
+area9 <- sum(diff(lcc9$fraction) *
+             (head(lcc9$value, -1) + tail(lcc9$value, -1)) / 2)
+stopifnot(isTRUE(all.equal(area9, adaptive9$robustness_index$R_index)))
+c(fixed = fixed9$robustness_index$R_index, adaptive = area9)
+```
+
+A higher area means the graph retained a larger connected component over the sampled range. Here the area falls from 0.327 to 0.265 with adaptive ranking. Compare runs on the same grid and report the initial LCC. The calculation stops at the last requested fraction and does not rescale the area. For a single knockout, area depends directly on how many nodes were selected. Compare losses and counts for those experiments.
+
+### Locate a change along the curve {#attack-critical}
+
+```{r removal-critical}
+points9 <- get_network_critical_point(
+  adaptive9, metric = "LCC_fraction", method = "all", threshold = 0.5
+)
+points9[, c("method", "previous_fraction", "fraction", "value", "status")]
+```
+
+`get_network_critical_point()` works within each network, strategy and target. It drops non-finite pairs, averages duplicate fractions and uses only observed fractions.
+
+1. **Threshold** finds the first $f_j$ with $y_j \le t\,y_0$, where $t$ is the proportion **remaining**. At $t=0.5$ the example first crosses the cutoff at $2/9$. The preceding point at $1/9$ was above it. No interpolation is performed.
+2. **Steepest** returns the right endpoint of the interval with the most negative slope $(y_j-y_{j-1})/(f_j-f_{j-1})$. A flat or rising curve gives `no_decline`.
+3. **Breakpoint** fits $y=a+bf+c\max(f-h,0)$ by least squares at each observed knot $h$ with at least two observations on either side. It selects the smallest residual sum of squares only if the improvement over a line exceeds $100\,\epsilon\sum_j y_j^2$, where $\epsilon$ is machine precision. Otherwise the status is `no_break`.
+
+Check `status` before reading a fraction. A threshold needs a positive baseline and can be `not_reached`. A two-point knockout has `insufficient_data` for a breakpoint. These estimates describe the sampled curve. They provide no significance test for a phase transition.
+
+## Remove one family at a time {#family-removal}
+
+Use `"manual"` for a set of node names, `"module"` for the union of labels in `module_col` (default `"Modularity"`), and `"group"` to test **each** level of `group_by` separately. For example, `target = c("Gate", "Span")` on `guild` gives two separate deletions under `"group"` and a single four-node deletion under `"module"`.
+
+```{r removal-union}
+joint9 <- get_network_perturbation(
+  g9, strategy = "module", module_col = "guild",
+  target = c("Gate", "Span"), return_graph = TRUE
+)
+joint9$removed_nodes[, c("name", "guild")]
+```
+
+Now select the 80 most abundant ASVs across all 18 samples and fit WT, KO and OE separately. The six samples per group and unadjusted edge filter make this an exploratory exercise.
+
+```{r removal-families, message=FALSE}
+data("otu_rare_relative")
+data("otu_sample")
+data("tax_tab")
+
+family_mat <- as.matrix(otu_rare_relative)
+top80 <- order(rowSums(family_mat), decreasing = TRUE)[1:80]
+family_mat <- family_mat[top80, , drop = FALSE]
+family_tax <- tax_tab[tax_tab$OTUID %in% rownames(family_mat), ]
+family_groups <- c("WT", "KO", "OE")
+
+family_graphs <- setNames(lapply(family_groups, function(group) {
+  ids <- otu_sample$Sample[otu_sample$Group == group]
+  build_graph_from_mat(
+    mat = family_mat[, ids, drop = FALSE],
+    method = "cor", cor.method = "spearman",
+    r.threshold = 0.6, p.threshold = 0.05, proc = "none",
+    node_annotation = family_tax, module.method = "Fast_greedy",
+    seed = 1115
+  )
+}), family_groups)
+
+families <- get_network_perturbation(
+  graph_obj_list = family_graphs, strategy = "group",
+  group_by = "Family", target = "all", return_graph = TRUE
+)
+vapply(family_graphs, igraph::vcount, numeric(1))
+```
+
+The fitted graphs contain 79, 80 and 80 nodes. Each deletion starts from its group's intact graph. Automatic scans use the union of labels in the named list, skipping missing or blank labels and, by default, Unassigned, Unclassified, Unknown and Others. Use `exclude` to change these defaults or name specific targets. A family absent from a graph has `status = "absent"` and missing outcomes.
+
+```{r removal-heatmap, fig.width=6.5, fig.height=4, out.width='98%', fig.align='center', fig.alt='Relative losses of natural connectivity by family across WT, KO and OE. Removing Nitrososphaeraceae gives the largest losses in WT and OE.'}
+ggnetview_perturbation_heatmap(
+  families, metric = "Natural_connectivity",
+  value = "relative_loss", digits = 3
+) + labs(title = "Natural connectivity after family removal",
+         fill = "Relative loss")
+```
+
+```{r removal-ko}
+subset(families$topology,
+       metric == "Natural_connectivity" & network == "KO" &
+         target %in% c("Gaiellaceae", "Cryptosporangiaceae"),
+       select = c(target, n_removed, before, after, relative_loss))
+```
+
+In KO, removing nine Gaiellaceae reduces natural connectivity by 16.0%. Removing one Cryptosporangiaceae reduces it by 15.6%. Comparable losses can come from very different deletion sizes. The heatmap also accepts `"before"`, `"after"`, `"loss"` and, with a null model, `"SES"`. Grey tiles mark missing results. For a progressive attack with multiple rows per target, select one `fraction`.
+
+### Inspect the survivors {#removal-survivors}
+
+```{r removal-survivor-graph}
+ko_after <- families$graph$KO$Gaiellaceae
+igraph::vcount(ko_after)
+with(subset(families$removed_nodes,
+            network == "KO" & target == "Gaiellaceae"), table(reason))
+```
+
+With `return_graph = TRUE`, a single snapshot is a `tbl_graph`. Multiple snapshots are named by target or fraction and nested by network for list input. `removed_nodes` and `removed_edges` retain original IDs and annotations. Returned graphs refresh `Degree` and `Strength` by default, using outgoing edges for directed graphs. Set `recompute_modules = TRUE` to replace the saved partition with a new fast-greedy fit.
+
+`keep_isolates = TRUE` counts isolated survivors as components. With `FALSE`, a nonempty deletion also drops all isolates, including any present at the start. `reason` distinguishes `"selected"` from `"isolated"`. Only deliberate deletions count towards `n_removed` and the removal fraction. Adaptive ordering also follows deliberate deletions alone.
+
+## Is the observed loss unusual? {#matched-removal}
+
+Compare a chosen deletion with random sets drawn from **the same graph**. Choose the reference according to the question.
+
+- `null_model = "random"` preserves only the number of selected nodes.
+- `"degree"` preserves the number selected at each exact original total degree.
+- `"abundance"` preserves counts within empirical quantile bins of a finite, nonnegative numeric node attribute named by `abundance_col`. `match_bins` defaults to five. Tied values stay together and repeated boundaries collapse.
+
+Within each stratum the function samples without replacement from all nodes, including the observed targets. Equal stratum counts within a graph reuse the same draws. Use a non-random strategy for this comparison.
+
+```{r removal-null}
+matched9 <- get_network_perturbation(
+  g9, strategy = "group", group_by = "guild",
+  null_model = "degree", bootstrap = 99, seed = 1115
+)
+subset(matched9$topology, metric == "LCC_fraction",
+       select = c(target, loss, null_mean, null_sd, SES, p_value, FDR))
+```
+
+The Gate and Span deletions both reduce the LCC fraction by $2/3$. The only degree-three nodes are `c` and `g`. Every degree-matched Gate draw must select both, giving zero null standard deviation, missing `SES` and a two-sided P value of one. Span selects `d` and `f` from seven eligible degree-two nodes, so its reference can vary.
+
+For observed loss $L$ and $B$ finite null losses $L_b$ (`n_null`), the standardized effect and two-sided Monte Carlo P value are
+
+$$
+\mathrm{SES}=\frac{L-\overline L_{\mathrm{null}}}{s_{\mathrm{null}}},
+\qquad
+P=\min\left(1,\frac{2(1+\min(N_+,N_-))}{B+1}\right).
+$$
+
+The inclusive counts $N_+$ and $N_-$ use $L_b\ge L-\tau$ and $L_b\le L+\tau$, with $\tau=10^{-12}\max(1,|L|)$. The code treats null standard deviations at or below $10^{-12}\max(1,\max_b |L_b|)$ as zero. Check `n_null` for each metric. The small demonstration run has limited P value resolution.
+
+`FDR` uses Benjamini–Hochberg adjustment across the P values in the **entire call**, including all metrics, targets, fractions and networks. Filtering the resulting table leaves this adjustment unchanged. These P values address a within-graph question. For a test of differences between groups using the sample labels, see [differential topology](#differential-topology).
+
+## Influence and sustained pressure {#press-response}
+
+Two other functions keep all nodes in place. They use responding nodes in rows and source nodes in columns, transposing directed graph adjacency to match this convention. For signed calculations, check that the edge attribute `correlation` contains the intended signs. The fallback is `weight`, which may store only magnitudes.
+
+**Propagation.** `get_node_influence()` places `delta` at each source in a vector $s$. It divides each nonzero column of the weight matrix by its sum of absolute values to form $W$. The result solves
+
+$$
+u=(I-aW)^{-1}s,\qquad
+a=\min(\mathrm{alpha},0.95/\rho(W)),
+$$
+
+where $\rho(W)$ is the spectral radius. When it is zero, $a$ equals `alpha`. Set `signed = FALSE` for absolute weights. The default `drop_source = TRUE` sets source entries to zero **after** solving.
+
+**Sustained pressure.** `press_perturbation()` takes a graph or an explicit `cor_mat` with matching row and column names. It sets the diagonal of the input $C$ to zero and constructs
+
+$$
+A=C+dI,\quad N=-A^{-1},\quad
+d=-\left(1+\max_i\mathrm{Re}\,\lambda_i(C)\right)
+$$
+
+for the default `self_regulation = NULL`. Entry $N_{ij}$ is the modelled response of $i$ to a unit input at $j$. Multiple sources sum their columns. The default diagonal shifts the largest real part to $-1$ by construction.
+
+```{r removal-press}
+spread9 <- get_node_influence(g9, source = "e", alpha = 0.5)
+press9 <- press_perturbation(g9, source = "e")
+stopifnot(press9$stable, abs(press9$eigen_real_max + 1) < 1e-8)
+merge(get_graph_nodes(spread9)[, c("name", "Influence")],
+      press9$response, by = "name")
+```
+
+The source `e` has a zero displayed influence and a nonzero press response. The two columns use different scales. With a user-supplied diagonal, check `stable` and `eigen_real_max` before interpreting the inverse. An unstable fit generates a warning and a singular matrix cannot be inverted. In a correlation network, signs and magnitudes are proxies for interactions. The automatic stability check describes the chosen matrix and cannot establish that the observed community is dynamically stable.
+
+**Implementation guide.** In ggNetView 0.5.0, `R/perturbation_metrics.R` defines the deletion order and survivor metrics. `R/perturbation_steps.R` builds snapshots and integrates each curve. `R/perturbation_null.R` handles matched draws and tail counts. The three curve estimators are in `R/get_network_critical_point.R`.

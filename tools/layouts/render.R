@@ -1,7 +1,7 @@
 # Run from the manual root. Optional first argument is a scratch directory.
 # The five cumulative settings and the connected samples follow the supplied
-# ggNetView layout study. All positions and images are computed by 0.4.0.
-stopifnot(packageVersion("ggNetView") == "0.4.0")
+# ggNetView layout study. All positions and images are computed by 0.5.0.
+stopifnot(packageVersion("ggNetView") == "0.5.0")
 suppressPackageStartupMessages(source("tools/layouts/networks.R"))
 stopifnot(igraph::vcount(network) == 1951, igraph::ecount(network) == 8732,
           igraph::ecount(graphs[["5"]]) == 716)
@@ -11,13 +11,15 @@ dir.create(work, showWarnings = FALSE, recursive = TRUE)
 
 layouts <- sub("^create_layout_", "", ls(asNamespace("ggNetView"), pattern = "^create_layout_"))
 featured <- c("forceatlas2", "pack", "fr", "gephi", "WGCNA", "circlepack")
-layouts <- c(featured, "multirings", "dendrogram", setdiff(sort(layouts), c(featured, "multirings", "dendrogram")))
-stopifnot(length(layouts) == 65L, !anyDuplicated(layouts))
+priority <- c("forceatlas2", "multipartite_linear", "circular_modules_centered",
+              "core_periphery", featured[-1L], "multirings", "dendrogram")
+layouts <- c(priority, setdiff(sort(layouts), priority))
+stopifnot(length(layouts) == 68L, !anyDuplicated(layouts))
 span <- function(d) max(diff(range(d$x)), diff(range(d$y)))
 
 family <- function(id) {
   if (id %in% c("forceatlas2", "fr", "fr1", "fr2", "kk", "lgl", "nicely", "nicely1", "stress")) return("force")
-  if (id %in% c("dendrogram", "multirings")) return("tree")
+  if (id %in% c("dendrogram", "multirings", "core_periphery")) return("tree")
   if (grepl("partite", id)) return("blocks")
   if (grepl("^circular_modules_", id)) return(if (grepl("_equal_", id)) "equal" else "circular")
   if (grepl("^consensus|^WGCNA$|^circlepack$", id)) return("disks")

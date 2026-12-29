@@ -1,4 +1,4 @@
-# Recreate the atlas inputs from the data shipped with ggNetView 0.4.0.
+# Recreate the atlas inputs from the data shipped with ggNetView 0.5.0.
 library(ggNetView)
 library(ggplot2)
 data("otu_rare_relative")

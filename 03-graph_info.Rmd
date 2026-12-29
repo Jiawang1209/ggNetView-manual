@@ -69,6 +69,57 @@ graph_obj_info$edge_info      # per-edge attributes: from, to, weight, ...
 ```
 
 
+## Retain the evidence for an edge {#edge-statistics}
+
+Use `keep_stats = TRUE` **when constructing** the graph. The table below follows the 40-feature example from [network stability](#network-stability). The procedure adjusts raw p-values over the eligible pair family before filtering. Retaining the metadata lets you distinguish how many pairs were considered, how many could be tested and how many passed.
+
+```{r edge-audit, message=FALSE}
+audit_x <- as.matrix(otu_rare_relative[1:40, ])
+audit_g <- build_graph_from_mat(
+  audit_x, method = "WGCNA", cor.method = "pearson", proc = "BH",
+  r.threshold = 0.7, p.threshold = 0.05, keep_stats = TRUE, seed = 1115
+)
+audit <- get_info_from_graph(audit_g)
+s <- audit$settings
+c(samples = s$sample_size, eligible = s$candidate_pairs,
+  tested = s$tested_pairs, retained = nrow(audit$edge_info),
+  isolates = length(s$isolates))
+head(audit$edge_info[, c("from", "to", "correlation", "p_value",
+                         "p_adjusted", "n_obs")])
+```
+
+All 780 pairs have a finite raw p-value. When estimates are missing, the default adjustment in ordinary matrix fits and stability scans operates on the nonmissing p-values. Missing entries stay missing. For directed multi-matrix fits the package copies reciprocal arcs, where requested, after adjustment. Count tests before this duplication. The graph contains 22 edges. Reapplying `p.adjust()` to those 22 rows alone changes the testing family. To verify the reported values, recover the original family from the abundance matrix. Use endpoint names since undirected edges can appear in either order.
+
+For the Benjamini–Hochberg procedure let $p_{(1)}\le\cdots\le p_{(M)}$ be the ordered raw p-values. Here $M=\binom{40}{2}=780$. For rank $i$, take the smallest scaled value from that rank through the end, capped at one.
+
+$$
+q_{(i)}=\min\left(1,\min_{i\le j\le M}\frac{M}{j}\,p_{(j)}\right).
+$$
+
+Restore the original pair order before matching each value to an edge.
+
+```{r edge-audit-bh}
+raw_p <- WGCNA::corAndPvalue(t(audit_x))$p
+q <- matrix(0, nrow(raw_p), ncol(raw_p), dimnames = dimnames(raw_p))
+p <- raw_p[upper.tri(raw_p)]
+rank_order <- order(p)
+scaled <- length(p) * p[rank_order] / seq_along(p)
+adjusted <- numeric(length(p))
+adjusted[rank_order] <- pmin(1, rev(cummin(rev(scaled))))
+stopifnot(max(abs(adjusted - p.adjust(p, "BH"))) < 1e-12)
+q[upper.tri(q)] <- adjusted
+q <- q + t(q)
+e <- audit$edge_info
+stopifnot(all(e$n_obs == ncol(audit_x)),
+          max(abs(q[cbind(e$from, e$to)] - e$p_adjusted)) < 1e-12)
+```
+
+- `correlation` retains the sign. `weight` is the magnitude used in many plots. `n_obs` records the column count for this single-matrix builder. The multi-matrix builders use the backend observation counts for aligned samples.
+- `candidate_pairs` counts eligible pairs after preprocessing and before edge filtering. `tested_pairs` counts finite raw p-values. `isolates` lists IDs dropped as isolates after preprocessing. The settings describe the original fit even when inspected on a subgraph that retained them.
+- The four builders accepting `keep_stats` are `build_graph_from_mat()`, `build_graph_from_double_mat()`, `build_graph_from_double_mat_with_module()` and `build_graph_from_multi_mat()`. The last three already expose p-value columns by default. The option adds observation counts and construction settings. See the [cross-assay example](#omics-cross).
+- SPIEC-EASI selects model support without pairwise tests. Its p-value fields are missing and `tested_pairs` is zero. For a [two-group differential graph](#differential-edges), inspect `r1`, `r2`, `delta`, `change`, the two p-value fields, valid counts and interval endpoints. Use the analysis result's `edge_info` for pairs that did not enter the graph.
+
+
 ## Sub-network (modularity) information
 
 ```{r}
@@ -89,7 +140,7 @@ names(subgraph_info)          # "sub_graph_all", "stat_module", "sub_graph_selec
 subgraph_info$stat_module
 ```
 
-> We select modulerity 5
+Select module 5 by its label.
 
 ```{r}
 # ---- Build a merged subgraph for a chosen module ----
